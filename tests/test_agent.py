@@ -1,0 +1,60 @@
+import copy
+import unittest
+from datetime import datetime, timezone
+import agent
+
+
+class Rules(unittest.TestCase):
+    def test_summer_and_winter_keep_amsterdam_seven(self):
+        for date, hour in [('2026-09-07', 5), ('2026-12-07', 6)]:
+            target = agent.target_time(date, 'morning')
+            self.assertEqual(target.astimezone(timezone.utc).hour, hour)
+
+    def test_preparation_opens_one_hour_before_each_slot(self):
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T03:59:00+00:00')), [])
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T04:00:00+00:00')), ['morning'])
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T14:00:00+00:00')), ['morning', 'evening'])
+
+    def test_sources_reject_lookalike_domain_and_non_https(self):
+        self.assertTrue(agent.allowed_url('https://help.sap.com/docs/test', 'morning'))
+        self.assertFalse(agent.allowed_url('https://help.sap.com.evil.test/doc', 'morning'))
+        self.assertFalse(agent.allowed_url('http://help.sap.com/doc', 'morning'))
+        self.assertFalse(agent.allowed_url('https://openai.com/news', 'morning'))
+
+    def test_quality_never_accepts_low_or_missing_scores(self):
+        good = dict(quality=95, seo=90, geo=90, evidence='HIGH',
+                    supported=True, duplicate=False, topical=True, fresh=True)
+        self.assertTrue(agent.review_passes(good))
+        for field in ('quality', 'seo', 'geo'):
+            bad = copy.deepcopy(good)
+            bad[field] -= 1
+            self.assertFalse(agent.review_passes(bad))
+        self.assertFalse(agent.review_passes({}))
+        self.assertFalse(agent.review_passes(dict(good, supported=False)))
+        self.assertFalse(agent.review_passes(dict(good, duplicate=True)))
+        self.assertFalse(agent.review_passes(dict(good, fresh=False)))
+
+    def test_reconciliation_does_not_choose_between_duplicate_slot_posts(self):
+        with self.assertRaises(RuntimeError):
+            agent.single_post([{'id':'1'}, {'id':'2'}])
+        self.assertIsNone(agent.single_post([]))
+        self.assertEqual(agent.single_post([{'id':'1'}])['id'], '1')
+
+    def test_live_verification_requires_exact_id_status_and_url(self):
+        p = {'id':'42', 'status':'LIVE', 'url':'https://www.nageshpolu.com/a.html'}
+        self.assertTrue(agent.verified_post(p, '42'))
+        self.assertFalse(agent.verified_post(p, '43'))
+        self.assertFalse(agent.verified_post(dict(p, status='SCHEDULED'), '42'))
+        self.assertFalse(agent.verified_post(dict(p, url='https://evil.test/a'), '42'))
+
+    def test_render_escapes_model_html(self):
+        article = {'title':'Title', 'description':'Description', 'paragraphs':[
+            {'heading':'<script>', 'text':'<img onerror=x>', 'source_urls':['https://help.sap.com/a']}]}
+        rendered = agent.render(article)
+        self.assertNotIn('<script>', rendered)
+        self.assertNotIn('<img ', rendered)
+        self.assertIn('&lt;script&gt;', rendered)
+
+
+if __name__ == '__main__':
+    unittest.main()

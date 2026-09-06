@@ -1,0 +1,68 @@
+name: Blogger V2
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [preflight, research, run]
+        default: preflight
+      slot:
+        type: choice
+        options: [auto, morning, evening]
+        default: auto
+      immediate:
+        type: boolean
+        default: false
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: blogger-v2-production
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  publish:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.V2_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      OPENAI_MODEL: gpt-5.4
+      RUN_MODE: ${{ inputs.mode || 'run' }}
+      RUN_SLOT: ${{ inputs.slot || 'auto' }}
+      IMMEDIATE: ${{ inputs.immediate || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Research, validate, publish and verify
+        shell: bash
+        run: |
+          args=(--mode "$RUN_MODE" --slot "$RUN_SLOT")
+          if [[ "$IMMEDIATE" == "true" ]]; then args+=(--immediate); fi
+          python agent.py "${args[@]}"
+      - name: Preserve evidence and publication results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-evidence-${{ github.run_id }}
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 14
