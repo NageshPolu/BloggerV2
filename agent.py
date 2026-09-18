@@ -232,8 +232,37 @@ def sitemap_candidates(slot, now, limit=12):
     return [u for _, u in sorted(set(pages), reverse=True)[:limit]]
 
 
+def feed_candidates(slot, now, limit=20):
+    """Discover candidate pages from approved publishers' public RSS/Atom feeds."""
+    paths = ('/feed/', '/feed.xml', '/rss.xml', '/atom.xml', '/blog/rss.xml', '/blog/feed/')
+    found = []
+    for domain in DOMAINS[slot]:
+        for path in paths:
+            try:
+                raw = http('https://' + domain + path, timeout=15)
+                root = ET.fromstring(raw)
+            except Exception:
+                continue
+            for node in root.iter():
+                tag = node.tag.rsplit('}', 1)[-1].lower()
+                url = ''
+                if tag == 'link':
+                    url = (node.attrib.get('href') or (node.text or '')).strip()
+                elif tag in ('guid', 'id'):
+                    value = (node.text or '').strip()
+                    if value.startswith('https://'):
+                        url = value
+                if url and allowed_url(url, slot):
+                    found.append(url)
+                    if len(found) >= limit:
+                        return list(dict.fromkeys(found))
+    return list(dict.fromkeys(found))
+
+
 def public_research(slot, now):
-    urls = sitemap_candidates(slot, now)
+    # Discovery uses publisher sitemaps plus publisher-owned RSS/Atom feeds.
+    # Evidence remains restricted to the same approved primary domains.
+    urls = list(dict.fromkeys(sitemap_candidates(slot, now) + feed_candidates(slot, now)))
     sources = {}
     for url in urls:
         try:
