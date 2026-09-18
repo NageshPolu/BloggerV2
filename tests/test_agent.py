@@ -48,6 +48,15 @@ class Rules(unittest.TestCase):
         self.assertFalse(agent.verified_post(dict(p, status='SCHEDULED'), '42'))
         self.assertFalse(agent.verified_post(dict(p, url='https://evil.test/a'), '42'))
 
+    def test_publication_date_prefers_primary_meta_over_related_times(self):
+        raw = """<html><head><meta property="article:published_time" content="2025-06-08T10:00:00Z"></head>
+        <body><time datetime="2026-09-17T09:00:00Z">Related story</time></body></html>"""
+        self.assertEqual(str(agent.publication_date(raw)), '2025-06-08')
+
+    def test_publication_date_reads_jsonld(self):
+        raw = """<script type="application/ld+json">{"@type":"NewsArticle","datePublished":"2026-09-17T12:00:00Z"}</script>"""
+        self.assertEqual(str(agent.publication_date(raw)), '2026-09-17')
+
     def test_render_escapes_model_html(self):
         article = {'title':'Title', 'description':'Description', 'paragraphs':[
             {'heading':'<script>', 'text':'<img onerror=x>', 'source_urls':['https://help.sap.com/a']}]}
