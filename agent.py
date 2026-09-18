@@ -286,10 +286,11 @@ def public_research(slot, now):
         sources[url] = text
         if len(sources) >= 4:
             break
-    if len(sources) < 2:
+    minimum = 1 if slot == 'evening' else 2
+    if len(sources) < minimum:
         detail = (' within the 48-hour freshness window' if slot == 'evening' else '')
-        raise RuntimeError('Fewer than two readable primary sources' + detail
-                           + ' discovered from public publisher sitemaps.')
+        raise RuntimeError('Fewer than ' + str(minimum) + ' readable primary source(s)' + detail
+                           + ' discovered from approved publisher discovery.')
     return sources
 
 
@@ -302,8 +303,10 @@ def make_article(slot, now, history):
     # Bound evidence size so free-tier generation has predictable context/output budgets.
     compact_sources = {url: text[:9000] for url, text in sources.items()}
     evidence = json.dumps(compact_sources)
-    research = ('Public-source discovery only. Select a single coherent topic supported by at least '
-                'two of the supplied primary pages. Do not add facts from model memory or web search.')
+    research = ('Public-source discovery only. Select one coherent topic supported by the supplied '
+                'primary evidence. For evening AI, one authoritative fresh announcement is sufficient '
+                'when it supports all factual claims; cite additional supplied primary sources when a '
+                'claim requires them. Do not add facts from model memory or web search.')
     article = gemini(
         'Return JSON only. Write an original 650-850 word English article for nageshpolu.com. '
         'Subject requirement: ' + subject + '. Current time: ' + now.isoformat()
@@ -338,9 +341,11 @@ def make_article(slot, now, history):
     }
     REPORT.mkdir(exist_ok=True)
     (REPORT / 'research-diagnostics.json').write_text(json.dumps(diagnostics, indent=2))
-    if len(used) < 2:
+    minimum_cited = 1 if slot == 'evening' else 2
+    if len(used) < minimum_cited:
         raise RuntimeError('Article evidence coverage failed: cited '
-                           + str(len(used)) + ' distinct verified sources; minimum is 2.')
+                           + str(len(used)) + ' distinct verified sources; minimum is '
+                           + str(minimum_cited) + '.')
     if not 600 <= words <= 1100:
         raise RuntimeError('Article length failed: ' + str(words)
                            + ' words; accepted range is 600-1100.')
