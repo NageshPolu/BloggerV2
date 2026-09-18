@@ -10,11 +10,19 @@ class Rules(unittest.TestCase):
             target = agent.target_time(date, 'morning')
             self.assertEqual(target.astimezone(timezone.utc).hour, hour)
 
-    def test_preparation_opens_one_hour_before_each_slot(self):
-        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T03:59:00+00:00')), [])
-        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T04:00:00+00:00')), ['morning'])
-        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T14:00:00+00:00')), ['evening'])
-        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T09:00:01+00:00')), [])
+    def test_dst_safe_preparation_and_recovery_windows(self):
+        # Summer (CEST): 04:50 UTC = 06:50 Amsterdam; 05:50 UTC is the stale paired trigger.
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T04:50:00+00:00')), ['morning'])
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T05:20:00+00:00')), ['morning'])
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T05:50:00+00:00')), [])
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T14:50:00+00:00')), ['evening'])
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T15:20:00+00:00')), ['evening'])
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T15:50:00+00:00')), [])
+
+        # Winter (CET): 05:50 UTC = 06:50 Amsterdam; 04:50 UTC is the stale paired trigger.
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-12-07T04:50:00+00:00')), [])
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-12-07T05:50:00+00:00')), ['morning'])
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-12-07T06:20:00+00:00')), ['morning'])
 
     def test_sources_reject_lookalike_domain_and_non_https(self):
         self.assertTrue(agent.allowed_url('https://help.sap.com/docs/test', 'morning'))

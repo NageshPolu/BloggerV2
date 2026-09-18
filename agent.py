@@ -32,12 +32,17 @@ def target_time(date, slot):
 
 
 def due_slots(now):
-    """Return only slots in their active preparation/recovery window."""
+    """Return slots only near the Amsterdam target time.
+
+    The paired UTC cron entries cover CET/CEST. This narrow local-time gate
+    makes the out-of-season UTC trigger a no-op while still allowing a bounded
+    recovery run after the target.
+    """
     local = now.astimezone(AMSTERDAM)
     active = []
     for slot in DOMAINS:
         target = target_time(local.date().isoformat(), slot)
-        if target - timedelta(hours=1) <= local <= target + timedelta(hours=2):
+        if target - timedelta(minutes=15) <= local <= target + timedelta(minutes=30):
             active.append(slot)
     return active
 
@@ -490,15 +495,55 @@ def feed_candidates(slot, now, limit=24):
                     return found
     return found
 
+def sap_seed_candidates(limit=20):
+    """Discover SAP SuccessFactors pages from official SAP hubs when sitemap/feed discovery is sparse."""
+    found = []
+    # Stable primary documentation that remains useful for implementation/release topics.
+    seeds = [
+        'https://pages.community.sap.com/topics/successfactors/product-release-road-map',
+        'https://help.sap.com/docs/successfactors-release-information/discovering-successfactors-changes-with-what-s-new-viewer-60550f77db4f4f7a877944080c45ae35/sap-successfactors-what-s-new-viewer',
+        'https://help.sap.com/docs/successfactors-platform/using-admin-center/release-center-9a60315b7d2143bfa97500dd09c2a311',
+    ]
+    for url in seeds:
+        if allowed_url(url, 'morning'):
+            found.append(url)
+
+    # SAP News tag hubs expose current SuccessFactors articles even when the
+    # generic sap.com sitemap doesn't enumerate them.
+    hubs = [
+        'https://news.sap.com/tags/sap-successfactors/',
+        'https://news.sap.com/tags/sap-successfactors-hcm-suite/',
+    ]
+    opener = urllib.request.build_opener(SourceRedirect('morning'))
+    for hub in hubs:
+        try:
+            with opener.open(urllib.request.Request(
+                    hub, headers={'User-Agent': 'BloggerV2/1.0'}), timeout=20) as r:
+                raw = r.read(1_500_000).decode('utf-8', errors='replace')
+        except Exception:
+            continue
+        for href in re.findall(r'href=["\']([^"\']+)["\']', raw, flags=re.I):
+            url = urllib.parse.urljoin(hub, html.unescape(href))
+            if allowed_url(url, 'morning') and article_candidate(url):
+                low = url.lower()
+                if 'successfactor' in low or '/hcm/' in low or 'human-capital' in low:
+                    found.append(url)
+                    if len(found) >= limit:
+                        return list(dict.fromkeys(found))
+    return list(dict.fromkeys(found))[:limit]
+
+
 def public_research(slot, now):
     sitemap_urls = sitemap_candidates(slot, now)
     feed_urls = feed_candidates(slot, now)
-    urls = list(dict.fromkeys(sitemap_urls + feed_urls))
+    seed_urls = sap_seed_candidates() if slot == 'morning' else []
+    urls = list(dict.fromkeys(sitemap_urls + feed_urls + seed_urls))
     sources, diagnostics = {}, {
         'slot': slot,
         'now_utc': now.astimezone(timezone.utc).isoformat(),
         'sitemap_candidates': sitemap_urls,
         'feed_candidates': feed_urls,
+        'seed_candidates': seed_urls,
         'candidates': [],
     }
     REPORT.mkdir(exist_ok=True)
