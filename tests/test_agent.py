@@ -70,6 +70,15 @@ class Rules(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             agent._interaction_text({'status':'completed','steps':[]})
 
+    def test_validate_article_structure_counts_words_and_sources(self):
+        article = {'title':'T','description':'D','paragraphs':[
+            {'heading':'H','text':'one two three four','source_urls':['https://blogs.nvidia.com/a']}
+        ]}
+        used, words = agent.validate_article_structure(
+            article, {'https://blogs.nvidia.com/a':'evidence'})
+        self.assertEqual(words, 4)
+        self.assertEqual(used, {'https://blogs.nvidia.com/a'})
+
     def test_render_escapes_model_html(self):
         article = {'title':'Title', 'description':'Description', 'paragraphs':[
             {'heading':'<script>', 'text':'<img onerror=x>', 'source_urls':['https://help.sap.com/a']}]}
