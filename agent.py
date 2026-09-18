@@ -108,7 +108,9 @@ def http(url, method='GET', data=None, headers=None, timeout=30):
 
 
 def gemini(prompt, slot, search=False):
-    model = os.getenv('GEMINI_MODEL', 'gemini-2.5-flash')
+    primary = os.getenv('GEMINI_MODEL', 'gemini-3.8-flash')
+    fallback = os.getenv('GEMINI_FALLBACK_MODEL', 'gemini-3.7-flash')
+    models = list(dict.fromkeys([primary, fallback]))
     payload = {
         'contents': [{'parts': [{'text': prompt}]}],
         'generationConfig': {'maxOutputTokens': int(os.getenv('GEMINI_MAX_OUTPUT_TOKENS', '8192'))},
@@ -116,22 +118,36 @@ def gemini(prompt, slot, search=False):
     if search:
         raise RuntimeError('Paid/search-grounded Gemini mode is disabled.')
     payload['generationConfig']['responseMimeType'] = 'application/json'
-    url = ('https://generativelanguage.googleapis.com/v1beta/models/'
-           + urllib.parse.quote(model, safe='.-') + ':generateContent')
-    # Generation POSTs are safe to retry because they have no external side effect.
-    # Keep Blogger writes single-attempt/reconciled separately.
+
     result = None
-    for attempt in range(3):
-        try:
-            result = json.loads(http(url, 'POST', payload,
-                                     {'x-goog-api-key': os.environ['GEMINI_API_KEY']}, timeout=180))
+    last_error = None
+    for model_index, model in enumerate(models):
+        url = ('https://generativelanguage.googleapis.com/v1beta/models/'
+               + urllib.parse.quote(model, safe='.-') + ':generateContent')
+        for attempt in range(3):
+            try:
+                result = json.loads(http(url, 'POST', payload,
+                                         {'x-goog-api-key': os.environ['GEMINI_API_KEY']}, timeout=180))
+                last_error = None
+                break
+            except RuntimeError as exc:
+                last_error = exc
+                message = str(exc)
+                retryable = any('HTTP ' + str(code) in message for code in (429, 500, 502, 503, 504))
+                if not retryable or attempt == 2:
+                    break
+                time.sleep(2 ** (attempt + 1))
+        if result is not None:
             break
-        except RuntimeError as exc:
-            message = str(exc)
-            transient = any('HTTP ' + str(code) in message for code in (429, 500, 502, 503, 504))
-            if not transient or attempt == 2:
-                raise
-            time.sleep(2 ** (attempt + 1))
+        # 429 is a quota/rate condition; changing models can mask quota problems.
+        # Only fail over to another stable model for service-side 5xx errors.
+        if last_error and 'HTTP 429' in str(last_error):
+            raise last_error
+        if last_error and not any('HTTP ' + str(code) in str(last_error) for code in (500, 502, 503, 504)):
+            raise last_error
+        if model_index == len(models) - 1 and last_error:
+            raise last_error
+
     candidates = result.get('candidates') or []
     if not candidates:
         raise RuntimeError('Gemini returned no candidate; article rejected.')
@@ -191,34 +207,39 @@ def source_text(url, slot):
     return source_page(url, slot)[1]
 
 
-def publication_dates(raw):
-    """Extract publisher-declared publication dates from structured HTML metadata."""
-    values = []
+def _parse_date_value(value):
+    candidate = html.unescape(value).strip()
+    try:
+        return datetime.fromisoformat(candidate.replace('Z', '+00:00')).date()
+    except ValueError:
+        pass
+    m = re.search(r'(?<!\\d)(20\\d{2})[-/](0?[1-9]|1[0-2])[-/](0?[1-9]|[12]\\d|3[01])(?!\\d)', candidate)
+    if m:
+        try:
+            return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date()
+        except ValueError:
+            pass
+    return None
+
+
+def publication_date(raw):
+    """Return the page's primary publisher-declared publication date.
+
+    Prefer article metadata over generic <time> elements so dates from related
+    cards, navigation, or recommended stories cannot make an old page look fresh.
+    """
     patterns = [
-        r'["\\\']datePublished["\\\']\\s*:\\s*["\\\']([^"\\\']+)',
         r'<meta[^>]+(?:property|name|itemprop)=["\\\'](?:article:published_time|datePublished|datepublished|publish-date|pubdate)["\\\'][^>]+content=["\\\']([^"\\\']+)',
         r'<meta[^>]+content=["\\\']([^"\\\']+)["\\\'][^>]+(?:property|name|itemprop)=["\\\'](?:article:published_time|datePublished|datepublished|publish-date|pubdate)["\\\']',
+        r'["\\\']datePublished["\\\']\\s*:\\s*["\\\']([^"\\\']+)',
         r'<time[^>]+datetime=["\\\']([^"\\\']+)["\\\']',
     ]
     for pattern in patterns:
-        values.extend(re.findall(pattern, raw, flags=re.I))
-    dates = []
-    for value in values:
-        candidate = html.unescape(value).strip()
-        try:
-            d = datetime.fromisoformat(candidate.replace('Z', '+00:00')).date()
-            dates.append(d)
-            continue
-        except ValueError:
-            pass
-        m = re.search(r'(?<!\\d)(20\\d{2})[-/](0?[1-9]|1[0-2])[-/](0?[1-9]|[12]\\d|3[01])(?!\\d)', candidate)
-        if m:
-            try:
-                dates.append(datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date())
-            except ValueError:
-                pass
-    return sorted(set(dates), reverse=True)
-
+        for value in re.findall(pattern, raw, flags=re.I):
+            parsed = _parse_date_value(value)
+            if parsed:
+                return parsed
+    return None
 
 def article_candidate(url):
     """Reject obvious collection/index URLs; keep publisher article/detail pages."""
@@ -353,19 +374,18 @@ def public_research(slot, now):
             diagnostics['candidates'].append(item)
             continue
         if slot == 'evening':
-            # Publication freshness must come from publisher-declared HTML metadata,
-            # not arbitrary dates mentioned in article prose or sitemap crawl timestamps.
-            unique_dates = publication_dates(raw)
-            item['detected_dates'] = [d.isoformat() for d in unique_dates]
-            if not unique_dates:
+            # Use one primary publication date only. Related-card timestamps must
+            # never make an old article appear fresh.
+            published = publication_date(raw)
+            item['detected_dates'] = [published.isoformat()] if published else []
+            if not published:
                 item.update({'accepted': False, 'reason': 'NO_DATE_DETECTED'})
                 diagnostics['candidates'].append(item)
                 continue
-            ages = [(now.date() - d).days for d in unique_dates]
-            item['age_days'] = ages
-            eligible = [age for age in ages if 0 <= age <= 2]
-            if not eligible:
-                reason = 'FUTURE_DATE_ONLY' if all(age < 0 for age in ages) else 'STALE_DATE'
+            age = (now.date() - published).days
+            item['age_days'] = [age]
+            if not 0 <= age <= 2:
+                reason = 'FUTURE_DATE_ONLY' if age < 0 else 'STALE_DATE'
                 item.update({'accepted': False, 'reason': reason})
                 diagnostics['candidates'].append(item)
                 continue
