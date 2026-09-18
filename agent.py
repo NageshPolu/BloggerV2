@@ -281,8 +281,22 @@ def make_article(slot, now, history):
             raise RuntimeError('Article contains missing or unverified citations.')
         used.update(cited)
     words = len(' '.join(p['text'] for p in article['paragraphs']).split())
-    if len(used) < 2 or not 600 <= words <= 1100:
-        raise RuntimeError('Article fails length or evidence coverage requirements.')
+    diagnostics = {
+        'word_count': words,
+        'sources_discovered': len(sources),
+        'sources_cited': len(used),
+        'source_urls': sorted(sources),
+        'cited_urls': sorted(used),
+        'article': article,
+    }
+    REPORT.mkdir(exist_ok=True)
+    (REPORT / 'research-diagnostics.json').write_text(json.dumps(diagnostics, indent=2))
+    if len(used) < 2:
+        raise RuntimeError('Article evidence coverage failed: cited '
+                           + str(len(used)) + ' distinct verified sources; minimum is 2.')
+    if not 600 <= words <= 1100:
+        raise RuntimeError('Article length failed: ' + str(words)
+                           + ' words; accepted range is 600-1100.')
     if slot == 'evening':
         date = datetime.fromisoformat(article['event_date']).date()
         if not 0 <= (now.date() - date).days <= 2:
