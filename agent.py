@@ -260,37 +260,61 @@ def feed_candidates(slot, now, limit=20):
 
 
 def public_research(slot, now):
-    # Discovery uses publisher sitemaps plus publisher-owned RSS/Atom feeds.
-    # Evidence remains restricted to the same approved primary domains.
-    urls = list(dict.fromkeys(sitemap_candidates(slot, now) + feed_candidates(slot, now)))
-    sources = {}
+    sitemap_urls = sitemap_candidates(slot, now)
+    feed_urls = feed_candidates(slot, now)
+    urls = list(dict.fromkeys(sitemap_urls + feed_urls))
+    sources, diagnostics = {}, {
+        'slot': slot,
+        'now_utc': now.astimezone(timezone.utc).isoformat(),
+        'sitemap_candidates': sitemap_urls,
+        'feed_candidates': feed_urls,
+        'candidates': [],
+    }
+    REPORT.mkdir(exist_ok=True)
     for url in urls:
+        item = {'url': url}
         try:
             text = source_text(url, slot)
-        except Exception:
+            item['fetch'] = 'OK'
+            item['text_chars'] = len(text)
+        except Exception as exc:
+            item.update({'fetch': 'FAILED', 'accepted': False, 'reason': str(exc)})
+            diagnostics['candidates'].append(item)
             continue
         if slot == 'evening':
-            # Fail closed before generation: the page itself must contain a recent
-            # announcement/publication date. Sitemap lastmod is not evidence of freshness.
             dates = []
             for match in re.findall(r'(?<!\\d)(20\\d{2})[-/](0[1-9]|1[0-2])[-/](0[1-9]|[12]\\d|3[01])(?!\\d)', text[:12000]):
                 try:
                     dates.append(datetime(int(match[0]), int(match[1]), int(match[2]), tzinfo=timezone.utc).date())
                 except ValueError:
                     pass
-            if not dates:
+            unique_dates = sorted(set(dates), reverse=True)
+            item['detected_dates'] = [d.isoformat() for d in unique_dates]
+            if not unique_dates:
+                item.update({'accepted': False, 'reason': 'NO_DATE_DETECTED'})
+                diagnostics['candidates'].append(item)
                 continue
-            age_days = min((now.date() - d).days for d in dates)
-            if not 0 <= age_days <= 2:
+            ages = [(now.date() - d).days for d in unique_dates]
+            item['age_days'] = ages
+            eligible = [age for age in ages if 0 <= age <= 2]
+            if not eligible:
+                reason = 'FUTURE_DATE_ONLY' if all(age < 0 for age in ages) else 'STALE_DATE'
+                item.update({'accepted': False, 'reason': reason})
+                diagnostics['candidates'].append(item)
                 continue
         sources[url] = text
+        item.update({'accepted': True, 'reason': 'ELIGIBLE'})
+        diagnostics['candidates'].append(item)
         if len(sources) >= 4:
             break
+    diagnostics['accepted_urls'] = sorted(sources)
+    diagnostics['accepted_count'] = len(sources)
+    (REPORT / 'source-discovery-diagnostics.json').write_text(json.dumps(diagnostics, indent=2))
     minimum = 1 if slot == 'evening' else 2
     if len(sources) < minimum:
         detail = (' within the 48-hour freshness window' if slot == 'evening' else '')
         raise RuntimeError('Fewer than ' + str(minimum) + ' readable primary source(s)' + detail
-                           + ' discovered from approved publisher discovery.')
+                           + ' discovered from approved publisher discovery. See source-discovery-diagnostics.json.')
     return sources
 
 
