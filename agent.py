@@ -229,10 +229,10 @@ def publication_date(raw):
     cards, navigation, or recommended stories cannot make an old page look fresh.
     """
     patterns = [
-        r'<meta[^>]+(?:property|name|itemprop)=["\\\'](?:article:published_time|datePublished|datepublished|publish-date|pubdate)["\\\'][^>]+content=["\\\']([^"\\\']+)',
-        r'<meta[^>]+content=["\\\']([^"\\\']+)["\\\'][^>]+(?:property|name|itemprop)=["\\\'](?:article:published_time|datePublished|datepublished|publish-date|pubdate)["\\\']',
-        r'["\\\']datePublished["\\\']\\s*:\\s*["\\\']([^"\\\']+)',
-        r'<time[^>]+datetime=["\\\']([^"\\\']+)["\\\']',
+        r'<meta[^>]+(?:property|name|itemprop)=["\'](?:article:published_time|datePublished|datepublished|publish-date|pubdate)["\'][^>]+content=["\']([^"\']+)',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name|itemprop)=["\'](?:article:published_time|datePublished|datepublished|publish-date|pubdate)["\']',
+        r'["\']datePublished["\']\s*:\s*["\']([^"\']+)',
+        r'<time[^>]+datetime=["\']([^"\']+)["\']',
     ]
     for pattern in patterns:
         for value in re.findall(pattern, raw, flags=re.I):
