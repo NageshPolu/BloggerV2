@@ -13,7 +13,8 @@ class Rules(unittest.TestCase):
     def test_preparation_opens_one_hour_before_each_slot(self):
         self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T03:59:00+00:00')), [])
         self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T04:00:00+00:00')), ['morning'])
-        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T14:00:00+00:00')), ['morning', 'evening'])
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T14:00:00+00:00')), ['evening'])
+        self.assertEqual(agent.due_slots(datetime.fromisoformat('2026-09-07T09:00:01+00:00')), [])
 
     def test_sources_reject_lookalike_domain_and_non_https(self):
         self.assertTrue(agent.allowed_url('https://help.sap.com/docs/test', 'morning'))
