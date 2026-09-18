@@ -120,75 +120,56 @@ def _record_gemini_attempt(entry):
     path.write_text(json.dumps(history, indent=2))
 
 
-def gemini(prompt, slot, search=False):
-    primary = os.getenv('GEMINI_MODEL', 'gemini-3.7-flash')
-    fallbacks = [m.strip() for m in os.getenv(
-        'GEMINI_FALLBACK_MODELS', 'gemini-3.6-flash,gemini-3.5-flash'
-    ).split(',') if m.strip()]
-    models = list(dict.fromkeys([primary] + fallbacks))
+def _interaction_text(result):
+    if result.get('status') not in (None, 'completed'):
+        raise RuntimeError('Gemini interaction ended with status: ' + str(result.get('status')))
+    parts = []
+    for step in result.get('steps') or []:
+        if step.get('type') != 'model_output':
+            continue
+        for item in step.get('content') or []:
+            if item.get('type') == 'text' and item.get('text'):
+                parts.append(item['text'])
+    if not parts:
+        raise RuntimeError('Gemini interaction returned no text output.')
+    return ''.join(parts)
+
+
+def _gemini_interaction(model, prompt):
+    payload = {
+        'model': model,
+        'input': prompt,
+        'store': False,
+        'generation_config': {
+            'max_output_tokens': int(os.getenv('GEMINI_MAX_OUTPUT_TOKENS', '8192')),
+            'thinking_level': 'low',
+        },
+    }
+    result = json.loads(http(
+        'https://generativelanguage.googleapis.com/v1/interactions',
+        'POST', payload,
+        {'x-goog-api-key': os.environ['GEMINI_API_KEY']},
+        timeout=75,
+    ))
+    return _interaction_text(result)
+
+
+def _gemini_generate_content(model, prompt):
     payload = {
         'contents': [{'parts': [{'text': prompt}]}],
         'generationConfig': {
             'maxOutputTokens': int(os.getenv('GEMINI_MAX_OUTPUT_TOKENS', '8192')),
             'responseMimeType': 'application/json',
-            # Drafting/review does not need medium-depth reasoning. Low thinking
-            # reduces latency and backend load while the independent quality gate
-            # still decides whether content is acceptable.
             'thinkingConfig': {'thinkingLevel': 'low'},
         },
     }
-    if search:
-        raise RuntimeError('Paid/search-grounded Gemini mode is disabled.')
-
-    result = None
-    last_error = None
-    for model_index, model in enumerate(models):
-        url = ('https://generativelanguage.googleapis.com/v1beta/models/'
-               + urllib.parse.quote(model, safe='.-') + ':generateContent')
-        attempts = 2 if model_index == 0 else 1
-        for attempt in range(attempts):
-            try:
-                result = json.loads(http(
-                    url, 'POST', payload,
-                    {'x-goog-api-key': os.environ['GEMINI_API_KEY']},
-                    timeout=75,
-                ))
-                _record_gemini_attempt({
-                    'model': model, 'attempt': attempt + 1, 'status': 'SUCCESS'
-                })
-                last_error = None
-                break
-            except RuntimeError as exc:
-                last_error = exc
-                message = str(exc)
-                _record_gemini_attempt({
-                    'model': model, 'attempt': attempt + 1,
-                    'status': 'FAILED', 'error': message
-                })
-                retryable = (
-                    any('HTTP ' + str(code) in message
-                        for code in (408, 429, 500, 502, 503, 504))
-                    or 'request failed' in message
-                )
-                if not retryable or attempt == attempts - 1:
-                    break
-                # Bounded retry for transient service/transport failures.
-                time.sleep(3)
-        if result is not None:
-            break
-        # A 429 is a quota/rate condition. Changing models can hide a quota
-        # problem, so fail closed rather than burning more requests.
-        if last_error and 'HTTP 429' in str(last_error):
-            raise last_error
-        if last_error and not (
-            any('HTTP ' + str(code) in str(last_error)
-                for code in (408, 500, 502, 503, 504))
-            or 'request failed' in str(last_error)
-        ):
-            raise last_error
-        if model_index == len(models) - 1 and last_error:
-            raise last_error
-
+    url = ('https://generativelanguage.googleapis.com/v1beta/models/'
+           + urllib.parse.quote(model, safe='.-') + ':generateContent')
+    result = json.loads(http(
+        url, 'POST', payload,
+        {'x-goog-api-key': os.environ['GEMINI_API_KEY']},
+        timeout=75,
+    ))
     candidates = result.get('candidates') or []
     if not candidates:
         raise RuntimeError('Gemini returned no candidate; article rejected.')
@@ -196,10 +177,89 @@ def gemini(prompt, slot, search=False):
     if candidate.get('finishReason') not in (None, 'STOP'):
         raise RuntimeError('Gemini response incomplete: ' + str(candidate.get('finishReason')))
     text = ''.join(p.get('text', '') for p in candidate.get('content', {}).get('parts', []))
+    if not text:
+        raise RuntimeError('Gemini returned no text output.')
+    return text
+
+
+def gemini(prompt, slot, search=False):
+    if search:
+        raise RuntimeError('Paid/search-grounded Gemini mode is disabled.')
+
+    # Interactions API is GA and Google's recommended interface for new Gemini
+    # integrations. Use model families with different capacity profiles so a
+    # temporary overload on one Flash pool does not stall the whole publisher.
+    models = [
+        os.getenv('GEMINI_MODEL', 'gemini-3.7-flash'),
+        'gemini-3.5-flash-lite',
+        'gemini-3.1-flash-lite',
+    ]
+    models = list(dict.fromkeys(m for m in models if m))
+    last_error = None
+
+    for model_index, model in enumerate(models):
+        attempts = 2 if model_index == 0 else 1
+        for attempt in range(attempts):
+            try:
+                text = _gemini_interaction(model, prompt)
+                _record_gemini_attempt({
+                    'transport': 'interactions-v1',
+                    'model': model,
+                    'attempt': attempt + 1,
+                    'status': 'SUCCESS',
+                })
+                try:
+                    return json.loads(text)
+                except json.JSONDecodeError:
+                    raise RuntimeError('Gemini did not return valid JSON; article rejected.') from None
+            except RuntimeError as exc:
+                last_error = exc
+                message = str(exc)
+                _record_gemini_attempt({
+                    'transport': 'interactions-v1',
+                    'model': model,
+                    'attempt': attempt + 1,
+                    'status': 'FAILED',
+                    'error': message,
+                })
+                if 'HTTP 429' in message:
+                    raise
+                transient = (
+                    'request failed' in message
+                    or any('HTTP ' + str(code) in message
+                           for code in (408, 500, 502, 503, 504))
+                )
+                if not transient:
+                    break
+                if attempt < attempts - 1:
+                    time.sleep(5)
+
+    # Compatibility fallback: if the recommended Interactions route itself is
+    # unavailable, try one low-latency capacity pool on legacy generateContent.
+    legacy_model = 'gemini-3.1-flash-lite'
     try:
+        text = _gemini_generate_content(legacy_model, prompt)
+        _record_gemini_attempt({
+            'transport': 'generateContent-v1beta',
+            'model': legacy_model,
+            'attempt': 1,
+            'status': 'SUCCESS',
+        })
         return json.loads(text)
     except json.JSONDecodeError:
         raise RuntimeError('Gemini did not return valid JSON; article rejected.') from None
+    except RuntimeError as exc:
+        _record_gemini_attempt({
+            'transport': 'generateContent-v1beta',
+            'model': legacy_model,
+            'attempt': 1,
+            'status': 'FAILED',
+            'error': str(exc),
+        })
+        if last_error:
+            raise RuntimeError('Gemini unavailable on Interactions and legacy transports; last error: '
+                               + str(exc)) from None
+        raise
 
 
 class PlainText(HTMLParser):
