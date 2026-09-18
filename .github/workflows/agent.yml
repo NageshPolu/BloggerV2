@@ -44,7 +44,8 @@ jobs:
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
       BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
-      GEMINI_MODEL: gemini-3.8-flash\n      GEMINI_FALLBACK_MODEL: gemini-3.7-flash
+      GEMINI_MODEL: gemini-3.8-flash
+      GEMINI_FALLBACK_MODEL: gemini-3.7-flash
       RUN_MODE: ${{ inputs.mode || 'run' }}
       RUN_SLOT: ${{ inputs.slot || 'auto' }}
       IMMEDIATE: ${{ inputs.immediate || 'false' }}
