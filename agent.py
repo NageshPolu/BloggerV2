@@ -220,35 +220,51 @@ def publication_dates(raw):
     return sorted(set(dates), reverse=True)
 
 
-def sitemap_candidates(slot, now, limit=12):
-    """Discover recent pages directly from approved publishers; no AI search API."""
-    roots = ['https://' + d + '/sitemap.xml' for d in DOMAINS[slot]]
-    seen, pages, queue = set(), [], list(roots)
-    while queue and len(seen) < 30 and len(pages) < limit * 3:
-        sm = queue.pop(0)
-        if sm in seen:
-            continue
-        seen.add(sm)
-        try:
-            raw = http(sm, timeout=20)
-            root = ET.fromstring(raw)
-        except Exception:
-            continue
-        ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-        if root.tag.endswith('sitemapindex'):
-            children = []
-            for node in root.findall('s:sitemap', ns):
-                loc = node.findtext('s:loc', default='', namespaces=ns).strip()
-                last = node.findtext('s:lastmod', default='', namespaces=ns).strip()
-                if loc and allowed_url(loc, slot):
-                    children.append((last, loc))
-            for _, loc in sorted(children, reverse=True)[:8]:
-                queue.append(loc)
-        else:
+def article_candidate(url):
+    """Reject obvious collection/index URLs; keep publisher article/detail pages."""
+    try:
+        p = urllib.parse.urlparse(url)
+    except ValueError:
+        return False
+    path = (p.path or '/').rstrip('/').lower()
+    if not path or path in ('/blog', '/news', '/articles'):
+        return False
+    blocked = ('/tag/', '/tags/', '/category/', '/categories/', '/topic/', '/topics/',
+               '/search/', '/archive/', '/archives/')
+    return not any(marker in path + '/' for marker in blocked)
+
+
+def sitemap_candidates(slot, now, limit=24):
+    """Discover recent pages fairly across approved publishers; no single domain may starve the rest."""
+    per_domain = {}
+    for domain in DOMAINS[slot]:
+        queue = ['https://' + domain + '/sitemap.xml']
+        seen, pages = set(), []
+        while queue and len(seen) < 4:
+            sm = queue.pop(0)
+            if sm in seen:
+                continue
+            seen.add(sm)
+            try:
+                raw = http(sm, timeout=15)
+                root = ET.fromstring(raw)
+            except Exception:
+                continue
+            ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+            if root.tag.endswith('sitemapindex'):
+                children = []
+                for node in root.findall('s:sitemap', ns):
+                    loc = node.findtext('s:loc', default='', namespaces=ns).strip()
+                    last = node.findtext('s:lastmod', default='', namespaces=ns).strip()
+                    if loc and allowed_url(loc, slot):
+                        children.append((last, loc))
+                for _, loc in sorted(children, reverse=True)[:3]:
+                    queue.append(loc)
+                continue
             for node in root.findall('s:url', ns):
                 loc = node.findtext('s:loc', default='', namespaces=ns).strip()
                 last = node.findtext('s:lastmod', default='', namespaces=ns).strip()
-                if not loc or not allowed_url(loc, slot):
+                if not loc or not allowed_url(loc, slot) or not article_candidate(loc):
                     continue
                 low = loc.lower()
                 if slot == 'morning' and not any(k in low for k in ('successfactor', 'success-factor', '/hcm/', 'human-capital')):
@@ -263,17 +279,29 @@ def sitemap_candidates(slot, now, limit=12):
                     except ValueError:
                         pass
                 pages.append((last, loc))
-    return [u for _, u in sorted(set(pages), reverse=True)[:limit]]
+        per_domain[domain] = [u for _, u in sorted(set(pages), reverse=True)[:4]]
 
-
-def feed_candidates(slot, now, limit=20):
-    """Discover candidate pages from approved publishers' public RSS/Atom feeds."""
-    paths = ('/feed/', '/feed.xml', '/rss.xml', '/atom.xml', '/blog/rss.xml', '/blog/feed/')
+    # Round-robin keeps discovery balanced across publishers.
     found = []
+    for rank in range(4):
+        for domain in DOMAINS[slot]:
+            urls = per_domain.get(domain, [])
+            if rank < len(urls):
+                found.append(urls[rank])
+                if len(found) >= limit:
+                    return found
+    return found
+
+
+def feed_candidates(slot, now, limit=24):
+    """Discover article pages fairly across approved publishers' public RSS/Atom feeds."""
+    paths = ('/feed/', '/feed.xml', '/rss.xml', '/atom.xml', '/blog/rss.xml', '/blog/feed/')
+    per_domain = {}
     for domain in DOMAINS[slot]:
+        local = []
         for path in paths:
             try:
-                raw = http('https://' + domain + path, timeout=15)
+                raw = http('https://' + domain + path, timeout=12)
                 root = ET.fromstring(raw)
             except Exception:
                 continue
@@ -286,12 +314,21 @@ def feed_candidates(slot, now, limit=20):
                     value = (node.text or '').strip()
                     if value.startswith('https://'):
                         url = value
-                if url and allowed_url(url, slot):
-                    found.append(url)
-                    if len(found) >= limit:
-                        return list(dict.fromkeys(found))
-    return list(dict.fromkeys(found))
+                if url and allowed_url(url, slot) and article_candidate(url):
+                    local.append(url)
+            if local:
+                break
+        per_domain[domain] = list(dict.fromkeys(local))[:4]
 
+    found = []
+    for rank in range(4):
+        for domain in DOMAINS[slot]:
+            urls = per_domain.get(domain, [])
+            if rank < len(urls):
+                found.append(urls[rank])
+                if len(found) >= limit:
+                    return found
+    return found
 
 def public_research(slot, now):
     sitemap_urls = sitemap_candidates(slot, now)
