@@ -117,7 +117,20 @@ def gemini(prompt, slot, search=False):
     payload['generationConfig']['responseMimeType'] = 'application/json'
     url = ('https://generativelanguage.googleapis.com/v1beta/models/'
            + urllib.parse.quote(model, safe='.-') + ':generateContent')
-    result = json.loads(http(url, 'POST', payload, {'x-goog-api-key': os.environ['GEMINI_API_KEY']}, timeout=180))
+    # Generation POSTs are safe to retry because they have no external side effect.
+    # Keep Blogger writes single-attempt/reconciled separately.
+    result = None
+    for attempt in range(3):
+        try:
+            result = json.loads(http(url, 'POST', payload,
+                                     {'x-goog-api-key': os.environ['GEMINI_API_KEY']}, timeout=180))
+            break
+        except RuntimeError as exc:
+            message = str(exc)
+            transient = any('HTTP ' + str(code) in message for code in (429, 500, 502, 503, 504))
+            if not transient or attempt == 2:
+                raise
+            time.sleep(2 ** (attempt + 1))
     candidates = result.get('candidates') or []
     if not candidates:
         raise RuntimeError('Gemini returned no candidate; article rejected.')
