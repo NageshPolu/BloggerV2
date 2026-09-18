@@ -30,8 +30,14 @@ def target_time(date, slot):
 
 
 def due_slots(now):
+    """Return only slots in their active preparation/recovery window."""
     local = now.astimezone(AMSTERDAM)
-    return [s for s in DOMAINS if local >= target_time(local.date().isoformat(), s) - timedelta(hours=1)]
+    active = []
+    for slot in DOMAINS:
+        target = target_time(local.date().isoformat(), slot)
+        if target - timedelta(hours=1) <= local <= target + timedelta(hours=2):
+            active.append(slot)
+    return active
 
 
 def allowed_url(url, slot):
