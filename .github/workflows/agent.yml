@@ -1,5 +1,7 @@
 name: Content Agent V3 Publisher
 on:
+  push:
+    branches: [fix-length-repair-regression-v3]
   workflow_dispatch:
     inputs:
       mode:
