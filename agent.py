@@ -173,17 +173,51 @@ class SourceRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def source_text(url, slot):
+def source_page(url, slot):
     if not allowed_url(url, slot):
         raise RuntimeError('Source publisher is not approved.')
     opener = urllib.request.build_opener(SourceRedirect(slot))
     with opener.open(urllib.request.Request(url, headers={'User-Agent': 'BloggerV2/1.0'}), timeout=25) as r:
-        parser = PlainText()
-        parser.feed(r.read(2_000_000).decode('utf-8', errors='replace'))
-        text = ' '.join(' '.join(parser.parts).split())
-        if len(text) < 300:
-            raise RuntimeError('Source page has insufficient readable evidence.')
-        return text[:20000]
+        raw = r.read(2_000_000).decode('utf-8', errors='replace')
+    parser = PlainText()
+    parser.feed(raw)
+    text = ' '.join(' '.join(parser.parts).split())
+    if len(text) < 300:
+        raise RuntimeError('Source page has insufficient readable evidence.')
+    return raw, text[:20000]
+
+
+def source_text(url, slot):
+    return source_page(url, slot)[1]
+
+
+def publication_dates(raw):
+    """Extract publisher-declared publication dates from structured HTML metadata."""
+    values = []
+    patterns = [
+        r'["\\\']datePublished["\\\']\\s*:\\s*["\\\']([^"\\\']+)',
+        r'<meta[^>]+(?:property|name|itemprop)=["\\\'](?:article:published_time|datePublished|datepublished|publish-date|pubdate)["\\\'][^>]+content=["\\\']([^"\\\']+)',
+        r'<meta[^>]+content=["\\\']([^"\\\']+)["\\\'][^>]+(?:property|name|itemprop)=["\\\'](?:article:published_time|datePublished|datepublished|publish-date|pubdate)["\\\']',
+        r'<time[^>]+datetime=["\\\']([^"\\\']+)["\\\']',
+    ]
+    for pattern in patterns:
+        values.extend(re.findall(pattern, raw, flags=re.I))
+    dates = []
+    for value in values:
+        candidate = html.unescape(value).strip()
+        try:
+            d = datetime.fromisoformat(candidate.replace('Z', '+00:00')).date()
+            dates.append(d)
+            continue
+        except ValueError:
+            pass
+        m = re.search(r'(?<!\\d)(20\\d{2})[-/](0?[1-9]|1[0-2])[-/](0?[1-9]|[12]\\d|3[01])(?!\\d)', candidate)
+        if m:
+            try:
+                dates.append(datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date())
+            except ValueError:
+                pass
+    return sorted(set(dates), reverse=True)
 
 
 def sitemap_candidates(slot, now, limit=12):
@@ -274,7 +308,7 @@ def public_research(slot, now):
     for url in urls:
         item = {'url': url}
         try:
-            text = source_text(url, slot)
+            raw, text = source_page(url, slot)
             item['fetch'] = 'OK'
             item['text_chars'] = len(text)
         except Exception as exc:
@@ -282,13 +316,9 @@ def public_research(slot, now):
             diagnostics['candidates'].append(item)
             continue
         if slot == 'evening':
-            dates = []
-            for match in re.findall(r'(?<!\\d)(20\\d{2})[-/](0[1-9]|1[0-2])[-/](0[1-9]|[12]\\d|3[01])(?!\\d)', text[:12000]):
-                try:
-                    dates.append(datetime(int(match[0]), int(match[1]), int(match[2]), tzinfo=timezone.utc).date())
-                except ValueError:
-                    pass
-            unique_dates = sorted(set(dates), reverse=True)
+            # Publication freshness must come from publisher-declared HTML metadata,
+            # not arbitrary dates mentioned in article prose or sitemap crawl timestamps.
+            unique_dates = publication_dates(raw)
             item['detected_dates'] = [d.isoformat() for d in unique_dates]
             if not unique_dates:
                 item.update({'accepted': False, 'reason': 'NO_DATE_DETECTED'})
