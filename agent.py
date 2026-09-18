@@ -121,9 +121,9 @@ def _record_gemini_attempt(entry):
 
 
 def gemini(prompt, slot, search=False):
-    primary = os.getenv('GEMINI_MODEL', 'gemini-3.8-flash')
+    primary = os.getenv('GEMINI_MODEL', 'gemini-3.7-flash')
     fallbacks = [m.strip() for m in os.getenv(
-        'GEMINI_FALLBACK_MODELS', 'gemini-3.7-flash,gemini-3.6-flash'
+        'GEMINI_FALLBACK_MODELS', 'gemini-3.6-flash,gemini-3.5-flash'
     ).split(',') if m.strip()]
     models = list(dict.fromkeys([primary] + fallbacks))
     payload = {
@@ -145,13 +145,13 @@ def gemini(prompt, slot, search=False):
     for model_index, model in enumerate(models):
         url = ('https://generativelanguage.googleapis.com/v1beta/models/'
                + urllib.parse.quote(model, safe='.-') + ':generateContent')
-        attempts = 3 if model_index == 0 else 1
+        attempts = 2 if model_index == 0 else 1
         for attempt in range(attempts):
             try:
                 result = json.loads(http(
                     url, 'POST', payload,
                     {'x-goog-api-key': os.environ['GEMINI_API_KEY']},
-                    timeout=120,
+                    timeout=75,
                 ))
                 _record_gemini_attempt({
                     'model': model, 'attempt': attempt + 1, 'status': 'SUCCESS'
@@ -165,20 +165,26 @@ def gemini(prompt, slot, search=False):
                     'model': model, 'attempt': attempt + 1,
                     'status': 'FAILED', 'error': message
                 })
-                retryable = any('HTTP ' + str(code) in message
-                                for code in (408, 429, 500, 502, 503, 504))
+                retryable = (
+                    any('HTTP ' + str(code) in message
+                        for code in (408, 429, 500, 502, 503, 504))
+                    or 'request failed' in message
+                )
                 if not retryable or attempt == attempts - 1:
                     break
-                # Bounded exponential backoff on the primary model.
-                time.sleep((2, 8)[min(attempt, 1)])
+                # Bounded retry for transient service/transport failures.
+                time.sleep(3)
         if result is not None:
             break
         # A 429 is a quota/rate condition. Changing models can hide a quota
         # problem, so fail closed rather than burning more requests.
         if last_error and 'HTTP 429' in str(last_error):
             raise last_error
-        if last_error and not any('HTTP ' + str(code) in str(last_error)
-                                  for code in (408, 500, 502, 503, 504)):
+        if last_error and not (
+            any('HTTP ' + str(code) in str(last_error)
+                for code in (408, 500, 502, 503, 504))
+            or 'request failed' in str(last_error)
+        ):
             raise last_error
         if model_index == len(models) - 1 and last_error:
             raise last_error
