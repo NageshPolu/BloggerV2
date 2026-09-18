@@ -236,13 +236,30 @@ def public_research(slot, now):
     sources = {}
     for url in urls:
         try:
-            sources[url] = source_text(url, slot)
+            text = source_text(url, slot)
         except Exception:
             continue
+        if slot == 'evening':
+            # Fail closed before generation: the page itself must contain a recent
+            # announcement/publication date. Sitemap lastmod is not evidence of freshness.
+            dates = []
+            for match in re.findall(r'(?<!\\d)(20\\d{2})[-/](0[1-9]|1[0-2])[-/](0[1-9]|[12]\\d|3[01])(?!\\d)', text[:12000]):
+                try:
+                    dates.append(datetime(int(match[0]), int(match[1]), int(match[2]), tzinfo=timezone.utc).date())
+                except ValueError:
+                    pass
+            if not dates:
+                continue
+            age_days = min((now.date() - d).days for d in dates)
+            if not 0 <= age_days <= 2:
+                continue
+        sources[url] = text
         if len(sources) >= 4:
             break
     if len(sources) < 2:
-        raise RuntimeError('Fewer than two readable primary sources discovered from public publisher sitemaps.')
+        detail = (' within the 48-hour freshness window' if slot == 'evening' else '')
+        raise RuntimeError('Fewer than two readable primary sources' + detail
+                           + ' discovered from public publisher sitemaps.')
     return sources
 
 
