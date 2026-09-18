@@ -2,6 +2,7 @@
 import argparse
 import html
 import json
+import re
 import os
 import sys
 import time
