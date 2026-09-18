@@ -107,6 +107,46 @@ def http(url, method='GET', data=None, headers=None, timeout=30):
             raise RuntimeError(f'{urllib.parse.urlparse(url).hostname}: request failed; reconcile writes before retry') from None
 
 
+ARTICLE_SCHEMA = {
+    'type': 'object',
+    'properties': {
+        'title': {'type': 'string'},
+        'description': {'type': 'string'},
+        'event_date': {'type': 'string'},
+        'paragraphs': {
+            'type': 'array',
+            'items': {
+                'type': 'object',
+                'properties': {
+                    'heading': {'type': 'string'},
+                    'text': {'type': 'string'},
+                    'source_urls': {'type': 'array', 'items': {'type': 'string'}},
+                },
+                'required': ['heading', 'text', 'source_urls'],
+            },
+        },
+    },
+    'required': ['title', 'description', 'event_date', 'paragraphs'],
+}
+
+REVIEW_SCHEMA = {
+    'type': 'object',
+    'properties': {
+        'quality': {'type': 'integer'},
+        'seo': {'type': 'integer'},
+        'geo': {'type': 'integer'},
+        'evidence': {'type': 'string', 'enum': ['HIGH', 'MEDIUM', 'LOW']},
+        'supported': {'type': 'boolean'},
+        'duplicate': {'type': 'boolean'},
+        'topical': {'type': 'boolean'},
+        'fresh': {'type': 'boolean'},
+        'reasons': {'type': 'array', 'items': {'type': 'string'}},
+    },
+    'required': ['quality', 'seo', 'geo', 'evidence', 'supported',
+                 'duplicate', 'topical', 'fresh', 'reasons'],
+}
+
+
 def _record_gemini_attempt(entry):
     REPORT.mkdir(exist_ok=True)
     path = REPORT / 'gemini-diagnostics.json'
@@ -135,7 +175,7 @@ def _interaction_text(result):
     return ''.join(parts)
 
 
-def _gemini_interaction(model, prompt):
+def _gemini_interaction(model, prompt, schema):
     payload = {
         'model': model,
         'input': prompt,
@@ -143,6 +183,11 @@ def _gemini_interaction(model, prompt):
         'generation_config': {
             'max_output_tokens': int(os.getenv('GEMINI_MAX_OUTPUT_TOKENS', '8192')),
             'thinking_level': 'low',
+        },
+        'response_format': {
+            'type': 'text',
+            'mime_type': 'application/json',
+            'schema': schema,
         },
     }
     result = json.loads(http(
@@ -154,12 +199,13 @@ def _gemini_interaction(model, prompt):
     return _interaction_text(result)
 
 
-def _gemini_generate_content(model, prompt):
+def _gemini_generate_content(model, prompt, schema):
     payload = {
         'contents': [{'parts': [{'text': prompt}]}],
         'generationConfig': {
             'maxOutputTokens': int(os.getenv('GEMINI_MAX_OUTPUT_TOKENS', '8192')),
             'responseMimeType': 'application/json',
+            'responseSchema': schema,
             'thinkingConfig': {'thinkingLevel': 'low'},
         },
     }
@@ -182,84 +228,76 @@ def _gemini_generate_content(model, prompt):
     return text
 
 
-def gemini(prompt, slot, search=False):
+def gemini(prompt, slot, schema, purpose='draft', search=False):
     if search:
         raise RuntimeError('Paid/search-grounded Gemini mode is disabled.')
 
-    # Interactions API is GA and Google's recommended interface for new Gemini
-    # integrations. Use model families with different capacity profiles so a
-    # temporary overload on one Flash pool does not stall the whole publisher.
-    models = [
-        os.getenv('GEMINI_MODEL', 'gemini-3.7-flash'),
-        'gemini-3.5-flash-lite',
-        'gemini-3.1-flash-lite',
-    ]
-    models = list(dict.fromkeys(m for m in models if m))
+    # Use the Lite pools first: they have been more reliable for this workload
+    # than the overloaded general Flash pool. Keep draft/review order different
+    # so the editor is not simply the same first-choice model as the writer.
+    if purpose == 'review':
+        models = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']
+    else:
+        models = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite']
+
     last_error = None
-
     for model_index, model in enumerate(models):
-        attempts = 2 if model_index == 0 else 1
-        for attempt in range(attempts):
-            try:
-                text = _gemini_interaction(model, prompt)
-                _record_gemini_attempt({
-                    'transport': 'interactions-v1',
-                    'model': model,
-                    'attempt': attempt + 1,
-                    'status': 'SUCCESS',
-                })
-                try:
-                    return json.loads(text)
-                except json.JSONDecodeError:
-                    raise RuntimeError('Gemini did not return valid JSON; article rejected.') from None
-            except RuntimeError as exc:
-                last_error = exc
-                message = str(exc)
-                _record_gemini_attempt({
-                    'transport': 'interactions-v1',
-                    'model': model,
-                    'attempt': attempt + 1,
-                    'status': 'FAILED',
-                    'error': message,
-                })
-                if 'HTTP 429' in message:
-                    raise
-                transient = (
-                    'request failed' in message
-                    or any('HTTP ' + str(code) in message
-                           for code in (408, 500, 502, 503, 504))
-                )
-                if not transient:
-                    break
-                if attempt < attempts - 1:
-                    time.sleep(5)
+        try:
+            text = _gemini_interaction(model, prompt, schema)
+            parsed = json.loads(text)
+            _record_gemini_attempt({
+                'transport': 'interactions-v1',
+                'purpose': purpose,
+                'model': model,
+                'attempt': 1,
+                'status': 'SUCCESS',
+            })
+            return parsed
+        except (RuntimeError, json.JSONDecodeError) as exc:
+            last_error = exc
+            message = str(exc)
+            _record_gemini_attempt({
+                'transport': 'interactions-v1',
+                'purpose': purpose,
+                'model': model,
+                'attempt': 1,
+                'status': 'FAILED',
+                'error': message,
+            })
+            transient = (
+                'request failed' in message
+                or any('HTTP ' + str(code) in message
+                       for code in (408, 429, 500, 502, 503, 504))
+            )
+            if not transient:
+                break
+            if model_index < len(models) - 1:
+                time.sleep(5)
 
-    # Compatibility fallback: if the recommended Interactions route itself is
-    # unavailable, try one low-latency capacity pool on legacy generateContent.
+    # One compatibility fallback on legacy GenerateContent, still with an
+    # explicit JSON schema so malformed JSON does not create another iteration.
     legacy_model = 'gemini-3.1-flash-lite'
     try:
-        text = _gemini_generate_content(legacy_model, prompt)
+        text = _gemini_generate_content(legacy_model, prompt, schema)
+        parsed = json.loads(text)
         _record_gemini_attempt({
             'transport': 'generateContent-v1beta',
+            'purpose': purpose,
             'model': legacy_model,
             'attempt': 1,
             'status': 'SUCCESS',
         })
-        return json.loads(text)
-    except json.JSONDecodeError:
-        raise RuntimeError('Gemini did not return valid JSON; article rejected.') from None
-    except RuntimeError as exc:
+        return parsed
+    except (RuntimeError, json.JSONDecodeError) as exc:
         _record_gemini_attempt({
             'transport': 'generateContent-v1beta',
+            'purpose': purpose,
             'model': legacy_model,
             'attempt': 1,
             'status': 'FAILED',
             'error': str(exc),
         })
-        if last_error:
-            raise RuntimeError('Gemini unavailable on Interactions and legacy transports; last error: '
-                               + str(exc)) from None
-        raise
+        raise RuntimeError('Gemini unavailable for ' + purpose + ': ' + str(exc)) from None
 
 
 class PlainText(HTMLParser):
@@ -546,7 +584,7 @@ def make_article(slot, now, history):
         'paragraphs (array of objects with heading, text, source_urls). '
         'Every paragraph must cite exact URLs from the supplied sources. Keep headings concise. '
         'Include a direct opening answer, useful descriptive headings and practical implications. '
-        'Research lead (not evidence): ' + research + '\nPRIMARY EVIDENCE: ' + evidence, slot)
+        'Research lead (not evidence): ' + research + '\nPRIMARY EVIDENCE: ' + evidence, slot, ARTICLE_SCHEMA, 'draft')
     used, words = validate_article_structure(article, sources)
     initial_words = words
     repaired = False
@@ -559,7 +597,7 @@ def make_article(slot, now, history):
             'generic commentary, hype, or unsupported predictions. Every paragraph must cite exact URLs '
             'from PRIMARY EVIDENCE. Required JSON keys: title, description, event_date, paragraphs; each '
             'paragraph must contain heading, text, source_urls. '
-            '\nDRAFT: ' + json.dumps(article) + '\nPRIMARY EVIDENCE: ' + evidence, slot)
+            '\nDRAFT: ' + json.dumps(article) + '\nPRIMARY EVIDENCE: ' + evidence, slot, ARTICLE_SCHEMA, 'repair')
         used, words = validate_article_structure(article, sources)
 
     diagnostics = {
@@ -599,7 +637,7 @@ def make_article(slot, now, history):
         'and reasons (array of strings). Do not inflate scores to meet a threshold. '
         'Subject: ' + subject + '. Current UTC: ' + now.isoformat()
         + '\nARTICLE: ' + json.dumps(article) + '\nRECENT POSTS: ' + json.dumps(history)
-        + '\nPRIMARY EVIDENCE: ' + evidence, slot)
+        + '\nPRIMARY EVIDENCE: ' + evidence, slot, REVIEW_SCHEMA, 'review')
     if not review_passes(review):
         raise RuntimeError('Editorial gate rejected: ' + json.dumps(review))
     return article, review
