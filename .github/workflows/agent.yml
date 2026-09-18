@@ -1,7 +1,5 @@
 name: Content Agent V3 Publisher
 on:
-  push:
-    branches: [scheduler-morning-validation-v3]
   workflow_dispatch:
     inputs:
       mode:
@@ -39,7 +37,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
   publish:
     needs: test
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event_name == 'schedule' && vars.V3_ENABLED == 'true')
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.V3_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 14
     env:
@@ -49,8 +47,8 @@ jobs:
       BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
       BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
       GEMINI_MODEL: gemini-3.7-flash
-      RUN_MODE: ${{ github.event_name == 'push' && 'research' || inputs.mode || 'run' }}
-      RUN_SLOT: ${{ github.event_name == 'push' && 'morning' || inputs.slot || 'auto' }}
+      RUN_MODE: ${{ inputs.mode || 'run' }}
+      RUN_SLOT: ${{ inputs.slot || 'auto' }}
       IMMEDIATE: ${{ inputs.immediate || 'false' }}
     steps:
       - uses: actions/checkout@v4
