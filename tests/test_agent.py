@@ -57,6 +57,19 @@ class Rules(unittest.TestCase):
         raw = """<script type="application/ld+json">{"@type":"NewsArticle","datePublished":"2026-09-17T12:00:00Z"}</script>"""
         self.assertEqual(str(agent.publication_date(raw)), '2026-09-17')
 
+    def test_interaction_text_reads_completed_model_output(self):
+        response = {'status':'completed','steps':[
+            {'type':'user_input','content':[{'type':'text','text':'ignored'}]},
+            {'type':'model_output','content':[{'type':'text','text':'{"ok":true}'}]}
+        ]}
+        self.assertEqual(agent._interaction_text(response), '{"ok":true}')
+
+    def test_interaction_text_rejects_failed_or_empty_response(self):
+        with self.assertRaises(RuntimeError):
+            agent._interaction_text({'status':'failed','steps':[]})
+        with self.assertRaises(RuntimeError):
+            agent._interaction_text({'status':'completed','steps':[]})
+
     def test_render_escapes_model_html(self):
         article = {'title':'Title', 'description':'Description', 'paragraphs':[
             {'heading':'<script>', 'text':'<img onerror=x>', 'source_urls':['https://help.sap.com/a']}]}
