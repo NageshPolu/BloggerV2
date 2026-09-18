@@ -32,12 +32,17 @@ def target_time(date, slot):
 
 
 def due_slots(now):
-    """Return only slots in their active preparation/recovery window."""
+    """Return slots only near the Amsterdam target time.
+
+    The paired UTC cron entries cover CET/CEST. This narrow local-time gate
+    makes the out-of-season UTC trigger a no-op while still allowing a bounded
+    recovery run after the target.
+    """
     local = now.astimezone(AMSTERDAM)
     active = []
     for slot in DOMAINS:
         target = target_time(local.date().isoformat(), slot)
-        if target - timedelta(hours=1) <= local <= target + timedelta(hours=2):
+        if target - timedelta(minutes=15) <= local <= target + timedelta(minutes=30):
             active.append(slot)
     return active
 
