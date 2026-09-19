@@ -32,17 +32,18 @@ def target_time(date, slot):
 
 
 def due_slots(now):
-    """Return slots only near the Amsterdam target time.
+    """Return every same-day slot that is due in Amsterdam.
 
-    The paired UTC cron entries cover CET/CEST. This narrow local-time gate
-    makes the out-of-season UTC trigger a no-op while still allowing a bounded
-    recovery run after the target.
+    GitHub scheduled workflows can start late. Once a slot reaches its
+    preparation window, keep it eligible for the rest of the local day. The
+    Blogger slot label makes retries idempotent, so a delayed/repeated run
+    verifies an existing post instead of creating a duplicate.
     """
     local = now.astimezone(AMSTERDAM)
     active = []
     for slot in DOMAINS:
         target = target_time(local.date().isoformat(), slot)
-        if target - timedelta(minutes=15) <= local <= target + timedelta(minutes=30):
+        if local >= target - timedelta(minutes=15):
             active.append(slot)
     return active
 
