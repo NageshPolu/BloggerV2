@@ -1,7 +1,5 @@
 name: Content Agent V3 Publisher
 on:
-  push:
-    branches: [enable-autonomous-v3]
   workflow_dispatch:
     inputs:
       mode:
