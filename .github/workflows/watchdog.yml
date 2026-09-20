@@ -2,9 +2,9 @@ name: Content Agent V3 Watchdog
 on:
   workflow_dispatch:
   schedule:
-    # 07:20 and 17:20 Amsterdam, with CET/CEST paired UTC triggers.
-    - cron: '35 5,6 * * *'
-    - cron: '35 15,16 * * *'
+    # Redundant verification opportunities after each Amsterdam slot.
+    - cron: '37 5-8 * * *'
+    - cron: '37 15-18 * * *'
 permissions:
   contents: read
 concurrency:
