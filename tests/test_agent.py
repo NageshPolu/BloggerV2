@@ -86,6 +86,15 @@ class Rules(unittest.TestCase):
         self.assertEqual(words, 4)
         self.assertEqual(used, {'https://blogs.nvidia.com/a'})
 
+    def test_ai_source_window_prefers_48h_then_uses_bounded_fallback(self):
+        self.assertEqual(agent.ai_source_window(0, False), 'fresh')
+        self.assertEqual(agent.ai_source_window(2, False), 'fresh')
+        self.assertEqual(agent.ai_source_window(3, False), 'fallback')
+        self.assertEqual(agent.ai_source_window(7, False), 'fallback')
+        self.assertEqual(agent.ai_source_window(3, True), 'reject')
+        self.assertEqual(agent.ai_source_window(8, False), 'reject')
+        self.assertEqual(agent.ai_source_window(-1, False), 'reject')
+
     def test_render_escapes_model_html(self):
         article = {'title':'Title', 'description':'Description', 'paragraphs':[
             {'heading':'<script>', 'text':'<img onerror=x>', 'source_urls':['https://help.sap.com/a']}]}
