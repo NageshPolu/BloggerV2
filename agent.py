@@ -635,12 +635,12 @@ def validate_article_structure(article, sources):
 
 
 def make_article(slot, now, history):
+    sources, freshness_days = public_research(slot, now)
     subject = ('SAP SuccessFactors: one useful implementation, release or product topic. '
                'Do not use generic HR or unrelated AI as a fallback.' if slot == 'morning' else
                ('the most recent material AI product or research news from the last ' + str(freshness_days)
                 + ' days. Prefer the newest supplied announcement. Verify the announcement date, '
                   'not merely the page crawl date; do not reuse old news.'))
-    sources, freshness_days = public_research(slot, now)
     # Bound evidence size so free-tier generation has predictable context/output budgets.
     compact_sources = {url: text[:9000] for url, text in sources.items()}
     evidence = json.dumps(compact_sources)
