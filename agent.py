@@ -548,6 +548,7 @@ def public_research(slot, now):
         'candidates': [],
     }
     REPORT.mkdir(exist_ok=True)
+    recent_fallback = []
     for url in urls:
         item = {'url': url}
         try:
@@ -559,8 +560,9 @@ def public_research(slot, now):
             diagnostics['candidates'].append(item)
             continue
         if slot == 'evening':
-            # Use one primary publication date only. Related-card timestamps must
-            # never make an old article appear fresh.
+            # Prefer genuinely fresh AI announcements (<=48h). If publishers are
+            # quiet, retain verified official announcements up to 7 days old as
+            # a bounded fallback rather than missing the daily publication SLA.
             published = publication_date(raw)
             item['detected_dates'] = [published.isoformat()] if published else []
             if not published:
@@ -569,25 +571,43 @@ def public_research(slot, now):
                 continue
             age = (now.date() - published).days
             item['age_days'] = [age]
-            if not 0 <= age <= 2:
-                reason = 'FUTURE_DATE_ONLY' if age < 0 else 'STALE_DATE'
-                item.update({'accepted': False, 'reason': reason})
+            if age < 0:
+                item.update({'accepted': False, 'reason': 'FUTURE_DATE_ONLY'})
                 diagnostics['candidates'].append(item)
+                continue
+            if age > 7:
+                item.update({'accepted': False, 'reason': 'STALE_DATE'})
+                diagnostics['candidates'].append(item)
+                continue
+            if age > 2:
+                item.update({'accepted': False, 'reason': 'RECENT_FALLBACK_CANDIDATE'})
+                diagnostics['candidates'].append(item)
+                recent_fallback.append((age, published, url, text, item))
                 continue
         sources[url] = text
         item.update({'accepted': True, 'reason': 'ELIGIBLE'})
         diagnostics['candidates'].append(item)
         if len(sources) >= 4:
             break
+
+    freshness_days = 2
+    if slot == 'evening' and not sources and recent_fallback:
+        freshness_days = 7
+        for age, published, url, text, item in sorted(recent_fallback, key=lambda x: (x[0], x[1], x[2]))[:4]:
+            sources[url] = text
+            item['accepted'] = True
+            item['reason'] = 'ELIGIBLE_7_DAY_FALLBACK'
+
+    diagnostics['freshness_window_days'] = freshness_days if slot == 'evening' else None
     diagnostics['accepted_urls'] = sorted(sources)
     diagnostics['accepted_count'] = len(sources)
     (REPORT / 'source-discovery-diagnostics.json').write_text(json.dumps(diagnostics, indent=2))
     minimum = 1 if slot == 'evening' else 2
     if len(sources) < minimum:
-        detail = (' within the 48-hour freshness window' if slot == 'evening' else '')
+        detail = (' within the bounded 7-day freshness policy' if slot == 'evening' else '')
         raise RuntimeError('Fewer than ' + str(minimum) + ' readable primary source(s)' + detail
                            + ' discovered from approved publisher discovery. See source-discovery-diagnostics.json.')
-    return sources
+    return sources, freshness_days
 
 
 def validate_article_structure(article, sources):
@@ -610,9 +630,10 @@ def validate_article_structure(article, sources):
 def make_article(slot, now, history):
     subject = ('SAP SuccessFactors: one useful implementation, release or product topic. '
                'Do not use generic HR or unrelated AI as a fallback.' if slot == 'morning' else
-               'the most recent material AI product or research news, announced within the last 48 hours. '
-               'Verify the announcement date, not merely the page crawl date; do not reuse old news.')
-    sources = public_research(slot, now)
+               ('the most recent material AI product or research news from the last ' + str(freshness_days)
+                + ' days. Prefer the newest supplied announcement. Verify the announcement date, '
+                  'not merely the page crawl date; do not reuse old news.'))
+    sources, freshness_days = public_research(slot, now)
     # Bound evidence size so free-tier generation has predictable context/output budgets.
     compact_sources = {url: text[:9000] for url, text in sources.items()}
     evidence = json.dumps(compact_sources)
@@ -668,7 +689,7 @@ def make_article(slot, now, history):
                            + ' words; accepted range is 600-1100.')
     if slot == 'evening':
         date = datetime.fromisoformat(article['event_date']).date()
-        if not 0 <= (now.date() - date).days <= 2:
+        if not 0 <= (now.date() - date).days <= freshness_days:
             raise RuntimeError('AI announcement date is stale or in the future.')
     review = gemini(
         'You are an independent strict editor. Return JSON only. Do not trust the writer. '
@@ -679,7 +700,8 @@ def make_article(slot, now, history):
         'geo: direct answer 35, explicit trustworthy citations 40, precise standalone explanations 25. '
         'Also return evidence (HIGH/MEDIUM/LOW), supported (boolean; all facts supported), '
         'duplicate (boolean; same central event/angle as any recent post), topical (boolean), '
-        'fresh (boolean; AI event demonstrably within 48 hours; SuccessFactors advice valid currently), '
+        'fresh (boolean; AI event demonstrably within the allowed ' + str(freshness_days)
+        + '-day source window; SuccessFactors advice valid currently), '
         'and reasons (array of strings). Do not inflate scores to meet a threshold. '
         'Subject: ' + subject + '. Current UTC: ' + now.isoformat()
         + '\nARTICLE: ' + json.dumps(article) + '\nRECENT POSTS: ' + json.dumps(history)
