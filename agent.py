@@ -534,6 +534,15 @@ def sap_seed_candidates(limit=20):
     return list(dict.fromkeys(found))[:limit]
 
 
+def ai_source_window(age_days, has_fresh):
+    """Classify an official AI source age for the evening freshness policy."""
+    if age_days < 0 or age_days > 7:
+        return 'reject'
+    if age_days <= 2:
+        return 'fresh'
+    return 'fallback' if not has_fresh else 'reject'
+
+
 def public_research(slot, now):
     sitemap_urls = sitemap_candidates(slot, now)
     feed_urls = feed_candidates(slot, now)
@@ -571,15 +580,13 @@ def public_research(slot, now):
                 continue
             age = (now.date() - published).days
             item['age_days'] = [age]
-            if age < 0:
-                item.update({'accepted': False, 'reason': 'FUTURE_DATE_ONLY'})
+            classification = ai_source_window(age, bool(sources))
+            if classification == 'reject':
+                reason = 'FUTURE_DATE_ONLY' if age < 0 else 'STALE_DATE'
+                item.update({'accepted': False, 'reason': reason})
                 diagnostics['candidates'].append(item)
                 continue
-            if age > 7:
-                item.update({'accepted': False, 'reason': 'STALE_DATE'})
-                diagnostics['candidates'].append(item)
-                continue
-            if age > 2:
+            if classification == 'fallback':
                 item.update({'accepted': False, 'reason': 'RECENT_FALLBACK_CANDIDATE'})
                 diagnostics['candidates'].append(item)
                 recent_fallback.append((age, published, url, text, item))
