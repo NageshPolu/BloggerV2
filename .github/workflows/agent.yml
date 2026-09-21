@@ -1,5 +1,8 @@
 name: Content Agent V3 Publisher
 on:
+  push:
+    branches: [autonomous-trigger]
+    paths: ['.autonomous-trigger']
   workflow_dispatch:
     inputs:
       mode:
@@ -30,13 +33,15 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && 'main' || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
   publish:
     needs: test
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 14
     env:
@@ -46,8 +51,8 @@ jobs:
       BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
       BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
       GEMINI_MODEL: gemini-3.7-flash
-      RUN_MODE: ${{ inputs.mode || 'run' }}
-      RUN_SLOT: ${{ inputs.slot || 'auto' }}
+      RUN_MODE: ${{ github.event_name == 'push' && 'run' || inputs.mode || 'run' }}
+      RUN_SLOT: ${{ github.event_name == 'push' && 'auto' || inputs.slot || 'auto' }}
       IMMEDIATE: ${{ inputs.immediate || 'false' }}
     steps:
       - uses: actions/checkout@v4
