@@ -18,8 +18,6 @@ on:
         default: false
   schedule:
     # Redundant off-peak-minute triggers around both Amsterdam slots.
-    # 06:47/16:47 local is covered in both CET and CEST, while later UTC
-    # triggers provide catch-up opportunities when GitHub's scheduler is delayed.
     - cron: '47 4-9 * * *'
     - cron: '47 14-19 * * *'
 permissions:
@@ -43,7 +41,7 @@ jobs:
     needs: test
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 25
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
@@ -64,7 +62,24 @@ jobs:
         run: |
           args=(--mode "$RUN_MODE" --slot "$RUN_SLOT")
           if [[ "$IMMEDIATE" == "true" ]]; then args+=(--immediate); fi
-          python agent.py "${args[@]}"
+
+          # The publisher is label-idempotent, so whole-process retries are safe.
+          # This protects scheduled publication from transient Gemini 429/5xx or
+          # network failures without ever issuing a blind duplicate Blogger write.
+          max_attempts=4
+          for attempt in $(seq 1 "$max_attempts"); do
+            echo "Publisher attempt $attempt/$max_attempts"
+            if python agent.py "${args[@]}"; then
+              exit 0
+            fi
+            if [[ "$attempt" -eq "$max_attempts" ]]; then
+              echo "Publisher failed after $max_attempts attempts"
+              exit 1
+            fi
+            sleep_seconds=$((15 * (2 ** (attempt - 1))))
+            echo "Retrying idempotent publisher in ${sleep_seconds}s"
+            sleep "$sleep_seconds"
+          done
       - name: Preserve publication evidence
         if: always()
         uses: actions/upload-artifact@v4
