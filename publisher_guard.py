@@ -34,8 +34,6 @@ def is_duplicate_title(candidate, recent_posts):
             return True
         other_tokens = other.split()
         other_bigrams = set(zip(other_tokens, other_tokens[1:]))
-        # A repeated distinctive two-word phrase such as "autonomous HCM" is
-        # enough to stop another article on the same core topic.
         if cand_bigrams & other_bigrams:
             return True
     return False
@@ -47,8 +45,6 @@ def _sap_hr_ai_topic(article):
 
 
 def install():
-    # Generic AI news is not eligible for the evening slot. AI content must be
-    # sourced from SAP and directly intersect SAP/HCM/HR practitioner work.
     agent.DOMAINS['evening'] = EVENING_DOMAINS[:]
     original_make_article = agent.make_article
 
