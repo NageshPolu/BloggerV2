@@ -50,26 +50,37 @@ jobs:
       BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
       GEMINI_MODEL: gemini-3.7-flash
       RUN_MODE: ${{ github.event_name == 'push' && 'run' || inputs.mode || 'run' }}
-      RUN_SLOT: ${{ github.event_name == 'push' && 'auto' || inputs.slot || 'auto' }}
+      RUN_SLOT: ${{ inputs.slot || 'auto' }}
+      TRIGGER_MESSAGE: ${{ github.event.head_commit.message }}
       IMMEDIATE: ${{ inputs.immediate || 'false' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Recovery pushes are only signals. Production code always comes from main.
+          ref: ${{ github.event_name == 'push' && 'main' || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Research, validate, publish and verify
         shell: bash
         run: |
+          if [[ "${{ github.event_name }}" == "push" ]]; then
+            if [[ "$TRIGGER_MESSAGE" =~ (morning|evening) ]]; then
+              RUN_SLOT="${BASH_REMATCH[1]}"
+            else
+              echo "Recovery trigger does not contain an explicit slot; refusing auto recovery."
+              exit 1
+            fi
+          fi
+          echo "Resolved publisher slot: $RUN_SLOT"
           args=(--mode "$RUN_MODE" --slot "$RUN_SLOT")
           if [[ "$IMMEDIATE" == "true" ]]; then args+=(--immediate); fi
 
           # The publisher is label-idempotent, so whole-process retries are safe.
-          # This protects scheduled publication from transient Gemini 429/5xx or
-          # network failures without ever issuing a blind duplicate Blogger write.
           max_attempts=4
           for attempt in $(seq 1 "$max_attempts"); do
             echo "Publisher attempt $attempt/$max_attempts"
-            if python agent.py "${args[@]}"; then
+            if python publisher_guard.py "${args[@]}"; then
               exit 0
             fi
             if [[ "$attempt" -eq "$max_attempts" ]]; then
