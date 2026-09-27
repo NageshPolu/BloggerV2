@@ -27,7 +27,7 @@ def is_duplicate_title(candidate, recent_posts):
     cand_tokens = cand.split()
     cand_bigrams = set(zip(cand_tokens, cand_tokens[1:]))
     for post in recent_posts[:100]:
-        other = ' '.join(_tokens(post.get('title', ')))
+        other = ' '.join(_tokens(post.get('title', '')))
         if not other:
             continue
         if cand == other or SequenceMatcher(None, cand, other).ratio() >= 0.72:
