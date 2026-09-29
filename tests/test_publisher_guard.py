@@ -13,6 +13,22 @@ class PublisherGuardTests(unittest.TestCase):
         self.assertTrue(publisher_guard.is_duplicate_title(
             'Google DeepMind Launches Gemini 3.8 Live for Enterprise', recent))
 
+    def test_rejects_gemini_event_with_reworded_announcement_verb(self):
+        recent = [{'title': 'Google DeepMind Launches Gemini 3.8 Live with Live Avatar for Enterprise'}]
+        self.assertTrue(publisher_guard.is_duplicate_title(
+            'Google DeepMind Unveils Gemini 3.8 Live with Live Avatar Capabilities', recent))
+
+    def test_rejects_reused_primary_source_url(self):
+        recent = [{
+            'title': 'A Different Headline',
+            'content': '<p><a href="https://www.sap.com/news/example-event">Source</a></p>'
+        }]
+        article = {
+            'title': 'Completely Different Wording',
+            'paragraphs': [{'source_urls': ['https://www.sap.com/news/example-event']}]
+        }
+        self.assertTrue(publisher_guard.is_duplicate_article(article, recent))
+
     def test_allows_distinct_successfactors_topic(self):
         recent = [{'title': 'SAP SuccessFactors RBP Troubleshooting Guide'}]
         self.assertFalse(publisher_guard.is_duplicate_title(
