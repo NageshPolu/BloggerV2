@@ -241,10 +241,15 @@ def gemini(prompt, slot, schema, purpose='draft', search=False):
     # Use the Lite pools first: they have been more reliable for this workload
     # than the overloaded general Flash pool. Keep draft/review order different
     # so the editor is not simply the same first-choice model as the writer.
+    configured = os.getenv('GEMINI_MODEL', '').strip()
     if purpose == 'review':
         models = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']
     else:
         models = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite']
+    # Keep the configured production model as a separate quota/model-pool fallback.
+    # This prevents a Lite-pool 429 from blocking an otherwise healthy publication.
+    if configured and configured not in models:
+        models.append(configured)
 
     last_error = None
     for model_index, model in enumerate(models):
