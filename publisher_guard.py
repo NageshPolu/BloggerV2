@@ -67,15 +67,11 @@ def _history_source_urls(post):
 
 
 def is_duplicate_article(article, recent_posts):
-    if is_duplicate_title(article.get('title', ''), recent_posts):
-        return True
-    candidate_urls = _article_source_urls(article)
-    if not candidate_urls:
-        return False
-    for post in recent_posts[:100]:
-        if candidate_urls & _history_source_urls(post):
-            return True
-    return False
+    # Reusing an authoritative source is not itself a duplicate. SAP Help and
+    # release pages are intentionally evergreen and can support distinct
+    # practitioner topics. Duplicate prevention is based on the article topic/title;
+    # the slot label remains the hard idempotency key for same-slot publication.
+    return is_duplicate_title(article.get('title', ''), recent_posts)
 
 
 def _sap_hr_ai_topic(article):
