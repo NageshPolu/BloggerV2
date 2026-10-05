@@ -807,7 +807,32 @@ def run_slot(blog, slot, now, immediate=False):
         return {'status': 'SCHEDULED', 'post_id': post_id, 'target': target.isoformat()}
     if not verified_post(current, post_id):
         raise RuntimeError('Exact Blogger post ID is not verified LIVE on nageshpolu.com.')
-    public = html.unescape(http(current['url']).decode('utf-8', errors='replace'))
+    # Public read-back can transiently rate-limit GitHub-hosted runners even
+    # after Blogger has made the post LIVE. Use a browser-like request and a
+    # bounded cache-busting retry without performing another Blogger write.
+    public = None
+    public_error = None
+    for verify_attempt in range(4):
+        try:
+            separator = '&' if '?' in current['url'] else '?'
+            verify_url = current['url'] + separator + '_verify=' + str(int(time.time()))
+            public = html.unescape(http(
+                verify_url,
+                headers={
+                    'User-Agent': 'Mozilla/5.0 (compatible; BloggerV2-PublicVerifier/1.0)',
+                    'Accept': 'text/html,application/xhtml+xml',
+                    'Cache-Control': 'no-cache',
+                },
+                timeout=30,
+            ).decode('utf-8', errors='replace'))
+            break
+        except RuntimeError as exc:
+            public_error = exc
+            if 'HTTP 429' not in str(exc) or verify_attempt == 3:
+                break
+            time.sleep(10 * (verify_attempt + 1))
+    if public is None:
+        raise RuntimeError('Public URL verification failed after LIVE Blogger read-back: ' + str(public_error))
     if html.unescape(current['title']) not in public:
         raise RuntimeError('Public URL read-back did not contain the exact post title.')
     return {'status': 'PASS', 'post_id': post_id, 'url': current['url'], 'title': current['title']}
