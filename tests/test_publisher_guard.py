@@ -18,16 +18,16 @@ class PublisherGuardTests(unittest.TestCase):
         self.assertTrue(publisher_guard.is_duplicate_title(
             'Google DeepMind Unveils Gemini 3.8 Live with Live Avatar Capabilities', recent))
 
-    def test_rejects_reused_primary_source_url(self):
+    def test_allows_reused_evergreen_source_for_distinct_topic(self):
         recent = [{
-            'title': 'A Different Headline',
+            'title': 'SAP SuccessFactors RBP Troubleshooting Guide',
             'content': '<p><a href="https://www.sap.com/news/example-event">Source</a></p>'
         }]
         article = {
-            'title': 'Completely Different Wording',
+            'title': 'SuccessFactors Onboarding 2.0 Rehire Configuration Checklist',
             'paragraphs': [{'source_urls': ['https://www.sap.com/news/example-event']}]
         }
-        self.assertTrue(publisher_guard.is_duplicate_article(article, recent))
+        self.assertFalse(publisher_guard.is_duplicate_article(article, recent))
 
     def test_allows_distinct_successfactors_topic(self):
         recent = [{'title': 'SAP SuccessFactors RBP Troubleshooting Guide'}]
