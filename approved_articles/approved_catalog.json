@@ -114,5 +114,16 @@
     "source_date": "2026-10-28",
     "review_status": "approved_source_checked",
     "quality_score": 8.9
+  },
+  "openai-servicenow-chatgpt-workflows-mcp-2026-10-28": {
+    "title": "ChatGPT Can Now Trigger ServiceNow Workflows: What Is Live, What Is Planned, and Six Enterprise Tests",
+    "label": "approved-openai-servicenow-chatgpt-workflows-mcp-2026-10-28",
+    "source_hosts": [
+      "openai.com",
+      "newsroom.servicenow.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
   }
 }
