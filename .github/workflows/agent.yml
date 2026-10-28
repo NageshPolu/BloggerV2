@@ -64,6 +64,12 @@ jobs:
       - name: Research, validate, publish and verify
         shell: bash
         run: |
+          # A reviewed article slug selects HTML and metadata committed on main.
+          # The guarded publisher rejects duplicates, invalid sources and wrong destinations.
+          if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" =~ ^Publish[[:space:]]approved[[:space:]]article[[:space:]]([a-z0-9-]+)$ ]]; then
+            python publish_approved_catalog.py "${BASH_REMATCH[1]}"
+            exit $?
+          fi
           if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" == "Publish approved SAP DC68 SFTP article 2026-10-28" ]]; then
             python publish_approved_dc68.py
             exit $?
