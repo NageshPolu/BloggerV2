@@ -80,5 +80,16 @@
     "source_date": "2026-10-28",
     "review_status": "approved_source_checked",
     "quality_score": 9
+  },
+  "anthropic-claude-enterprise-smart-reports-surveys-budgets-2026-10-28": {
+    "title": "Claude Enterprise Adds Smart Reports, Surveys and Pooled Budgets: What AI Leaders Can Actually Measure",
+    "label": "approved-anthropic-claude-enterprise-smart-reports-surveys-budgets-2026-10-28",
+    "source_hosts": [
+      "claude.com",
+      "support.claude.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
   }
 }
