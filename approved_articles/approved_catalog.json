@@ -43,5 +43,17 @@
     "source_date": "2026-10-28",
     "review_status": "approved_source_checked",
     "quality_score": 8.9
+  },
+  "google-gemini-4-carbon-announced-cybersecurity-restricted-access-2026-10-28": {
+    "title": "Google Gemini 4 Carbon Announced: Cybersecurity Benchmarks, Restricted Access and What Enterprises Should Know",
+    "label": "approved-google-gemini-4-carbon-announced-cybersecurity-restricted-access-2026-10-28",
+    "source_hosts": [
+      "blog.google",
+      "deepmind.google",
+      "artificialanalysis.ai"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.1
   }
 }
