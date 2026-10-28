@@ -9,5 +9,16 @@
     "source_date": "2026-10-28",
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "cloudflare-glm53-kv-cache-exposure-2026-10-28": {
+    "title": "Cloudflare GLM-5.3 AI Data Exposure: 155 Responses, the SGLang Fix, and What Enterprises Must Check",
+    "label": "approved-cloudflare-glm53-kv-cache-exposure-2026-10-28",
+    "source_hosts": [
+      "blog.cloudflare.com",
+      "github.com"
+    ],
+    "source_date": "2026-10-26",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
   }
 }
