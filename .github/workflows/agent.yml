@@ -64,6 +64,12 @@ jobs:
       - name: Research, validate, publish and verify
         shell: bash
         run: |
+          # Only an exact authorized recovery signal may publish the staged article.
+          # The standalone publisher performs source, duplicate, identity and public checks.
+          if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" == "Publish approved Oracle OpenAI article 2026-10-28" ]]; then
+            python publish_approved_oracle.py
+            exit $?
+          fi
           if [[ "${{ github.event_name }}" == "push" ]]; then
             if [[ "$TRIGGER_MESSAGE" =~ (morning|evening) ]]; then
               RUN_SLOT="${BASH_REMATCH[1]}"
