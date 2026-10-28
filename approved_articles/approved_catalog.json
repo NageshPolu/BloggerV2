@@ -69,5 +69,16 @@
     "source_date": "2026-10-28",
     "review_status": "approved_source_checked",
     "quality_score": 9.2
+  },
+  "github-agentic-workflows-general-availability-2026-10-28": {
+    "title": "GitHub Agentic Workflows Are Generally Available: Automate CI, Reviews and Repository Maintenance Safely",
+    "label": "approved-github-agentic-workflows-general-availability-2026-10-28",
+    "source_hosts": [
+      "github.blog",
+      "github.github.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
   }
 }
