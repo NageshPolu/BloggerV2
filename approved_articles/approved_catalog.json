@@ -31,5 +31,17 @@
     "source_date": "2026-10-27",
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "sap-four-migration-modernization-assistants-early-adopter-2026-10-28": {
+    "title": "SAP's Four AI Migration Assistants Are Now in Customer Projects: What Is Available and What Is Still Planned?",
+    "label": "approved-sap-four-migration-modernization-assistants-early-adopter-2026-10-28",
+    "source_hosts": [
+      "news.sap.com",
+      "learning.sap.com",
+      "www.sap.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
   }
 }
