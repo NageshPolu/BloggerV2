@@ -64,6 +64,10 @@ jobs:
       - name: Research, validate, publish and verify
         shell: bash
         run: |
+          if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" == "Publish approved SAP DC68 SFTP article 2026-10-28" ]]; then
+            python publish_approved_dc68.py
+            exit $?
+          fi
           if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" == "Publish approved GPT-6.1 Terra article 2026-10-28" ]]; then
             python publish_approved_terra.py
             exit $?
