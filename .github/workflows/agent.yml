@@ -64,6 +64,10 @@ jobs:
       - name: Research, validate, publish and verify
         shell: bash
         run: |
+          if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" == "Publish approved GPT-6.1 Terra article 2026-10-28" ]]; then
+            python publish_approved_terra.py
+            exit $?
+          fi
           # Only an exact authorized recovery signal may publish the staged article.
           # The standalone publisher performs source, duplicate, identity and public checks.
           if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" == "Publish approved SAP Recruiting KBA 3838235 article 2026-10-28" ]]; then
