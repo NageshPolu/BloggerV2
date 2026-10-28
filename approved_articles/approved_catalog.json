@@ -55,5 +55,19 @@
     "source_date": "2026-10-28",
     "review_status": "approved_source_checked",
     "quality_score": 9.1
+  },
+  "microsoft-copilot-harness-foundry-public-preview-pricing-2026-10-28": {
+    "title": "Microsoft Copilot Harness in Foundry: Public Preview, Pricing and Five Enterprise Tests",
+    "label": "approved-microsoft-copilot-harness-foundry-public-preview-pricing-2026-10-28",
+    "source_hosts": [
+      "blogs.microsoft.com",
+      "devblogs.microsoft.com",
+      "www.microsoft.com",
+      "github.blog",
+      "azure.microsoft.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.2
   }
 }
