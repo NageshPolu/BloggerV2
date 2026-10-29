@@ -332,5 +332,18 @@
     "source_date": "2026-10-29",
     "review_status": "approved_source_checked",
     "quality_score": 8.7
+  },
+  "docusign-sap-successfactors-agreement-management-extension-20261029": {
+    "title": "SAP SuccessFactors Adds Docusign Agreement Management: What Is Live and 7 Checks Before Adoption",
+    "label": "approved-docusign-sap-successfactors-agreement-management-extension-20261029",
+    "source_hosts": [
+      "investor.docusign.com",
+      "www.docusign.com",
+      "www.sap.com",
+      "help.sap.com"
+    ],
+    "source_date": "2026-10-26",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
