@@ -310,5 +310,16 @@
     "source_date": "2026-10-28",
     "review_status": "approved_source_checked",
     "quality_score": 8.9
+  },
+  "mistral-large4-open-weights-license-hardware-20261029": {
+    "title": "Mistral Large 4 Open Weights Released: License Limits, Hardware Reality and 7 Enterprise Checks",
+    "label": "approved-mistral-large4-open-weights-license-hardware-20261029",
+    "source_hosts": [
+      "huggingface.co",
+      "www.reuters.com"
+    ],
+    "source_date": "2026-10-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
   }
 }
