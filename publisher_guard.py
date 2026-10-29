@@ -7,7 +7,8 @@ EVENING_DOMAINS = ['sap.com']
 STOPWORDS = {
     'a','an','and','are','as','at','be','by','for','from','how','in','into','is','of','on',
     'the','to','with','your','new','shift','rise','unlocking','driven','management',
-    'launches','unveils','introduces','announces','advancing'
+    'launches','unveils','introduces','announces','advancing',
+    'sap','successfactors','2026','2h','1h','release','update','updates'
 }
 SAP_AI_TERMS = (
     'successfactors', 'joule', 'sap business ai', 'hcm', 'human capital', 'hr ',
