@@ -173,5 +173,17 @@
     "source_date": "2026-10-28",
     "review_status": "approved_source_checked",
     "quality_score": 8.9
+  },
+  "google-ai-mode-ads-10-countries-multiturn-2026-10-29": {
+    "title": "Google AI Mode Ads Expand to 10 Countries: What Marketers Can Actually Control",
+    "label": "approved-google-ai-mode-ads-10-countries-multiturn-2026-10-29",
+    "source_hosts": [
+      "blog.google",
+      "support.google.com",
+      "techcrunch.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
