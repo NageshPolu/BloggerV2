@@ -185,5 +185,17 @@
     "source_date": "2026-10-28",
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "openai-codex-security-nodejs-brotli-rce-aws-lambda-2026-10-29": {
+    "title": "OpenAI Codex Security Credited for Node.js Brotli RCE: AWS Lambda Patch Checklist",
+    "label": "approved-openai-codex-security-nodejs-brotli-rce-aws-lambda-2026-10-29",
+    "source_hosts": [
+      "nodejs.org",
+      "aws.amazon.com",
+      "blog.qualys.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
