@@ -369,5 +369,16 @@
     "source_date": "2026-10-29",
     "review_status": "approved_source_checked",
     "quality_score": 9
+  },
+  "aws-step-functions-agentcore-gateway-ai-agent-tools-20261030": {
+    "title": "AWS Step Functions Now Run as AI Agent Tools: 10 Operations, IAM Risks and a Safe Pilot",
+    "label": "approved-aws-step-functions-agentcore-gateway-ai-agent-tools-20261030",
+    "source_hosts": [
+      "aws.amazon.com",
+      "docs.aws.amazon.com"
+    ],
+    "source_date": "2026-10-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
   }
 }
