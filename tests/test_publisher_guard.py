@@ -56,6 +56,11 @@ class PublisherGuardTests(unittest.TestCase):
         self.assertTrue(publisher_guard.is_duplicate_title(
             'Genie 4: Google Real-Time AI Worlds With Audio and Interactive Features', recent))
 
+    def test_ai_mode_ads_not_claude_enterprise_reports(self):
+        recent = [{'title': 'Claude Enterprise Adds Smart Reports, Surveys and Pooled Budgets: What AI Leaders Can Actually Measure'}]
+        self.assertFalse(publisher_guard.is_duplicate_title(
+            'Google AI Mode Ads Expand to 10 Countries: What Marketers Can Actually Control', recent))
+
     def test_evening_sources_are_sap_only(self):
         self.assertEqual(publisher_guard.EVENING_DOMAINS, ['sap.com'])
 
