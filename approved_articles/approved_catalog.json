@@ -277,5 +277,16 @@
     ],
     "review_status": "approved_source_checked",
     "quality_score": 9
+  },
+  "openai-chatgpt-pro-business-api-credits-claim-20261029": {
+    "title": "ChatGPT Pro and Business API Credits: Who Gets Up to $500 and How to Claim",
+    "label": "approved-openai-chatgpt-pro-business-api-credits-claim-20261029",
+    "source_hosts": [
+      "help.openai.com",
+      "developers.openai.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.2
   }
 }
