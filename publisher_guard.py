@@ -3,7 +3,9 @@ import re
 from difflib import SequenceMatcher
 import agent
 
-EVENING_DOMAINS = ['sap.com']
+# Keep evening content SAP/HCM-grounded, but discover dated SAP News articles
+# from their own feed rather than relying solely on the root sap.com sitemap.
+EVENING_DOMAINS = ['sap.com', 'news.sap.com']
 STOPWORDS = {
     'a','an','and','are','as','at','be','by','for','from','how','in','into','is','of','on',
     'the','to','with','your','new','shift','rise','unlocking','driven','management',
