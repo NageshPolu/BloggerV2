@@ -34,6 +34,18 @@ class PublisherGuardTests(unittest.TestCase):
         self.assertFalse(publisher_guard.is_duplicate_title(
             'SuccessFactors Onboarding 2.0 Rehire Configuration Checklist', recent))
 
+    def test_distinct_enterprise_ai_products_are_not_duplicate(self):
+        recent = [{'title': 'SAP Enterprise AI Gateway: What TechEd Announced and What Architects Must Verify'}]
+        self.assertFalse(publisher_guard.is_duplicate_title(
+            'SAP Business Data Cloud Adds Iceberg, Polaris and Dremio: What Changes for Enterprise AI',
+            recent))
+
+    def test_distinct_sap_hcm_features_are_not_duplicate(self):
+        recent = [{'title': 'Orchestrating Efficiency: Integrating Onboarding and Operations Assistants in 2H 2026 SuccessFactors'}]
+        self.assertFalse(publisher_guard.is_duplicate_title(
+            'One Manager Change, Two Updates: SAP SuccessFactors Position Reclassification in 2H 2026',
+            recent))
+
     def test_evening_sources_are_sap_only(self):
         self.assertEqual(publisher_guard.EVENING_DOMAINS, ['sap.com'])
 
