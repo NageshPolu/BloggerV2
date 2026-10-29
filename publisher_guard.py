@@ -8,7 +8,8 @@ STOPWORDS = {
     'a','an','and','are','as','at','be','by','for','from','how','in','into','is','of','on',
     'the','to','with','your','new','shift','rise','unlocking','driven','management',
     'launches','unveils','introduces','announces','advancing',
-    'sap','successfactors','2026','2h','1h','release','update','updates'
+    'sap','successfactors','2026','2h','1h','release','update','updates',
+    'enterprise','ai','what','changes','today'
 }
 SAP_AI_TERMS = (
     'successfactors', 'joule', 'sap business ai', 'hcm', 'human capital', 'hr ',
@@ -51,7 +52,7 @@ def duplicate_title_match(candidate, recent_posts):
             union = cand_set | other_set
             if len(overlap) >= 3 and len(overlap) / max(1, len(union)) >= 0.42:
                 reason = 'shared-core-tokens'
-            elif cand_bigrams & other_bigrams and len(overlap) >= 3:
+            elif cand_bigrams & other_bigrams and len(overlap) >= 2:
                 reason = 'shared-bigrams'
         if reason:
             return {'title': post.get('title', ''), 'url': post.get('url', ''),
