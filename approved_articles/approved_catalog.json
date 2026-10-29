@@ -356,5 +356,18 @@
     "source_date": "2026-10-29",
     "review_status": "approved_source_checked",
     "quality_score": 8.9
+  },
+  "openai-model-spec-human-intent-gpt6-behavior-20261029": {
+    "title": "OpenAI's October 29 Model Spec: Human Intent, Agent Oversight and GPT-6's Less-Flattering Replies",
+    "label": "approved-openai-model-spec-human-intent-gpt6-behavior-20261029",
+    "source_hosts": [
+      "openai.com",
+      "model-spec.openai.com",
+      "help.openai.com",
+      "www.reuters.com"
+    ],
+    "source_date": "2026-10-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
   }
 }
