@@ -149,5 +149,17 @@
     "source_date": "2026-10-28",
     "review_status": "approved_source_checked",
     "quality_score": 8.5
+  },
+  "anthropic-ipo-s1-enterprise-ai-risk-2026-10-29": {
+    "title": "Anthropic IPO Filing: $16.3B Revenue, $80.7B Net Loss and Five Enterprise AI Risks",
+    "label": "approved-anthropic-ipo-s1-enterprise-ai-risk-2026-10-29",
+    "source_hosts": [
+      "www.sec.gov",
+      "www.anthropic.com",
+      "www.reuters.com"
+    ],
+    "source_date": "2026-10-26",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
   }
 }
