@@ -46,6 +46,16 @@ class PublisherGuardTests(unittest.TestCase):
             'One Manager Change, Two Updates: SAP SuccessFactors Position Reclassification in 2H 2026',
             recent))
 
+    def test_distinct_genie_and_gemini_models_not_duplicate(self):
+        recent = [{'title': 'Google DeepMind Launches Gemini 3.8 Live with Real-Time Avatar Integration'}]
+        self.assertFalse(publisher_guard.is_duplicate_title(
+            'Google Genie 4: Real-Time AI Worlds With Audio, Access Limits and Business Uses', recent))
+
+    def test_same_genie_model_reworded_still_duplicate(self):
+        recent = [{'title': 'Google Genie 4 Real-Time AI Worlds With Audio'}]
+        self.assertTrue(publisher_guard.is_duplicate_title(
+            'Genie 4: Google Real-Time AI Worlds With Audio and Interactive Features', recent))
+
     def test_evening_sources_are_sap_only(self):
         self.assertEqual(publisher_guard.EVENING_DOMAINS, ['sap.com'])
 
