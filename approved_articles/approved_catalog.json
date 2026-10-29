@@ -161,5 +161,17 @@
     "source_date": "2026-10-26",
     "review_status": "approved_source_checked",
     "quality_score": 8.9
+  },
+  "sap-intel-physical-ai-ewm-robotics-poc-2026-10-29": {
+    "title": "SAP and Intel Demonstrate Warehouse Robots Controlled by SAP EWM: What Physical AI Really Means",
+    "label": "approved-sap-intel-physical-ai-ewm-robotics-poc-2026-10-29",
+    "source_hosts": [
+      "news.sap.com",
+      "www.intel.com",
+      "www.sdxcentral.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
   }
 }
