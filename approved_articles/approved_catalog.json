@@ -258,5 +258,15 @@
     "source_date": "2026-10-27",
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "sap-bdc-iceberg-polaris-dremio-federation-teched-20261029": {
+    "title": "SAP Business Data Cloud Adds Iceberg, Polaris and Dremio: What Changes for Enterprise AI",
+    "label": "approved-sap-bdc-iceberg-polaris-dremio-federation-teched-20261029",
+    "source_hosts": [
+      "news.sap.com",
+      "www.sap.com"
+    ],
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
