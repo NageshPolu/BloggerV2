@@ -321,5 +321,16 @@
     "source_date": "2026-10-29",
     "review_status": "approved_source_checked",
     "quality_score": 8.9
+  },
+  "meta-teen-ai-safety-alerts-facebook-messenger-20261029": {
+    "title": "Meta AI Teen Safety Alerts Expand to Facebook and Messenger: What Parents Need to Know",
+    "label": "approved-meta-teen-ai-safety-alerts-facebook-messenger-20261029",
+    "source_hosts": [
+      "about.fb.com",
+      "techcrunch.com"
+    ],
+    "source_date": "2026-10-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.7
   }
 }
