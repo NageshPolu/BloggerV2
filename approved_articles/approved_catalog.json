@@ -288,5 +288,16 @@
     "source_date": "2026-10-28",
     "review_status": "approved_source_checked",
     "quality_score": 9.2
+  },
+  "successfactors-onboarding-rehire-preview-dc-rollout-kba-3839948-20261029": {
+    "title": "SAP SuccessFactors Onboarding Rehire Fix: Preview Rollout Dates by Data Center and What to Test",
+    "label": "approved-successfactors-onboarding-rehire-preview-dc-rollout-kba-3839948-20261029",
+    "source_hosts": [
+      "userapps.support.sap.com",
+      "help.sap.com",
+      "community.sap.com"
+    ],
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
