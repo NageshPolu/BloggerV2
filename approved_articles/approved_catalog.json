@@ -268,5 +268,14 @@
     ],
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "aws-devops-guru-new-customer-closure-migration-20261029": {
+    "title": "Amazon DevOps Guru Closes to New Customers Today: The 2027 Shutdown Migration Checklist",
+    "label": "approved-aws-devops-guru-new-customer-closure-migration-20261029",
+    "source_hosts": [
+      "docs.aws.amazon.com"
+    ],
+    "review_status": "approved_source_checked",
+    "quality_score": 9
   }
 }
