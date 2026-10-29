@@ -9,6 +9,7 @@ STOPWORDS = {
     'the','to','with','your','new','shift','rise','unlocking','driven','management',
     'launches','unveils','introduces','announces','advancing',
     'sap','successfactors','2026','2h','1h','release','update','updates',
+    'google','deepmind','real','time',
     'enterprise','ai','what','changes','today'
 }
 SAP_AI_TERMS = (
