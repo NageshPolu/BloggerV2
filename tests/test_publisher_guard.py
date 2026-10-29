@@ -62,7 +62,9 @@ class PublisherGuardTests(unittest.TestCase):
             'Google AI Mode Ads Expand to 10 Countries: What Marketers Can Actually Control', recent))
 
     def test_evening_sources_are_sap_only(self):
-        self.assertEqual(publisher_guard.EVENING_DOMAINS, ['sap.com'])
+        self.assertEqual(publisher_guard.EVENING_DOMAINS, ['sap.com', 'news.sap.com'])
+        self.assertTrue(all(domain == 'sap.com' or domain.endswith('.sap.com')
+                            for domain in publisher_guard.EVENING_DOMAINS))
 
 
 if __name__ == '__main__':
