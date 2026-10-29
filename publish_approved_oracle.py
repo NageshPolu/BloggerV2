@@ -73,8 +73,13 @@ def main():
         raise RuntimeError("Title and label identify different posts; refusing write.")
     if exact and not labeled:
         raise RuntimeError("Exact title already exists without approved label; refusing duplicate.")
-    if not exact and publisher_guard.is_duplicate_title(TITLE, history):
-        raise RuntimeError("Topic overlaps existing live post; refusing duplicate.")
+    if not exact:
+        conflict = publisher_guard.duplicate_title_match(TITLE, history)
+        if conflict:
+            raise RuntimeError("Topic overlaps existing live post; refusing duplicate. "
+                               + "Matched title: " + repr(conflict["title"])
+                               + "; URL: " + repr(conflict["url"])
+                               + "; rule: " + conflict["reason"])
     post = labeled
     if post and post.get("title") != TITLE:
         raise RuntimeError("Approved label belongs to unrelated post.")
