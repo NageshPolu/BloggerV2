@@ -25,11 +25,11 @@ def _core_tokens(title):
     return set(_tokens(title))
 
 
-def is_duplicate_title(candidate, recent_posts):
-    """Reject exact, near-identical, or same-core-topic titles deterministically."""
+def duplicate_title_match(candidate, recent_posts):
+    """Return the first matching post and reason without relaxing duplicate rules."""
     cand = ' '.join(_tokens(candidate))
     if not cand:
-        return True
+        return {'title': '[empty candidate title]', 'url': '', 'reason': 'empty-title'}
     cand_tokens = cand.split()
     cand_set = set(cand_tokens)
     cand_bigrams = set(zip(cand_tokens, cand_tokens[1:]))
@@ -37,20 +37,30 @@ def is_duplicate_title(candidate, recent_posts):
         other = ' '.join(_tokens(post.get('title', '')))
         if not other:
             continue
-        if cand == other or SequenceMatcher(None, cand, other).ratio() >= 0.68:
-            return True
-        other_tokens = other.split()
-        other_set = set(other_tokens)
-        other_bigrams = set(zip(other_tokens, other_tokens[1:]))
-        # Same distinctive product/model/event core (e.g. Google DeepMind Gemini 3.8 Live)
-        # is a duplicate even when the headline verb and angle are rewritten.
-        overlap = cand_set & other_set
-        union = cand_set | other_set
-        if len(overlap) >= 3 and len(overlap) / max(1, len(union)) >= 0.42:
-            return True
-        if cand_bigrams & other_bigrams and len(overlap) >= 3:
-            return True
-    return False
+        reason = None
+        if cand == other:
+            reason = 'exact-normalized-title'
+        elif SequenceMatcher(None, cand, other).ratio() >= 0.68:
+            reason = 'title-similarity'
+        else:
+            other_tokens = other.split()
+            other_set = set(other_tokens)
+            other_bigrams = set(zip(other_tokens, other_tokens[1:]))
+            overlap = cand_set & other_set
+            union = cand_set | other_set
+            if len(overlap) >= 3 and len(overlap) / max(1, len(union)) >= 0.42:
+                reason = 'shared-core-tokens'
+            elif cand_bigrams & other_bigrams and len(overlap) >= 3:
+                reason = 'shared-bigrams'
+        if reason:
+            return {'title': post.get('title', ''), 'url': post.get('url', ''),
+                    'reason': reason}
+    return None
+
+
+def is_duplicate_title(candidate, recent_posts):
+    """Reject exact, near-identical, or same-core-topic titles deterministically."""
+    return duplicate_title_match(candidate, recent_posts) is not None
 
 
 def _article_source_urls(article):
