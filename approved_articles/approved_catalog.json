@@ -234,5 +234,16 @@
     "source_date": "2026-10-26",
     "review_status": "approved_source_checked",
     "quality_score": 8.7
+  },
+  "aws-backint-sap-ase-download-restriction-restore-migration-20261029": {
+    "title": "SAP ASE Backup Alert: AWS Backint Downloads Restricted Today and the Restore Risk for 2027",
+    "label": "approved-aws-backint-sap-ase-download-restriction-restore-migration-20261029",
+    "source_hosts": [
+      "docs.aws.amazon.com",
+      "aws.amazon.com"
+    ],
+    "source_date": "2026-09-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
