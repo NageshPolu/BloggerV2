@@ -197,5 +197,18 @@
     "source_date": "2026-10-28",
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "glm53-multistage-cyberagent-evaluation-irregular-2026-10-29": {
+    "title": "GLM-5.3 Completed 3 of 13 Cyberattack Simulations: What AI Agent Buyers Must Test",
+    "label": "approved-glm53-multistage-cyberagent-evaluation-irregular-2026-10-29",
+    "source_hosts": [
+      "www.irregular.com",
+      "www.reuters.com",
+      "www.nist.gov",
+      "www.anthropic.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
   }
 }
