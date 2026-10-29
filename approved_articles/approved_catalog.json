@@ -299,5 +299,16 @@
     ],
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "sap-joule-work-phased-rollout-cross-app-connectors-20261029": {
+    "title": "SAP Joule Work Is Rolling Out: Microsoft 365, Claude Cowork, ServiceNow and 7 Checks Before You Enable It",
+    "label": "approved-sap-joule-work-phased-rollout-cross-app-connectors-20261029",
+    "source_hosts": [
+      "news.sap.com",
+      "www.sap.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
   }
 }
