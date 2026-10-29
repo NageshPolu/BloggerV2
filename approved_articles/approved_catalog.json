@@ -345,5 +345,16 @@
     "source_date": "2026-10-26",
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "google-gemini-direct-file-editing-pdf-slides-spreadsheets-20261029": {
+    "title": "Google Gemini Now Edits PDFs, Slides and Spreadsheets in Chat: What Works and What to Check",
+    "label": "approved-google-gemini-direct-file-editing-pdf-slides-spreadsheets-20261029",
+    "source_hosts": [
+      "blog.google",
+      "support.google.com"
+    ],
+    "source_date": "2026-10-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
   }
 }
