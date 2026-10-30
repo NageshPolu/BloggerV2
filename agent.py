@@ -19,7 +19,8 @@ AMSTERDAM = ZoneInfo('Europe/Amsterdam')
 DOMAINS = {
     'morning': ['sap.com'],
     'evening': ['openai.com', 'anthropic.com', 'blog.google', 'deepmind.google',
-                'microsoft.com', 'blogs.nvidia.com', 'ai.meta.com', 'huggingface.co'],
+                'microsoft.com', 'blogs.nvidia.com', 'ai.meta.com', 'huggingface.co',
+                'aws.amazon.com'],
 }
 REQUIRED = ['GEMINI_API_KEY', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET',
             'BLOGGER_REFRESH_TOKEN', 'BLOGGER_BLOG_ID']
@@ -466,7 +467,8 @@ def sitemap_candidates(slot, now, limit=24):
 
 def feed_candidates(slot, now, limit=24):
     """Discover article pages fairly across approved publishers' public RSS/Atom feeds."""
-    paths = ('/feed/', '/feed.xml', '/rss.xml', '/atom.xml', '/blog/rss.xml', '/blog/feed/')
+    paths = ('/feed/', '/feed.xml', '/rss.xml', '/rss/', '/atom.xml',
+             '/blog/rss.xml', '/blog/feed/', '/blogs/machine-learning/feed/')
     per_domain = {}
     for domain in DOMAINS[slot]:
         local = []
