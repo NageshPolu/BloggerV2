@@ -82,10 +82,12 @@ class PublisherGuardTests(unittest.TestCase):
         original = list(agent.DOMAINS['evening'])
         self.assertIn('openai.com', original)
         self.assertIn('anthropic.com', original)
+        self.assertIn('aws.amazon.com', original)
         with mock.patch.object(agent.Blogger, 'posts'), mock.patch.object(agent, 'make_article'):
             publisher_guard.install()
             self.assertEqual(agent.DOMAINS['evening'], original)
             self.assertTrue(agent.allowed_url('https://openai.com/index/example/', 'evening'))
+            self.assertTrue(agent.allowed_url('https://aws.amazon.com/blogs/machine-learning/example/', 'evening'))
             self.assertFalse(agent.allowed_url('https://untrusted.example/article', 'evening'))
 
 
