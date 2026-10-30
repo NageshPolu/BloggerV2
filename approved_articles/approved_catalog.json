@@ -390,5 +390,15 @@
     "source_date": "2026-06-03",
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "aws-agent-registry-namespace-shutdown-oct30-20261030": {
+    "title": "AWS Agent Registry Old Namespace Shuts Down October 30: Migration Checklist for AI Agents",
+    "label": "approved-aws-agent-registry-namespace-shutdown-oct30-20261030",
+    "source_hosts": [
+      "docs.aws.amazon.com"
+    ],
+    "source_date": "2026-08-06",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
   }
 }
