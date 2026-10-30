@@ -117,8 +117,8 @@ def _sap_hr_ai_topic(article):
 
 
 def install():
-    # Evening is intentionally constrained to SAP-grounded AI/HR practitioner content.
-    agent.DOMAINS['evening'] = EVENING_DOMAINS[:]
+    # Preserve the independent global AI publisher allowlist from agent.py.
+    # SAP/HCM coverage belongs to the separate morning stream.
 
     # History must include bodies so deterministic source-URL reuse can be blocked.
     original_posts = agent.Blogger.posts
@@ -145,8 +145,6 @@ def install():
         article, review = original_make_article(slot, now, history)
         if is_duplicate_article(article, history):
             raise RuntimeError('Deterministic duplicate-topic/source guard rejected candidate.')
-        if slot == 'evening' and not _sap_hr_ai_topic(article):
-            raise RuntimeError('Editorial guard rejected generic AI topic; evening requires SAP/HCM/HR intersection.')
         return article, review
     agent.make_article = guarded_make_article
 
