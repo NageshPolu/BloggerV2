@@ -414,5 +414,20 @@
     "source_date": "2026-10-30",
     "review_status": "approved_source_checked",
     "quality_score": 9.3
+  },
+  "cursor-claude-code-extension-marketplace-backdoor-20261030": {
+    "title": "Cursor Claude Code Extension Backdoor: Versions 2.1.312 and 2.1.313, Exposure Window and Response",
+    "label": "approved-cursor-claude-code-extension-marketplace-backdoor-20261030",
+    "source_hosts": [
+      "cursor.com",
+      "www.sophos.com",
+      "www.reuters.com",
+      "www.theregister.com",
+      "www.bleepingcomputer.com",
+      "www.wired.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.4
   }
 }
