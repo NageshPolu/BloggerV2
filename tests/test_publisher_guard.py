@@ -61,6 +61,21 @@ class PublisherGuardTests(unittest.TestCase):
         self.assertFalse(publisher_guard.is_duplicate_title(
             'Google AI Mode Ads Expand to 10 Countries: What Marketers Can Actually Control', recent))
 
+    def test_distinct_aws_products_with_shared_migration_terms_are_not_duplicate(self):
+        recent = [{'title': 'Amazon DevOps Guru Closes to New Customers Today: The 2027 Shutdown Migration Checklist'}]
+        self.assertFalse(publisher_guard.is_duplicate_title(
+            'AWS Agent Registry Old Namespace Shuts Down October 30: Migration Checklist for AI Agents', recent))
+
+    def test_same_aws_agent_registry_topic_reworded_is_duplicate(self):
+        recent = [{'title': 'AWS Agent Registry Old Namespace Shuts Down October 30: Migration Checklist for AI Agents'}]
+        self.assertTrue(publisher_guard.is_duplicate_title(
+            'AWS Agent Registry Namespace Shutdown October 30: AI Agent Migration Checklist', recent))
+
+    def test_same_aws_devops_guru_topic_reworded_is_duplicate(self):
+        recent = [{'title': 'Amazon DevOps Guru Closes to New Customers Today: The 2027 Shutdown Migration Checklist'}]
+        self.assertTrue(publisher_guard.is_duplicate_title(
+            'Amazon DevOps Guru Shutdown: 2027 Migration Checklist for Existing Customers', recent))
+
     def test_evening_sources_are_sap_only(self):
         self.assertEqual(publisher_guard.EVENING_DOMAINS, ['sap.com', 'news.sap.com'])
         self.assertTrue(all(domain == 'sap.com' or domain.endswith('.sap.com')
