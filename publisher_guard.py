@@ -30,6 +30,21 @@ def _core_tokens(title):
     return set(_tokens(title))
 
 
+# Explicit product identity prevents generic migration/checklist wording from
+# conflating unrelated AWS services. Exact-title matching remains mandatory.
+AWS_DISTINCT_PRODUCTS = {
+    'devops-guru': re.compile(r'\\bdevops\\s+guru\\b', re.I),
+    'agent-registry': re.compile(r'\\bagent\\s+registry\\b', re.I),
+}
+
+
+def _aws_product_identity(title):
+    """Return a known, unambiguous AWS service family, if identified."""
+    found = [name for name, pattern in AWS_DISTINCT_PRODUCTS.items()
+             if pattern.search(title or '')]
+    return found[0] if len(found) == 1 else None
+
+
 def duplicate_title_match(candidate, recent_posts):
     """Return the first matching post and reason without relaxing duplicate rules."""
     cand = ' '.join(_tokens(candidate))
@@ -43,6 +58,13 @@ def duplicate_title_match(candidate, recent_posts):
         if not other:
             continue
         reason = None
+        candidate_product = _aws_product_identity(candidate)
+        existing_product = _aws_product_identity(post.get('title', ''))
+        if (candidate_product and existing_product and
+                candidate_product != existing_product):
+            # Different named AWS products: generic deadline terms cannot be
+            # sufficient evidence of duplicate subject matter.
+            continue
         if cand == other:
             reason = 'exact-normalized-title'
         elif SequenceMatcher(None, cand, other).ratio() >= 0.68:
