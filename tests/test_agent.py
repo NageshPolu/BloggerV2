@@ -1,5 +1,8 @@
 import copy
 import unittest
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 from datetime import datetime, timezone
 import agent
 
@@ -103,6 +106,28 @@ class Rules(unittest.TestCase):
         self.assertNotIn('<img ', rendered)
         self.assertIn('&lt;script&gt;', rendered)
 
+
+
+    def test_editorial_quota_fails_closed_before_publication(self):
+        url = 'https://blogs.nvidia.com/blog/verified-update'
+        article = {
+            'title': 'Verified Update', 'description': 'Evidence-based analysis',
+            'event_date': '2026-10-30',
+            'paragraphs': [{'heading': 'Practical impact',
+                            'text': 'verified ' * 650, 'source_urls': [url]}],
+        }
+
+        def fake_gemini(*args, **kwargs):
+            if args[3] == 'review':
+                raise RuntimeError('Gemini unavailable for review: generativelanguage.googleapis.com HTTP 429')
+            return article
+
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(agent, 'REPORT', Path(directory)), \
+                 patch.object(agent, 'public_research', return_value=({url: 'Primary evidence'}, 2)), \
+                 patch.object(agent, 'gemini', side_effect=fake_gemini):
+                with self.assertRaisesRegex(RuntimeError, 'Independent editorial review unavailable'):
+                    agent.make_article('evening', datetime.fromisoformat('2026-10-30T18:00:00+00:00'), [])
 
 if __name__ == '__main__':
     unittest.main()
