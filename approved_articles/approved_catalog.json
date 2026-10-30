@@ -400,5 +400,19 @@
     "source_date": "2026-08-06",
     "review_status": "approved_source_checked",
     "quality_score": 9
+  },
+  "openai-google-microsoft-ai-training-policy-token-20261030": {
+    "title": "OpenAI, Google and Microsoft Back One AI Training Opt-Out: robots.txt Rules and 2027 Deadlines",
+    "label": "approved-openai-google-microsoft-ai-training-policy-token-20261030",
+    "source_hosts": [
+      "datatracker.ietf.org",
+      "openai.com",
+      "developers.google.com",
+      "blogs.bing.com",
+      "developers.openai.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.3
   }
 }
