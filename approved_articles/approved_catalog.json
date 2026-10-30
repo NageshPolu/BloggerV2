@@ -380,5 +380,15 @@
     "source_date": "2026-10-29",
     "review_status": "approved_source_checked",
     "quality_score": 8.9
+  },
+  "openai-evals-read-only-oct31-agent-builder-nov30-20261030": {
+    "title": "OpenAI Evals Becomes Read-Only October 31: The Agent Builder and Prompt Shutdown Checklist",
+    "label": "approved-openai-evals-read-only-oct31-agent-builder-nov30-20261030",
+    "source_hosts": [
+      "developers.openai.com"
+    ],
+    "source_date": "2026-06-03",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
