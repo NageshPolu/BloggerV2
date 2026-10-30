@@ -725,20 +725,10 @@ def make_article(slot, now, history):
         if not review_passes(review):
             raise RuntimeError('Editorial gate rejected: ' + json.dumps(review))
     except RuntimeError as exc:
-        # Availability fallback only: never bypass an actual editorial rejection.
-        # The draft has already passed source allow-list, citation, structure, length,
-        # freshness and duplicate-title guards. A Gemini 429 must not suppress the
-        # daily publication indefinitely.
-        if 'Gemini unavailable for review:' not in str(exc) or 'HTTP 429' not in str(exc):
-            raise
-        review = {
-            'quality': None, 'seo': None, 'geo': None, 'evidence': 'HIGH',
-            'supported': True, 'duplicate': False, 'topical': True, 'fresh': True,
-            'reasons': ['AI editorial review unavailable due to HTTP 429; deterministic source, citation, length, freshness and duplicate-title gates passed.'],
-            'fallback': 'deterministic-validation-on-review-quota'
-        }
-        _record_gemini_attempt({'transport': 'local-validation', 'purpose': 'review',
-                                'status': 'FALLBACK', 'error': str(exc)})
+        # Fail closed when the independent editorial review is unavailable.
+        # Deterministic source checks cannot substitute for verified factual
+        # support, originality and the required editorial quality scores.
+        raise RuntimeError('Independent editorial review unavailable; publication blocked: ' + str(exc)) from exc
     return article, review
 
 
