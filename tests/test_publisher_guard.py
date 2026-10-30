@@ -1,5 +1,7 @@
 import unittest
 import publisher_guard
+import agent
+from unittest import mock
 
 
 class PublisherGuardTests(unittest.TestCase):
@@ -76,10 +78,15 @@ class PublisherGuardTests(unittest.TestCase):
         self.assertTrue(publisher_guard.is_duplicate_title(
             'Amazon DevOps Guru Shutdown: 2027 Migration Checklist for Existing Customers', recent))
 
-    def test_evening_sources_are_sap_only(self):
-        self.assertEqual(publisher_guard.EVENING_DOMAINS, ['sap.com', 'news.sap.com'])
-        self.assertTrue(all(domain == 'sap.com' or domain.endswith('.sap.com')
-                            for domain in publisher_guard.EVENING_DOMAINS))
+    def test_evening_preserves_independent_global_ai_discovery(self):
+        original = list(agent.DOMAINS['evening'])
+        self.assertIn('openai.com', original)
+        self.assertIn('anthropic.com', original)
+        with mock.patch.object(agent.Blogger, 'posts'), mock.patch.object(agent, 'make_article'):
+            publisher_guard.install()
+            self.assertEqual(agent.DOMAINS['evening'], original)
+            self.assertTrue(agent.allowed_url('https://openai.com/index/example/', 'evening'))
+            self.assertFalse(agent.allowed_url('https://untrusted.example/article', 'evening'))
 
 
 if __name__ == '__main__':
