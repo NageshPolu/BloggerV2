@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     # Redundant verification opportunities after each Amsterdam slot.
-    - cron: '37 5-8 * * *'
+    - cron: '33 5-8 * * *'
     - cron: '37 15-18 * * *'
 permissions:
   contents: read
