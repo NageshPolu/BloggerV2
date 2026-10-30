@@ -1,3 +1,3 @@
 approved article: aws-agent-registry-namespace-shutdown-oct30-20261030
-request: 2026-10-30 16:18 Europe/Amsterdam
-purpose: guarded retry after product-specific duplicate regression fix on main
+request: 2026-10-30 16:20 Europe/Amsterdam
+purpose: retry guarded catalog publication after regex fix and regression checks
