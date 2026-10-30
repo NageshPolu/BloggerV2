@@ -18,7 +18,7 @@ on:
         default: false
   schedule:
     # Redundant off-peak-minute triggers around both Amsterdam slots.
-    - cron: '47 4-9 * * *'
+    - cron: '43 4-9 * * *'
     - cron: '47 14-19 * * *'
 permissions:
   contents: read
