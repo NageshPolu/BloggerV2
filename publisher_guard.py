@@ -33,8 +33,8 @@ def _core_tokens(title):
 # Explicit product identity prevents generic migration/checklist wording from
 # conflating unrelated AWS services. Exact-title matching remains mandatory.
 AWS_DISTINCT_PRODUCTS = {
-    'devops-guru': re.compile(r'\\bdevops\\s+guru\\b', re.I),
-    'agent-registry': re.compile(r'\\bagent\\s+registry\\b', re.I),
+    'devops-guru': re.compile(r'\bdevops\s+guru\b', re.I),
+    'agent-registry': re.compile(r'\bagent\s+registry\b', re.I),
 }
 
 
