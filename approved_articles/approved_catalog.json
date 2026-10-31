@@ -480,5 +480,17 @@
     "source_date": "2026-10-30",
     "review_status": "approved_source_checked",
     "quality_score": 9.1
+  },
+  "sap-joule-studio-agent-builder-promo-classic-genai-dec2026-20261031": {
+    "title": "SAP Joule Studio's December 2026 AI Deadline: Free Agent Builder vs Classic GenAI",
+    "label": "approved-sap-joule-studio-agent-builder-promo-classic-genai-dec2026-20261031",
+    "source_hosts": [
+      "news.sap.com",
+      "community.sap.com",
+      "www.sap.com"
+    ],
+    "source_date": "2026-10-26",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.7
   }
 }
