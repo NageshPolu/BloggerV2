@@ -505,5 +505,16 @@
     "source_date": "2026-10-13",
     "review_status": "approved_source_checked",
     "quality_score": 9.2
+  },
+  "sap-successfactors-proxy-rights-all-modules-nov13-20261031": {
+    "title": "SAP SuccessFactors Proxy Rights: Automatic All-Module Access on November 13",
+    "label": "approved-sap-successfactors-proxy-rights-all-modules-nov13-20261031",
+    "source_hosts": [
+      "help.sap.com"
+    ],
+    "source_date": "2026-10-02",
+    "effective_date": "2026-11-13",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.2
   }
 }
