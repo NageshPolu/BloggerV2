@@ -1,3 +1,4 @@
 approved article: openai-gpt4o-gpt41-api-shutdown-jan14-2027-20261031
 request: 2026-10-31 Europe/Amsterdam
-purpose: verified source-checked API deprecation; guarded idempotent approved catalog publisher
+purpose: reviewed distinct GPT-4 API snapshot retirement; guarded idempotent approved catalog publisher
+attempt: 2 (prior false-positive title collision; no article published)
