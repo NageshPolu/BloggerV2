@@ -104,6 +104,16 @@ class PublisherGuardTests(unittest.TestCase):
         candidate = 'NVIDIA NemoClaw Supports Three Agent Harnesses: Enterprise Production Tests'
         self.assertTrue(publisher_guard.is_duplicate_title(candidate, recent))
 
+    def test_veracode_security_and_copilot_harness_are_not_duplicates(self):
+        recent = [{'title': 'Microsoft Copilot Harness in Foundry: Public Preview, Pricing and Five Enterprise Tests'}]
+        candidate = 'AI Code Security Reaches 62%, but Java Stays at 31%: Five Enterprise Tests'
+        self.assertIsNone(publisher_guard.duplicate_title_match(candidate, recent))
+
+    def test_veracode_security_same_topic_reworded_still_duplicate(self):
+        recent = [{'title': 'AI Code Security Reaches 62%, but Java Stays at 31%: Five Enterprise Tests'}]
+        candidate = 'AI Code Security 62 Percent: Java at 31 Percent and Five Tests'
+        self.assertTrue(publisher_guard.is_duplicate_title(candidate, recent))
+
     def test_evening_preserves_independent_global_ai_discovery(self):
         original = list(agent.DOMAINS['evening'])
         self.assertIn('openai.com', original)
