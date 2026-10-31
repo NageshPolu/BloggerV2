@@ -551,5 +551,19 @@
     "source_date": "2026-10-30",
     "review_status": "approved_source_checked",
     "quality_score": 8.5
+  },
+  "ai-platform-security-incidents-nine-credential-thefts-llmjacking-20261031": {
+    "title": "Nine AI Platform Security Incidents in October 2026: The Credential Risk Behind LLMJacking",
+    "label": "approved-ai-platform-security-incidents-nine-credential-thefts-llmjacking-20261031",
+    "source_hosts": [
+      "www.wiz.io",
+      "fireworks.ai",
+      "blog.railway.com",
+      "status.northflank.com",
+      "docs.aws.amazon.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
   }
 }
