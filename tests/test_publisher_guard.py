@@ -94,6 +94,16 @@ class PublisherGuardTests(unittest.TestCase):
         self.assertTrue(publisher_guard.is_duplicate_title('Onboarding Event Hub November 13',
             [{'title': 'Onboarding Event Hub November 13'}]))
 
+    def test_distinct_nemoclaw_and_onboarding_articles_are_not_duplicates(self):
+        recent = [{'title': 'SAP SuccessFactors Onboarding Adds Three Event Hub Signals: What to Test Before November 13'}]
+        candidate = 'NVIDIA NemoClaw Now Supports Three Agent Harnesses: What to Test Before Production'
+        self.assertIsNone(publisher_guard.duplicate_title_match(candidate, recent))
+
+    def test_same_nemoclaw_topic_reworded_still_duplicate(self):
+        recent = [{'title': 'NVIDIA NemoClaw Now Supports Three Agent Harnesses: What to Test Before Production'}]
+        candidate = 'NVIDIA NemoClaw Supports Three Agent Harnesses: Enterprise Production Tests'
+        self.assertTrue(publisher_guard.is_duplicate_title(candidate, recent))
+
     def test_evening_preserves_independent_global_ai_discovery(self):
         original = list(agent.DOMAINS['evening'])
         self.assertIn('openai.com', original)
