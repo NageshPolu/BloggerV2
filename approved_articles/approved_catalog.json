@@ -588,5 +588,20 @@
     "source_date": "2026-10-30",
     "review_status": "approved_source_checked",
     "quality_score": 8.9
+  },
+  "veracode-fall2026-ai-code-security-62percent-java31-20261031": {
+    "title": "AI Code Security Reaches 62%, but Java Stays at 31%: Five Enterprise Tests",
+    "label": "approved-veracode-fall2026-ai-code-security-62percent-java31-20261031",
+    "source_hosts": [
+      "www.veracode.com",
+      "www.techtarget.com",
+      "cwe.mitre.org",
+      "owasp.org",
+      "top10.owasp.org",
+      "asvs.owasp.org"
+    ],
+    "source_date": "2026-10-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
