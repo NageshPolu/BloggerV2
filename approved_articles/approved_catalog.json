@@ -460,5 +460,15 @@
     "source_date": "2026-10-30",
     "review_status": "approved_source_checked",
     "quality_score": 8.6
+  },
+  "aws-agentcore-insights-recurring-reports-stop-oct31-20261031": {
+    "title": "AWS AgentCore Insights Reports Stop October 31: How to Keep Failure Analysis Running",
+    "label": "approved-aws-agentcore-insights-recurring-reports-stop-oct31-20261031",
+    "source_hosts": [
+      "docs.aws.amazon.com",
+      "aws.amazon.com"
+    ],
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
