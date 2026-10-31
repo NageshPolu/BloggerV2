@@ -462,7 +462,7 @@
     "quality_score": 8.6
   },
   "aws-agentcore-insights-recurring-reports-stop-oct31-20261031": {
-    "title": "AWS AgentCore Insights Reports Stop October 31: How to Keep Failure Analysis Running",
+    "title": "AWS Bedrock AgentCore Insights: Migrating Recurring Reports to FailureAnalysis Evaluations",
     "label": "approved-aws-agentcore-insights-recurring-reports-stop-oct31-20261031",
     "source_hosts": [
       "docs.aws.amazon.com",
