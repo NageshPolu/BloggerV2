@@ -576,5 +576,17 @@
     "source_date": "2026-10-30",
     "review_status": "approved_source_checked",
     "quality_score": 8.5
+  },
+  "sap-successfactors-rehire-irreversible-switch-future-termination-20261031": {
+    "title": "SAP SuccessFactors Rehire Switch Cannot Be Reversed: What Changes on November 13",
+    "label": "approved-sap-successfactors-rehire-irreversible-switch-future-termination-20261031",
+    "source_hosts": [
+      "help.sap.com",
+      "userapps.support.sap.com",
+      "community.sap.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
   }
 }
