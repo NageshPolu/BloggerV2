@@ -616,5 +616,18 @@
     "source_date": "2026-10-30",
     "review_status": "approved_source_checked",
     "quality_score": 8.7
+  },
+  "nvidia-jetpack5-end-of-life-518-jetson-edge-ai-20261031": {
+    "title": "NVIDIA Ends JetPack 5 Updates: What Jetson AI Teams Must Do After 5.1.8",
+    "label": "approved-nvidia-jetpack5-end-of-life-518-jetson-edge-ai-20261031",
+    "source_hosts": [
+      "forums.developer.nvidia.com",
+      "developer.nvidia.com",
+      "docs.nvidia.com",
+      "www.nvidia.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.5
   }
 }
