@@ -516,5 +516,18 @@
     "effective_date": "2026-11-13",
     "review_status": "approved_source_checked",
     "quality_score": 9.2
+  },
+  "nvidia-nemotron-35-transcribe-offline-40-languages-20261031": {
+    "title": "NVIDIA Nemotron 3.5 Transcribe: 40 Languages, Local Audio, and the Real Limits",
+    "label": "approved-nvidia-nemotron-35-transcribe-offline-40-languages-20261031",
+    "source_hosts": [
+      "blogs.nvidia.com",
+      "huggingface.co",
+      "techcrunch.com",
+      "research.nvidia.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
