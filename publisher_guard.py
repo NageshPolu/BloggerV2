@@ -37,6 +37,18 @@ def _is_calendar_date_bigram(pair):
     return month in CALENDAR_MONTHS and day.isdigit() and 1 <= int(day) <= 31
 
 
+# Generic headline phrasing is not evidence that two products cover the same topic.
+# A substantive shared phrase (for example, "onboarding event") still counts.
+GENERIC_EDITORIAL_WORDS = {
+    'test', 'before', 'after', 'guide', 'checklist', 'know', 'must',
+    'should', 'now', 'today', 'production', 'steps', 'three', 'two', 'one'
+}
+
+
+def _is_generic_editorial_bigram(pair):
+    return all(token in GENERIC_EDITORIAL_WORDS for token in pair)
+
+
 def _core_tokens(title):
     """Keep product/model/topic identifiers; discard generic announcement wording."""
     return set(_tokens(title))
@@ -90,7 +102,8 @@ def duplicate_title_match(candidate, recent_posts):
             if len(overlap) >= 3 and len(overlap) / max(1, len(union)) >= 0.42:
                 reason = 'shared-core-tokens'
             elif (len(overlap) >= 2 and any(
-                    not _is_calendar_date_bigram(pair)
+                    not _is_calendar_date_bigram(pair) and
+                    not _is_generic_editorial_bigram(pair)
                     for pair in cand_bigrams & other_bigrams
                 )):
                 reason = 'shared-bigrams'
