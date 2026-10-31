@@ -470,5 +470,15 @@
     ],
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "google-gemini-computer-use-ga-interactions-generatecontent-20261031": {
+    "title": "Google Gemini Computer Use Is GA: Browser Agents, API Setup and 7 Safety Checks",
+    "label": "approved-google-gemini-computer-use-ga-interactions-generatecontent-20261031",
+    "source_hosts": [
+      "ai.google.dev"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.1
   }
 }
