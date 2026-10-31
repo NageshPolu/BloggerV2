@@ -492,5 +492,18 @@
     "source_date": "2026-10-26",
     "review_status": "approved_source_checked",
     "quality_score": 8.7
+  },
+  "sap-cloud-sdk-python-cve2026-89111-two-affected-ranges-20261031": {
+    "title": "SAP Cloud SDK Python CVE-2026-89111: Two Vulnerable Version Ranges and the OAuth2 Fix",
+    "label": "approved-sap-cloud-sdk-python-cve2026-89111-two-affected-ranges-20261031",
+    "source_hosts": [
+      "github.com",
+      "pypi.org",
+      "support.sap.com",
+      "thehackernews.com"
+    ],
+    "source_date": "2026-10-13",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.2
   }
 }
