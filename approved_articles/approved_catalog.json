@@ -529,5 +529,15 @@
     "source_date": "2026-10-28",
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "sap-successfactors-onboarding-event-hub-three-signals-nov13-20261031": {
+    "title": "SAP SuccessFactors Onboarding Adds Three Event Hub Signals: What to Test Before November 13",
+    "label": "approved-sap-successfactors-onboarding-event-hub-three-signals-nov13-20261031",
+    "source_hosts": [
+      "help.sap.com"
+    ],
+    "source_date": "2026-10-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.4
   }
 }
