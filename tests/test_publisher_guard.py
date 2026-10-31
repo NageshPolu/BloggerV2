@@ -78,6 +78,22 @@ class PublisherGuardTests(unittest.TestCase):
         self.assertTrue(publisher_guard.is_duplicate_title(
             'Amazon DevOps Guru Shutdown: 2027 Migration Checklist for Existing Customers', recent))
 
+    def test_distinct_successfactors_articles_sharing_november_13_are_not_duplicates(self):
+        recent = [{'title': 'SAP SuccessFactors Proxy Rights: Automatic All-Module Access on November 13'}]
+        candidate = 'SAP SuccessFactors Onboarding Adds Three Event Hub Signals: What to Test Before November 13'
+        self.assertIsNone(publisher_guard.duplicate_title_match(candidate, recent))
+
+    def test_same_onboarding_event_hub_topic_remains_duplicate(self):
+        recent = [{'title': 'SAP SuccessFactors Onboarding Adds Three Event Hub Signals: What to Test Before November 13'}]
+        candidate = 'SAP SuccessFactors Onboarding Event Hub Signals: Three Changes for November 13'
+        self.assertTrue(publisher_guard.is_duplicate_title(candidate, recent))
+
+    def test_shared_date_only_is_not_duplicate_but_shared_topic_is(self):
+        self.assertFalse(publisher_guard.is_duplicate_title('New Payroll Interface November 13',
+            [{'title': 'Onboarding Event Hub November 13'}]))
+        self.assertTrue(publisher_guard.is_duplicate_title('Onboarding Event Hub November 13',
+            [{'title': 'Onboarding Event Hub November 13'}]))
+
     def test_evening_preserves_independent_global_ai_discovery(self):
         original = list(agent.DOMAINS['evening'])
         self.assertIn('openai.com', original)
