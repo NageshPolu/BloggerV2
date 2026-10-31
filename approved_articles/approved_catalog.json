@@ -539,5 +539,17 @@
     "source_date": "2026-10-02",
     "review_status": "approved_source_checked",
     "quality_score": 8.4
+  },
+  "nvidia-nemoclaw-three-agent-harnesses-openshell-20261031": {
+    "title": "NVIDIA NemoClaw Now Supports Three Agent Harnesses: What to Test Before Production",
+    "label": "approved-nvidia-nemoclaw-three-agent-harnesses-openshell-20261031",
+    "source_hosts": [
+      "developer.nvidia.com",
+      "github.com",
+      "www.nvidia.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.5
   }
 }
