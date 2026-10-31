@@ -1,3 +1,3 @@
 approved article: aws-agentcore-insights-recurring-reports-stop-oct31-20261031
 request: 2026-10-31 Europe/Amsterdam
-purpose: publish the exact source-reviewed AgentCore Insights cutoff article already staged and approved on main; guarded idempotent approved-catalog publisher
+purpose: retry after distinguishing topic-specific headline from unrelated OpenAI Evals; use approved main-branch HTML and guarded publisher; attempt 2
