@@ -725,5 +725,20 @@
     "source_date": "2026-11-02",
     "review_status": "approved_source_checked",
     "quality_score": 9.1
+  },
+  "openai-lifeval-everyday-ai-agent-evaluation-20261102": {
+    "title": "OpenAI LifeVal Tests Everyday AI Agents: Why High Scores Are Not Finished Tasks",
+    "label": "approved-openai-lifeval-everyday-ai-agent-evaluation-20261102",
+    "source_hosts": [
+      "openai.com",
+      "www.bls.gov",
+      "www.timeuse.org",
+      "kingy.ai",
+      "fourweekmba.com",
+      "gdpx.semianalysis.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.7
   }
 }
