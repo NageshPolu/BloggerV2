@@ -740,5 +740,17 @@
     "source_date": "2026-11-02",
     "review_status": "approved_source_checked",
     "quality_score": 8.7
+  },
+  "sap-successfactors-learning-canada-dst-one-hour-risk-nov2026": {
+    "title": "SAP SuccessFactors Learning Canada Time-Zone Alert: One-Hour Risk After November 1",
+    "label": "approved-sap-successfactors-learning-canada-dst-one-hour-risk-nov2026",
+    "source_hosts": [
+      "userapps.support.sap.com",
+      "news.gov.bc.ca",
+      "www.gov.mb.ca"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
   }
 }
