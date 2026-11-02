@@ -652,5 +652,19 @@
     "source_date": "2026-11-02",
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "claude-linux-cve2026-98432-aws-patch-status-nov2-2026": {
+    "title": "Claude-Discovered Linux CVE-2026-98432: AWS Patch Status on November 2",
+    "label": "approved-claude-linux-cve2026-98432-aws-patch-status-nov2-2026",
+    "source_hosts": [
+      "www.anthropic.com",
+      "aws.amazon.com",
+      "explore.alas.aws.amazon.com",
+      "access.redhat.com",
+      "ubuntu.com"
+    ],
+    "source_date": "2026-11-01",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
