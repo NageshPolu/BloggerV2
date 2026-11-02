@@ -752,5 +752,18 @@
     "source_date": "2026-11-02",
     "review_status": "approved_source_checked",
     "quality_score": 9
+  },
+  "oracle-20b-ai-infrastructure-financing-sec-offerings-20261102": {
+    "title": "Oracle Files $20B Stock and Bond Offerings: What AI Cloud Customers Should Watch",
+    "label": "approved-oracle-20b-ai-infrastructure-financing-sec-offerings-20261102",
+    "source_hosts": [
+      "www.sec.gov",
+      "investor.oracle.com",
+      "www.reuters.com",
+      "www.oracle.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.5
   }
 }
