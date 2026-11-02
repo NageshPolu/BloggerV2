@@ -712,5 +712,18 @@
     "source_date": "2026-11-02",
     "review_status": "approved_source_checked",
     "quality_score": 9
+  },
+  "gdpx-agent-benchmark-206-tasks-12-percent-20261102": {
+    "title": "GDPx Benchmark: Why the Best AI Agent Scored Just 12% on 206 Realistic Tasks",
+    "label": "approved-gdpx-agent-benchmark-206-tasks-12-percent-20261102",
+    "source_hosts": [
+      "newsletter.semianalysis.com",
+      "gdpx.semianalysis.com",
+      "shiftdelete.net",
+      "www.benchleader.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.1
   }
 }
