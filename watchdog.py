@@ -2,7 +2,7 @@
 import html
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from agent import AMSTERDAM, Blogger, http, single_post, target_time, verified_post
 
@@ -22,8 +22,8 @@ def expected_slot(now):
     return None
 
 
-def verify_slot(blog, slot, now):
-    date = now.astimezone(AMSTERDAM).date().isoformat()
+def verify_slot(blog, slot, now, date=None):
+    date = date or now.astimezone(AMSTERDAM).date().isoformat()
     label = 'v2-' + date + '-' + slot  # retained for continuity with existing idempotency labels
     matches = blog.posts(label)
     post = single_post(matches)
@@ -43,11 +43,22 @@ def verify_slot(blog, slot, now):
 def main():
     now = datetime.now(timezone.utc)
     slot = expected_slot(now)
+    previous_date = None
     if not slot:
-        print('Outside watchdog verification window; no action.')
-        return
+        local = now.astimezone(AMSTERDAM)
+        # A severely delayed evening watchdog can arrive after local midnight.
+        # Verify yesterday's evening slot until today's morning SLA is due;
+        # otherwise a green run would conceal yesterday's missing publication.
+        morning_sla = target_time(local.date().isoformat(), 'morning') + timedelta(minutes=15)
+        if local < morning_sla:
+            slot = 'evening'
+            previous_date = (local.date() - timedelta(days=1)).isoformat()
+        else:
+            print('Outside watchdog verification window; no action.')
+            return
     blog = Blogger()
-    result = verify_slot(blog, slot, now)
+    result = (verify_slot(blog, slot, now, previous_date) if previous_date
+              else verify_slot(blog, slot, now))
     REPORT.mkdir(exist_ok=True)
     (REPORT / f'watchdog-{slot}.json').write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
