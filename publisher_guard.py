@@ -42,7 +42,8 @@ def _is_calendar_date_bigram(pair):
 GENERIC_EDITORIAL_WORDS = {
     'test', 'before', 'after', 'guide', 'checklist', 'know', 'must',
     'should', 'now', 'today', 'production', 'steps', 'tests',
-    'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'
+    'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+    'available'
 }
 
 
