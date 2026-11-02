@@ -100,9 +100,18 @@ jobs:
           args=(--mode "$RUN_MODE" --slot "$RUN_SLOT")
           if [[ "$IMMEDIATE" == "true" ]]; then args+=(--immediate); fi
 
+          # Freeze the Amsterdam calendar date for this run. If retries cross
+          # midnight, fail closed rather than allowing --slot auto to find no
+          # due slots on the new date and incorrectly return success.
+          start_local_date=$(TZ=Europe/Amsterdam date +%F)
           # The publisher is label-idempotent, so whole-process retries are safe.
           max_attempts=4
           for attempt in $(seq 1 "$max_attempts"); do
+            current_local_date=$(TZ=Europe/Amsterdam date +%F)
+            if [[ "$RUN_MODE" == "run" && "$RUN_SLOT" == "auto" && "$current_local_date" != "$start_local_date" ]]; then
+              echo "FAIL: Publisher retries crossed Amsterdam midnight ($start_local_date to $current_local_date); refusing false-success no-op."
+              exit 1
+            fi
             echo "Publisher attempt $attempt/$max_attempts"
             if python publisher_guard.py "${args[@]}"; then
               exit 0
