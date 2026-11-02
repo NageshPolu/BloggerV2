@@ -678,5 +678,15 @@
     "source_date": "2026-11-02",
     "review_status": "approved_source_checked",
     "quality_score": 8.6
+  },
+  "sap-max-success-plan-cloud-choice-resell-available-nov2-2026": {
+    "title": "SAP Max Success Plan Now Available Through Cloud Choice and Resell Partners: What Changes",
+    "label": "approved-sap-max-success-plan-cloud-choice-resell-available-nov2-2026",
+    "source_hosts": [
+      "news.sap.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.4
   }
 }
