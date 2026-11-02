@@ -49,5 +49,27 @@ class WatchdogSchedulingTests(unittest.TestCase):
             verify.assert_called_once_with(blog.return_value, 'morning', now)
 
 
+    def test_after_midnight_delayed_watchdog_verifies_previous_evening(self):
+        # The Nov 2 evening job actually arrived at 00:12 CET on Nov 3.
+        now = datetime.fromisoformat('2026-11-02T23:12:25+00:00')
+        with patch.object(watchdog, 'Blogger') as blog, \
+             patch.object(watchdog, 'verify_slot', return_value={'status': 'COMPLETE'}) as verify, \
+             patch.object(watchdog, 'REPORT') as report, \
+             patch.object(watchdog, 'datetime') as clock:
+            clock.now.return_value = now
+            report.mkdir.return_value = None
+            watchdog.main()
+            verify.assert_called_once_with(blog.return_value, 'evening', now, '2026-11-02')
+
+    def test_after_midnight_missing_post_is_not_a_green_noop(self):
+        now = datetime.fromisoformat('2026-11-02T23:12:25+00:00')
+        with patch.object(watchdog, 'Blogger'), \
+             patch.object(watchdog, 'verify_slot', side_effect=RuntimeError('evening SLA missed')), \
+             patch.object(watchdog, 'datetime') as clock:
+            clock.now.return_value = now
+            with self.assertRaisesRegex(RuntimeError, 'evening SLA missed'):
+                watchdog.main()
+
+
 if __name__ == '__main__':
     unittest.main()
