@@ -640,5 +640,17 @@
     "source_date": "2026-11-01",
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "openai-abu-dhabi-machine-readable-government-uae-inference-20261102": {
+    "title": "OpenAI and Abu Dhabi Launch Machine-Readable Government Pilot: What Is Live and What Is Only Signed",
+    "label": "approved-openai-abu-dhabi-machine-readable-government-uae-inference-20261102",
+    "source_hosts": [
+      "www.mediaoffice.abudhabi",
+      "www.reuters.com",
+      "www.thenationalnews.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
