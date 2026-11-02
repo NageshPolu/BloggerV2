@@ -11,10 +11,13 @@ REPORT = Path('reports')
 
 def expected_slot(now):
     local = now.astimezone(AMSTERDAM)
-    for slot in ('morning', 'evening'):
+    # GitHub scheduled workflows can start hours late. Never report a
+    # successful watchdog run merely because the 90-minute window expired.
+    # Check the most recent due slot for the current Amsterdam calendar day.
+    for slot in ('evening', 'morning'):
         target = target_time(local.date().isoformat(), slot)
         minutes = (local - target).total_seconds() / 60
-        if 15 <= minutes <= 90:
+        if minutes >= 15:
             return slot
     return None
 
