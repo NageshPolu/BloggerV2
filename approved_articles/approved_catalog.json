@@ -629,5 +629,16 @@
     "source_date": "2026-10-30",
     "review_status": "approved_source_checked",
     "quality_score": 8.5
+  },
+  "openai-chatgpt-codex-shared-usage-december-2026": {
+    "title": "ChatGPT and Codex Will Share Usage Limits in December 2026: What Changes",
+    "label": "approved-openai-chatgpt-codex-shared-usage-december-2026",
+    "source_hosts": [
+      "help.openai.com",
+      "community.openai.com"
+    ],
+    "source_date": "2026-11-01",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
