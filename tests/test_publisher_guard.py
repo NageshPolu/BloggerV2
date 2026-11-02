@@ -114,6 +114,16 @@ class PublisherGuardTests(unittest.TestCase):
         candidate = 'AI Code Security 62 Percent: Java at 31 Percent and Five Tests'
         self.assertTrue(publisher_guard.is_duplicate_title(candidate, recent))
 
+    def test_sap_max_plan_and_docusign_are_distinct_topics(self):
+        recent = [{'title': 'Docusign Agreement Management Now Available for SAP SuccessFactors: Offer Letters and Onboarding'}]
+        candidate = 'SAP Max Success Plan Now Available Through Cloud Choice and Resell Partners: What Changes'
+        self.assertIsNone(publisher_guard.duplicate_title_match(candidate, recent))
+
+    def test_same_sap_max_success_plan_partner_rollout_still_duplicate(self):
+        recent = [{'title': 'SAP Max Success Plan Now Available Through Cloud Choice and Resell Partners: What Changes'}]
+        candidate = 'Max Success Plan Available via SAP Cloud Choice and Resell Partners'
+        self.assertTrue(publisher_guard.is_duplicate_title(candidate, recent))
+
     def test_evening_preserves_independent_global_ai_discovery(self):
         original = list(agent.DOMAINS['evening'])
         self.assertIn('openai.com', original)
