@@ -666,5 +666,17 @@
     "source_date": "2026-11-01",
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "hkma-project-sage-agentic-finance-identity-governance-20261102": {
+    "title": "Hong Kong Launches Project SAGE: AI Agent Identity, Payments and Governance Explained",
+    "label": "approved-hkma-project-sage-agentic-finance-identity-governance-20261102",
+    "source_hosts": [
+      "www.hkma.gov.hk",
+      "brdr.hkma.gov.hk",
+      "www.reuters.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.6
   }
 }
