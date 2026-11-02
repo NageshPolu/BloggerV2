@@ -688,5 +688,17 @@
     "source_date": "2026-11-02",
     "review_status": "approved_source_checked",
     "quality_score": 8.4
+  },
+  "marvell-lumentum-115b-ai-optical-connectivity-deal-20261102": {
+    "title": "Marvell's $115 Billion Lumentum Deal: Why AI Infrastructure Is Moving Toward Optical Links",
+    "label": "approved-marvell-lumentum-115b-ai-optical-connectivity-deal-20261102",
+    "source_hosts": [
+      "investor.marvell.com",
+      "www.reuters.com",
+      "investor.nvidia.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.7
   }
 }
