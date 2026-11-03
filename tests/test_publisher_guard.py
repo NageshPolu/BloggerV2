@@ -124,6 +124,21 @@ class PublisherGuardTests(unittest.TestCase):
         candidate = 'Max Success Plan Available via SAP Cloud Choice and Resell Partners'
         self.assertTrue(publisher_guard.is_duplicate_title(candidate, recent))
 
+    def test_sap_cohere_north_not_duplicate_of_meta_teen_safety(self):
+        # Regression: common editorial wording "need to know" is not topic identity.
+        recent = [{
+            'title': 'Meta AI Teen Safety Alerts Expand to Facebook and Messenger: What Parents Need to Know'
+        }]
+        candidate = 'SAP Cohere North Is Generally Available: What Enterprise Architects Need to Know About Sovereign AI Agents'
+        self.assertIsNone(publisher_guard.duplicate_title_match(candidate, recent))
+
+    def test_same_cohere_north_topic_remains_duplicate(self):
+        recent = [{
+            'title': 'SAP Cohere North Is Generally Available: What Enterprise Architects Need to Know About Sovereign AI Agents'
+        }]
+        candidate = 'Cohere North Now Generally Available on SAP Business AI Platform: Sovereign AI Agents'
+        self.assertTrue(publisher_guard.is_duplicate_title(candidate, recent))
+
     def test_evening_preserves_independent_global_ai_discovery(self):
         original = list(agent.DOMAINS['evening'])
         self.assertIn('openai.com', original)
