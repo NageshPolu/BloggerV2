@@ -132,6 +132,21 @@ class PublisherGuardTests(unittest.TestCase):
         candidate = 'SAP Cohere North Is Generally Available: What Enterprise Architects Need to Know About Sovereign AI Agents'
         self.assertIsNone(publisher_guard.duplicate_title_match(candidate, recent))
 
+    def test_sap_cohere_north_not_duplicate_of_github_ga(self):
+        # "Generally available" is release boilerplate, not product identity.
+        recent = [{
+            'title': 'GitHub Agentic Workflows Are Generally Available: Automate CI, Reviews and Repository Maintenance Safely'
+        }]
+        candidate = 'SAP Cohere North Is Generally Available: What Enterprise Architects Need to Know About Sovereign AI Agents'
+        self.assertIsNone(publisher_guard.duplicate_title_match(candidate, recent))
+
+    def test_sap_cohere_north_not_duplicate_of_agent_memory_ga(self):
+        recent = [{
+            'title': 'SAP Agent Memory Service Is Generally Available: How to Build AI Agents That Remember Without Exposing HR Data'
+        }]
+        candidate = 'SAP Cohere North Is Generally Available: What Enterprise Architects Need to Know About Sovereign AI Agents'
+        self.assertIsNone(publisher_guard.duplicate_title_match(candidate, recent))
+
     def test_same_cohere_north_topic_remains_duplicate(self):
         recent = [{
             'title': 'SAP Cohere North Is Generally Available: What Enterprise Architects Need to Know About Sovereign AI Agents'
