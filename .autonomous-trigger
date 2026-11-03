@@ -1,1 +1,1 @@
-Retry approved article publication sap-cohere-north-ga-sovereign-ai-architect-checklist-20261103 after public site verification found it absent on 2026-11-03. Only main-branch catalog HTML is authoritative; publisher must enforce its normal duplicate and public verification gates.
+Retry after verified duplicate-guard fix for approved article sap-cohere-north-ga-sovereign-ai-architect-checklist-20261103; source remains immutable on main, keep exact-title/label idempotency and public URL verification.
