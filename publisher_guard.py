@@ -41,7 +41,7 @@ def _is_calendar_date_bigram(pair):
 # A substantive shared phrase (for example, "onboarding event") still counts.
 GENERIC_EDITORIAL_WORDS = {
     'test', 'before', 'after', 'guide', 'checklist', 'need', 'know', 'must',
-    'should', 'now', 'today', 'production', 'steps', 'tests',
+    'should', 'now', 'today', 'production', 'steps', 'tests', 'generally',
     'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
     'available'
 }
