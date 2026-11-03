@@ -765,5 +765,15 @@
     "source_date": "2026-11-02",
     "review_status": "approved_source_checked",
     "quality_score": 8.5
+  },
+  "sap-cohere-north-ga-sovereign-ai-architect-checklist-20261103": {
+    "title": "SAP Cohere North Is Generally Available: What Enterprise Architects Need to Know About Sovereign AI Agents",
+    "label": "approved-sap-cohere-north-ga-sovereign-ai-architect-checklist-20261103",
+    "source_hosts": [
+      "news.sap.com"
+    ],
+    "source_date": "2026-11-03",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
   }
 }
