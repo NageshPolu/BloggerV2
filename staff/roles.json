@@ -1,0 +1,93 @@
+[
+  {
+    "id": "chief",
+    "name": "Chief of Staff",
+    "team": "Leadership",
+    "stage": "orchestration",
+    "status": "planned"
+  },
+  {
+    "id": "trends",
+    "name": "Trend Intelligence",
+    "team": "Intelligence",
+    "stage": "radar",
+    "status": "external"
+  },
+  {
+    "id": "research",
+    "name": "Research Analyst",
+    "team": "Intelligence",
+    "stage": "public_research",
+    "status": "implemented"
+  },
+  {
+    "id": "editor",
+    "name": "Editor-in-Chief",
+    "team": "Editorial",
+    "stage": "editorial_review",
+    "status": "implemented"
+  },
+  {
+    "id": "writer",
+    "name": "Technical Writer",
+    "team": "Editorial",
+    "stage": "draft",
+    "status": "implemented"
+  },
+  {
+    "id": "facts",
+    "name": "Fact Checker",
+    "team": "Editorial",
+    "stage": "evidence_validation",
+    "status": "implemented"
+  },
+  {
+    "id": "seo",
+    "name": "SEO/GEO Specialist",
+    "team": "Optimization",
+    "stage": "editorial_review",
+    "status": "implemented"
+  },
+  {
+    "id": "creative",
+    "name": "Creative Designer",
+    "team": "Optimization",
+    "stage": "visual_assets",
+    "status": "planned"
+  },
+  {
+    "id": "publisher",
+    "name": "Blogger Publisher",
+    "team": "Operations",
+    "stage": "publish",
+    "status": "implemented"
+  },
+  {
+    "id": "qa",
+    "name": "QA Engineer",
+    "team": "Operations",
+    "stage": "verification",
+    "status": "implemented"
+  },
+  {
+    "id": "sre",
+    "name": "Reliability Engineer",
+    "team": "Operations",
+    "stage": "watchdog",
+    "status": "implemented"
+  },
+  {
+    "id": "revenue",
+    "name": "Revenue Strategist",
+    "team": "Growth",
+    "stage": "adsense",
+    "status": "planned"
+  },
+  {
+    "id": "growth",
+    "name": "Growth Analyst",
+    "team": "Growth",
+    "stage": "analytics",
+    "status": "planned"
+  }
+]
