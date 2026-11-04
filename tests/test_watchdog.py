@@ -78,11 +78,11 @@ class WatchdogSchedulingTests(unittest.TestCase):
 
     def test_missing_morning_does_not_hide_evening_result(self):
         now = datetime.fromisoformat('2026-11-03T21:13:00+00:00')
-        with patch.object(watchdog, 'Blogger') as blog, \\
+        with patch.object(watchdog, 'Blogger') as blog, \
              patch.object(watchdog, 'verify_slot', side_effect=[
                  RuntimeError('morning missing'),
-                 {'status': 'COMPLETE', 'slot': 'evening'}]) as verify, \\
-             patch.object(watchdog, 'REPORT') as report, \\
+                 {'status': 'COMPLETE', 'slot': 'evening'}]) as verify, \
+             patch.object(watchdog, 'REPORT') as report, \
              patch.object(watchdog, 'datetime') as clock:
             clock.now.return_value = now
             with self.assertRaisesRegex(RuntimeError, 'morning missing'):
