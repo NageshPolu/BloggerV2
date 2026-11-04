@@ -235,9 +235,62 @@ def _gemini_generate_content(model, prompt, schema):
     return text
 
 
+def _groq_generate(prompt, schema, purpose):
+    """Free-tier Groq reviewer/writer; no paid fallback or silent approval."""
+    key = os.getenv('GROQ_API_KEY', '').strip()
+    if not key:
+        raise RuntimeError('GROQ_API_KEY is not configured')
+    # Different primary models for authoring and independent editorial review.
+    models = (['openai/gpt-oss-120b', 'llama-3.3-70b-versatile']
+              if purpose == 'review' else
+              ['llama-3.3-70b-versatile', 'openai/gpt-oss-120b'])
+    errors = []
+    for model in models:
+        try:
+            payload = {
+                'model': model,
+                'messages': [
+                    {'role': 'system', 'content':
+                     'Return only a JSON object satisfying this schema: ' +
+                     json.dumps(schema, separators=(',', ':'))},
+                    {'role': 'user', 'content': prompt},
+                ],
+                'response_format': {'type': 'json_object'},
+                'temperature': 0.2,
+                'max_completion_tokens': int(os.getenv('GROQ_MAX_OUTPUT_TOKENS', '8192')),
+            }
+            response = json.loads(http(
+                'https://api.groq.com/openai/v1/chat/completions',
+                'POST', payload, {'Authorization': 'Bearer ' + key}, timeout=75))
+            choices = response.get('choices') or []
+            if not choices or choices[0].get('finish_reason') != 'stop':
+                raise RuntimeError('Groq output incomplete; rejecting candidate')
+            result = json.loads(choices[0]['message']['content'])
+            if not isinstance(result, dict):
+                raise RuntimeError('Groq output was not a JSON object')
+            _record_gemini_attempt({'provider': 'groq', 'purpose': purpose,
+                                    'model': model, 'status': 'SUCCESS'})
+            return result
+        except (RuntimeError, ValueError, KeyError, TypeError) as exc:
+            errors.append(model + ': ' + str(exc))
+            _record_gemini_attempt({'provider': 'groq', 'purpose': purpose,
+                                    'model': model, 'status': 'FAILED',
+                                    'error': str(exc)})
+    raise RuntimeError('Groq unavailable for ' + purpose + ': ' + '; '.join(errors))
+
+
 def gemini(prompt, slot, schema, purpose='draft', search=False):
     if search:
         raise RuntimeError('Paid/search-grounded Gemini mode is disabled.')
+
+    # Prefer the configured free Groq provider. On failure, retain Gemini as
+    # an independent fallback; all downstream editorial gates remain enforced.
+    if os.getenv('GROQ_API_KEY', '').strip():
+        try:
+            return _groq_generate(prompt, schema, purpose)
+        except RuntimeError as exc:
+            _record_gemini_attempt({'provider': 'groq', 'purpose': purpose,
+                                    'status': 'FALLBACK_TO_GEMINI', 'error': str(exc)})
 
     # Use the Lite pools first: they have been more reliable for this workload
     # than the overloaded general Flash pool. Keep draft/review order different
