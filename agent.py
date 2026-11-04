@@ -255,9 +255,11 @@ def _groq_generate(prompt, schema, purpose):
     if not key:
         raise RuntimeError('GROQ_API_KEY is not configured')
     # Different primary models for authoring and independent editorial review.
-    models = (['openai/gpt-oss-120b', 'llama-3.3-70b-versatile']
+    models = (['openai/gpt-oss-120b']
               if purpose == 'review' else
-              ['llama-3.3-70b-versatile', 'openai/gpt-oss-120b'])
+              ['openai/gpt-oss-20b'])
+    # Never use the drafting model as a fallback reviewer: an independent
+    # editorial model is required. If Groq rejects access, fail closed.
     errors = []
     for model in models:
         try:
