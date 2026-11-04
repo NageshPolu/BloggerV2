@@ -13,7 +13,14 @@ STREAMS = [
     ('Breaking news radar', 'Hourly', 'External ChatGPT automation; not verified by this dashboard'),
 ]
 
-def render(roles, generated):
+def render(roles, generated, telemetry=None):
+    telemetry = telemetry or {}
+    latest = telemetry.get('latest', {})
+    live_rows = ''.join('<tr><td>' + html.escape(name) + '</td><td>' +
+        html.escape(str(run.get('conclusion') or run.get('status') or 'unknown')) +
+        '</td><td><a href="' + html.escape(run['url'], quote=True) + '">Inspect run</a></td></tr>'
+        for name, run in latest.items())
+    live_panel = ('<table><tr><th>Workflow</th><th>Latest result</th><th>Evidence</th></tr>' + live_rows + '</table>') if live_rows else '<p>Telemetry unavailable. No operational status inferred.</p>'
     cards = ''.join(
         '<article class="staff"><span class="state ' + html.escape(role['status']) + '">' +
         html.escape(role['status'].upper()) + '</span><h3>' +
@@ -55,7 +62,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:14px 8px
 <section id="staff"><h2>AI Staff</h2><div class="grid">''' + cards + '''</div></section>
 <section id="workflows"><h2>Publishing Workflows</h2><div class="panel"><table><thead><tr><th>Stream</th><th>Cadence</th><th>Execution</th></tr></thead><tbody>''' + streams + '''</tbody></table></div></section>
 <section id="editorial"><h2>Editorial</h2><div class="panel"><p>Evidence-backed drafting, independent review, duplicate prevention and article-length checks are implemented in the existing publisher. This dashboard does not claim live editorial queue visibility.</p></div></section>
-<section id="reliability"><h2>Reliability</h2><div class="panel"><p>Live GitHub Actions results and watchdog evidence are the source of truth.</p><a href="https://github.com/NageshPolu/BloggerV2/actions">Open GitHub Actions</a></div></section>
+<section id="reliability"><h2>Reliability</h2><div class="panel">''' + live_panel + '''<a href="https://github.com/NageshPolu/BloggerV2/actions">Open GitHub Actions</a></div></section>
 <section id="growth"><h2>Growth</h2><div class="panel"><p>Audience analytics are not connected. No traffic metrics are inferred.</p></div></section>
 <section id="revenue"><h2>Revenue</h2><div class="panel"><p>AdSense is not connected. Revenue figures are intentionally withheld until authorized, verified data is available.</p></div></section>
 </body></html>'''
@@ -63,7 +70,9 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:14px 8px
 def main():
     roles = json.loads(ROLES.read_text())
     assert len({r['id'] for r in roles}) == len(roles)
-    OUTPUT.write_text(render(roles, datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')), encoding='utf-8')
+    telemetry_file = ROOT / 'staff' / 'telemetry.json'
+    telemetry = json.loads(telemetry_file.read_text()) if telemetry_file.exists() else {}
+    OUTPUT.write_text(render(roles, datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M'), telemetry), encoding='utf-8')
     print('Created', OUTPUT)
 
 if __name__ == '__main__':
