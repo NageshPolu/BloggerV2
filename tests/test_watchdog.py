@@ -46,7 +46,7 @@ class WatchdogSchedulingTests(unittest.TestCase):
             clock.now.return_value = now
             report.mkdir.return_value = None
             watchdog.main()
-            verify.assert_called_once_with(blog.return_value, 'morning', now)
+            verify.assert_called_once_with(blog.return_value, 'morning', now, '2026-11-02')
 
 
     def test_after_midnight_delayed_watchdog_verifies_previous_evening(self):
@@ -59,7 +59,8 @@ class WatchdogSchedulingTests(unittest.TestCase):
             clock.now.return_value = now
             report.mkdir.return_value = None
             watchdog.main()
-            verify.assert_called_once_with(blog.return_value, 'evening', now, '2026-11-02')
+            self.assertEqual(verify.call_count, 2)
+            self.assertEqual([c.args[1:] for c in verify.call_args_list], [('morning', now, '2026-11-02'), ('evening', now, '2026-11-02')])
 
     def test_after_midnight_missing_post_is_not_a_green_noop(self):
         now = datetime.fromisoformat('2026-11-02T23:12:25+00:00')
@@ -69,6 +70,25 @@ class WatchdogSchedulingTests(unittest.TestCase):
             clock.now.return_value = now
             with self.assertRaisesRegex(RuntimeError, 'evening SLA missed'):
                 watchdog.main()
+
+    def test_both_due_slots_checked_even_if_evening_exists(self):
+        now = datetime.fromisoformat('2026-11-03T21:13:00+00:00')
+        self.assertEqual(watchdog.due_checks(now),
+                         [('morning', '2026-11-03'), ('evening', '2026-11-03')])
+
+    def test_missing_morning_does_not_hide_evening_result(self):
+        now = datetime.fromisoformat('2026-11-03T21:13:00+00:00')
+        with patch.object(watchdog, 'Blogger') as blog, \\
+             patch.object(watchdog, 'verify_slot', side_effect=[
+                 RuntimeError('morning missing'),
+                 {'status': 'COMPLETE', 'slot': 'evening'}]) as verify, \\
+             patch.object(watchdog, 'REPORT') as report, \\
+             patch.object(watchdog, 'datetime') as clock:
+            clock.now.return_value = now
+            with self.assertRaisesRegex(RuntimeError, 'morning missing'):
+                watchdog.main()
+            self.assertEqual(verify.call_count, 2)
+            self.assertEqual(report.__truediv__.call_count, 2)
 
 
 if __name__ == '__main__':
