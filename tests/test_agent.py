@@ -129,5 +129,53 @@ class Rules(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'Independent editorial review unavailable'):
                     agent.make_article('evening', datetime.fromisoformat('2026-10-30T18:00:00+00:00'), [])
 
+    def test_quota_429_never_calls_legacy_generate_content(self):
+        with patch.object(agent, '_gemini_interaction',
+                          side_effect=RuntimeError('HTTP 429 quota exhausted')) as interaction, \\
+             patch.object(agent, '_gemini_generate_content') as legacy, \\
+             patch.object(agent.time, 'sleep'):
+            with self.assertRaisesRegex(RuntimeError, 'quota exhausted'):
+                agent.gemini('test', 'morning', {}, 'review')
+            self.assertGreaterEqual(interaction.call_count, 2)
+            legacy.assert_not_called()
+
+    def test_short_draft_uses_second_bounded_repair(self):
+        url1 = 'https://help.sap.com/a'
+        url2 = 'https://help.sap.com/b'
+        def article_with_words(n):
+            return {
+                'title': 'New SuccessFactors Configuration',
+                'description': 'A supported implementation guide',
+                'event_date': '2026-11-03',
+                'paragraphs': [
+                    {'heading': 'Implementation', 'text': 'verified ' * (n // 2),
+                     'source_urls': [url1]},
+                    {'heading': 'Validation', 'text': 'verified ' * (n - n // 2),
+                     'source_urls': [url2]},
+                ],
+            }
+        draft = article_with_words(557)
+        repair1 = article_with_words(586)
+        repair2 = article_with_words(720)
+        review = dict(quality=95, seo=90, geo=90, evidence='HIGH',
+                      supported=True, duplicate=False, topical=True, fresh=True)
+        calls = []
+        def fake_gemini(prompt, slot, schema, purpose='draft', search=False):
+            calls.append(purpose)
+            if purpose == 'draft':
+                return draft
+            if purpose == 'repair':
+                return repair1 if calls.count('repair') == 1 else repair2
+            return review
+        with tempfile.TemporaryDirectory() as directory, \\
+             patch.object(agent, 'REPORT', Path(directory)), \\
+             patch.object(agent, 'public_research',
+                          return_value=({url1: 'Evidence one', url2: 'Evidence two'}, 2)), \\
+             patch.object(agent, 'gemini', side_effect=fake_gemini):
+            article, result = agent.make_article(
+                'morning', datetime.fromisoformat('2026-11-03T12:00:00+00:00'), [])
+            self.assertEqual(calls, ['draft', 'repair', 'repair', 'review'])
+            self.assertEqual(len(' '.join(p['text'] for p in article['paragraphs']).split()), 720)
+
 if __name__ == '__main__':
     unittest.main()
