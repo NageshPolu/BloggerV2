@@ -118,18 +118,18 @@ class Rules(unittest.TestCase):
         failure = urllib.error.HTTPError(url, 403, 'Forbidden', {},
                                         io.BytesIO(json.dumps(response).encode()))
         with patch.object(agent.urllib.request, 'urlopen', side_effect=failure):
-            with self.assertRaisesRegex(RuntimeError, 'HTTP 403 \\(model_permission_blocked_org\\)') as captured:
+            with self.assertRaisesRegex(RuntimeError, 'HTTP 403 \(model_permission_blocked_org\)') as captured:
                 agent.http(url, 'POST', {'model': 'test'},
                            {'Authorization': 'Bearer secret-do-not-log'})
         self.assertNotIn('secret-do-not-log', str(captured.exception))
         self.assertNotIn('Sensitive untrusted', str(captured.exception))
 
     def test_groq_failure_is_visible_when_gemini_quota_exhausts(self):
-        with patch.dict(agent.os.environ, {'GROQ_API_KEY': 'test'}, clear=False), \\
+        with patch.dict(agent.os.environ, {'GROQ_API_KEY': 'test'}, clear=False), \
              patch.object(agent, '_groq_generate',
-                          side_effect=RuntimeError('api.groq.com HTTP 403 (permission_denied)')), \\
+                          side_effect=RuntimeError('api.groq.com HTTP 403 (permission_denied)')), \
              patch.object(agent, '_gemini_interaction',
-                          side_effect=RuntimeError('HTTP 429 quota exhausted')), \\
+                          side_effect=RuntimeError('HTTP 429 quota exhausted')), \
              patch.object(agent.time, 'sleep'):
             with self.assertRaisesRegex(RuntimeError, 'Groq also failed: .*HTTP 403'):
                 agent.gemini('test', 'morning', {}, 'review')
