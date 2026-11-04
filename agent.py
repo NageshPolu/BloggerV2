@@ -253,6 +253,7 @@ def gemini(prompt, slot, schema, purpose='draft', search=False):
         models.append(configured)
 
     last_error = None
+    quota_exhausted = False
     for model_index, model in enumerate(models):
         try:
             text = _gemini_interaction(model, prompt, schema)
@@ -281,10 +282,19 @@ def gemini(prompt, slot, schema, purpose='draft', search=False):
                 or any('HTTP ' + str(code) in message
                        for code in (408, 429, 500, 502, 503, 504))
             )
+            if 'HTTP 429' in message:
+                quota_exhausted = True
             if not transient:
                 break
             if model_index < len(models) - 1:
                 time.sleep(5)
+
+    # Do not spend additional requests on the same Lite quota pool after a
+    # quota rejection unless a different configured pool was successful.
+    # Legacy fallback is retained for non-quota compatibility errors.
+    if quota_exhausted:
+        raise RuntimeError('Gemini quota exhausted for ' + purpose +
+                           ' (HTTP 429); independent quality gate remains closed.')
 
     # One compatibility fallback on legacy GenerateContent, still with an
     # explicit JSON schema so malformed JSON does not create another iteration.
@@ -672,12 +682,18 @@ def make_article(slot, now, history):
     used, words = validate_article_structure(article, sources)
     initial_words = words
     repaired = False
-    if words < 600:
+    for repair_attempt in range(2):
+        if words >= 600:
+            break
         repaired = True
+        # Give the editor the actual deficit and a safety margin; validate
+        # the entire revised article after each bounded attempt.
+        needed = max(0, 700 - words)
         article = gemini(
-            'Return JSON only. Expand the supplied DRAFT to 650-850 words without adding any factual claim '
-            'that is not directly supported by PRIMARY EVIDENCE. Preserve the same topic and event date. '
-            'Use 6-7 substantive paragraphs, normally 100-140 words each. Do not pad with repetition, '
+            'Return JSON only. Expand the supplied DRAFT by at least ' + str(needed) +
+            ' substantive words to reach 700-850 words total, without adding any factual claim '
+            'not supported by PRIMARY EVIDENCE. Preserve the same topic and event date. '
+            'Use 6-7 substantive paragraphs. Do not pad with repetition, '
             'generic commentary, hype, or unsupported predictions. Every paragraph must cite exact URLs '
             'from PRIMARY EVIDENCE. Required JSON keys: title, description, event_date, paragraphs; each '
             'paragraph must contain heading, text, source_urls. '
