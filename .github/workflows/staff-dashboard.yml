@@ -20,6 +20,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python staff/telemetry.py
+      - name: Collect authorized read-only GA4 and AdSense reports
+        env:
+          GOOGLE_REPORTING_CLIENT_ID: ${{ secrets.GOOGLE_REPORTING_CLIENT_ID }}
+          GOOGLE_REPORTING_CLIENT_SECRET: ${{ secrets.GOOGLE_REPORTING_CLIENT_SECRET }}
+          GOOGLE_REPORTING_REFRESH_TOKEN: ${{ secrets.GOOGLE_REPORTING_REFRESH_TOKEN }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          ADSENSE_ACCOUNT_ID: ${{ vars.ADSENSE_ACCOUNT_ID }}
+        run: python staff/analytics.py
       - run: python staff/build_dashboard.py
       - run: python -m unittest discover -s tests -v
       - uses: actions/upload-artifact@v4
@@ -28,4 +36,5 @@ jobs:
           path: |
             staff/index.html
             staff/telemetry.json
+            staff/analytics.json
           retention-days: 30

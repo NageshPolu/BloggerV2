@@ -1,0 +1,49 @@
+name: BloggerV2 Automatic SLA Recovery
+on:
+  workflow_run:
+    workflows: ["Content Agent V3 Watchdog"]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: content-agent-v3-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GEMINI_MODEL: gemini-3.7-flash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Recover due slots using existing guarded idempotent publisher
+        shell: bash
+        run: |
+          # The watchdog checks previous-day slots after midnight. The publisher
+          # does not support historical dates, so never silently publish them today.
+          local_hour=$(TZ=Europe/Amsterdam date +%H)
+          if (( 10#$local_hour < 7 )); then
+            echo "Previous-day SLA may be missing; historical recovery unsupported. Failing closed."
+            exit 1
+          fi
+          python publisher_guard.py --mode run --slot auto
+      - name: Upload recovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blogger-recovery-evidence
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 14
