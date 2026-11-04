@@ -131,8 +131,8 @@ class Rules(unittest.TestCase):
 
     def test_quota_429_never_calls_legacy_generate_content(self):
         with patch.object(agent, '_gemini_interaction',
-                          side_effect=RuntimeError('HTTP 429 quota exhausted')) as interaction, \\
-             patch.object(agent, '_gemini_generate_content') as legacy, \\
+                          side_effect=RuntimeError('HTTP 429 quota exhausted')) as interaction, \
+             patch.object(agent, '_gemini_generate_content') as legacy, \
              patch.object(agent.time, 'sleep'):
             with self.assertRaisesRegex(RuntimeError, 'quota exhausted'):
                 agent.gemini('test', 'morning', {}, 'review')
@@ -167,10 +167,10 @@ class Rules(unittest.TestCase):
             if purpose == 'repair':
                 return repair1 if calls.count('repair') == 1 else repair2
             return review
-        with tempfile.TemporaryDirectory() as directory, \\
-             patch.object(agent, 'REPORT', Path(directory)), \\
+        with tempfile.TemporaryDirectory() as directory, \
+             patch.object(agent, 'REPORT', Path(directory)), \
              patch.object(agent, 'public_research',
-                          return_value=({url1: 'Evidence one', url2: 'Evidence two'}, 2)), \\
+                          return_value=({url1: 'Evidence one', url2: 'Evidence two'}, 2)), \
              patch.object(agent, 'gemini', side_effect=fake_gemini):
             article, result = agent.make_article(
                 'morning', datetime.fromisoformat('2026-11-03T12:00:00+00:00'), [])
