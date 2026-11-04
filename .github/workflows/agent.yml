@@ -1,5 +1,8 @@
 name: Content Agent V3 Publisher
 on:
+  # Run unit tests for proposed repairs; publish job excludes PR events.
+  pull_request:
+    branches: [main]
   push:
     branches: [autonomous-trigger]
     paths: ['.autonomous-trigger']

@@ -106,7 +106,21 @@ def http(url, method='GET', data=None, headers=None, timeout=30):
             if method == 'GET' and e.code in (429, 500, 502, 503, 504) and attempt < 2:
                 time.sleep(2 ** attempt)
                 continue
-            raise RuntimeError(f'{urllib.parse.urlparse(url).hostname} HTTP {e.code}') from None
+            host = urllib.parse.urlparse(url).hostname
+            if host == 'api.groq.com' and e.code in (401, 403):
+                # Groq supplies an error code for org/project model restrictions.
+                # Do not print response bodies, authorization headers or API keys.
+                reason = 'invalid_credentials' if e.code == 401 else 'permission_denied'
+                try:
+                    details = json.loads(e.read(4096)).get('error', {})
+                    known = {'model_permission_blocked_org',
+                             'model_permission_blocked_project'}
+                    if isinstance(details, dict) and details.get('code') in known:
+                        reason = details['code']
+                except (ValueError, AttributeError, OSError):
+                    pass
+                raise RuntimeError(f'{host} HTTP {e.code} ({reason})') from None
+            raise RuntimeError(f'{host} HTTP {e.code}') from None
         except (urllib.error.URLError, TimeoutError):
             if method == 'GET' and attempt < 2:
                 time.sleep(2 ** attempt)
@@ -285,12 +299,14 @@ def gemini(prompt, slot, schema, purpose='draft', search=False):
 
     # Prefer the configured free Groq provider. On failure, retain Gemini as
     # an independent fallback; all downstream editorial gates remain enforced.
+    groq_failure = None
     if os.getenv('GROQ_API_KEY', '').strip():
         try:
             return _groq_generate(prompt, schema, purpose)
         except RuntimeError as exc:
+            groq_failure = str(exc)
             _record_gemini_attempt({'provider': 'groq', 'purpose': purpose,
-                                    'status': 'FALLBACK_TO_GEMINI', 'error': str(exc)})
+                                    'status': 'FALLBACK_TO_GEMINI', 'error': groq_failure})
 
     # Use the Lite pools first: they have been more reliable for this workload
     # than the overloaded general Flash pool. Keep draft/review order different
@@ -347,7 +363,8 @@ def gemini(prompt, slot, schema, purpose='draft', search=False):
     # Legacy fallback is retained for non-quota compatibility errors.
     if quota_exhausted:
         raise RuntimeError('Gemini quota exhausted for ' + purpose +
-                           ' (HTTP 429); independent quality gate remains closed.')
+                           ' (HTTP 429); independent quality gate remains closed.' +
+                           (' Groq also failed: ' + groq_failure if groq_failure else ''))
 
     # One compatibility fallback on legacy GenerateContent, still with an
     # explicit JSON schema so malformed JSON does not create another iteration.
