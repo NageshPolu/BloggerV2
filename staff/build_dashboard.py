@@ -13,7 +13,12 @@ STREAMS = [
     ('Breaking news radar', 'Hourly', 'External ChatGPT automation; not verified by this dashboard'),
 ]
 
-def render(roles, generated, telemetry=None):
+def render(roles, generated, telemetry=None, analytics=None):
+    analytics = analytics or {}
+    traffic = analytics.get('traffic', {'status': 'not_connected'})
+    adsense = analytics.get('adsense', {'status': 'not_connected'})
+    traffic_text = ('Verified GA4: ' + str(traffic.get('sessions')) + ' sessions, ' + str(traffic.get('users')) + ' users, ' + str(traffic.get('pageviews')) + ' pageviews over last 7 completed days.') if traffic.get('status') == 'verified' else 'GA4 status: ' + str(traffic.get('status'))
+    revenue_text = ('Verified AdSense API: ' + str(adsense.get('estimated_earnings')) + ' ' + str(adsense.get('currency')) + ' estimated earnings, ' + str(adsense.get('impressions')) + ' impressions over last 7 completed days.') if adsense.get('status') == 'verified' else 'AdSense status: ' + str(adsense.get('status'))
     telemetry = telemetry or {}
     latest = telemetry.get('latest', {})
     live_rows = ''.join('<tr><td>' + html.escape(name) + '</td><td>' +
@@ -63,8 +68,8 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:14px 8px
 <section id="workflows"><h2>Publishing Workflows</h2><div class="panel"><table><thead><tr><th>Stream</th><th>Cadence</th><th>Execution</th></tr></thead><tbody>''' + streams + '''</tbody></table></div></section>
 <section id="editorial"><h2>Editorial</h2><div class="panel"><p>Evidence-backed drafting, independent review, duplicate prevention and article-length checks are implemented in the existing publisher. This dashboard does not claim live editorial queue visibility.</p></div></section>
 <section id="reliability"><h2>Reliability</h2><div class="panel">''' + live_panel + '''<a href="https://github.com/NageshPolu/BloggerV2/actions">Open GitHub Actions</a></div></section>
-<section id="growth"><h2>Growth</h2><div class="panel"><p>Audience analytics are not connected. No traffic metrics are inferred.</p></div></section>
-<section id="revenue"><h2>Revenue</h2><div class="panel"><p>AdSense is not connected. Revenue figures are intentionally withheld until authorized, verified data is available.</p></div></section>
+<section id="growth"><h2>Growth</h2><div class="panel">''' + html.escape(traffic_text) + '''</div></section>
+<section id="revenue"><h2>Revenue</h2><div class="panel">''' + html.escape(revenue_text) + '''</div></section>
 </body></html>'''
 
 def main():
@@ -72,7 +77,9 @@ def main():
     assert len({r['id'] for r in roles}) == len(roles)
     telemetry_file = ROOT / 'staff' / 'telemetry.json'
     telemetry = json.loads(telemetry_file.read_text()) if telemetry_file.exists() else {}
-    OUTPUT.write_text(render(roles, datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M'), telemetry), encoding='utf-8')
+    analytics_file = ROOT / 'staff' / 'analytics.json'
+    analytics = json.loads(analytics_file.read_text()) if analytics_file.exists() else {}
+    OUTPUT.write_text(render(roles, datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M'), telemetry, analytics), encoding='utf-8')
     print('Created', OUTPUT)
 
 if __name__ == '__main__':
