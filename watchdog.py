@@ -40,28 +40,44 @@ def verify_slot(blog, slot, now, date=None):
             'url': current['url'], 'title': current['title'], 'label': label}
 
 
+def due_checks(now):
+    """Verify every due slot, not only the most recent one."""
+    local = now.astimezone(AMSTERDAM)
+    date = local.date().isoformat()
+    due = [(slot, date) for slot in ('morning', 'evening')
+           if local >= target_time(date, slot) + timedelta(minutes=15)]
+    if due:
+        return due
+    # After local midnight, inspect both slots from yesterday until today's
+    # morning deadline. This avoids a delayed watchdog silently passing.
+    if local < target_time(date, 'morning') + timedelta(minutes=15):
+        yesterday = (local.date() - timedelta(days=1)).isoformat()
+        return [('morning', yesterday), ('evening', yesterday)]
+    return []
+
+
 def main():
     now = datetime.now(timezone.utc)
-    slot = expected_slot(now)
-    previous_date = None
-    if not slot:
-        local = now.astimezone(AMSTERDAM)
-        # A severely delayed evening watchdog can arrive after local midnight.
-        # Verify yesterday's evening slot until today's morning SLA is due;
-        # otherwise a green run would conceal yesterday's missing publication.
-        morning_sla = target_time(local.date().isoformat(), 'morning') + timedelta(minutes=15)
-        if local < morning_sla:
-            slot = 'evening'
-            previous_date = (local.date() - timedelta(days=1)).isoformat()
-        else:
-            print('Outside watchdog verification window; no action.')
-            return
+    checks = due_checks(now)
+    if not checks:
+        print('Outside watchdog verification window; no action.')
+        return
     blog = Blogger()
-    result = (verify_slot(blog, slot, now, previous_date) if previous_date
-              else verify_slot(blog, slot, now))
     REPORT.mkdir(exist_ok=True)
-    (REPORT / f'watchdog-{slot}.json').write_text(json.dumps(result, indent=2))
-    print(json.dumps(result))
+    failures = []
+    for slot, date in checks:
+        try:
+            result = verify_slot(blog, slot, now, date)
+            (REPORT / f'watchdog-{date}-{slot}.json').write_text(json.dumps(result, indent=2))
+            print(json.dumps(result))
+        except Exception as exc:
+            failure = {'status': 'FAIL', 'slot': slot, 'date': date, 'error': str(exc)}
+            (REPORT / f'watchdog-{date}-{slot}.json').write_text(json.dumps(failure, indent=2))
+            failures.append(failure)
+            print(json.dumps(failure), file=sys.stderr)
+    if failures:
+        raise RuntimeError('Publication SLA failed: ' + '; '.join(
+            f"{item['date']} {item['slot']}: {item['error']}" for item in failures))
 
 
 if __name__ == '__main__':
