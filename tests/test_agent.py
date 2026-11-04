@@ -108,6 +108,20 @@ class Rules(unittest.TestCase):
 
 
 
+    def test_groq_draft_and_review_use_distinct_models(self):
+        import json
+        observed = []
+        def fake_http(url, method='GET', data=None, headers=None, timeout=30):
+            observed.append(data['model'])
+            return json.dumps({'choices': [{'finish_reason': 'stop',
+                                           'message': {'content': '{"ok": true}'}}]}).encode()
+        with patch.dict(agent.os.environ, {'GROQ_API_KEY': 'test'}, clear=False), \
+             patch.object(agent, 'http', side_effect=fake_http), \
+             patch.object(agent, '_record_gemini_attempt'):
+            self.assertEqual(agent._groq_generate('draft', {}, 'draft'), {'ok': True})
+            self.assertEqual(agent._groq_generate('review', {}, 'review'), {'ok': True})
+        self.assertEqual(observed, ['openai/gpt-oss-20b', 'openai/gpt-oss-120b'])
+
     def test_groq_org_permission_error_is_safe_and_actionable(self):
         import io
         import json
