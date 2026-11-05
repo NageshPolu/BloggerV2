@@ -220,10 +220,10 @@ class Rules(unittest.TestCase):
             if purpose == 'repair':
                 calls['repair'] += 1
             return article
-        with tempfile.TemporaryDirectory() as directory, \\
-             patch.object(agent, 'REPORT', Path(directory)), \\
-             patch.object(agent, 'public_research', return_value=(sources, 2)), \\
-             patch.object(agent, 'gemini', side_effect=fake_generate):
+        with (tempfile.TemporaryDirectory() as directory,
+              patch.object(agent, 'REPORT', Path(directory)),
+              patch.object(agent, 'public_research', return_value=(sources, 2)),
+              patch.object(agent, 'gemini', side_effect=fake_generate)):
             result, review = agent.make_article(
                 'morning', datetime.fromisoformat('2026-11-05T08:00:00+00:00'), [])
         self.assertEqual(review['quality'], 95)
