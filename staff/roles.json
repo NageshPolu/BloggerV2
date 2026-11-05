@@ -77,6 +77,13 @@
     "status": "implemented"
   },
   {
+    "id": "troubleshooter",
+    "name": "Auto Troubleshooter",
+    "team": "Operations",
+    "stage": "watchdog_failure_to_guarded_recovery",
+    "status": "implemented"
+  },
+  {
     "id": "revenue",
     "name": "Revenue Strategist",
     "team": "Growth",
