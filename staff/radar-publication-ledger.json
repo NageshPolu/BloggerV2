@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-05T17:48:04Z",
+  "updatedAt": "2026-11-05T19:25:19Z",
   "lastRun": {
-    "completedAt": "2026-11-05T17:48:04Z",
-    "status": "completed",
-    "outcome": "evening_slot_recovered_by_guarded_publisher_no_new_radar_article",
-    "summary": "Latest production recovery publisher run 42077451391 succeeded and verified evening Blogger post 7126651148153458942 at https://www.nageshpolu.com/2026/11/gemini-omni-12-flash-enterprise-video.html; this recovery was initiated separately and is not credited as a new Radar publication. PR #53 merged into main at 569699e7641353eb689ca320d2391cc8de929ad6; latest main regression 42078024900 passed. Independent public fetch of evening URL unavailable, so public re-verification remains limited. Fresh global AI primary-source check found OpenAI November 5 infrastructure policy update; SAP and SuccessFactors checks yielded no confirmed distinct urgent release requiring a Radar article. No new reviewed exact-catalog article staged/published in this run.",
+    "completedAt": "2026-11-05T19:25:19Z",
+    "status": "completed_with_monitoring_gap",
+    "outcome": "no_new_verified_radar_publication_watchdog_schedule_unobserved",
+    "summary": "Checked latest GitHub Actions runs: main regression 42078024900 succeeded; guarded evening publisher 42077451391 succeeded with Blogger post 7126651148153458942. Latest watchdog workflow_run 42078620318 was skipped by its event filter as expected for a PR-originated publisher; automatic recovery 42078629702 was likewise skipped. No scheduled watchdog run appears in the latest Actions run list through this check, despite main workflow declaring */15 cron; schedule delivery and independent verification remain unconfirmed. New PR #54 CI passed but durable worker not deployed. Fresh primary-source checks found SAP SuccessFactors 2H 2026 recruiting enhancements effective Nov 13 (RCM-162946), OAuth pay statement deprecation milestone Nov 13 (PAY-36573), and Benefitfocus integration end-of-development Nov 13 (SFINT-21067); these were published in October and are not established as new hourly announcements. No new reviewed exact-catalog article published.",
     "publicationCreated": false,
     "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42077451391",
-    "note": "Existing historical ledger entries preserved; no inferred Blogger publishedAt or revenue. New watchdog configuration is deployed but has not yet demonstrated a subsequent missed-slot recovery."
+    "note": "GitHub schedule execution is best-effort. No duplicate publication triggered because evening slot already verified by successful guarded publisher. Public HTML re-verification unavailable."
   },
   "publications": [
     {
