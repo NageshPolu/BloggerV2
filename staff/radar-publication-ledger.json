@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-05T19:53:02Z",
+  "updatedAt": "2026-11-05T20:43:17Z",
   "lastRun": {
-    "completedAt": "2026-11-05T19:53:02Z",
+    "completedAt": "2026-11-05T20:43:17Z",
     "status": "completed_with_monitoring_gap",
     "outcome": "no_new_verified_radar_publication_watchdog_schedule_unobserved",
-    "summary": "Fresh primary-source scan found no confirmed new November 5 announcement suitable for a new >=8/10 article. SAP TechEd Joule updates (October 28 / November 2) and SuccessFactors 2H release (production November 13-14) remain previously announced. GitHub Actions latest: PR #54 regression 42078580928 and publisher PR checks 42078580948 succeeded; main regression 42078024900 succeeded; actual guarded evening publisher 42077451391 succeeded. Watchdog 42078620318 and recovery 42078629702 were skipped on PR-origin workflow_run; no actual scheduled watchdog invocation observed in latest 100 runs, so missed-schedule independent verification remains unproven. No new verified Radar publication.",
+    "summary": "Fresh scan: OpenAI Images 2.6 released Nov 4 (confirmed available) and Nov 5 infrastructure commitments; neither is a newly established unreported Radar topic ready for guarded publication. SAP TechEd Oct 28/Nov 2 and SuccessFactors 2H production Nov 13-14 previously announced. Latest GitHub staff-dashboard scheduled run 42105733633 succeeded at 20:41Z; latest main regression 42078024900 succeeded; guarded evening publisher 42077451391 succeeded. No scheduled Content Agent V3 Watchdog run observed after PR #53 merge; latest watchdog 42078620318 was skipped on PR workflow_run. Thus scheduled recovery unverified, not a proven failure. No publisher/recovery currently in progress in latest 100 runs. No new verified Radar publication.",
     "publicationCreated": false,
-    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42077451391",
-    "note": "No new publication triggered, because prior evening publication already succeeded. No independent current public HTML verification established."
+    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42105733633",
+    "note": "No recovery triggered: existing evening publication previously confirmed by publisher; no independent new Blogger API/public HTML recheck. Do not count historical articles again."
   },
   "publications": [
     {
