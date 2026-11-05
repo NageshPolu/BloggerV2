@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-05T13:42:42Z",
+  "updatedAt": "2026-11-05T15:09:52Z",
   "lastRun": {
-    "completedAt": "2026-11-05T13:42:42Z",
-    "status": "completed_with_blockers",
-    "outcome": "watchdog_http_429_and_recovery_regression_failure",
-    "summary": "Fresh AI/SAP/SF review found no cleared novel article. Latest watchdog 42035502240 failed on public blog HTTP 429; automatic recovery 42035553763 failed test_quota_429_never_calls_legacy_generate_content (expected RuntimeError not raised). Publisher 42029444694 passed previously; no newly independently verified public article.",
+    "completedAt": "2026-11-05T15:09:52Z",
+    "status": "completed_with_verification_limit",
+    "outcome": "recovery_green_public_site_http_429_unverified",
+    "summary": "Fresh three-stream review: no sufficiently novel verified article cleared publication. Latest scheduled watchdog 42035502240 failed with blog HTTP 429; triggered recovery 42035553763 completed successfully after 71 passing tests and guarded morning-slot check returning existing Blogger ID 1538688735034658163. Main regression and staff dashboard push runs 42042840829/42042840962 succeeded. Public canonical URLs inaccessible to independent web check, so no new publication credited.",
     "publicationCreated": false,
     "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42035553763",
-    "note": "Do not suppress watchdog failure or count preflight/publisher-only evidence as new publication."
+    "note": "Recovery green does not prove public reachability; do not republish an existing post or bypass watchdog."
   },
   "publications": [
     {
