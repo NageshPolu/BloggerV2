@@ -199,6 +199,36 @@ class Rules(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'Groq also failed: .*HTTP 403'):
                 agent.gemini('test', 'morning', {}, 'review')
 
+    def test_editorial_revision_requires_second_independent_pass(self):
+        sources = {'https://help.sap.com/a': 'Verified source A',
+                   'https://help.sap.com/b': 'Verified source B'}
+        article = {
+            'title': 'New SuccessFactors Integration Decisions',
+            'description': 'Practical implementation priorities grounded in the sources',
+            'event_date': '2026-11-05',
+            'paragraphs': [{'heading': 'Implementation checks', 'text': 'verified ' * 650,
+                            'source_urls': list(sources)}],
+        }
+        low = {'quality': 90, 'seo': 85, 'geo': 90, 'evidence': 'HIGH',
+               'supported': True, 'duplicate': False, 'topical': True, 'fresh': True}
+        good = dict(low, quality=95, seo=90)
+        calls = {'review': 0, 'repair': 0}
+        def fake_generate(prompt, slot, schema, purpose='draft', search=False):
+            if purpose == 'review':
+                calls['review'] += 1
+                return low if calls['review'] == 1 else good
+            if purpose == 'repair':
+                calls['repair'] += 1
+            return article
+        with (tempfile.TemporaryDirectory() as directory,
+              patch.object(agent, 'REPORT', Path(directory)),
+              patch.object(agent, 'public_research', return_value=(sources, 2)),
+              patch.object(agent, 'gemini', side_effect=fake_generate)):
+            result, review = agent.make_article(
+                'morning', datetime.fromisoformat('2026-11-05T08:00:00+00:00'), [])
+        self.assertEqual(review['quality'], 95)
+        self.assertEqual(calls, {'review': 2, 'repair': 1})
+
     def test_editorial_quota_fails_closed_before_publication(self):
         url = 'https://blogs.nvidia.com/blog/verified-update'
         article = {
