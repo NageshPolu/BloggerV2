@@ -68,8 +68,8 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:14px 8px
 <section id="workflows"><h2>Publishing Workflows</h2><div class="panel"><table><thead><tr><th>Stream</th><th>Cadence</th><th>Execution</th></tr></thead><tbody>''' + streams + '''</tbody></table></div></section>
 <section id="editorial"><h2>Editorial</h2><div class="panel"><p>Evidence-backed drafting, independent review, duplicate prevention and article-length checks are implemented in the existing publisher. This dashboard does not claim live editorial queue visibility.</p></div></section>
 <section id="reliability"><h2>Reliability</h2><div class="panel">''' + live_panel + '''<a href="https://github.com/NageshPolu/BloggerV2/actions">Open GitHub Actions</a></div></section>
-<section id="growth"><h2>Growth</h2><div class="panel">''' + html.escape(traffic_text) + '''</div></section>
-<section id="revenue"><h2>Revenue</h2><div class="panel">''' + html.escape(revenue_text) + '''</div></section>
+<section id="growth"><h2>Growth</h2><div class="panel">''' + html.escape(traffic_text) + '''<p>Authoritative connected reporting: <a href="https://docs.google.com/spreadsheets/d/1ZordcncXwrROyLNJhonu1W64EBoukQJDsCWlg9p0roQ/edit">Google Sheets performance dashboard (AdSense, GA4, Search Console)</a>. The separate GitHub reporter may be unavailable; do not mistake that for disconnected source accounts.</p></div></section>
+<section id="revenue"><h2>Revenue</h2><div class="panel">''' + html.escape(revenue_text) + '''<p>Target: €3,000/day in AdSense revenue. Currency conversion and actual achievement require verified same-period figures; no guaranteed forecast.</p></div></section>
 </body></html>'''
 
 def main():
