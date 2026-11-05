@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-05T22:04:50Z",
+  "updatedAt": "2026-11-05T23:27:28Z",
   "lastRun": {
-    "completedAt": "2026-11-05T22:04:50Z",
+    "completedAt": "2026-11-05T23:27:28Z",
     "status": "completed",
-    "outcome": "scheduled_watchdog_verified_both_due_slots_live_no_new_radar_publication",
-    "summary": "Scheduled Content Agent V3 Watchdog run 42113631219 completed successfully (2026-11-05 21:32:54Z). Its verify job independently confirmed Blogger API LIVE and public page title for both 2026-11-05 slots: morning Blogger ID 1538688735034658163 and evening Blogger ID 7126651148153458942. Scheduled publisher run 42110754664 completed successfully and returned PASS for both existing slots. Recovery workflow run 42113688046 skipped because no recovery was needed; this does NOT prove missing-post auto-recovery end-to-end. Latest dashboard scheduled run 42105733633 successful. Fresh source scan found no sufficiently new nonduplicate AI/SAP/SuccessFactors announcement ready for guarded publication; SAP TechEd Oct 28 and 2H SuccessFactors production Nov 13-14 were previously announced. PR #54 durable job queue remains open, not deployed. No new Radar publication.",
+    "outcome": "new_verified_global_ai_announcement_no_guarded_publication",
+    "summary": "New Nov 5 primary-source announcement: OpenAI GPT-6 Cyber, restricted initial availability through approved Daybreak Red customers; official system card also dated Nov 5. Strong significance, but no independently reviewed staged catalog article and no guarded publisher run; publicationCreated=false. SAP TechEd Oct 28 and Nov 2 follow-up are prior announcements. SuccessFactors IAS/basic authentication deprecation remains previously known. Latest scheduled watchdog run 42127639164 (Nov 5 23:11Z) passed; recovery 42127680482 correctly skipped. Latest scheduled publisher run 42110754664 passed; dashboard 42105733633 passed; main-branch regression 42078024900 passed. No evidence of a missing due Nov 5 slot. Historical SAP–Cohere North remains unchanged.",
     "publicationCreated": false,
-    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42113631219",
-    "note": "Prior watchdog-schedule-unobserved gap resolved by successful scheduled run. Do not conflate watchdog success with verified recovery activation. Existing published slots are not new Radar publications."
+    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42127639164",
+    "note": "No claim of new Blogger post or successful end-to-end recovery. GPT-6 Cyber official sources: https://openai.com/index/introducing-gpt-6-cyber/ and https://deploymentsafety.openai.com/gpt-6-cyber"
   },
   "publications": [
     {
