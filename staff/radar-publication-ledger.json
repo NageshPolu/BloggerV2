@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-05T13:02:39Z",
+  "updatedAt": "2026-11-05T13:42:42Z",
   "lastRun": {
-    "completedAt": "2026-11-05T13:02:39Z",
-    "status": "completed",
-    "outcome": "publisher_success_public_verification_pending",
-    "summary": "Latest scheduled publisher run 42029444694 passed tests and reported Blogger post 1538688735034658163, but independent public URL retrieval failed; no newly verified public publication added. Fresh SAP/AI checks found no additional cleared article.",
+    "completedAt": "2026-11-05T13:42:42Z",
+    "status": "completed_with_blockers",
+    "outcome": "watchdog_http_429_and_recovery_regression_failure",
+    "summary": "Fresh AI/SAP/SF review found no cleared novel article. Latest watchdog 42035502240 failed on public blog HTTP 429; automatic recovery 42035553763 failed test_quota_429_never_calls_legacy_generate_content (expected RuntimeError not raised). Publisher 42029444694 passed previously; no newly independently verified public article.",
     "publicationCreated": false,
-    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42029444694",
-    "note": "Reported Blogger publication is not independently accessible; do not count as newly verified."
+    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42035553763",
+    "note": "Do not suppress watchdog failure or count preflight/publisher-only evidence as new publication."
   },
   "publications": [
     {
