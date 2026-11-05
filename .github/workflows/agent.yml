@@ -83,7 +83,31 @@ jobs:
                       with urllib.request.urlopen(request, timeout=20) as response:
                           print(model, 'inference status:', response.status)
                   except urllib.error.HTTPError as exc:
+                      # Only log safe classifications. NEVER print response bodies,
+                      # authorization headers, credentials, or provider messages.
                       print(model, 'inference HTTP:', exc.code)
+                      content_type = (exc.headers.get('Content-Type') or '').split(';', 1)[0].strip().lower()
+                      response_body = exc.read(4096)
+                      response_kind = ('html' if content_type == 'text/html' else
+                                       'json' if content_type == 'application/json' or content_type.endswith('+json') else
+                                       'other')
+                      print(model, 'response kind:', response_kind)
+                      print(model, 'edge challenge header present:', bool(exc.headers.get('cf-ray')))
+                      try:
+                          error = json.loads(response_body).get('error', {})
+                          if not isinstance(error, dict):
+                              error = {}
+                          code = error.get('code')
+                          error_type = error.get('type')
+                          allowed_codes = {'model_permission_blocked_org', 'model_permission_blocked_project'}
+                          allowed_types = {'permissions_error', 'authentication_error',
+                                           'invalid_request_error', 'rate_limit_error'}
+                          print(model, 'provider error code:', code if code in allowed_codes else
+                                'other' if isinstance(code, str) else 'absent')
+                          print(model, 'provider error type:', error_type if error_type in allowed_types else
+                                'other' if isinstance(error_type, str) else 'absent')
+                      except (ValueError, TypeError, AttributeError):
+                          print(model, 'provider error body:', 'not structured JSON')
                   except Exception as exc:
                       print(model, 'inference network error:', type(exc).__name__)
           PY
