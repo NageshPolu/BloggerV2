@@ -1,1 +1,1 @@
-Recovery validation after GROQ_API_KEY rotation on 2026-11-05. Run morning slot using main branch publisher, enforce source and editorial quality checks, and verify live Blogger URL. No bypasses.
+Production Groq diagnostic validation after PR 38 merge. Run morning publisher from main, preserve editorial quality gates and verify live Blogger URL.
