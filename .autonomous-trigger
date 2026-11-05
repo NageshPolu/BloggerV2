@@ -1,1 +1,1 @@
-Production recovery after PR45: morning publisher must repair short editorial revisions within bounds, independently review final article, preserve all factual, quality, and duplicate gates, verify Blogger LIVE public URL. No bypass.
+2026-11-05 evening missed-schedule recovery: invoke the existing main-branch guarded publisher in auto mode. This file is a trigger only, not article content. Preserve all editorial, source, duplicate, Blogger identity, and public verification checks.
