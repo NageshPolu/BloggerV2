@@ -109,6 +109,7 @@ class Rules(unittest.TestCase):
 
 
     def test_editor_review_history_is_bounded_and_excludes_post_bodies(self):
+        import json
         history = [
             {'title': 'Topic ' + str(i),
              'published': '2026-11-05T08:00:00Z',
