@@ -305,7 +305,10 @@ class Rules(unittest.TestCase):
                     agent.make_article('evening', datetime.fromisoformat('2026-10-30T18:00:00+00:00'), [])
 
     def test_quota_429_never_calls_legacy_generate_content(self):
-        with patch.object(agent, '_gemini_interaction',
+        # Force Gemini-only behavior: a healthy configured Groq reviewer
+        # correctly returns before the Gemini quota path is exercised.
+        with patch.dict(agent.os.environ, {'GROQ_API_KEY': ''}, clear=False), \
+             patch.object(agent, '_gemini_interaction',
                           side_effect=RuntimeError('HTTP 429 quota exhausted')) as interaction, \
              patch.object(agent, '_gemini_generate_content') as legacy, \
              patch.object(agent.time, 'sleep'):
