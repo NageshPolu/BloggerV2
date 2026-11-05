@@ -1,5 +1,8 @@
 name: Content Agent V3 Publisher
 on:
+  # Run unit tests for proposed repairs; publish job excludes PR events.
+  pull_request:
+    branches: [main]
   push:
     branches: [autonomous-trigger]
     paths: ['.autonomous-trigger']
@@ -18,7 +21,7 @@ on:
         default: false
   schedule:
     # Redundant off-peak-minute triggers around both Amsterdam slots.
-    - cron: '47 4-9 * * *'
+    - cron: '43 4-9 * * *'
     - cron: '47 14-19 * * *'
 permissions:
   contents: read
@@ -44,6 +47,7 @@ jobs:
     timeout-minutes: 25
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
@@ -61,6 +65,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Diagnose Groq access safely
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error
+          key = os.getenv('GROQ_API_KEY', '').strip()
+          print('GROQ_API_KEY available to job:', bool(key))
+          if not key:
+              print('Groq inference probe skipped: missing secret')
+          else:
+              for model in ('openai/gpt-oss-20b', 'openai/gpt-oss-120b'):
+                  payload = json.dumps({'model': model, 'messages': [{'role': 'user', 'content': 'Reply OK.'}], 'max_completion_tokens': 24}).encode()
+                  request = urllib.request.Request('https://api.groq.com/openai/v1/chat/completions', data=payload, headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'}, method='POST')
+                  try:
+                      with urllib.request.urlopen(request, timeout=20) as response:
+                          print(model, 'inference status:', response.status)
+                  except urllib.error.HTTPError as exc:
+                      print(model, 'inference HTTP:', exc.code)
+                  except Exception as exc:
+                      print(model, 'inference network error:', type(exc).__name__)
+          PY
       - name: Research, validate, publish and verify
         shell: bash
         run: |
@@ -100,9 +126,18 @@ jobs:
           args=(--mode "$RUN_MODE" --slot "$RUN_SLOT")
           if [[ "$IMMEDIATE" == "true" ]]; then args+=(--immediate); fi
 
+          # Freeze the Amsterdam calendar date for this run. If retries cross
+          # midnight, fail closed rather than allowing --slot auto to find no
+          # due slots on the new date and incorrectly return success.
+          start_local_date=$(TZ=Europe/Amsterdam date +%F)
           # The publisher is label-idempotent, so whole-process retries are safe.
           max_attempts=4
           for attempt in $(seq 1 "$max_attempts"); do
+            current_local_date=$(TZ=Europe/Amsterdam date +%F)
+            if [[ "$RUN_MODE" == "run" && "$RUN_SLOT" == "auto" && "$current_local_date" != "$start_local_date" ]]; then
+              echo "FAIL: Publisher retries crossed Amsterdam midnight ($start_local_date to $current_local_date); refusing false-success no-op."
+              exit 1
+            fi
             echo "Publisher attempt $attempt/$max_attempts"
             if python publisher_guard.py "${args[@]}"; then
               exit 0
