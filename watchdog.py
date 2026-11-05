@@ -9,6 +9,17 @@ from agent import AMSTERDAM, Blogger, http, single_post, target_time, verified_p
 REPORT = Path('reports')
 
 
+class PublicVerificationBlocked(RuntimeError):
+    """LIVE post confirmed by Blogger API; independent public HTML was rate-limited."""
+
+    def __init__(self, message, *, post_id, url, title, label):
+        super().__init__(message)
+        self.post_id = post_id
+        self.url = url
+        self.title = title
+        self.label = label
+
+
 def expected_slot(now):
     local = now.astimezone(AMSTERDAM)
     # GitHub scheduled workflows can start hours late. Never report a
@@ -33,7 +44,21 @@ def verify_slot(blog, slot, now, date=None):
     current = blog.call('/posts/' + post_id, query={'view': 'ADMIN'})
     if not verified_post(current, post_id):
         raise RuntimeError(f'{slot} SLA missed: Blogger post {post_id} is not verified LIVE')
-    public = html.unescape(http(current['url']).decode('utf-8', errors='replace'))
+    try:
+        # A normal browser identity reduces false positives from edge anti-bot rules.
+        # agent.http already applies bounded GET retries for HTTP 429.
+        page = http(current['url'], headers={
+            'User-Agent': 'Mozilla/5.0 (compatible; BloggerV2Watchdog/1.0; +https://www.nageshpolu.com/)',
+            'Accept': 'text/html,application/xhtml+xml',
+        })
+    except RuntimeError as exc:
+        if ' HTTP 429' in str(exc):
+            raise PublicVerificationBlocked(
+                f'{slot} public verification blocked by HTTP 429; Blogger API confirms LIVE post {post_id}',
+                post_id=post_id, url=current['url'], title=current['title'], label=label,
+            ) from exc
+        raise
+    public = html.unescape(page.decode('utf-8', errors='replace'))
     if html.unescape(current['title']) not in public:
         raise RuntimeError(f'{slot} verification failed: public URL does not contain exact title')
     return {'status': 'COMPLETE', 'slot': slot, 'post_id': post_id,
@@ -71,7 +96,15 @@ def main():
             (REPORT / f'watchdog-{date}-{slot}.json').write_text(json.dumps(result, indent=2))
             print(json.dumps(result))
         except Exception as exc:
-            failure = {'status': 'FAIL', 'slot': slot, 'date': date, 'error': str(exc)}
+            if isinstance(exc, PublicVerificationBlocked):
+                failure = {'status': 'BLOCKED', 'reason': 'PUBLIC_HTTP_429',
+                           'slot': slot, 'date': date, 'error': str(exc),
+                           'post_id': exc.post_id, 'url': exc.url,
+                           'title': exc.title, 'label': exc.label,
+                           'verified_by_blogger_api': True,
+                           'public_html_verified': False}
+            else:
+                failure = {'status': 'FAIL', 'slot': slot, 'date': date, 'error': str(exc)}
             (REPORT / f'watchdog-{date}-{slot}.json').write_text(json.dumps(failure, indent=2))
             failures.append(failure)
             print(json.dumps(failure), file=sys.stderr)
