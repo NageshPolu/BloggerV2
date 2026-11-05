@@ -5,6 +5,7 @@ on:
     types: [completed]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: content-agent-v3-publisher
   cancel-in-progress: false
@@ -29,6 +30,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+      - name: Classify originating watchdog failure before publishing recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WATCHDOG_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: python staff/watchdog_failure_gate.py
       - name: Recover due slots using existing guarded idempotent publisher
         shell: bash
         run: |
