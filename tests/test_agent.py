@@ -138,6 +138,22 @@ class Rules(unittest.TestCase):
         self.assertNotIn('secret-do-not-log', str(captured.exception))
         self.assertNotIn('Sensitive untrusted', str(captured.exception))
 
+    def test_groq_requests_send_explicit_user_agent(self):
+        import io
+        import urllib.error
+        url = 'https://api.groq.com/openai/v1/chat/completions'
+        denied = urllib.error.HTTPError(url, 403, 'Forbidden',
+                                         {'Content-Type': 'text/html'},
+                                         io.BytesIO(b'Forbidden'))
+        with patch.object(agent.urllib.request, 'urlopen', side_effect=denied) as request_mock:
+            with self.assertRaisesRegex(RuntimeError, 'HTTP 403'):
+                agent.http(url, 'POST', {'model': 'test'},
+                           {'Authorization': 'Bearer fake-test-secret'})
+        req = request_mock.call_args.args[0]
+        self.assertEqual(req.get_header('User-agent'),
+                         'BloggerV2/1.0 (+https://nageshpolu.com)')
+        self.assertEqual(req.get_header('Accept'), 'application/json')
+
     def test_groq_failure_is_visible_when_gemini_quota_exhausts(self):
         with patch.dict(agent.os.environ, {'GROQ_API_KEY': 'test'}, clear=False), \
              patch.object(agent, '_groq_generate',
