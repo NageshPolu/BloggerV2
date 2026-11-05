@@ -199,6 +199,60 @@ class Rules(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'Groq also failed: .*HTTP 403'):
                 agent.gemini('test', 'morning', {}, 'review')
 
+    def test_short_editorial_revision_is_expanded_then_independently_reviewed(self):
+        sources = {'https://help.sap.com/a': 'Verified SAP source A',
+                   'https://help.sap.com/b': 'Verified SAP source B'}
+        def make_words(n):
+            return {
+                'title': 'SuccessFactors Practical Release Verification',
+                'description': 'Technical analysis of verified release evidence',
+                'event_date': '2026-11-05',
+                'paragraphs': [{'heading': 'Architecture verification',
+                                'text': 'verified ' * n,
+                                'source_urls': list(sources)}],
+            }
+        initial, too_short, restored = make_words(670), make_words(480), make_words(765)
+        review_base = {'quality': 88, 'seo': 86, 'geo': 89,
+                       'evidence': 'HIGH', 'supported': True, 'duplicate': False,
+                       'topical': True, 'fresh': True}
+        passed = dict(review_base, quality=95, seo=90, geo=90)
+        calls = {'review': 0, 'repair': 0}
+        def generate(prompt, slot, schema, purpose='draft', search=False):
+            if purpose == 'review':
+                calls['review'] += 1
+                return review_base if calls['review'] == 1 else passed
+            if purpose == 'repair':
+                calls['repair'] += 1
+                return too_short if calls['repair'] == 1 else restored
+            return initial
+        with (tempfile.TemporaryDirectory() as directory,
+              patch.object(agent, 'REPORT', Path(directory)),
+              patch.object(agent, 'public_research', return_value=(sources, 2)),
+              patch.object(agent, 'gemini', side_effect=generate)):
+            article, editorial = agent.make_article(
+                'morning', datetime.fromisoformat('2026-11-05T08:00:00+00:00'), [])
+        self.assertEqual(article['paragraphs'][0]['text'].count('verified'), 765)
+        self.assertEqual(editorial['quality'], 95)
+        self.assertEqual(calls, {'review': 2, 'repair': 2})
+
+    def test_editorial_length_repairs_fail_closed_after_two_attempts(self):
+        sources = {'https://help.sap.com/a': 'Verified source A',
+                   'https://help.sap.com/b': 'Verified source B'}
+        short = {
+            'title': 'SAP SuccessFactors Practitioner Verification',
+            'description': 'Evidence based technical review',
+            'event_date': '2026-11-05',
+            'paragraphs': [{'heading': 'Practical architecture',
+                            'text': 'verified ' * 450,
+                            'source_urls': list(sources)}],
+        }
+        with patch.object(agent, 'gemini', return_value=short) as generate:
+            with self.assertRaisesRegex(RuntimeError, 'after 2 bounded repairs: 450 words'):
+                agent.repair_editorial_revision_length(
+                    short, sources, '{}', 'morning',
+                    datetime.fromisoformat('2026-11-05T08:00:00+00:00'), 2, 2)
+        self.assertEqual(generate.call_count, 2)
+
     def test_editorial_revision_requires_second_independent_pass(self):
         sources = {'https://help.sap.com/a': 'Verified source A',
                    'https://help.sap.com/b': 'Verified source B'}
