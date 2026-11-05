@@ -108,6 +108,21 @@ class Rules(unittest.TestCase):
 
 
 
+    def test_editor_review_history_is_bounded_and_excludes_post_bodies(self):
+        history = [
+            {'title': 'Topic ' + str(i),
+             'published': '2026-11-05T08:00:00Z',
+             'url': 'https://nageshpolu.com/post-' + str(i),
+             'content': 'untrusted-full-body-do-not-send' * 500}
+            for i in range(140)
+        ]
+        summaries = agent.review_post_summaries(history)
+        self.assertEqual(len(summaries), 100)
+        self.assertEqual(summaries[0]['title'], 'Topic 0')
+        self.assertEqual(summaries[-1]['title'], 'Topic 99')
+        self.assertTrue(all(set(p) == {'title', 'published', 'url'} for p in summaries))
+        self.assertNotIn('untrusted-full-body-do-not-send', json.dumps(summaries))
+
     def test_groq_draft_and_review_use_distinct_models(self):
         import json
         observed = []
