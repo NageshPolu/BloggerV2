@@ -94,6 +94,11 @@ def render(article):
 def http(url, method='GET', data=None, headers=None, timeout=30):
     """Retry reads only. An ambiguous write must be reconciled by the caller."""
     headers = dict(headers or {})
+    if urllib.parse.urlparse(url).hostname == 'api.groq.com':
+        # Explicit client identification avoids the Python-urllib default
+        # browser signature being rejected by Groq's Cloudflare edge.
+        headers.setdefault('User-Agent', 'BloggerV2/1.0 (+https://nageshpolu.com)')
+        headers.setdefault('Accept', 'application/json')
     if isinstance(data, dict):
         data = json.dumps(data).encode()
         headers['Content-Type'] = 'application/json'

@@ -78,7 +78,7 @@ jobs:
           else:
               for model in ('openai/gpt-oss-20b', 'openai/gpt-oss-120b'):
                   payload = json.dumps({'model': model, 'messages': [{'role': 'user', 'content': 'Reply OK.'}], 'max_completion_tokens': 24}).encode()
-                  request = urllib.request.Request('https://api.groq.com/openai/v1/chat/completions', data=payload, headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'}, method='POST')
+                  request = urllib.request.Request('https://api.groq.com/openai/v1/chat/completions', data=payload, headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'BloggerV2/1.0 (+https://nageshpolu.com)'}, method='POST')
                   try:
                       with urllib.request.urlopen(request, timeout=20) as response:
                           print(model, 'inference status:', response.status)
