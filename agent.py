@@ -112,6 +112,30 @@ def http(url, method='GET', data=None, headers=None, timeout=30):
                 time.sleep(2 ** attempt)
                 continue
             host = urllib.parse.urlparse(url).hostname
+            if host == 'api.groq.com' and e.code == 400:
+                # Classify the provider's invalid-request reason without
+                # printing its message (which may echo article text).
+                reason = 'invalid_request_unclassified'
+                try:
+                    detail = json.loads(e.read(4096)).get('error', {})
+                    message = str(detail.get('message', '')).lower() if isinstance(detail, dict) else ''
+                    if 'reasoning_format' in message or ('reasoning' in message and 'json' in message):
+                        reason = 'reasoning_json_compatibility'
+                    elif 'response_format' in message or ('json' in message and 'mode' in message):
+                        reason = 'response_format'
+                    elif 'max_completion_tokens' in message:
+                        reason = 'completion_token_limit'
+                    elif 'context' in message:
+                        reason = 'context_limit'
+                    elif 'temperature' in message:
+                        reason = 'temperature'
+                    elif 'system' in message and 'message' in message:
+                        reason = 'system_message'
+                    elif 'input' in message and 'token' in message:
+                        reason = 'input_token_limit'
+                except (ValueError, AttributeError, OSError, TypeError):
+                    pass
+                raise RuntimeError(f'{host} HTTP 400 ({reason})') from None
             if host == 'api.groq.com' and e.code in (401, 403):
                 # Groq supplies an error code for org/project model restrictions.
                 # Do not print response bodies, authorization headers or API keys.
@@ -277,6 +301,9 @@ def _groq_generate(prompt, schema, purpose):
                     {'role': 'user', 'content': prompt},
                 ],
                 'response_format': {'type': 'json_object'},
+                # Groq reasoning models require a JSON-compatible format.
+                # Hide reasoning in the returned payload; preserve independent review.
+                'reasoning_format': 'hidden',
                 'temperature': 0.2,
                 'max_completion_tokens': int(os.getenv('GROQ_MAX_OUTPUT_TOKENS', '8192')),
             }
