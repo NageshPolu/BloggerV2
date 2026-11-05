@@ -9,7 +9,8 @@ REPO = 'NageshPolu/BloggerV2'
 API = 'https://api.github.com/repos/' + REPO + '/actions/runs?per_page=100'
 OUTPUT = Path(__file__).resolve().parent / 'telemetry.json'
 ALLOWED = {'Content Agent V3 Publisher', 'Content Agent V3 Watchdog',
-           'BloggerV2 Regression Tests', 'Build AI Staff Command Center'}
+           'BloggerV2 Regression Tests', 'Build AI Staff Command Center',
+           'BloggerV2 Automatic SLA Recovery'}
 
 def collect(payload, now=None):
     now = now or datetime.now(timezone.utc)
