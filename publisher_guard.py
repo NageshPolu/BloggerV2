@@ -146,6 +146,28 @@ def _sap_hr_ai_topic(article):
     return any(term in text for term in SAP_AI_TERMS)
 
 
+def generate_unique_article(make_article, slot, now, history, max_candidates=3):
+    """Bounded topic diversification without bypassing editorial review."""
+    excluded = []
+    for attempt in range(max_candidates):
+        # Keep real Blogger history for both AI review and deterministic duplicate checks.
+        # Synthetic entries only warn the writer about already rejected candidates.
+        editorial_history = ([{'title': title} for title in excluded] + list(history))
+        article, review = make_article(slot, now, editorial_history)
+        match = duplicate_title_match(article.get('title', ''), history)
+        repeated = duplicate_title_match(article.get('title', ''),
+                                         [{'title': title} for title in excluded])
+        if not match and not repeated:
+            return article, review
+        # The entire source-grounded article is discarded; a new independent
+        # review is required for the next candidate. No duplicate is published.
+        excluded.append(article.get('title', '').strip())
+        if match:
+            excluded.append(match['title'])
+    raise RuntimeError('No unique topic passed deterministic duplicate screening '
+                       'after bounded diversification; no article published.')
+
+
 def install():
     # Preserve the independent global AI publisher allowlist from agent.py.
     # SAP/HCM coverage belongs to the separate morning stream.
@@ -172,10 +194,7 @@ def install():
 
     original_make_article = agent.make_article
     def guarded_make_article(slot, now, history):
-        article, review = original_make_article(slot, now, history)
-        if is_duplicate_article(article, history):
-            raise RuntimeError('Deterministic duplicate-topic/source guard rejected candidate.')
-        return article, review
+        return generate_unique_article(original_make_article, slot, now, history)
     agent.make_article = guarded_make_article
 
 
