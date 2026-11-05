@@ -769,6 +769,50 @@ def review_post_summaries(history, limit=100):
     ]
 
 
+def repair_editorial_revision_length(article, sources, evidence, slot, now,
+                                     minimum_cited, freshness_days):
+    """Restore editorial rewrite length with bounded evidence-grounded repairs.
+
+    A short/long rewrite is never published or approved without independent
+    editorial re-review. Factual source coverage and freshness stay mandatory.
+    """
+    for attempt in range(3):
+        used, words = validate_article_structure(article, sources)
+        if len(used) < minimum_cited:
+            raise RuntimeError('Editorial revision failed source coverage gate.')
+        if slot == 'evening':
+            date = datetime.fromisoformat(article['event_date']).date()
+            if not 0 <= (now.date() - date).days <= freshness_days:
+                raise RuntimeError('Editorial revision failed announcement freshness gate.')
+        if 600 <= words <= 1100:
+            return article
+        if attempt == 2:
+            raise RuntimeError(
+                'Editorial revision failed article length gate after 2 bounded repairs: '
+                + str(words) + ' words; required 600-1100.')
+        if words < 600:
+            direction = ('EXPAND the article by at least ' + str(max(160, 760 - words))
+                         + ' substantive words. Aim for 750-850 words total. '
+                           'Add practical analysis supported explicitly by the evidence; '
+                           'do not pad with generic text or repeat claims.')
+        else:
+            direction = ('SHORTEN the article to 750-900 substantive words, '
+                         'retaining all important supported details and citations.')
+        article = gemini(
+            'Return JSON only. This is an editorial LENGTH repair, not an opportunity '
+            'to change the approved topic. ' + direction + ' Keep the same title '
+            'where accurate, the same event date, and the same factual scope. '
+            'Use 6-7 useful paragraphs, each with exact source_urls present in '
+            'PRIMARY EVIDENCE. Do not invent facts, quotations, statistics or '
+            'new source URLs. Preserve precise technical details and practitioner '
+            'value. Required keys: title, description, event_date, paragraphs; '
+            'paragraphs must contain heading, text, source_urls. '
+            'Current word count: ' + str(words)
+            + '\\nARTICLE: ' + json.dumps(article)
+            + '\\nPRIMARY EVIDENCE: ' + evidence, slot, ARTICLE_SCHEMA, 'repair')
+    raise RuntimeError('Editorial revision length gate did not complete.')
+
+
 def make_article(slot, now, history):
     sources, freshness_days = public_research(slot, now)
     subject = ('SAP SuccessFactors: one useful implementation, release or product topic. '
@@ -882,15 +926,8 @@ def make_article(slot, now, history):
             + '\\nARTICLE: ' + json.dumps(article)
             + '\\nEDITORIAL FEEDBACK: ' + json.dumps(review)
             + '\\nPRIMARY EVIDENCE: ' + evidence, slot, ARTICLE_SCHEMA, 'repair')
-        revised_sources, revised_words = validate_article_structure(article, sources)
-        if not 600 <= revised_words <= 1100:
-            raise RuntimeError('Editorial revision failed article length gate.')
-        if len(revised_sources) < minimum_cited:
-            raise RuntimeError('Editorial revision failed source coverage gate.')
-        if slot == 'evening':
-            revised_date = datetime.fromisoformat(article['event_date']).date()
-            if not 0 <= (now.date() - revised_date).days <= freshness_days:
-                raise RuntimeError('Editorial revision failed announcement freshness gate.')
+        article = repair_editorial_revision_length(
+            article, sources, evidence, slot, now, minimum_cited, freshness_days)
 
 
 class Blogger:
