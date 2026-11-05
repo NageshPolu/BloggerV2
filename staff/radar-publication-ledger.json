@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-05T15:09:52Z",
+  "updatedAt": "2026-11-05T16:34:18Z",
   "lastRun": {
-    "completedAt": "2026-11-05T15:09:52Z",
+    "completedAt": "2026-11-05T16:34:18Z",
     "status": "completed_with_verification_limit",
-    "outcome": "recovery_green_public_site_http_429_unverified",
-    "summary": "Fresh three-stream review: no sufficiently novel verified article cleared publication. Latest scheduled watchdog 42035502240 failed with blog HTTP 429; triggered recovery 42035553763 completed successfully after 71 passing tests and guarded morning-slot check returning existing Blogger ID 1538688735034658163. Main regression and staff dashboard push runs 42042840829/42042840962 succeeded. Public canonical URLs inaccessible to independent web check, so no new publication credited.",
+    "outcome": "no_new_verified_publication_watchdog_fix_merged_pr52_tests_green",
+    "summary": "Fresh global AI/SAP/SuccessFactors source scan found no sufficiently novel verified publishable item. Latest main publisher schedule 42029444694 succeeded with existing morning Blogger ID 1538688735034658163; Groq 20b and 120b probes returned HTTP 200. Watchdog 42035502240 failed on public-site HTTP 429 despite API-confirmed post. Recovery 42035553763 passed and confirmed same existing post; watchdog rate-limit classification fix merged to main as PR #51. Bounded reliability worker PR #52 tests and publisher PR checks passed but PR remains open, not deployed. No new post independently verified and no duplicate credit.",
     "publicationCreated": false,
-    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42035553763",
-    "note": "Recovery green does not prove public reachability; do not republish an existing post or bypass watchdog."
+    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42035502240",
+    "note": "Public HTTP 429 remains independently unverified; no new live article credited. Do not equate PR CI with production publishing."
   },
   "publications": [
     {
