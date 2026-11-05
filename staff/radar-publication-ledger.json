@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-05T16:34:18Z",
+  "updatedAt": "2026-11-05T17:34:03Z",
   "lastRun": {
-    "completedAt": "2026-11-05T16:34:18Z",
+    "completedAt": "2026-11-05T17:34:03Z",
     "status": "completed_with_verification_limit",
-    "outcome": "no_new_verified_publication_watchdog_fix_merged_pr52_tests_green",
-    "summary": "Fresh global AI/SAP/SuccessFactors source scan found no sufficiently novel verified publishable item. Latest main publisher schedule 42029444694 succeeded with existing morning Blogger ID 1538688735034658163; Groq 20b and 120b probes returned HTTP 200. Watchdog 42035502240 failed on public-site HTTP 429 despite API-confirmed post. Recovery 42035553763 passed and confirmed same existing post; watchdog rate-limit classification fix merged to main as PR #51. Bounded reliability worker PR #52 tests and publisher PR checks passed but PR remains open, not deployed. No new post independently verified and no duplicate credit.",
+    "outcome": "no_new_verified_publication_pr52_checks_green_not_merged",
+    "summary": "Fresh targeted global AI, SAP-wide and SuccessFactors source search found no new sufficiently verified, non-duplicate article candidate. Official SAP TechEd October 28 and SuccessFactors 2H 2026 release notices predate this scan and are already covered. Latest observed main publisher schedule 42029444694 passed; main regression 42056400067 and command-center build 42056400276 passed. PR #52 regression 42057035183 and publisher PR check 42057035393 passed but PR remains open; its worker is not production-active. Last scheduled watchdog 42035502240 failed public HTML HTTP 429; recovery 42035553763 succeeded, but public verification remains unconfirmed. No newly LIVE article was independently verified.",
     "publicationCreated": false,
-    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42035502240",
-    "note": "Public HTTP 429 remains independently unverified; no new live article credited. Do not equate PR CI with production publishing."
+    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42057035183",
+    "note": "PR CI is not publication. No new article or revenue credited. Public HTTP 429 not suppressed; next scheduled production watchdog execution has not been observed in this scan."
   },
   "publications": [
     {
