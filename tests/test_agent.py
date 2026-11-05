@@ -112,7 +112,7 @@ class Rules(unittest.TestCase):
         import json
         observed = []
         def fake_http(url, method='GET', data=None, headers=None, timeout=30):
-            observed.append(data['model'])
+            observed.append((data['model'], data.get('reasoning_format')))
             return json.dumps({'choices': [{'finish_reason': 'stop',
                                            'message': {'content': '{"ok": true}'}}]}).encode()
         with patch.dict(agent.os.environ, {'GROQ_API_KEY': 'test'}, clear=False), \
@@ -120,7 +120,26 @@ class Rules(unittest.TestCase):
              patch.object(agent, '_record_gemini_attempt'):
             self.assertEqual(agent._groq_generate('draft', {}, 'draft'), {'ok': True})
             self.assertEqual(agent._groq_generate('review', {}, 'review'), {'ok': True})
-        self.assertEqual(observed, ['openai/gpt-oss-20b', 'openai/gpt-oss-120b'])
+        self.assertEqual(observed, [
+            ('openai/gpt-oss-20b', 'hidden'),
+            ('openai/gpt-oss-120b', 'hidden')])
+
+    def test_groq_invalid_request_classification_redacts_message(self):
+        import io
+        import json
+        import urllib.error
+        url = 'https://api.groq.com/openai/v1/chat/completions'
+        body = {'error': {'type': 'invalid_request_error',
+                          'message': 'reasoning_format is incompatible: sensitive-article-text'}}
+        failure = urllib.error.HTTPError(
+            url, 400, 'Bad Request', {'Content-Type': 'application/json'},
+            io.BytesIO(json.dumps(body).encode()))
+        with patch.object(agent.urllib.request, 'urlopen', side_effect=failure):
+            with self.assertRaisesRegex(RuntimeError, 'HTTP 400 \\(reasoning_json_compatibility\\)') as exc:
+                agent.http(url, 'POST', {'model': 'test'},
+                           {'Authorization': 'Bearer secret-do-not-log'})
+        self.assertNotIn('sensitive-article-text', str(exc.exception))
+        self.assertNotIn('secret-do-not-log', str(exc.exception))
 
     def test_groq_org_permission_error_is_safe_and_actionable(self):
         import io
