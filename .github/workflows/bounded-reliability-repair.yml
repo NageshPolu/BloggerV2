@@ -1,0 +1,42 @@
+name: BloggerV2 Bounded Reliability Repair Worker
+on:
+  workflow_run:
+    workflows: ["Content Agent V3 Watchdog"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      watchdog_run_id:
+        description: "Completed scheduled watchdog run ID to diagnose"
+        required: true
+        type: string
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+concurrency:
+  group: bounded-repair-${{ github.event.workflow_run.id || inputs.watchdog_run_id }}
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    if: >-
+      (github.event_name == 'workflow_dispatch') ||
+      (github.event.workflow_run.conclusion == 'failure' &&
+       github.event.workflow_run.event == 'schedule' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WATCHDOG_RUN_ID: ${{ github.event.workflow_run.id || inputs.watchdog_run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run full regression suite before diagnosis
+        run: python -m unittest discover -s tests -v
+      - name: Diagnose exact watchdog incident and apply only allowlisted repair
+        run: python -m staff.reliability_repair_worker
