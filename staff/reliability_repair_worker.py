@@ -47,6 +47,12 @@ def classify_incident(reports):
         return 'PUBLIC_SITE_RATE_LIMIT'
     if state == 'PUBLISHING_RECOVERY_ALLOWED':
         return 'MISSING_POST_GUARDED_RECOVERY'
+    # Only explicit machine-generated error codes qualify for code repairs.
+    # Free-text logs and model recommendations never authorize writes.
+    if len(reports) == 1 and reports[0].get('status') == 'FAIL':
+        code = reports[0].get('repair_code')
+        if code in ('MISSING_GROQ_FORWARDING', 'MISSING_ACTIONS_READ'):
+            return code
     return 'INSUFFICIENT_EVIDENCE'
 
 
@@ -124,8 +130,15 @@ def main():
         # require verification, not blind workflow mutations.
         print('NO_CODE_CHANGE: diagnostics recorded; no justified patch')
         return 0
-    # Future allowlisted incident mappings require explicit evidence predicates.
-    raise RuntimeError('Unrecognized incident; fail closed')
+    # Only explicit structured diagnostic codes can trigger these exact patches.
+    repair_paths = {
+        'MISSING_GROQ_FORWARDING': '.github/workflows/auto-recovery.yml',
+        'MISSING_ACTIONS_READ': '.github/workflows/staff-dashboard.yml',
+    }
+    if incident not in repair_paths:
+        raise RuntimeError('Unrecognized incident; fail closed')
+    print(propose_patch(repair_paths[incident], incident, run_id))
+    return 0
 
 
 if __name__ == '__main__':
