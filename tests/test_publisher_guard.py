@@ -5,6 +5,35 @@ from unittest import mock
 
 
 class PublisherGuardTests(unittest.TestCase):
+    def test_rejected_duplicate_rewrites_to_new_distinct_topic(self):
+        history = [{'title': 'SuccessFactors Onboarding Rehire Configuration'}]
+        generated = iter([
+            'SuccessFactors Onboarding Rehire Configuration',
+            'SuccessFactors RBP Permission Audit Checklist',
+        ])
+        observed_history = []
+        def generate(slot, now, recent):
+            observed_history.append(recent)
+            return {'title': next(generated)}, {'quality': 95}
+        article, review = publisher_guard.generate_unique_article(
+            generate, 'morning', None, history)
+        self.assertEqual(article['title'], 'SuccessFactors RBP Permission Audit Checklist')
+        self.assertEqual(review['quality'], 95)
+        self.assertEqual(len(observed_history), 2)
+        self.assertEqual(observed_history[1][0]['title'],
+                         'SuccessFactors Onboarding Rehire Configuration')
+
+    def test_duplicate_retries_fail_closed_without_publishing(self):
+        history = [{'title': 'SuccessFactors Onboarding Rehire Configuration'}]
+        calls = []
+        def generate(slot, now, recent):
+            calls.append(1)
+            return {'title': 'SuccessFactors Onboarding Rehire Configuration'}, {'quality': 95}
+        with self.assertRaisesRegex(RuntimeError, 'No unique topic'):
+            publisher_guard.generate_unique_article(
+                generate, 'morning', None, history, max_candidates=3)
+        self.assertEqual(len(calls), 3)
+
     def test_rejects_same_topic_with_reworded_title(self):
         recent = [{'title': 'The Rise of Autonomous HCM: How AI Agents Are Reshaping HR'}]
         self.assertTrue(publisher_guard.is_duplicate_title(
