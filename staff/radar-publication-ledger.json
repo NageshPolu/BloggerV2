@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-05T17:43:25Z",
+  "updatedAt": "2026-11-05T17:48:04Z",
   "lastRun": {
-    "completedAt": "2026-11-05T17:43:25Z",
-    "status": "completed_with_production_blocker",
-    "outcome": "evening_1700_publication_missing_no_scheduled_publisher_run",
-    "summary": "Fresh primary-source spot checks across global AI, SAP and SuccessFactors did not establish a sufficiently verified nonduplicate candidate. Latest GitHub Actions list shows no scheduled evening publisher run after 17:00 Amsterdam on 2026-11-05. Latest scheduled publisher 42029444694 (13:42 Amsterdam) passed morning slot by reconciling existing Blogger post 1538688735034658163; not a new evening article. Latest main regression 42056400067 and deployment build 42056400276 passed; PR #52 checks passed but worker remains unmerged. Prior watchdog public HTTP 429 failure 42035502240 remains a separate public-verification limitation. No newly published article verified.",
+    "completedAt": "2026-11-05T17:48:04Z",
+    "status": "completed",
+    "outcome": "evening_slot_recovered_by_guarded_publisher_no_new_radar_article",
+    "summary": "Latest production recovery publisher run 42077451391 succeeded and verified evening Blogger post 7126651148153458942 at https://www.nageshpolu.com/2026/11/gemini-omni-12-flash-enterprise-video.html; this recovery was initiated separately and is not credited as a new Radar publication. PR #53 merged into main at 569699e7641353eb689ca320d2391cc8de929ad6; latest main regression 42078024900 passed. Independent public fetch of evening URL unavailable, so public re-verification remains limited. Fresh global AI primary-source check found OpenAI November 5 infrastructure policy update; SAP and SuccessFactors checks yielded no confirmed distinct urgent release requiring a Radar article. No new reviewed exact-catalog article staged/published in this run.",
     "publicationCreated": false,
-    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42057035183",
-    "note": "PR CI is not publication. No new article or revenue credited. Public HTTP 429 not suppressed; next scheduled production watchdog execution has not been observed in this scan."
+    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42077451391",
+    "note": "Existing historical ledger entries preserved; no inferred Blogger publishedAt or revenue. New watchdog configuration is deployed but has not yet demonstrated a subsequent missed-slot recovery."
   },
   "publications": [
     {
