@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-05T19:25:19Z",
+  "updatedAt": "2026-11-05T19:53:02Z",
   "lastRun": {
-    "completedAt": "2026-11-05T19:25:19Z",
+    "completedAt": "2026-11-05T19:53:02Z",
     "status": "completed_with_monitoring_gap",
     "outcome": "no_new_verified_radar_publication_watchdog_schedule_unobserved",
-    "summary": "Checked latest GitHub Actions runs: main regression 42078024900 succeeded; guarded evening publisher 42077451391 succeeded with Blogger post 7126651148153458942. Latest watchdog workflow_run 42078620318 was skipped by its event filter as expected for a PR-originated publisher; automatic recovery 42078629702 was likewise skipped. No scheduled watchdog run appears in the latest Actions run list through this check, despite main workflow declaring */15 cron; schedule delivery and independent verification remain unconfirmed. New PR #54 CI passed but durable worker not deployed. Fresh primary-source checks found SAP SuccessFactors 2H 2026 recruiting enhancements effective Nov 13 (RCM-162946), OAuth pay statement deprecation milestone Nov 13 (PAY-36573), and Benefitfocus integration end-of-development Nov 13 (SFINT-21067); these were published in October and are not established as new hourly announcements. No new reviewed exact-catalog article published.",
+    "summary": "Fresh primary-source scan found no confirmed new November 5 announcement suitable for a new >=8/10 article. SAP TechEd Joule updates (October 28 / November 2) and SuccessFactors 2H release (production November 13-14) remain previously announced. GitHub Actions latest: PR #54 regression 42078580928 and publisher PR checks 42078580948 succeeded; main regression 42078024900 succeeded; actual guarded evening publisher 42077451391 succeeded. Watchdog 42078620318 and recovery 42078629702 were skipped on PR-origin workflow_run; no actual scheduled watchdog invocation observed in latest 100 runs, so missed-schedule independent verification remains unproven. No new verified Radar publication.",
     "publicationCreated": false,
     "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42077451391",
-    "note": "GitHub schedule execution is best-effort. No duplicate publication triggered because evening slot already verified by successful guarded publisher. Public HTML re-verification unavailable."
+    "note": "No new publication triggered, because prior evening publication already succeeded. No independent current public HTML verification established."
   },
   "publications": [
     {
