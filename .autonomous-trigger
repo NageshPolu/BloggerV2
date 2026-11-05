@@ -1,1 +1,1 @@
-Safe Groq HTTP403 classification production verification after PR39. Retry morning publisher using checked-out main source; do not bypass editorial or duplicate gates.
+Production validation of fixed Groq HTTP client signature and independent editor. Retry morning publisher from main, uphold all editorial gates and verify Blogger live post.
