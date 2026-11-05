@@ -755,6 +755,20 @@ def validate_article_structure(article, sources):
     return used, words
 
 
+def review_post_summaries(history, limit=100):
+    """Give the editor recent titles, dates and URLs, never full Blogger bodies.
+
+    Full history stays available to the deterministic duplicate check; the AI
+    reviewer only needs concise recent metadata to avoid reusing a topic.
+    """
+    return [
+        {'title': str(post.get('title') or '')[:250],
+         'published': str(post.get('published') or '')[:50],
+         'url': str(post.get('url') or '')[:350]}
+        for post in history[:limit] if isinstance(post, dict)
+    ]
+
+
 def make_article(slot, now, history):
     sources, freshness_days = public_research(slot, now)
     subject = ('SAP SuccessFactors: one useful implementation, release or product topic. '
@@ -842,7 +856,7 @@ def make_article(slot, now, history):
             + '-day source window; SuccessFactors advice valid currently), '
             'and reasons (array of strings). Do not inflate scores to meet a threshold. '
             'Subject: ' + subject + '. Current UTC: ' + now.isoformat()
-            + '\\nARTICLE: ' + json.dumps(article) + '\\nRECENT POSTS: ' + json.dumps(history)
+            + '\\nARTICLE: ' + json.dumps(article) + '\\nRECENT POSTS: ' + json.dumps(review_post_summaries(history))
             + '\\nPRIMARY EVIDENCE: ' + evidence, slot, REVIEW_SCHEMA, 'review')
         if not review_passes(review):
             raise RuntimeError('Editorial gate rejected: ' + json.dumps(review))
