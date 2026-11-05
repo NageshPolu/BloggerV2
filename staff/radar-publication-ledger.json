@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-05T17:34:03Z",
+  "updatedAt": "2026-11-05T17:43:25Z",
   "lastRun": {
-    "completedAt": "2026-11-05T17:34:03Z",
-    "status": "completed_with_verification_limit",
-    "outcome": "no_new_verified_publication_pr52_checks_green_not_merged",
-    "summary": "Fresh targeted global AI, SAP-wide and SuccessFactors source search found no new sufficiently verified, non-duplicate article candidate. Official SAP TechEd October 28 and SuccessFactors 2H 2026 release notices predate this scan and are already covered. Latest observed main publisher schedule 42029444694 passed; main regression 42056400067 and command-center build 42056400276 passed. PR #52 regression 42057035183 and publisher PR check 42057035393 passed but PR remains open; its worker is not production-active. Last scheduled watchdog 42035502240 failed public HTML HTTP 429; recovery 42035553763 succeeded, but public verification remains unconfirmed. No newly LIVE article was independently verified.",
+    "completedAt": "2026-11-05T17:43:25Z",
+    "status": "completed_with_production_blocker",
+    "outcome": "evening_1700_publication_missing_no_scheduled_publisher_run",
+    "summary": "Fresh primary-source spot checks across global AI, SAP and SuccessFactors did not establish a sufficiently verified nonduplicate candidate. Latest GitHub Actions list shows no scheduled evening publisher run after 17:00 Amsterdam on 2026-11-05. Latest scheduled publisher 42029444694 (13:42 Amsterdam) passed morning slot by reconciling existing Blogger post 1538688735034658163; not a new evening article. Latest main regression 42056400067 and deployment build 42056400276 passed; PR #52 checks passed but worker remains unmerged. Prior watchdog public HTTP 429 failure 42035502240 remains a separate public-verification limitation. No newly published article verified.",
     "publicationCreated": false,
     "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42057035183",
     "note": "PR CI is not publication. No new article or revenue credited. Public HTTP 429 not suppressed; next scheduled production watchdog execution has not been observed in this scan."
