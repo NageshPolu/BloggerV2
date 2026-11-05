@@ -1,5 +1,6 @@
 """Regression coverage for delayed GitHub Actions watchdog execution."""
 import unittest
+from unittest.mock import MagicMock
 from datetime import datetime
 from unittest.mock import patch
 import watchdog
@@ -89,6 +90,32 @@ class WatchdogSchedulingTests(unittest.TestCase):
                 watchdog.main()
             self.assertEqual(verify.call_count, 2)
             self.assertEqual(report.__truediv__.call_count, 2)
+
+    def test_public_429_is_blocked_not_missing_publication(self):
+        now = datetime.fromisoformat('2026-11-05T13:24:00+00:00')
+        post = {'id':'123', 'status':'LIVE',
+                'url':'https://www.nageshpolu.com/2026/11/test.html',
+                'title':'Test SAP Release'}
+        blog = MagicMock()
+        blog.posts.return_value = [post]
+        blog.call.return_value = post
+        with patch.object(watchdog,'http',side_effect=RuntimeError('www.nageshpolu.com HTTP 429')):
+            with self.assertRaises(watchdog.PublicVerificationBlocked) as caught:
+                watchdog.verify_slot(blog,'morning',now,'2026-11-05')
+        self.assertEqual(caught.exception.post_id,'123')
+        self.assertIn('Blogger API confirms LIVE',str(caught.exception))
+
+    def test_public_html_wrong_title_still_fails(self):
+        now = datetime.fromisoformat('2026-11-05T13:24:00+00:00')
+        post = {'id':'123', 'status':'LIVE',
+                'url':'https://www.nageshpolu.com/2026/11/test.html',
+                'title':'Exact SAP Headline'}
+        blog=MagicMock()
+        blog.posts.return_value=[post]
+        blog.call.return_value=post
+        with patch.object(watchdog,'http',return_value=b'<html>Different article</html>'):
+            with self.assertRaisesRegex(RuntimeError,'does not contain exact title'):
+                watchdog.verify_slot(blog,'morning',now,'2026-11-05')
 
 
 if __name__ == '__main__':
