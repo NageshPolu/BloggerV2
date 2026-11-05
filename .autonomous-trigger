@@ -1,1 +1,1 @@
-Run morning production recovery after synchronizing Groq diagnostic workflow on autonomous-trigger. Preserve all safety and publication checks.
+Safe Groq HTTP403 classification production verification after PR39. Retry morning publisher using checked-out main source; do not bypass editorial or duplicate gates.
