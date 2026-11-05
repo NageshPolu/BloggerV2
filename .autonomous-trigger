@@ -1,1 +1,1 @@
-Run morning publisher with bounded editorial revision and independent re-review from merged PR43, enforcing 95/90/90 thresholds, primary-source evidence, duplicate prevention, Blogger post verification. Do not lower content standards.
+Run morning BloggerV2 production with merged PR44 bounded unique topic regeneration, full independent editorial checks, official primary-source verification, deduplication and live Blogger URL readback.
