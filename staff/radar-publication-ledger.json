@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T02:25:41Z",
+  "updatedAt": "2026-11-06T03:13:46Z",
   "lastRun": {
-    "completedAt": "2026-11-06T02:25:41Z",
-    "status": "completed",
-    "outcome": "no_new_qualified_announcement_no_publication",
-    "summary": "Nov 6 02:25Z: checked OpenAI product newsroom, SAP News and SAP SuccessFactors official release sources. GPT-6 Cyber (Nov 5) previously flagged; SAP latest listed Nov 4 Incentive Management and prior TechEd; SuccessFactors 2H preview Oct 12 and production Nov 13-14 previously announced. Latest scheduled publisher 42110754664, watchdog 42127639164 and dashboard 42144798633 succeeded; SLA recovery 42127680482 skipped because no failure. Regression run 42078580928 succeeded on PR branch (not main). Neither Nov 6 Amsterdam 07:00/17:00 slot due. No independently verified new live Blogger publication.",
+    "completedAt": "2026-11-06T03:13:46Z",
+    "status": "partial",
+    "outcome": "no_new_qualified_publication_latest_run_enumeration_unavailable",
+    "summary": "Nov 6 04:13 Amsterdam: fresh AI/SAP/SuccessFactors searches found no independently confirmed new nonduplicate publication candidate. SAP official release hub lists 2H 2026 production Nov 13-14 (other section Nov 13-15; confirm tenant window). GitHub connector read current publisher workflow and ledger; previously known watchdog run 42127639164 verify job succeeded. Connector does not expose latest-run listing, so cannot attest latest publisher/watchdog/deployment status. Neither Nov 6 07:00 nor 17:00 slot due. No publishing or recovery attempted.",
     "publicationCreated": false,
     "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42127639164",
-    "note": "No production repair triggered; no new publication. Historical URL verification not repeated successfully; attribution preserved."
+    "note": "No new Blogger article independently verified; no production or dashboard claim made."
   },
   "publications": [
     {
