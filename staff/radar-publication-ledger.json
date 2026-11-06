@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T01:29:18Z",
+  "updatedAt": "2026-11-06T02:25:41Z",
   "lastRun": {
-    "completedAt": "2026-11-06T01:29:18Z",
+    "completedAt": "2026-11-06T02:25:41Z",
     "status": "completed",
     "outcome": "no_new_qualified_announcement_no_publication",
-    "summary": "Nov 6 01:29Z review: fresh OpenAI newsroom search shows GPT-6 Cyber (Nov 5) already flagged; SAP TechEd Oct 28 previously reported; no independently verified distinct new SAP/SuccessFactors topic. GitHub latest scheduled watchdog 42127639164 succeeded; recovery 42127680482 skipped as expected. Scheduled publisher 42110754664, dashboard 42105733633 and main regression 42078024900 succeeded. At Amsterdam 02:29 neither Nov 6 slot due. No exact new live Blogger article independently verified.",
+    "summary": "Nov 6 02:25Z: checked OpenAI product newsroom, SAP News and SAP SuccessFactors official release sources. GPT-6 Cyber (Nov 5) previously flagged; SAP latest listed Nov 4 Incentive Management and prior TechEd; SuccessFactors 2H preview Oct 12 and production Nov 13-14 previously announced. Latest scheduled publisher 42110754664, watchdog 42127639164 and dashboard 42144798633 succeeded; SLA recovery 42127680482 skipped because no failure. Regression run 42078580928 succeeded on PR branch (not main). Neither Nov 6 Amsterdam 07:00/17:00 slot due. No independently verified new live Blogger publication.",
     "publicationCreated": false,
     "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42127639164",
-    "note": "Existing historical SAP–Cohere North URL inaccessible via web verification; preserve historical attribution. No new publication or recovery trigger."
+    "note": "No production repair triggered; no new publication. Historical URL verification not repeated successfully; attribution preserved."
   },
   "publications": [
     {
