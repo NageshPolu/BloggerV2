@@ -3,14 +3,14 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T11:13:43Z",
+  "updatedAt": "2026-11-06T12:22:40Z",
   "lastRun": {
-    "completedAt": "2026-11-06T11:13:43Z",
+    "completedAt": "2026-11-06T12:22:40Z",
     "status": "publication_verification_incomplete",
-    "outcome": "publisher_log_identifies_morning_post_public_access_unverified",
-    "summary": "Nov 6 12:13 Amsterdam: reviewed fresh AI/SAP/SuccessFactors sources; no confirmed new nonduplicate Radar topic. Inspected Nov 6 recovery publisher job 127751015270, run 42174888138: first three attempts rejected by duplicate, evidence and editorial gates; fourth PASS returned Blogger ID 4131986460396362834, title 'Planning and Execution: Managing the 2H 2026 SAP SuccessFactors Release Cycle', URL https://www.nageshpolu.com/2026/11/planning-and-execution-managing-2h-2026.html. Public page/feed inaccessible, so not independently verified LIVE and not added to publications. Evening deadline not due. No second recovery triggered. Latest workflow enumeration beyond known run IDs unavailable through connector.",
+    "outcome": "latest_watchdog_success_morning_public_page_unverified",
+    "summary": "Nov 6 13:22 Amsterdam: fresh AI/SAP/SuccessFactors source review found no verified high-value nonduplicate article. Enumerated current GitHub Actions: latest scheduled watchdog 42209543428 succeeded (11:20 UTC), downstream recovery 42209574164 skipped as expected; publisher recovery 42174888138 succeeded with reported morning Blogger ID 4131986460396362834 and title Planning and Execution: Managing the 2H 2026 SAP SuccessFactors Release Cycle. Public canonical page remains inaccessible to independent verifier; do not count as LIVE. Dashboard 42195274016 and main regression 42078024900 successful. Evening deadline not due; no new recovery or publication attempted.",
     "publicationCreated": false,
-    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42174888138",
+    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42209543428",
     "note": "GitHub success is not proof of a new LIVE Blogger article. Do not count pending public URL/title/post ID verification."
   },
   "publications": [
