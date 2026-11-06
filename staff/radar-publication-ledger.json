@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T12:22:40Z",
+  "updatedAt": "2026-11-06T13:33:18Z",
   "lastRun": {
-    "completedAt": "2026-11-06T12:22:40Z",
-    "status": "publication_verification_incomplete",
-    "outcome": "latest_watchdog_success_morning_public_page_unverified",
-    "summary": "Nov 6 13:22 Amsterdam: fresh AI/SAP/SuccessFactors source review found no verified high-value nonduplicate article. Enumerated current GitHub Actions: latest scheduled watchdog 42209543428 succeeded (11:20 UTC), downstream recovery 42209574164 skipped as expected; publisher recovery 42174888138 succeeded with reported morning Blogger ID 4131986460396362834 and title Planning and Execution: Managing the 2H 2026 SAP SuccessFactors Release Cycle. Public canonical page remains inaccessible to independent verifier; do not count as LIVE. Dashboard 42195274016 and main regression 42078024900 successful. Evening deadline not due; no new recovery or publication attempted.",
+    "completedAt": "2026-11-06T13:33:18Z",
+    "status": "verification_incomplete",
+    "outcome": "no_verified_new_publication_latest_runs_unenumerable",
+    "summary": "Nov 6 14:33 Amsterdam: reviewed official SAP TechEd and SuccessFactors authentication release sources. Important distinction confirmed: UI basic authentication ends November 2026, while API basic authentication deletion moved to 12 November 2027 (SAP revisions June/July 2026); previously documented, not new article. GitHub connector independently confirms jobs in watchdog run 42209543428 and publisher run 42174888138 succeeded, but cannot enumerate latest repository runs, so latest-run status unverified. Morning public article URL inaccessible; no new publication counted. Evening slot not due. No recovery initiated.",
     "publicationCreated": false,
     "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42209543428",
     "note": "GitHub success is not proof of a new LIVE Blogger article. Do not count pending public URL/title/post ID verification."
