@@ -821,13 +821,14 @@ def make_article(slot, now, history):
                 + ' days. Prefer the newest supplied announcement. Verify the announcement date, '
                   'not merely the page crawl date; do not reuse old news.'))
     # Bound evidence size so free-tier generation has predictable context/output budgets.
-    compact_sources = {url: text[:9000] for url, text in sources.items()}
+    compact_sources = {url: text[:int(os.getenv('ARTICLE_SOURCE_CHARS', '9000'))]
+                       for url, text in list(sources.items())[:int(os.getenv('ARTICLE_MAX_SOURCES', '4'))]}
     evidence = json.dumps(compact_sources)
     research = ('Public-source discovery only. Select one coherent topic supported by the supplied '
                 'primary evidence. For evening AI, one authoritative fresh announcement is sufficient '
                 'when it supports all factual claims; cite additional supplied primary sources when a '
                 'claim requires them. Do not add facts from model memory or web search.')
-    recent_titles = [p.get('title', '') for p in history[:100] if p.get('title')]
+    recent_titles = [p.get('title', '') for p in history[:int(os.getenv('ARTICLE_HISTORY_TITLES', '100'))] if p.get('title')]
     article = gemini(
         'Return JSON only. Write an original 750-900 word English article for nageshpolu.com. The final article MUST contain at least 650 words. Use 6-7 substantive paragraphs, normally 100-140 words each. '
         'Choose a materially different practitioner topic/angle from every title in RECENT TITLES. Do not merely rewrite or rename a recent topic. '
@@ -901,7 +902,7 @@ def make_article(slot, now, history):
                 + '-day source window; SuccessFactors advice valid currently), '
                 'and reasons (array of strings). Do not inflate scores to meet a threshold. '
                 'Subject: ' + subject + '. Current UTC: ' + now.isoformat()
-                + '\\nARTICLE: ' + json.dumps(article) + '\\nRECENT POSTS: ' + json.dumps(review_post_summaries(history))
+                + '\\nARTICLE: ' + json.dumps(article) + '\\nRECENT POSTS: ' + json.dumps(review_post_summaries(history, limit=int(os.getenv('ARTICLE_HISTORY_TITLES', '100'))))
                 + '\\nPRIMARY EVIDENCE: ' + evidence, slot, REVIEW_SCHEMA, 'review')
         except RuntimeError as exc:
             # Never publish without an independent editorial review.
