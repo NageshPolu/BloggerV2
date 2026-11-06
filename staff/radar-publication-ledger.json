@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T08:33:57Z",
+  "updatedAt": "2026-11-06T09:35:25Z",
   "lastRun": {
-    "completedAt": "2026-11-06T08:33:57Z",
+    "completedAt": "2026-11-06T09:35:25Z",
     "status": "publication_verification_incomplete",
     "outcome": "morning_recovery_workflow_success_public_post_unverified",
-    "summary": "Nov 6 09:33 Amsterdam: latest publisher 42174888138 completed successfully with test, Groq diagnostic and publish jobs green; artifact 13483465383 exists. Exact LIVE Blogger morning slot title, canonical URL and post ID remain inaccessible to independent verification. Latest watchdog 42175545212 skipped as downstream of publisher; last completed substantive watchdog 42156569653 succeeded. Dashboard 42144798633 and main regression 42078024900 succeeded. No new qualifying nonduplicate AI/SAP/SuccessFactors announcement confirmed; no new recovery triggered. Evening deadline not due.",
+    "summary": "Nov 6 10:35 Amsterdam: fresh AI/SAP/SuccessFactors source scan found no new independently qualified nonduplicate topic. Latest publisher 42174888138 succeeded; test and publish jobs succeeded, evidence artifact 13483465383 exists. Exact public morning Blogger title, URL, post ID and slot label remain unverified because public Blogger page/feed inaccessible. Latest dashboard 42195274016 succeeded; latest watchdog 42175545212 skipped downstream, last substantive watchdog 42156569653 succeeded; main regression 42078024900 succeeded. No new failed runs or active recovery; evening deadline not due. No duplicate trigger.",
     "publicationCreated": false,
     "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42174888138",
     "note": "GitHub success is not proof of a new LIVE Blogger article. Do not count pending public URL/title/post ID verification."
