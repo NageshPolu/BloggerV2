@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T07:07:21Z",
+  "updatedAt": "2026-11-06T08:33:57Z",
   "lastRun": {
-    "completedAt": "2026-11-06T07:07:21Z",
+    "completedAt": "2026-11-06T08:33:57Z",
     "status": "publication_verification_incomplete",
-    "outcome": "recovery_workflow_success_public_blogger_unverified",
-    "summary": "Nov 6 08:07 Amsterdam: previously queued morning recovery publisher run 42174888138 completed success at 07:36 local; test and publish jobs and Groq diagnostic passed. Publication evidence artifact 13483465383 exists, but its exact Blogger title, canonical public URL and post ID were not independently accessible. Latest watchdog 42175545212 and downstream recovery 42175550774 were skipped; prior successful watchdog 42156569653. No further recovery trigger attempted. Fresh AI/SAP/SuccessFactors scan did not establish a newly approved nonduplicate publication. SAP official guidance confirms upcoming Nov 13 legacy home page and Outlook feedback add-in removals, already announced; no article staged.",
+    "outcome": "morning_recovery_workflow_success_public_post_unverified",
+    "summary": "Nov 6 09:33 Amsterdam: latest publisher 42174888138 completed successfully with test, Groq diagnostic and publish jobs green; artifact 13483465383 exists. Exact LIVE Blogger morning slot title, canonical URL and post ID remain inaccessible to independent verification. Latest watchdog 42175545212 skipped as downstream of publisher; last completed substantive watchdog 42156569653 succeeded. Dashboard 42144798633 and main regression 42078024900 succeeded. No new qualifying nonduplicate AI/SAP/SuccessFactors announcement confirmed; no new recovery triggered. Evening deadline not due.",
     "publicationCreated": false,
     "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42174888138",
     "note": "GitHub success is not proof of a new LIVE Blogger article. Do not count pending public URL/title/post ID verification."
