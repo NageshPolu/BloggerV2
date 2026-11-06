@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T18:06:36Z",
+  "updatedAt": "2026-11-06T19:05:03Z",
   "lastRun": {
-    "completedAt": "2026-11-06T18:06:36Z",
-    "status": "monitoring_complete_intake_editorial_blocker",
+    "completedAt": "2026-11-06T19:05:03Z",
+    "status": "monitoring_complete_no_new_verified_publication",
     "outcome": "no_new_independently_verified_publication",
-    "summary": "Nov 6 19:06 Amsterdam: fresh AI/SAP/SF source scan; no independently verified new high-priority announcement. Latest reviewed intake run 42263470495 failed at 17:39Z because its event date was outside the bounded recent-news window; no article staged. Source-code correction remains blocked by repository write safety controls. Latest publisher run 42252761883 succeeded and reported evening post 4754262093510490401, title NVIDIA Vera CPU Delivers High Throughput and Fast Agent Execution, URL https://www.nageshpolu.com/2026/11/nvidia-vera-cpu-delivers-high.html; public URL recheck unavailable, not credited as a new Radar publication. Watchdog/recovery workflow_run jobs skipped by event design. Do not republish either slot.",
+    "summary": "Nov 6 20:05 Amsterdam: checked fresh official AI/SAP/SF sources and latest GitHub runs. SAP SuccessFactors 2H production release Nov 13-14 is previously covered, not new. Latest watchdog schedule run 42268453396 completed successfully and verified via Blogger API exact LIVE morning post 4131986460396362834 and evening post 4754262093510490401 with slot labels; external public HTML recheck unavailable, so no new Radar publication counted. Intake run 42263470495 remains failed due to stale event-date editorial rejection; bounded source-code repair blocked by GitHub write safety control. No recovery trigger needed; both due slots are complete.",
     "publicationCreated": false
   },
   "publications": [
