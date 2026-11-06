@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T21:29:00.000Z",
+  "updatedAt": "2026-11-06T22:28:24.000Z",
   "lastRun": {
-    "completedAt": "2026-11-06T21:29:00.000Z",
-    "status": "monitoring_complete_intake_duplicate_blocker",
-    "outcome": "no_new_independently_verified_publication",
-    "summary": "Nov 6 22:29 CET: three-stream primary-source review found no newly verified, nonduplicate item qualifying for immediate publication. Latest scheduled intake run 42296864890 failed NOT_STAGED because generated title 'Advancing Autonomous HCM: SAP SuccessFactors Strategic Transformation' was already covered in Blogger or approved catalog; duplicate guard correctly prevented staging. Latest scheduled publisher run 42289784258 succeeded after temporary public HTTP 429 and confirmed existing morning/evening slot posts. Latest scheduled watchdog 42293301976 succeeded with exact live Blogger IDs 4131986460396362834 and 4754262093510490401. No new publication, no duplicate recovery dispatch. Intake diversification remains a genuine ongoing blocker; no code fix verified. SAP Nov 13 changes are previously announced, not newly published news.",
+    "completedAt": "2026-11-06T22:28:24.000Z",
+    "status": "monitoring_complete_new_primary_news_intake_blocked",
+    "outcome": "verified_new_research_not_published",
+    "summary": "Nov 6 23:28 CET: New SAP News research published Nov 6 (Economist Enterprise/SAP survey of 2,015 midmarket executives) reports 54% of CHROs identify workforce skills as least prepared for AI; this is survey research, not a SuccessFactors feature GA. OpenAI Nov 6 security partnership with Hacktron and BioBasicsBench research also confirmed from official sources; neither is a product GA. No approved exact article in catalog was verified for these discoveries; no publishing triggered. Latest reviewed intake run 42296864890 failed NOT_STAGED on deterministic duplicate ('Advancing Autonomous HCM: SAP SuccessFactors Strategic Transformation'); known intake diversification blocker persists. Latest main publisher run 42289784258 succeeded and exact morning/evening Blogger posts were confirmed by successful watchdog run 42293301976 with IDs 4131986460396362834 and 4754262093510490401; independent public URL fetch unavailable. No missing due slots and no new Radar article. No source-code repair made. Primary: https://news.sap.com/2026/11/new-economist-enterprise-research-ai-moving-faster-than-organizations-can-adapt/ ; https://openai.com/index/partnering-with-hacktron/ ; https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/.",
     "publicationCreated": false
   },
   "publications": [
