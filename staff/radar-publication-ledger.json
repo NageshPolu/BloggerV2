@@ -3,14 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T16:06:46Z",
+  "updatedAt": "2026-11-06T16:31:56.277Z",
   "lastRun": {
-    "completedAt": "2026-11-06T16:06:46Z",
-    "status": "verification_incomplete",
-    "outcome": "no_independently_verified_new_live_publication",
-    "summary": "Nov 6 17:06 Amsterdam: official SAP and SuccessFactors sources reviewed; November 13 legacy homepage and authentication deprecations confirmed as approaching but previously announced. GitHub publisher workflow contract inspected on main and existing ledger read. Latest workflow run enumeration unavailable through connected GitHub actions; public GitHub API and Blogger feed inaccessible to web verification. 17:00 evening slot is still within 15-minute grace; no recovery signal sent. No independently verified new live article.",
+    "completedAt": "2026-11-06T16:31:56.277Z",
+    "status": "publisher_recovered_external_verification_incomplete",
+    "outcome": "evening_slot_publisher_pass_no_independent_external_reverification",
+    "summary": "Nov 6 after 17:15 Amsterdam: confirmed evening scheduled publisher/watchdog absence from enumerated GitHub runs and triggered existing idempotent evening recovery via .autonomous-trigger commit 3db327532ed5a300a30b2b172fd6787f4a7c70d4. Publisher run 42252761883 completed successfully; logged evening PASS, Blogger ID 4754262093510490401, title NVIDIA Vera CPU Delivers High Throughput and Fast Agent Execution, canonical https://www.nageshpolu.com/2026/11/nvidia-vera-cpu-delivers-high.html. Both Groq probes HTTP 200. Publisher own public HTML title read-back passed, but external web checker and public Blogger feed were inaccessible; separate independent re-verification incomplete. Do not count as newly independently verified Radar publication or trigger duplicate recovery.",
     "publicationCreated": false,
-    "note": "Do not infer publication or successful production recovery from workflow configuration or historical ledger."
+    "note": "Do not infer publication or successful production recovery from workflow configuration or historical ledger.",
+    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42252761883"
   },
   "publications": [
     {
