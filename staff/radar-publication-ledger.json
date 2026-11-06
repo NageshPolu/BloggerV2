@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T10:20:57Z",
+  "updatedAt": "2026-11-06T11:13:43Z",
   "lastRun": {
-    "completedAt": "2026-11-06T10:20:57Z",
+    "completedAt": "2026-11-06T11:13:43Z",
     "status": "publication_verification_incomplete",
-    "outcome": "morning_recovery_workflow_success_public_post_unverified",
-    "summary": "Nov 6 11:20 Amsterdam: fresh AI/SAP/SuccessFactors scan did not establish a new qualifying nonduplicate article. GitHub latest 50 workflow runs: publisher 42174888138 success, dashboard 42195274016 success, downstream watchdog 42175545212 skipped, last substantive watchdog 42156569653 success, main regression 42078024900 success. Morning public Blogger canonical URL/title/post ID and v2-2026-11-06-morning label remain unverified; public Blogger feed and page inaccessible. Evening slot not due. No recovery rerun or publication claimed.",
+    "outcome": "publisher_log_identifies_morning_post_public_access_unverified",
+    "summary": "Nov 6 12:13 Amsterdam: reviewed fresh AI/SAP/SuccessFactors sources; no confirmed new nonduplicate Radar topic. Inspected Nov 6 recovery publisher job 127751015270, run 42174888138: first three attempts rejected by duplicate, evidence and editorial gates; fourth PASS returned Blogger ID 4131986460396362834, title 'Planning and Execution: Managing the 2H 2026 SAP SuccessFactors Release Cycle', URL https://www.nageshpolu.com/2026/11/planning-and-execution-managing-2h-2026.html. Public page/feed inaccessible, so not independently verified LIVE and not added to publications. Evening deadline not due. No second recovery triggered. Latest workflow enumeration beyond known run IDs unavailable through connector.",
     "publicationCreated": false,
     "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42174888138",
     "note": "GitHub success is not proof of a new LIVE Blogger article. Do not count pending public URL/title/post ID verification."
