@@ -1,0 +1,81 @@
+name: BloggerV2 Continuous Reviewed Article Intake
+on:
+  schedule:
+    # Fresh Groq Free research rounds, never more than five daily checks.
+    - cron: '11 7,10,13,16,19 * * *'
+  workflow_dispatch:
+    inputs:
+      stream:
+        description: 'Independent official-source research stream'
+        type: choice
+        options: [auto, sap-successfactors, global-ai]
+        default: auto
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: blogger-v2-reviewed-intake
+  cancel-in-progress: false
+jobs:
+  source-reviewed-intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 26
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify non-bypassable guards with regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Prepare independently reviewed candidate, never publish from intake
+        id: prepare
+        shell: bash
+        env:
+          SELECTED_STREAM: ${{ inputs.stream || 'auto' }}
+        run: |
+          if [[ "$SELECTED_STREAM" == "sap-successfactors" ]]; then
+            slot=morning
+          elif [[ "$SELECTED_STREAM" == "global-ai" ]]; then
+            slot=evening
+          else
+            local_hour=$(TZ=Europe/Amsterdam date +%H)
+            if (( 10#$local_hour % 2 == 0 )); then slot=morning; else slot=evening; fi
+          fi
+          echo "Research stream: $slot"
+          python research_to_catalog.py --slot "$slot"
+      - name: Stage reviewed article as an auditable pull request
+        if: success()
+        shell: bash
+        run: |
+          if git diff --quiet -- approved_articles/approved_catalog.json && \
+             [[ -z "$(git ls-files --others --exclude-standard approved_articles/)" ]]; then
+            echo "No newly reviewed article; refusing empty PR"
+            exit 0
+          fi
+          branch="auto/reviewed-catalog-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add approved_articles/approved_catalog.json approved_articles/*.html
+          git commit -m "Stage independently reviewed source-backed article ${{ github.run_id }}"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Stage reviewed catalog article ${{ github.run_id }}" \
+            --body "Automated Groq Free author + separate editor, grounded in fresh official sources. Catalog entry and HTML staged for existing exact-approved-article publisher. No Blogger POST from this workflow. Source freshness, title duplication and deterministic tests checked; protected branch rules apply."
+          # Auto-merge honors repository branch protection; never force or bypass.
+          gh pr merge "$branch" --auto --squash --delete-branch
+      - name: Preserve research and editorial evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-intake-evidence-${{ github.run_id }}
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 30
