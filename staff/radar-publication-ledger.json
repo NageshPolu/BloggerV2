@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T19:05:03Z",
+  "updatedAt": "2026-11-06T20:19:49.966Z",
   "lastRun": {
-    "completedAt": "2026-11-06T19:05:03Z",
-    "status": "monitoring_complete_no_new_verified_publication",
+    "completedAt": "2026-11-06T20:19:49.966Z",
+    "status": "monitoring_complete_existing_intake_blocker",
     "outcome": "no_new_independently_verified_publication",
-    "summary": "Nov 6 20:05 Amsterdam: checked fresh official AI/SAP/SF sources and latest GitHub runs. SAP SuccessFactors 2H production release Nov 13-14 is previously covered, not new. Latest watchdog schedule run 42268453396 completed successfully and verified via Blogger API exact LIVE morning post 4131986460396362834 and evening post 4754262093510490401 with slot labels; external public HTML recheck unavailable, so no new Radar publication counted. Intake run 42263470495 remains failed due to stale event-date editorial rejection; bounded source-code repair blocked by GitHub write safety control. No recovery trigger needed; both due slots are complete.",
+    "summary": "Nov 6 21:19 Amsterdam: refreshed AI/SAP/SF primary-source discovery and current BloggerV2 GitHub run history. No newly verified qualifying publication. Latest reviewed intake run 42281396220 failed editorial gate after bounded revision; high numerical scores alone did not pass independent approval. Latest supplemental run 42281400865 succeeded operationally but reported NO_ELIGIBLE_APPROVED_ARTICLE, publishedToday 0. Latest scheduled watchdog run 42268453396 succeeded and previously verified both Nov 6 slots. No duplicate recovery dispatch. Prior SAP-Cohere North remains historical, not new.",
     "publicationCreated": false
   },
   "publications": [
