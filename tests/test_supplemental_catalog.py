@@ -44,7 +44,7 @@ class SupplementalCatalogTests(unittest.TestCase):
         history = [
             {"published": "2026-11-06T08:10:00Z", "labels": ["approved-example"]},
             {"published": "2026-11-06T11:10:00Z", "labels": ["v2-2026-11-06-morning"]},
-            {"published": "2026-11-05T22:30:00Z", "labels": ["approved-another"]},
+            {"published": "2026-11-05T23:30:00Z", "labels": ["approved-another"]},
         ]
         self.assertEqual(queue.todays_supplements(history, NOW), 2)
 
