@@ -1,0 +1,138 @@
+"""Source-grounded article intake into the existing exact-article catalog.
+
+Writes only new reviewed HTML and catalog metadata on the Actions worktree.
+The workflow creates a PR; the existing exact-article publisher is the only
+Blogger write pathway. No generator output can directly trigger publication.
+"""
+import argparse
+import html
+import json
+import os
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+
+import agent
+import publisher_guard
+from publish_approved_catalog import CATALOG, ARTICLES
+
+REPORT = Path("reports/catalog-intake.json")
+SOURCE_AGE_LIMIT_DAYS = 5
+
+
+def approved_slug(title, event_date):
+    words = re.findall(r"[a-z0-9]+", title.lower())
+    slug = "-".join(words)[:74].strip("-")
+    suffix = event_date.replace("-", "")
+    if not slug or not re.fullmatch(r"20[0-9]{6}", suffix):
+        raise RuntimeError("Invalid generated article slug or event date.")
+    return slug + "-" + suffix
+
+
+def prepare(article, review, now, catalog, history):
+    if not agent.review_passes(review):
+        raise RuntimeError("Independent editorial gate not passed.")
+    if not isinstance(article, dict):
+        raise RuntimeError("Article JSON missing.")
+    try:
+        event_date = datetime.strptime(article["event_date"], "%Y-%m-%d").date()
+    except (KeyError, TypeError, ValueError):
+        raise RuntimeError("Date must be a verified YYYY-MM-DD event date.") from None
+    source_age = (now.date() - event_date).days
+    if not 0 <= source_age <= SOURCE_AGE_LIMIT_DAYS:
+        raise RuntimeError("Event date outside bounded recent-news window.")
+    title = str(article.get("title", "")).strip()
+    if not 20 <= len(title) <= 180:
+        raise RuntimeError("Title missing or invalid.")
+    existing_titles = [
+        {"title": item.get("title", "")} for item in catalog.values()
+        if isinstance(item, dict)
+    ]
+    conflict = publisher_guard.duplicate_title_match(title, history + existing_titles)
+    if conflict:
+        raise RuntimeError("Already covered in Blogger or approved catalog: " + conflict["title"])
+    slug = approved_slug(title, article["event_date"])
+    if slug in catalog or (ARTICLES / (slug + ".html")).exists():
+        raise RuntimeError("Exact approved slug already exists.")
+    cited = set()
+    for paragraph in article.get("paragraphs", []):
+        cited.update(paragraph.get("source_urls") or [])
+    if len(cited) < 2:
+        raise RuntimeError("Independent catalog intake requires two distinct verified primary URLs.")
+    hosts = sorted({urlparse(url).hostname for url in cited})
+    if not hosts or any(not host or not re.fullmatch(r"[a-z0-9.-]+", host)
+                        or urlparse(url).scheme != "https" for url in cited for host in [urlparse(url).hostname]):
+        raise RuntimeError("Invalid primary source URL or host.")
+    body = "<h1>" + html.escape(title) + "</h1>\n" + agent.render(article)
+    if len(body) < 4000 or body.lower().count("<script") or body.lower().count("<iframe"):
+        raise RuntimeError("Generated approved article HTML failed safety or length requirements.")
+    if len(re.findall(r'href=["\']https://', body)) < 5:
+        raise RuntimeError("Article did not retain at least five source citations.")
+    metadata = {
+        "title": title,
+        "label": "approved-" + slug,
+        "source_hosts": hosts,
+        "source_date": article["event_date"],
+        "review_status": "approved_source_checked",
+        "quality_score": round(review["quality"] / 10, 1),
+    }
+    return slug, metadata, body
+
+
+def write_report(status, **info):
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"status": status, "recordedAt": datetime.now(timezone.utc).isoformat(), **info}
+    REPORT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    print("Catalog intake:", json.dumps(payload))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--slot", choices=["morning", "evening"], required=True)
+    args = parser.parse_args()
+    if not os.getenv("GROQ_API_KEY"):
+        raise RuntimeError("Free Groq drafting/review is not configured; no stage created.")
+    required = ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET",
+                "BLOGGER_REFRESH_TOKEN", "BLOGGER_BLOG_ID")
+    missing = [key for key in required if not os.getenv(key)]
+    if missing:
+        raise RuntimeError("Blogger read-only history unavailable: " + ", ".join(missing))
+    now = datetime.now(timezone.utc)
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    if not isinstance(catalog, dict):
+        raise RuntimeError("Approved catalog must remain an object.")
+    blog = agent.Blogger()
+    site = urlparse(blog.call().get("url", "")).hostname
+    if site not in ("www.nageshpolu.com", "nageshpolu.com"):
+        raise RuntimeError("Unexpected Blogger site; no article staged.")
+    # Live history + the current main-branch catalog prevents revisiting staged topics.
+    history = blog.posts(history=True)
+    editorial_history = history + [
+        {"title": item["title"]}
+        for item in catalog.values()
+        if isinstance(item, dict) and isinstance(item.get("title"), str)
+    ]
+    article, review = publisher_guard.generate_unique_article(
+        agent.make_article, args.slot, now, editorial_history, max_candidates=3
+    )
+    slug, metadata, body = prepare(article, review, now, catalog, history)
+    # Output is staged in the isolated branch/PR; only main-reviewed content
+    # becomes eligible for the separate catalog publisher later.
+    ARTICLES.mkdir(exist_ok=True)
+    (ARTICLES / (slug + ".html")).write_text(body + "\n", encoding="utf-8")
+    catalog[slug] = metadata
+    CATALOG.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_report("REVIEWED_PR_CANDIDATE", slug=slug, title=metadata["title"],
+                 review=review, sourceUrls=sorted(set(
+                     url for p in article["paragraphs"] for url in p["source_urls"])),
+                 bloggerPostCreated=False)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        write_report("NOT_STAGED", reason=str(exc), bloggerPostCreated=False)
+        sys.exit(1)
