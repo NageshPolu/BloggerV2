@@ -1,1 +1,1 @@
-2026-11-05 evening missed-schedule recovery: invoke the existing main-branch guarded publisher in auto mode. This file is a trigger only, not article content. Preserve all editorial, source, duplicate, Blogger identity, and public verification checks.
+2026-11-06 morning missed-schedule recovery requested after 07:15 Europe/Amsterdam. Trigger only: use main-branch guarded idempotent publisher; preserve editorial review, source, duplicate, Blogger identity, and live verification checks. Do not treat this file as article content.
