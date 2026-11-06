@@ -50,7 +50,8 @@ def prepare(article, review, now, catalog, history):
         {"title": item.get("title", "")} for item in catalog.values()
         if isinstance(item, dict)
     ]
-    conflict = publisher_guard.duplicate_title_match(title, history + existing_titles)
+    conflict = (publisher_guard.duplicate_title_match(title, existing_titles)
+                or publisher_guard.duplicate_title_match(title, history))
     if conflict:
         raise RuntimeError("Already covered in Blogger or approved catalog: " + conflict["title"])
     slug = approved_slug(title, article["event_date"])
@@ -109,11 +110,11 @@ def main():
         raise RuntimeError("Unexpected Blogger site; no article staged.")
     # Live history + the current main-branch catalog prevents revisiting staged topics.
     history = blog.posts(history=True)
-    editorial_history = history + [
+    editorial_history = [
         {"title": item["title"]}
         for item in catalog.values()
         if isinstance(item, dict) and isinstance(item.get("title"), str)
-    ]
+    ] + history
     article, review = publisher_guard.generate_unique_article(
         agent.make_article, args.slot, now, editorial_history, max_candidates=3
     )
