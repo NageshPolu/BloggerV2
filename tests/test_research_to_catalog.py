@@ -1,0 +1,53 @@
+"""Fail-closed unit tests for new article-to-catalog handoff."""
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+import research_to_catalog as intake
+
+NOW = datetime(2026, 11, 6, 12, tzinfo=timezone.utc)
+TITLE = "SAP Joule Architecture for Enterprise Administrators"
+URLS = ["https://news.sap.com/2026/example", "https://help.sap.com/docs/example"]
+
+
+def review(**changes):
+    data = dict(quality=96, seo=94, geo=92, evidence="HIGH", supported=True,
+                topical=True, fresh=True, duplicate=False)
+    data.update(changes)
+    return data
+
+
+def article(date="2026-11-06", title=TITLE):
+    return {"title": title, "event_date": date,
+            "description": "A source-grounded guide to enterprise implementations.",
+            "paragraphs": [
+                {"heading": "Architecture evidence", "text": "A practical architectural implementation " * 24,
+                 "source_urls": URLS} for _ in range(6)
+            ]}
+
+
+class IntakeGuardTests(unittest.TestCase):
+    @patch.object(intake.ARTICLES.__class__, "exists", return_value=False)
+    def test_valid_review_creates_matching_slug_and_source_hosts(self, exists):
+        slug, meta, body = intake.prepare(article(), review(), NOW, {}, [])
+        self.assertTrue(slug.endswith("20261106"))
+        self.assertEqual(meta["review_status"], "approved_source_checked")
+        self.assertEqual(set(meta["source_hosts"]), {"news.sap.com", "help.sap.com"})
+        self.assertIn("<h1>" + TITLE + "</h1>", body)
+
+    def test_unreviewed_candidate_rejected(self):
+        with self.assertRaisesRegex(RuntimeError, "gate"):
+            intake.prepare(article(), review(quality=90), NOW, {}, [])
+
+    def test_stale_candidate_rejected(self):
+        with self.assertRaisesRegex(RuntimeError, "recent-news"):
+            intake.prepare(article(date="2026-10-20"), review(), NOW, {}, [])
+
+    def test_catalog_topic_collision_rejected(self):
+        with self.assertRaisesRegex(RuntimeError, "Already covered"):
+            intake.prepare(article(), review(), NOW, {"other": {"title": TITLE}}, [])
+
+
+if __name__ == "__main__":
+    unittest.main()
