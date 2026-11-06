@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T14:36:48.012Z",
+  "updatedAt": "2026-11-06T14:55:03.264Z",
   "lastRun": {
-    "completedAt": "2026-11-06T14:36:48.012Z",
+    "completedAt": "2026-11-06T14:55:03.264Z",
     "status": "verification_incomplete",
-    "outcome": "latest_publisher_success_existing_morning_post_public_unverified",
-    "summary": "Nov 6 15:36 Amsterdam: latest scheduled publisher run 42217638504 succeeded at 13:26 Amsterdam, returned PASS for existing morning Blogger ID 4131986460396362834; no new post created. Latest watchdog 42222961775 succeeded; automatic SLA recovery 42222996608 skipped. Public canonical article inaccessible independently. Evening 17:00 slot not due. SAP Nov 6 research feature reviewed, no article published.",
+    "outcome": "no_independently_verified_new_live_publication",
+    "summary": "Nov 6 current run: fresh official AI/SAP/SuccessFactors searches; no qualifying novel approved article. Latest enumerated publisher 42217638504 succeeded but reported pre-existing morning post 4131986460396362834; latest watchdog 42222961775 succeeded; downstream recovery skipped. Public Blogger article URL inaccessible, so LIVE identity and exact slot label not independently verified. Evening slot not due. No recovery initiated.",
     "publicationCreated": false,
     "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42217638504",
     "note": "GitHub success is not proof of a new LIVE Blogger article. Do not count pending public URL/title/post ID verification."
