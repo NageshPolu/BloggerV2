@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T20:19:49.966Z",
+  "updatedAt": "2026-11-06T21:29:00.000Z",
   "lastRun": {
-    "completedAt": "2026-11-06T20:19:49.966Z",
-    "status": "monitoring_complete_existing_intake_blocker",
+    "completedAt": "2026-11-06T21:29:00.000Z",
+    "status": "monitoring_complete_intake_duplicate_blocker",
     "outcome": "no_new_independently_verified_publication",
-    "summary": "Nov 6 21:19 Amsterdam: refreshed AI/SAP/SF primary-source discovery and current BloggerV2 GitHub run history. No newly verified qualifying publication. Latest reviewed intake run 42281396220 failed editorial gate after bounded revision; high numerical scores alone did not pass independent approval. Latest supplemental run 42281400865 succeeded operationally but reported NO_ELIGIBLE_APPROVED_ARTICLE, publishedToday 0. Latest scheduled watchdog run 42268453396 succeeded and previously verified both Nov 6 slots. No duplicate recovery dispatch. Prior SAP-Cohere North remains historical, not new.",
+    "summary": "Nov 6 22:29 CET: three-stream primary-source review found no newly verified, nonduplicate item qualifying for immediate publication. Latest scheduled intake run 42296864890 failed NOT_STAGED because generated title 'Advancing Autonomous HCM: SAP SuccessFactors Strategic Transformation' was already covered in Blogger or approved catalog; duplicate guard correctly prevented staging. Latest scheduled publisher run 42289784258 succeeded after temporary public HTTP 429 and confirmed existing morning/evening slot posts. Latest scheduled watchdog 42293301976 succeeded with exact live Blogger IDs 4131986460396362834 and 4754262093510490401. No new publication, no duplicate recovery dispatch. Intake diversification remains a genuine ongoing blocker; no code fix verified. SAP Nov 13 changes are previously announced, not newly published news.",
     "publicationCreated": false
   },
   "publications": [
