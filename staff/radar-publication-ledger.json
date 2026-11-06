@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T06:31:00Z",
+  "updatedAt": "2026-11-06T07:07:21Z",
   "lastRun": {
-    "completedAt": "2026-11-06T06:31:00Z",
-    "status": "recovery_queued",
-    "outcome": "morning_slot_missing_schedule_recovery_queued_unverified",
-    "summary": "Nov 6 07:30 Amsterdam: no Nov 6 scheduled publisher run was present after 07:15 grace. Public Blogger slot label could not be independently read. Existing guarded idempotent recovery was triggered by autonomous-trigger commit 8889b48fce6c09077194072804dd0270712ac8f8. GitHub publisher run 42174888138 queued, not a verified publication. Latest prior scheduled watchdog 42156569653 success; dashboard 42144798633 success; latest prior scheduled publisher 42110754664 success; main regression 42078024900 success. No novel approved article verified in AI/SAP/SuccessFactors scan.",
+    "completedAt": "2026-11-06T07:07:21Z",
+    "status": "publication_verification_incomplete",
+    "outcome": "recovery_workflow_success_public_blogger_unverified",
+    "summary": "Nov 6 08:07 Amsterdam: previously queued morning recovery publisher run 42174888138 completed success at 07:36 local; test and publish jobs and Groq diagnostic passed. Publication evidence artifact 13483465383 exists, but its exact Blogger title, canonical public URL and post ID were not independently accessible. Latest watchdog 42175545212 and downstream recovery 42175550774 were skipped; prior successful watchdog 42156569653. No further recovery trigger attempted. Fresh AI/SAP/SuccessFactors scan did not establish a newly approved nonduplicate publication. SAP official guidance confirms upcoming Nov 13 legacy home page and Outlook feedback add-in removals, already announced; no article staged.",
     "publicationCreated": false,
     "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42174888138",
-    "note": "Queued recovery is not publication. Do not count unless workflow succeeds and exact Blogger title, ID, canonical public URL verified."
+    "note": "GitHub success is not proof of a new LIVE Blogger article. Do not count pending public URL/title/post ID verification."
   },
   "publications": [
     {
