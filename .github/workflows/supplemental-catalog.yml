@@ -1,0 +1,58 @@
+name: BloggerV2 Supplemental Approved Catalog
+on:
+  schedule:
+    # Amsterdam 10:00, 13:00, 20:00 in CET or CEST; local-hour gate handles DST.
+    - cron: '19 8,9,11,12,18,19 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Selection and authorization check without publishing'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: content-agent-v3-publisher
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  supplemental-publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Publish one eligible source-reviewed catalog article
+        shell: bash
+        env:
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "$DRY_RUN" == "true" ]]; then
+            python supplemental_catalog.py --dry-run
+          else
+            python supplemental_catalog.py
+          fi
+      - name: Preserve selection and publication evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: supplemental-catalog-evidence-${{ github.run_id }}
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 30
