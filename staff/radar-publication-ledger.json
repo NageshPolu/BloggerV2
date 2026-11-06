@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T03:13:46Z",
+  "updatedAt": "2026-11-06T04:39:48Z",
   "lastRun": {
-    "completedAt": "2026-11-06T03:13:46Z",
-    "status": "partial",
-    "outcome": "no_new_qualified_publication_latest_run_enumeration_unavailable",
-    "summary": "Nov 6 04:13 Amsterdam: fresh AI/SAP/SuccessFactors searches found no independently confirmed new nonduplicate publication candidate. SAP official release hub lists 2H 2026 production Nov 13-14 (other section Nov 13-15; confirm tenant window). GitHub connector read current publisher workflow and ledger; previously known watchdog run 42127639164 verify job succeeded. Connector does not expose latest-run listing, so cannot attest latest publisher/watchdog/deployment status. Neither Nov 6 07:00 nor 17:00 slot due. No publishing or recovery attempted.",
+    "completedAt": "2026-11-06T04:39:48Z",
+    "status": "complete",
+    "outcome": "no_new_qualified_verified_publication",
+    "summary": "Nov 6 05:39 Amsterdam: fresh AI, SAP and SuccessFactors research; no reviewed, nonduplicate catalog article authorized for publication. OpenAI Nov 5 GPT-6 Cyber already alerted; Nov 4 SAP Dutch defense sovereign cloud agreement and OpenAI Pierre acquisition assessed but not staged. Latest GitHub Actions enumerated: scheduled watchdog 42156569653 success and verified both Nov 5 slots; publisher 42110754664 success, dashboard 42144798633 success, latest main regression 42078024900 success. Recovery 42156593656 skipped as expected. Nov 6 morning/evening slots not due. No new post, no recovery triggered.",
     "publicationCreated": false,
-    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42127639164",
-    "note": "No new Blogger article independently verified; no production or dashboard claim made."
+    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42156569653",
+    "note": "Public historical SAP–Cohere North URL inaccessible via independent web fetch; preserve historical verification. No new article or revenue claimed."
   },
   "publications": [
     {
