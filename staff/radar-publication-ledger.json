@@ -3,14 +3,14 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T13:33:18Z",
+  "updatedAt": "2026-11-06T14:36:48.012Z",
   "lastRun": {
-    "completedAt": "2026-11-06T13:33:18Z",
+    "completedAt": "2026-11-06T14:36:48.012Z",
     "status": "verification_incomplete",
-    "outcome": "no_verified_new_publication_latest_runs_unenumerable",
-    "summary": "Nov 6 14:33 Amsterdam: reviewed official SAP TechEd and SuccessFactors authentication release sources. Important distinction confirmed: UI basic authentication ends November 2026, while API basic authentication deletion moved to 12 November 2027 (SAP revisions June/July 2026); previously documented, not new article. GitHub connector independently confirms jobs in watchdog run 42209543428 and publisher run 42174888138 succeeded, but cannot enumerate latest repository runs, so latest-run status unverified. Morning public article URL inaccessible; no new publication counted. Evening slot not due. No recovery initiated.",
+    "outcome": "latest_publisher_success_existing_morning_post_public_unverified",
+    "summary": "Nov 6 15:36 Amsterdam: latest scheduled publisher run 42217638504 succeeded at 13:26 Amsterdam, returned PASS for existing morning Blogger ID 4131986460396362834; no new post created. Latest watchdog 42222961775 succeeded; automatic SLA recovery 42222996608 skipped. Public canonical article inaccessible independently. Evening 17:00 slot not due. SAP Nov 6 research feature reviewed, no article published.",
     "publicationCreated": false,
-    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42209543428",
+    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42217638504",
     "note": "GitHub success is not proof of a new LIVE Blogger article. Do not count pending public URL/title/post ID verification."
   },
   "publications": [
