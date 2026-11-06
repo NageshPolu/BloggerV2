@@ -3,15 +3,15 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T00:27:30Z",
+  "updatedAt": "2026-11-06T01:29:18Z",
   "lastRun": {
-    "completedAt": "2026-11-06T00:27:30Z",
+    "completedAt": "2026-11-06T01:29:18Z",
     "status": "completed",
     "outcome": "no_new_qualified_announcement_no_publication",
-    "summary": "Fresh Nov 6 00:27Z scan: OpenAI GPT-6 Cyber Nov 5 remains the same announcement already recorded in previous Radar run; verified official announcement and system card, restricted Daybreak Red access. No distinct fresh SAP or SuccessFactors announcement qualified. Latest scheduled watchdog 42127639164 (Nov 5 23:11Z) passed; downstream recovery 42127680482 correctly skipped. Latest scheduled publisher 42110754664 passed; dashboard 42105733633 passed; main regression 42078024900 passed. At Amsterdam Nov 6 01:27, neither today's 07:00 nor 17:00 slot is due; no recovery warranted. No new independently verified Blogger publication.",
+    "summary": "Nov 6 01:29Z review: fresh OpenAI newsroom search shows GPT-6 Cyber (Nov 5) already flagged; SAP TechEd Oct 28 previously reported; no independently verified distinct new SAP/SuccessFactors topic. GitHub latest scheduled watchdog 42127639164 succeeded; recovery 42127680482 skipped as expected. Scheduled publisher 42110754664, dashboard 42105733633 and main regression 42078024900 succeeded. At Amsterdam 02:29 neither Nov 6 slot due. No exact new live Blogger article independently verified.",
     "publicationCreated": false,
     "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42127639164",
-    "note": "Historical publications unchanged; no new article staged or dispatched. Source: https://openai.com/index/introducing-gpt-6-cyber/"
+    "note": "Existing historical SAP–Cohere North URL inaccessible via web verification; preserve historical attribution. No new publication or recovery trigger."
   },
   "publications": [
     {
