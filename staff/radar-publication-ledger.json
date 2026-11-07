@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T14:30:05Z",
+  "updatedAt": "2026-11-07T15:25:05Z",
   "lastRun": {
-    "completedAt": "2026-11-07T14:30:05Z",
-    "status": "checked_no_new_publication",
-    "outcome": "no_eligible_new_verified_article",
-    "summary": "Latest reviewed intake 42379180227 (13:55Z) succeeded; previous intake 42377881147 succeeded. Supplemental approved catalog 42373377190 succeeded with no eligible approved article; regression 42371956271 succeeded. Latest watchdog 42371935541 and SLA recovery 42371938980 skipped rather than failed. Morning publication historically verified in publisher 42371496989; 17:00 slot not yet due. Public Blogger URL rechecks blocked by fetch errors/Google anti-bot, so historical verification retained but not marked reverified. Fresh primary-source news scan found no newly confirmed high-priority article. No production changes or publication.",
+    "completedAt": "2026-11-07T15:25:05Z",
+    "status": "partial_verification",
+    "outcome": "no_new_verified_publication",
+    "summary": "Primary-source review confirmed SAP SuccessFactors legacy home page and invalid-approver workflow page deletion on 2026-11-13 (previously announced), and confirmed API Basic Authentication deletion is 2027-11-12 per SAP June 12 revision, not November 2026. OpenAI official announcements reviewed. GitHub connector rechecked known run jobs: intake 42379180227 success, catalog 42373377190 success, watchdog 42371935541 skipped, recovery 42371938980 skipped, publisher 42371496989 success; connector cannot enumerate latest workflow runs, so these cannot be certified latest. Morning publication historical evidence retained; 17:00 slot not yet due. Public Blogger verification inaccessible. No new publication or production changes.",
     "publicationCreated": false
   },
   "publications": [
