@@ -56,8 +56,7 @@ jobs:
           elif [[ "$SELECTED_STREAM" == "global-ai" ]]; then
             slot=evening
           else
-            local_hour=$(TZ=Europe/Amsterdam date +%H)
-            if (( 10#$local_hour % 2 == 0 )); then slot=morning; else slot=evening; fi
+            slot=auto
           fi
           echo "Research stream: $slot"
           python research_to_catalog.py --slot "$slot"
