@@ -785,5 +785,15 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "nvidia-open-source-tools-surpass-1-million-downloads-for-6g-research-20261106": {
+    "title": "NVIDIA Open-Source Tools Surpass 1 Million Downloads for 6G Research",
+    "label": "approved-nvidia-open-source-tools-surpass-1-million-downloads-for-6g-research-20261106",
+    "source_hosts": [
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-06",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
