@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T22:37:37Z",
+  "updatedAt": "2026-11-07T22:45:38Z",
   "lastRun": {
-    "completedAt": "2026-11-07T22:37:37Z",
+    "completedAt": "2026-11-07T22:45:38Z",
     "status": "partial_verification",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Fresh primary-source search found no newly established eligible article; SAP TechEd Oct 28 remains previously covered. GitHub connector rechecked reviewed-intake run 42409781012 and watchdog run 42408213823, both successful, but could not enumerate latest runs, so current production health not fully established. Blogger public URLs inaccessible (retrieval restriction), preventing fresh post verification; historical records retained. Prior checks established both Nov 7 slot labels; no speculative recovery trigger. No new article or repair verified.",
+    "summary": "Fresh searches reviewed global AI, SAP and SuccessFactors primary sources; no new topic cleared independent novelty and approved-catalog checks. Rechecked reviewed-intake 42409781012 and watchdog 42408213823 job steps: successful. Latest workflow enumeration unavailable, so current full production health and Groq review remain unverified. Both public Blogger article URLs were blocked or inaccessible; historical verification preserved, current revalidation false. Earlier Nov 7 morning/evening slot labels were observed; no unsupported duplicate recovery trigger. No article or repair verified.",
     "publicationCreated": false
   },
   "publications": [
