@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T13:35:38Z",
+  "updatedAt": "2026-11-07T14:30:05Z",
   "lastRun": {
-    "completedAt": "2026-11-07T13:35:38Z",
+    "completedAt": "2026-11-07T14:30:05Z",
     "status": "checked_no_new_publication",
     "outcome": "no_eligible_new_verified_article",
-    "summary": "Checked current GitHub Actions runs: supplemental catalog 42373377190 succeeded but explicitly reported NO_ELIGIBLE_APPROVED_ARTICLE (publishedToday=1); regression 42371956271 succeeded. Watchdog and SLA recovery 42371935541/42371938980 were skipped, not failed. Existing verified NVIDIA article remains in ledger; no new article or publication claim. Fresh AI/SAP/SuccessFactors search produced no independently confirmed novel high-confidence candidate. Evening 17:00 slot not yet due.",
+    "summary": "Latest reviewed intake 42379180227 (13:55Z) succeeded; previous intake 42377881147 succeeded. Supplemental approved catalog 42373377190 succeeded with no eligible approved article; regression 42371956271 succeeded. Latest watchdog 42371935541 and SLA recovery 42371938980 skipped rather than failed. Morning publication historically verified in publisher 42371496989; 17:00 slot not yet due. Public Blogger URL rechecks blocked by fetch errors/Google anti-bot, so historical verification retained but not marked reverified. Fresh primary-source news scan found no newly confirmed high-priority article. No production changes or publication.",
     "publicationCreated": false
   },
   "publications": [
@@ -36,7 +36,7 @@
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42371496989",
       "evidenceRunCompletedAt": "2026-11-07T12:16:58Z",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": true,
+      "reverifiedOnCurrentRun": false,
       "publishedAt": null,
       "note": "Reviewed intake candidate from run 42371287655 was staged and merged through the approved catalog. Exact catalog publisher run 42371496989 attempt 2 succeeded idempotently and verified the LIVE Blogger post with exact title, canonical URL and Blogger ID."
     }
