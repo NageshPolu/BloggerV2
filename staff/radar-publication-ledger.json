@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T01:49:34Z",
+  "updatedAt": "2026-11-07T02:46:10Z",
   "lastRun": {
-    "completedAt": "2026-11-07T01:49:34Z",
-    "status": "monitoring_complete_existing_intake_blocker",
+    "completedAt": "2026-11-07T02:46:10Z",
+    "status": "monitoring_complete_watchdog_queued_existing_intake_blocker",
     "outcome": "no_new_verified_publication",
-    "summary": "Nov 7 02:49 CET: latest available main publisher 42289784258 and watchdog 42309819839 succeeded; supplemental catalog 42309958163 and staff build 42310321255 succeeded. Reviewed intake 42296864890 remains latest failed run due duplicate-topic guard; no verified repair. Nov 7 07:00 and 17:00 slots not due. Official vendor and SAP primary source search found no sufficiently novel, independently verified publishable topic. No new public Blogger post independently verified, no publisher recovery trigger. Prior publications preserved.",
+    "summary": "Nov 7 03:46 CET: latest scheduled watchdog 42330866656 is in_progress (not a successful completed run); preceding watchdog 42309819839, publisher 42289784258, supplemental 42309958163 and staff build 42310321255 succeeded. Latest reviewed intake 42296864890 remains failed due duplicate-topic safeguard, no authorized repair verified. Both Nov 7 publication slots not yet due; no recovery trigger. Fresh official AI/SAP/SF source review found no sufficiently new verified publishable item. SAP's Nov 13 legacy homepage and workflow-page removals are previously announced; no article published or independently verified. Historical publications preserved.",
     "publicationCreated": false
   },
   "publications": [
