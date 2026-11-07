@@ -6,3 +6,11 @@ reports/
 *.pem
 *client_secret*.json
 *token*.json
+
+
+# Durable worker runtime state belongs on its persistent volume.
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.lock

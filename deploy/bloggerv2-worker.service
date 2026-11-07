@@ -1,0 +1,31 @@
+[Unit]
+Description=BloggerV2 durable queue worker
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=bloggerv2
+Group=bloggerv2
+WorkingDirectory=/opt/bloggerv2
+Environment=PYTHONUNBUFFERED=1
+Environment=STAFF_QUEUE_PATH=/var/lib/bloggerv2/jobs.sqlite
+Environment=STAFF_WORKER_MODE=verify
+Environment=BLOGGER_PUBLISH_OWNER=github
+EnvironmentFile=/etc/bloggerv2/worker.env
+StateDirectory=bloggerv2
+UMask=0077
+ExecStart=/usr/bin/python3 -m staff.worker
+Restart=always
+RestartSec=10
+TimeoutStopSec=20
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/bloggerv2
+
+[Install]
+WantedBy=multi-user.target

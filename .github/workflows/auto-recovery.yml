@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   recover:
-    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main'
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main' && vars.BLOGGER_PUBLISH_OWNER != 'hosted'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     env:
@@ -54,3 +54,4 @@ jobs:
           path: reports/
           if-no-files-found: ignore
           retention-days: 14
+
