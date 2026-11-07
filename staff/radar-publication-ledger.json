@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T16:42:24Z",
+  "updatedAt": "2026-11-07T17:50:42Z",
   "lastRun": {
-    "completedAt": "2026-11-07T16:42:24Z",
+    "completedAt": "2026-11-07T17:50:42Z",
     "status": "partial_verification",
     "outcome": "no_new_verified_publication",
-    "summary": "Fresh AI/SAP/SuccessFactors review found no independently confirmed new publishable topic; SAP official documentation confirms 13 Nov 2026 legacy home-page and Outlook feedback add-in removals (previously announced). Latest GitHub Actions enumerated: main publisher 42391048987 success at 16:23Z with test, Groq diagnostic, guarded publishing and evidence steps successful; latest reviewed intake 42392306130 success at 16:38Z; watchdog 42391285412 skipped and SLA recovery 42391289969 skipped; latest regression 42371956271 success. Evening 17:00 Amsterdam slot is due, but successful publisher run does not establish exact v2-2026-11-07-evening LIVE label; no duplicate recovery trigger issued without confirming missing post. Exact public Blogger URL of prior Scaling Agentic AI post was inaccessible for current verification. SAP Cohere North article was independently reverified live. No new article claimed.",
+    "summary": "Fresh three-stream search did not establish a new high-confidence publishable announcement. Enumerated current Actions: publisher 42391048987 success, reviewed intake 42392306130 success, dashboard build 42393372965 success, watchdog 42391285412 skipped (prior 42388731663 success), SLA recovery 42391289969 skipped, regression 42371956271 success. Public Blogger page displays both v2-2026-11-07-morning and v2-2026-11-07-evening labels, so no missed-slot trigger warranted. SAP Cohere North canonical page directly reverified live; Scaling Agentic AI canonical page retrieval failed; preserve historical evidence. No new article or repair claimed.",
     "publicationCreated": false
   },
   "publications": [
