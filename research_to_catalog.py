@@ -22,6 +22,40 @@ REPORT = Path("reports/catalog-intake.json")
 SOURCE_AGE_LIMIT_DAYS = 5
 
 
+class NoEligibleCandidate(RuntimeError):
+    """Healthy intake completed without a candidate that passed every gate."""
+
+
+def is_candidate_rejection(exc):
+    """Distinguish normal editorial/source rejection from operational failure."""
+    message = str(exc)
+    prefixes = (
+        "Independent editorial gate not passed.",
+        "Event date outside bounded recent-news window.",
+        "Title missing or invalid.",
+        "Already covered in Blogger or approved catalog:",
+        "Exact approved slug already exists.",
+        "Independent catalog intake requires two distinct verified primary URLs.",
+        "Invalid primary source URL or host.",
+        "Generated approved article HTML failed safety or length requirements.",
+        "Article did not retain at least five source citations.",
+        "Editorial gate rejected after bounded revision",
+        "Duplicate title rejected.",
+        "No unique topic passed deterministic duplicate screening",
+        "AI announcement date is stale or in the future.",
+        "Article evidence coverage failed:",
+        "Article length failed after repair:",
+        "Editorial revision failed source coverage gate.",
+        "Editorial revision failed announcement freshness gate.",
+        "Fewer than ",
+        "Missing article title.",
+        "Invalid article structure.",
+        "Invalid article paragraph.",
+        "Article contains missing or unverified citations.",
+    )
+    return message.startswith(prefixes)
+
+
 def approved_slug(title, event_date):
     words = re.findall(r"[a-z0-9]+", title.lower())
     slug = "-".join(words)[:74].strip("-")
@@ -111,6 +145,8 @@ def select_candidate(requested, now, catalog, history):
                 slug, metadata, body = prepare(article, review, now, catalog, history)
                 return slot, slug, metadata, body, article, review, failures
             except RuntimeError as exc:
+                if not is_candidate_rejection(exc):
+                    raise
                 failures.append({"slot": slot, "attempt": attempt + 1,
                                  "reason": str(exc)})
                 # If generation succeeded but deterministic intake validation rejected
@@ -122,9 +158,9 @@ def select_candidate(requested, now, catalog, history):
                     continue
                 break
     if len(slots) == 1:
-        raise RuntimeError(failures[-1]["reason"])
-    raise RuntimeError("No eligible candidate across reviewed streams: " +
-                       json.dumps(failures, ensure_ascii=False))
+        raise NoEligibleCandidate(failures[-1]["reason"])
+    raise NoEligibleCandidate("No eligible candidate across reviewed streams: " +
+                              json.dumps(failures, ensure_ascii=False))
 
 
 def write_report(status, **info):
@@ -174,6 +210,11 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except NoEligibleCandidate as exc:
+        # A clean research pass with no article that satisfies every gate is not
+        # an infrastructure failure and must never be misreported as one.
+        write_report("NO_ELIGIBLE_CANDIDATE", reason=str(exc), bloggerPostCreated=False)
+        sys.exit(0)
     except Exception as exc:
         write_report("NOT_STAGED", reason=str(exc), bloggerPostCreated=False)
         sys.exit(1)
