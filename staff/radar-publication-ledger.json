@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T22:45:38Z",
+  "updatedAt": "2026-11-07T23:49:00Z",
   "lastRun": {
-    "completedAt": "2026-11-07T22:45:38Z",
+    "completedAt": "2026-11-07T23:49:00Z",
     "status": "partial_verification",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Fresh searches reviewed global AI, SAP and SuccessFactors primary sources; no new topic cleared independent novelty and approved-catalog checks. Rechecked reviewed-intake 42409781012 and watchdog 42408213823 job steps: successful. Latest workflow enumeration unavailable, so current full production health and Groq review remain unverified. Both public Blogger article URLs were blocked or inaccessible; historical verification preserved, current revalidation false. Earlier Nov 7 morning/evening slot labels were observed; no unsupported duplicate recovery trigger. No article or repair verified.",
+    "summary": "Fresh primary-source checks found no newly eligible verified topic. Latest workflow enumeration: publisher 42423411875 succeeded (tests, Groq diagnostic and guarded publish steps); watchdog 42423443434 failed at independent Blogger SLA check, followed by watchdog 42424945297 succeeding; recovery 42424970037 skipped. Exact failure root cause not established from step results; no speculative repair. Both historical public article URLs inaccessible to independent retrieval; retained historical evidence and current revalidation false. November 8 morning/evening slots not yet due. No newly verified Radar article.",
     "publicationCreated": false
   },
   "publications": [
