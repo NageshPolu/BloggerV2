@@ -55,6 +55,20 @@ class IntakeGuardTests(unittest.TestCase):
         self.assertEqual(intake.candidate_slots("morning", noon_amsterdam),
                          ["morning"])
 
+    def test_content_rejection_becomes_no_eligible_not_operational_failure(self):
+        with patch.object(intake.publisher_guard, "generate_unique_article",
+                          side_effect=RuntimeError("Editorial gate rejected after bounded revision: low")):
+            with self.assertRaises(intake.NoEligibleCandidate):
+                intake.select_candidate("morning", NOW, {}, [])
+
+    def test_operational_review_failure_stays_red(self):
+        with patch.object(intake.publisher_guard, "generate_unique_article",
+                          side_effect=RuntimeError(
+                              "Independent editorial review unavailable; publication blocked: HTTP 503")):
+            with self.assertRaisesRegex(RuntimeError, "HTTP 503") as captured:
+                intake.select_candidate("morning", NOW, {}, [])
+        self.assertNotIsInstance(captured.exception, intake.NoEligibleCandidate)
+
     def test_deterministic_prepare_rejection_reselects_once_in_same_stream(self):
         one_source = article(title="First Candidate With One Source")
         for paragraph in one_source["paragraphs"]:
