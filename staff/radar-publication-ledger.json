@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T00:29:58.929Z",
+  "updatedAt": "2026-11-07T01:07:46.499Z",
   "lastRun": {
-    "completedAt": "2026-11-07T00:29:58.929Z",
+    "completedAt": "2026-11-07T01:07:46.499Z",
     "status": "monitoring_complete_existing_intake_blocker",
     "outcome": "no_new_verified_publication",
-    "summary": "Nov 7 01:29 CET: Fresh primary-source searches across global AI, SAP and SuccessFactors found no novel high-confidence publication candidate beyond previously reported topics. Latest main-branch publisher 42289784258 successful; latest watchdog 42309819839 successful and confirms Nov 6 exact slot Blogger IDs 4131986460396362834 and 4754262093510490401. Supplemental catalog 42309958163 and staff build 42310321255 successful. Latest reviewed intake 42296864890 failed with duplicate-topic NOT_STAGED; guard preserved, no repair applied. Nov 7 morning/evening slots not yet due. No new publication or recovery trigger; public Blogger pages not independently reverified.",
+    "summary": "Nov 7 02:07 CET: Current GitHub latest main publisher 42289784258 succeeded, watchdog 42309819839 succeeded, supplemental catalog 42309958163 succeeded, staff build 42310321255 succeeded. Reviewed intake 42296864890 remains latest failed run (duplicate-topic safeguard). No Nov 7 07:00/17:00 slots yet due. Fresh SAP Help source check identified pre-announced legacy home page removal Nov 13 2026 and important API Basic Auth date clarification: API removal Nov 12 2027 (not Nov 2026); no new qualified original article or verified public Blogger publication. No repair or trigger issued.",
     "publicationCreated": false
   },
   "publications": [
