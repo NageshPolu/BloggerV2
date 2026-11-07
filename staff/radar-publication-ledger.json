@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T09:50:44Z",
+  "updatedAt": "2026-11-07T11:12:45Z",
   "lastRun": {
-    "completedAt": "2026-11-07T09:50:44Z",
-    "status": "partial_scan_verification_limited",
+    "completedAt": "2026-11-07T11:12:45Z",
+    "status": "verified_production_blockers",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Nov 7 10:50 CET: Fresh official SAP/SuccessFactors search confirmed previously announced Nov 13 legacy homepage and workflow-page deletions; SAP TechEd Oct 28 announcement is not new. Checked main agent.yml guarded publishing contract and reporting ledger. Public November 7 SmartRecruiters article retrieval failed; latest repository-wide GitHub Actions enumeration unavailable via connected actions. No new Radar article verified or staged, no recovery trigger or production repair attempted. Morning slot prior publisher success reported but not independently reverified; evening not due. Historical publications preserved.",
+    "summary": "Nov 7 12:12 CET: Enumerated latest GitHub Actions runs. Reviewed intake #42364801534 failed closed because two distinct verified primary URLs were unavailable (113 tests passed). Watchdog #42360198065 blocked public verification with HTTP 429, although authenticated Blogger API confirms morning LIVE post ID 5146553932040872756 and exact slot label. Recovery #42360220567 blocked on watchdog evidence retrieval HTTPError, correctly avoided blind republishing. Latest staff build #42363318925, catalog #42360583495, regression #42359257525 succeeded. Fresh AI/SAP/SF search yielded no independently qualified new story. Public Blogger fetch still inaccessible. No recovery trigger or new publication. Existing editorial guards preserved.",
     "publicationCreated": false
   },
   "publications": [
