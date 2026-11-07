@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T19:34:30Z",
+  "updatedAt": "2026-11-07T19:59:17Z",
   "lastRun": {
-    "completedAt": "2026-11-07T19:34:30Z",
+    "completedAt": "2026-11-07T19:59:17Z",
     "status": "partial_verification",
-    "outcome": "no_new_verified_publication",
-    "summary": "Fresh searches checked global AI, SAP and SAP SuccessFactors primary sources; no independently qualified new approved catalog article established. Confirmed historical workflow jobs: publisher 42391048987 test/publish success, intake 42392306130 success, watchdog 42388731663 success, later watchdog 42391285412 skipped, recovery 42391289969 skipped, dashboard build 42393372965 success. Connector cannot enumerate latest Actions runs, so latest-run health and Groq review are not independently established. Public Blogger article displays both 2026-11-07 morning/evening slot labels. SAP Cohere North canonical URL reverified; Scaling Agentic AI canonical URL inaccessible. No trigger, repair or publication claimed.",
+    "outcome": "no_new_verified_radar_publication",
+    "summary": "Fresh primary-source searches found SAP November 6 Economist Enterprise AI readiness research, but no independently verified novel approved catalog item. Inspected publisher workflow contract and run 42391048987 job logs: evening slot PASS, Blogger ID 6523762926196317771, title Scaling the Physical AI Factory: Compute, Simulation, and Connectivity Convergence, canonical URL in logs. This was an existing direct publisher result, not a new Radar publication; no duplicate ledger entry. Exact public URL retrieval blocked, and connector cannot enumerate latest workflow runs, so current end-to-end health remains unverified. No recovery trigger or production change. Historical SAP Cohere and Scaling Agentic AI public revalidation unavailable.",
     "publicationCreated": false
   },
   "publications": [
@@ -22,7 +22,7 @@
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/41730869654",
       "evidenceRunCompletedAt": "2026-11-03T22:28:29Z",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": true,
+      "reverifiedOnCurrentRun": false,
       "publishedAt": null,
       "note": "Previously verified publication and Blogger ID recorded by Radar; public URL was not accessible to the latest Radar verification and must not be counted as a new publication on November 5."
     },
