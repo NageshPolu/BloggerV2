@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T07:31:29Z",
+  "updatedAt": "2026-11-07T08:40:12Z",
   "lastRun": {
-    "completedAt": "2026-11-07T07:31:29Z",
-    "status": "publisher_success_public_verification_blocked",
-    "outcome": "scheduled_morning_publisher_success_no_new_radar_publication",
-    "summary": "Nov 7 08:31 CET: Repository-wide GitHub Actions enumeration now succeeded. Morning scheduled publisher run 42346786906 succeeded and logs report PASS, Blogger ID 5146553932040872756, title Optimizing the SmartRecruiters-SuccessFactors Integration: Technical Architecture and 2H 2026 Readiness, canonical URL https://www.nageshpolu.com/2026/11/optimizing-smartrecruiters.html. Independent public HTML verification was unavailable; do not count as Radar publication. Groq 20b and 120b inference both HTTP 200. Latest watchdog and automatic recovery runs after publisher were skipped (not verification passes). Previous watchdog 42330866656 failed public HTTP 429; auto-recovery 42330897661 failed closed due to inaccessible watchdog evidence HTTPError. Existing reviewed intake duplicate-topic failure remains unresolved. No redundant recovery triggered. No new independently confirmed eligible AI/SAP/SF announcement.",
+    "completedAt": "2026-11-07T08:40:12Z",
+    "status": "reviewed_intake_rejected_stale_event",
+    "outcome": "no_new_verified_radar_publication",
+    "summary": "Nov 7 09:40 CET: Latest reviewed intake 42352117992 failed closed because candidate event date was outside bounded recent-news window; 87 regression tests passed; evidence artifact 13565368577 preserved. Morning publisher 42346786906 succeeded, but public article HTML could not be independently retrieved. Latest watchdog 42346970001 and auto-recovery 42346974791 were skipped, not verification passes. Previous watchdog 42330866656 HTTP 429 and recovery 42330897661 evidence-access failure remain historical unresolved. Morning slot publisher success; evening not due. Fresh primary-source scan found no sufficiently novel independently verified article. No duplicate trigger or editorial bypass.",
     "publicationCreated": false
   },
   "publications": [
