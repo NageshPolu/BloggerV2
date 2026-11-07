@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T19:59:17Z",
+  "updatedAt": "2026-11-07T21:20:19Z",
   "lastRun": {
-    "completedAt": "2026-11-07T19:59:17Z",
+    "completedAt": "2026-11-07T21:20:19Z",
     "status": "partial_verification",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Fresh primary-source searches found SAP November 6 Economist Enterprise AI readiness research, but no independently verified novel approved catalog item. Inspected publisher workflow contract and run 42391048987 job logs: evening slot PASS, Blogger ID 6523762926196317771, title Scaling the Physical AI Factory: Compute, Simulation, and Connectivity Convergence, canonical URL in logs. This was an existing direct publisher result, not a new Radar publication; no duplicate ledger entry. Exact public URL retrieval blocked, and connector cannot enumerate latest workflow runs, so current end-to-end health remains unverified. No recovery trigger or production change. Historical SAP Cohere and Scaling Agentic AI public revalidation unavailable.",
+    "summary": "Fresh AI/SAP/SuccessFactors primary-source scan found no independently verified new eligible catalog article. GitHub Actions latest runs enumerated: dashboard 42413345546 success; intake 42409781012 success; watchdog 42408213823 success; recovery 42408237483 skipped; supplemental catalog 42407197058 success; publisher 42404315872 success. Earlier watchdog failures 42404356705 and 42406987660, recovery failure 42407019799; latest watchdog green, but historical root cause not independently proven from logs. Public Blogger canonical URL checks failed (retrieval blocked), so no new publication or recovery asserted. Earlier both 2026-11-07 slot labels reported present; no duplicate trigger. No production changes.",
     "publicationCreated": false
   },
   "publications": [
