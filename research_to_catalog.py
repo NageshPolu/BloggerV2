@@ -39,7 +39,7 @@ def is_candidate_rejection(exc):
         "Invalid primary source URL or host.",
         "Generated approved article HTML failed safety or length requirements.",
         "Article did not retain at least five source citations.",
-        "Editorial gate rejected after bounded revision:",
+        "Editorial gate rejected after bounded revision",
         "Duplicate title rejected.",
         "No unique topic passed deterministic duplicate screening",
         "AI announcement date is stale or in the future.",
