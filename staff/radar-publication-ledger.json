@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T05:16:52Z",
+  "updatedAt": "2026-11-07T06:23:44Z",
   "lastRun": {
-    "completedAt": "2026-11-07T05:16:52Z",
-    "status": "partial_verification_existing_watchdog_blocker",
+    "completedAt": "2026-11-07T06:23:44Z",
+    "status": "partial_verification_schedule_check_inconclusive",
     "outcome": "no_new_verified_publication",
-    "summary": "Nov 7 06:16 CET: Fresh official-source scan found no qualifying novel announcement. GitHub watchdog run 42330866656 logs reconfirm Nov 6 Blogger API LIVE posts but public HTML HTTP 429, preserved evidence artifact 13557705046; no repair or new failure established. Latest repository-wide Actions runs cannot be enumerated by available connector, so current newest publisher/watchdog status not independently established. Nov 7 07:00/17:00 slots not yet due. Historical SAP–Cohere North public canonical URL independently accessible. No new article or recovery trigger.",
+    "summary": "Nov 7 07:23 CET: Fresh primary-source scan and public Blogger archive review. No new article qualified after novelty checks; existing OpenAI Nov 6 announcements and SAP items not repeated. The 07:00 morning slot passed 15-minute grace, but latest repository-wide GitHub Actions runs cannot be enumerated with the available GitHub connector, and public archive shows no Nov 7 slot label; cannot establish absence of an in-progress publisher or safely issue recovery trigger. Known watchdog run 42330866656 failed public HTML verification on HTTP 429 while authenticated Blogger API confirmed Nov 6 posts. Existing duplicate intake issue remains unresolved. No new publication verified. Historical SAP-Cohere North canonical page reverified.",
     "publicationCreated": false
   },
   "publications": [
