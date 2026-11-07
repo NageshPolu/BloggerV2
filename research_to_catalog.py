@@ -92,7 +92,7 @@ def candidate_slots(requested, now):
 
 
 def select_candidate(requested, now, catalog, history):
-    """Try the alternate reviewed stream before declaring auto intake failed."""
+    """Try one bounded reselection per stream, then the alternate stream for auto."""
     editorial_history = [
         {"title": item["title"]}
         for item in catalog.values()
@@ -101,16 +101,28 @@ def select_candidate(requested, now, catalog, history):
     failures = []
     slots = candidate_slots(requested, now)
     for slot in slots:
-        try:
-            article, review = publisher_guard.generate_unique_article(
-                agent.make_article, slot, now, editorial_history, max_candidates=3
-            )
-            slug, metadata, body = prepare(article, review, now, catalog, history)
-            return slot, slug, metadata, body, article, review, failures
-        except RuntimeError as exc:
-            failures.append({"slot": slot, "reason": str(exc)})
+        slot_history = list(editorial_history)
+        for attempt in range(2):
+            article = None
+            try:
+                article, review = publisher_guard.generate_unique_article(
+                    agent.make_article, slot, now, slot_history, max_candidates=3
+                )
+                slug, metadata, body = prepare(article, review, now, catalog, history)
+                return slot, slug, metadata, body, article, review, failures
+            except RuntimeError as exc:
+                failures.append({"slot": slot, "attempt": attempt + 1,
+                                 "reason": str(exc)})
+                # If generation succeeded but deterministic intake validation rejected
+                # the candidate, exclude that topic once and ask for a different one.
+                # Provider/editorial failures that return no article move to the next
+                # stream rather than blindly repeating the same failing request.
+                if article and isinstance(article.get("title"), str) and attempt == 0:
+                    slot_history = [{"title": article["title"]}] + slot_history
+                    continue
+                break
     if len(slots) == 1:
-        raise RuntimeError(failures[0]["reason"])
+        raise RuntimeError(failures[-1]["reason"])
     raise RuntimeError("No eligible candidate across reviewed streams: " +
                        json.dumps(failures, ensure_ascii=False))
 

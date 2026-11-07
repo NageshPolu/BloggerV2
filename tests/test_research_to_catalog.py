@@ -55,6 +55,22 @@ class IntakeGuardTests(unittest.TestCase):
         self.assertEqual(intake.candidate_slots("morning", noon_amsterdam),
                          ["morning"])
 
+    def test_deterministic_prepare_rejection_reselects_once_in_same_stream(self):
+        one_source = article(title="First Candidate With One Source")
+        for paragraph in one_source["paragraphs"]:
+            paragraph["source_urls"] = [URLS[0]]
+        second = article(title="Second Candidate With Two Sources")
+        with patch.object(intake.publisher_guard, "generate_unique_article",
+                          side_effect=[(one_source, review()), (second, review())]) as generated:
+            slot, slug, meta, body, selected_article, selected_review, failures = \
+                intake.select_candidate("morning", NOW, {}, [])
+        self.assertEqual(slot, "morning")
+        self.assertEqual(generated.call_count, 2)
+        self.assertEqual(failures[0]["attempt"], 1)
+        self.assertIn("two distinct verified primary URLs", failures[0]["reason"])
+        self.assertEqual(selected_article["title"], "Second Candidate With Two Sources")
+        self.assertEqual(meta["review_status"], "approved_source_checked")
+
     def test_auto_falls_back_to_second_stream_without_weakening_prepare(self):
         first_error = RuntimeError("Editorial gate rejected after bounded revision")
         valid = (article(), review())
