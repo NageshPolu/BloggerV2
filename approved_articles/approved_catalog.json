@@ -785,5 +785,15 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "beyond-generative-ai-why-6g-and-specialized-silicon-are-the-next-infrastru-20261106": {
+    "title": "Beyond Generative AI: Why 6G and Specialized Silicon Are the Next Infrastructure Bottlenecks",
+    "label": "approved-beyond-generative-ai-why-6g-and-specialized-silicon-are-the-next-infrastru-20261106",
+    "source_hosts": [
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-06",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
