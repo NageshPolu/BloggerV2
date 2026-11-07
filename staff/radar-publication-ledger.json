@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-06T23:40:12.442Z",
+  "updatedAt": "2026-11-07T00:29:58.929Z",
   "lastRun": {
-    "completedAt": "2026-11-06T23:40:12.442Z",
-    "status": "monitoring_complete_intake_blocker_persists",
+    "completedAt": "2026-11-07T00:29:58.929Z",
+    "status": "monitoring_complete_existing_intake_blocker",
     "outcome": "no_new_verified_publication",
-    "summary": "Nov 7 00:39 CET: Fresh checks across global AI, SAP and SuccessFactors found no additional high-confidence, novel, actionable announcement beyond already reported Nov 6 SAP workforce research and OpenAI research. Main-branch publisher 42289784258 successful; newest watchdog 42309819839 successful and confirms exact Nov 6 morning/evening slot Blogger IDs 4131986460396362834 and 4754262093510490401; both public URLs inaccessible to independent fetch, so no new Radar publication. Supplemental catalog 42309958163 successful; intake 42296864890 still failed with NOT_STAGED duplicate candidate 'Advancing Autonomous HCM: SAP SuccessFactors Strategic Transformation'. No safe source patch performed. Nov 7 publishing slots not yet due. Public SAP–Cohere North URL also inaccessible to independent fetch, retain historical verification. No new publication, no recovery trigger.",
+    "summary": "Nov 7 01:29 CET: Fresh primary-source searches across global AI, SAP and SuccessFactors found no novel high-confidence publication candidate beyond previously reported topics. Latest main-branch publisher 42289784258 successful; latest watchdog 42309819839 successful and confirms Nov 6 exact slot Blogger IDs 4131986460396362834 and 4754262093510490401. Supplemental catalog 42309958163 and staff build 42310321255 successful. Latest reviewed intake 42296864890 failed with duplicate-topic NOT_STAGED; guard preserved, no repair applied. Nov 7 morning/evening slots not yet due. No new publication or recovery trigger; public Blogger pages not independently reverified.",
     "publicationCreated": false
   },
   "publications": [
