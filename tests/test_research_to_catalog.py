@@ -48,6 +48,28 @@ class IntakeGuardTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Already covered"):
             intake.prepare(article(), review(), NOW, {"other": {"title": TITLE}}, [])
 
+    def test_auto_candidate_slots_try_both_streams(self):
+        noon_amsterdam = datetime(2026, 11, 6, 11, tzinfo=timezone.utc)
+        self.assertEqual(intake.candidate_slots("auto", noon_amsterdam),
+                         ["morning", "evening"])
+        self.assertEqual(intake.candidate_slots("morning", noon_amsterdam),
+                         ["morning"])
+
+    def test_auto_falls_back_to_second_stream_without_weakening_prepare(self):
+        first_error = RuntimeError("Editorial gate rejected after bounded revision")
+        valid = (article(), review())
+        with patch.object(intake.publisher_guard, "generate_unique_article",
+                          side_effect=[first_error, valid]) as generated:
+            slot, slug, meta, body, selected_article, selected_review, failures = \
+                intake.select_candidate("auto",
+                                        datetime(2026, 11, 6, 11, tzinfo=timezone.utc),
+                                        {}, [])
+        self.assertEqual(slot, "evening")
+        self.assertEqual(generated.call_count, 2)
+        self.assertEqual(failures[0]["slot"], "morning")
+        self.assertEqual(meta["review_status"], "approved_source_checked")
+        self.assertIn("<h1>" + TITLE + "</h1>", body)
+
 
 if __name__ == "__main__":
     unittest.main()
