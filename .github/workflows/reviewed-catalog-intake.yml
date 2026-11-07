@@ -92,11 +92,21 @@ jobs:
           git add approved_articles/approved_catalog.json approved_articles/*.html
           git commit -m "Stage independently reviewed source-backed article ${{ github.run_id }}"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" \
+          if pr_output=$(gh pr create --base main --head "$branch" \
             --title "Stage reviewed catalog article ${{ github.run_id }}" \
-            --body "Automated Groq Free author + separate editor, grounded in fresh official sources. Catalog entry and HTML staged for existing exact-approved-article publisher. No Blogger POST from this workflow. Source freshness, title duplication and deterministic tests checked; protected branch rules apply."
-          # Auto-merge honors repository branch protection; never force or bypass.
-          gh pr merge "$branch" --auto --squash --delete-branch
+            --body "Automated Groq Free author + separate editor, grounded in fresh official sources. Catalog entry and HTML staged for existing exact-approved-article publisher. No Blogger POST from this workflow. Source freshness, title duplication and deterministic tests checked; protected branch rules apply." 2>&1); then
+            echo "$pr_output"
+            # Auto-merge honors repository branch protection; never force or bypass.
+            gh pr merge "$branch" --auto --squash --delete-branch
+          elif grep -Fq "GitHub Actions is not permitted to create or approve pull requests" <<<"$pr_output"; then
+            # Repository policy blocks GITHUB_TOKEN PR creation. Preserve the reviewed
+            # branch for the authorized GitHub connector to create the auditable PR.
+            echo "CONNECTOR_HANDOFF_REQUIRED branch=$branch"
+            exit 0
+          else
+            echo "$pr_output" >&2
+            exit 1
+          fi
       - name: Preserve research and editorial evidence
         if: always()
         uses: actions/upload-artifact@v4
