@@ -42,7 +42,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
   publish:
     needs: test
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push'
+    if: (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push') && vars.BLOGGER_PUBLISH_OWNER != 'hosted'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -182,3 +182,4 @@ jobs:
           path: reports/
           if-no-files-found: ignore
           retention-days: 30
+

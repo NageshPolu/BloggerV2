@@ -26,6 +26,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
   supplemental-publish:
     needs: test
+    if: vars.BLOGGER_PUBLISH_OWNER != 'hosted'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
@@ -56,3 +57,4 @@ jobs:
           path: reports/
           if-no-files-found: ignore
           retention-days: 30
+

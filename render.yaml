@@ -1,0 +1,38 @@
+services:
+  - type: worker
+    name: bloggerv2-durable-worker
+    runtime: python
+    region: frankfurt
+    plan: starter
+    numInstances: 1
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: python -m unittest discover -s tests -q
+    startCommand: python -m staff.worker
+    disk:
+      name: bloggerv2-state
+      mountPath: /var/data/bloggerv2
+      sizeGB: 1
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: '1'
+      - key: STAFF_QUEUE_PATH
+        value: /var/data/bloggerv2/jobs.sqlite
+      - key: STAFF_WORKER_MODE
+        value: verify
+      - key: BLOGGER_PUBLISH_OWNER
+        value: github
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: BLOGGER_REFRESH_TOKEN
+        sync: false
+      - key: BLOGGER_BLOG_ID
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GITHUB_STAFF_TOKEN
+        sync: false
