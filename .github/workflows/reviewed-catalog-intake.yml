@@ -10,6 +10,12 @@ on:
         type: choice
         options: [auto, sap-successfactors, global-ai]
         default: auto
+  push:
+    # Recovery-only trigger. No cadence change and no direct Blogger write.
+    branches:
+      - reviewed-intake-recovery
+    paths:
+      - .reviewed-intake-trigger
 permissions:
   contents: write
   pull-requests: write
@@ -65,9 +71,25 @@ jobs:
             exit 0
           fi
           branch="auto/reviewed-catalog-${{ github.run_id }}"
+          staging_dir="$(mktemp -d)"
+          cp approved_articles/approved_catalog.json "$staging_dir/approved_catalog.json"
+          mapfile -t new_html < <(git ls-files --others --exclude-standard -- 'approved_articles/*.html')
+          for file in "${new_html[@]}"; do
+            cp "$file" "$staging_dir/$(basename "$file")"
+          done
+          # Always base the auditable content PR on current main. This prevents the
+          # recovery trigger branch/file from leaking into the publication PR.
+          git restore -- approved_articles/approved_catalog.json
+          for file in "${new_html[@]}"; do rm -f "$file"; done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
+          git fetch origin main
+          git switch -c "$branch" origin/main
+          cp "$staging_dir/approved_catalog.json" approved_articles/approved_catalog.json
+          for file in "$staging_dir"/*.html; do
+            [[ -e "$file" ]] || continue
+            cp "$file" approved_articles/
+          done
           git add approved_articles/approved_catalog.json approved_articles/*.html
           git commit -m "Stage independently reviewed source-backed article ${{ github.run_id }}"
           git push origin "$branch"
