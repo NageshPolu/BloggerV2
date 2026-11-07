@@ -887,7 +887,7 @@ def make_article(slot, now, history):
         date = datetime.fromisoformat(article['event_date']).date()
         if not 0 <= (now.date() - date).days <= freshness_days:
             raise RuntimeError('AI announcement date is stale or in the future.')
-    for revision_round in range(2):
+    for revision_round in range(3):
         try:
             review = gemini(
                 'You are an independent strict editor. Return JSON only. Do not trust the writer. '
@@ -909,15 +909,17 @@ def make_article(slot, now, history):
             raise RuntimeError('Independent editorial review unavailable; publication blocked: ' + str(exc)) from exc
         if review_passes(review):
             return article, review
-        if revision_round == 1:
+        if revision_round == 2:
             raise RuntimeError('Editorial gate rejected after bounded revision: ' + json.dumps(review))
-        # Keep hard score thresholds. Permit one bounded substantive rewrite;
-        # its factual accuracy and scores must be verified by the independent editor again.
+        # Keep hard score thresholds. Permit at most two bounded substantive rewrites;
+        # factual accuracy and scores must be verified by the independent editor each time.
         article = gemini(
             'Return JSON only. Revise the ARTICLE to address the independent editorial '
             'feedback; do not merely ask for higher scores or inflate them. '
             'Improve source-grounded practitioner value, direct explanations, title/headings, '
-            'search intent and description. Keep 650-850 substantive words. '
+            'search intent and description. If quality is below threshold while support is true, '
+            'deepen practical implementation and verification guidance using only facts already '
+            'supported by PRIMARY EVIDENCE. Keep 650-850 substantive words. '
             'Do not invent facts, dates, quotations or external citations. '
             'Preserve the article topic and event date unless PRIMARY EVIDENCE directly contradicts them. '
             'Every paragraph MUST cite URLs found verbatim in PRIMARY EVIDENCE. '
