@@ -82,6 +82,39 @@ def prepare(article, review, now, catalog, history):
     return slug, metadata, body
 
 
+def candidate_slots(requested, now):
+    """Return one explicit stream or both streams for auto, preferred first."""
+    if requested in ("morning", "evening"):
+        return [requested]
+    local_hour = now.astimezone(agent.AMSTERDAM).hour
+    preferred = "morning" if local_hour % 2 == 0 else "evening"
+    return [preferred, "evening" if preferred == "morning" else "morning"]
+
+
+def select_candidate(requested, now, catalog, history):
+    """Try the alternate reviewed stream before declaring auto intake failed."""
+    editorial_history = [
+        {"title": item["title"]}
+        for item in catalog.values()
+        if isinstance(item, dict) and isinstance(item.get("title"), str)
+    ] + history
+    failures = []
+    slots = candidate_slots(requested, now)
+    for slot in slots:
+        try:
+            article, review = publisher_guard.generate_unique_article(
+                agent.make_article, slot, now, editorial_history, max_candidates=3
+            )
+            slug, metadata, body = prepare(article, review, now, catalog, history)
+            return slot, slug, metadata, body, article, review, failures
+        except RuntimeError as exc:
+            failures.append({"slot": slot, "reason": str(exc)})
+    if len(slots) == 1:
+        raise RuntimeError(failures[0]["reason"])
+    raise RuntimeError("No eligible candidate across reviewed streams: " +
+                       json.dumps(failures, ensure_ascii=False))
+
+
 def write_report(status, **info):
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     payload = {"status": status, "recordedAt": datetime.now(timezone.utc).isoformat(), **info}
@@ -91,7 +124,7 @@ def write_report(status, **info):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--slot", choices=["morning", "evening"], required=True)
+    parser.add_argument("--slot", choices=["auto", "morning", "evening"], required=True)
     args = parser.parse_args()
     if not os.getenv("GROQ_API_KEY"):
         raise RuntimeError("Free Groq drafting/review is not configured; no stage created.")
@@ -110,23 +143,18 @@ def main():
         raise RuntimeError("Unexpected Blogger site; no article staged.")
     # Live history + the current main-branch catalog prevents revisiting staged topics.
     history = blog.posts(history=True)
-    editorial_history = [
-        {"title": item["title"]}
-        for item in catalog.values()
-        if isinstance(item, dict) and isinstance(item.get("title"), str)
-    ] + history
-    article, review = publisher_guard.generate_unique_article(
-        agent.make_article, args.slot, now, editorial_history, max_candidates=3
+    selected_slot, slug, metadata, body, article, review, prior_failures = select_candidate(
+        args.slot, now, catalog, history
     )
-    slug, metadata, body = prepare(article, review, now, catalog, history)
     # Output is staged in the isolated branch/PR; only main-reviewed content
     # becomes eligible for the separate catalog publisher later.
     ARTICLES.mkdir(exist_ok=True)
     (ARTICLES / (slug + ".html")).write_text(body + "\n", encoding="utf-8")
     catalog[slug] = metadata
     CATALOG.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    write_report("REVIEWED_PR_CANDIDATE", slug=slug, title=metadata["title"],
-                 review=review, sourceUrls=sorted(set(
+    write_report("REVIEWED_PR_CANDIDATE", slot=selected_slot, slug=slug,
+                 title=metadata["title"], review=review, priorFailures=prior_failures,
+                 sourceUrls=sorted(set(
                      url for p in article["paragraphs"] for url in p["source_urls"])),
                  bloggerPostCreated=False)
 
