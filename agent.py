@@ -301,9 +301,9 @@ def _groq_generate(prompt, schema, purpose):
                     {'role': 'user', 'content': prompt},
                 ],
                 'response_format': {'type': 'json_object'},
-                # Groq reasoning models require a JSON-compatible format.
-                # Hide reasoning in the returned payload; preserve independent review.
-                'reasoning_format': 'hidden',
+                # GPT-OSS on Groq does not support reasoning_format.
+                # Suppress reasoning in the response using the supported flag instead.
+                'include_reasoning': False,
                 'temperature': 0.2,
                 'max_completion_tokens': int(os.getenv('GROQ_MAX_OUTPUT_TOKENS', '8192')),
             }
