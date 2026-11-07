@@ -128,7 +128,8 @@ class Rules(unittest.TestCase):
         import json
         observed = []
         def fake_http(url, method='GET', data=None, headers=None, timeout=30):
-            observed.append((data['model'], data.get('reasoning_format')))
+            observed.append((data['model'], data.get('reasoning_format'),
+                             data.get('include_reasoning')))
             return json.dumps({'choices': [{'finish_reason': 'stop',
                                            'message': {'content': '{"ok": true}'}}]}).encode()
         with patch.dict(agent.os.environ, {'GROQ_API_KEY': 'test'}, clear=False), \
@@ -137,8 +138,8 @@ class Rules(unittest.TestCase):
             self.assertEqual(agent._groq_generate('draft', {}, 'draft'), {'ok': True})
             self.assertEqual(agent._groq_generate('review', {}, 'review'), {'ok': True})
         self.assertEqual(observed, [
-            ('openai/gpt-oss-20b', 'hidden'),
-            ('openai/gpt-oss-120b', 'hidden')])
+            ('openai/gpt-oss-20b', None, False),
+            ('openai/gpt-oss-120b', None, False)])
 
     def test_groq_invalid_request_classification_redacts_message(self):
         import io
