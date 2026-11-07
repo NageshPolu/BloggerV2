@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T03:53:49Z",
+  "updatedAt": "2026-11-07T05:16:52Z",
   "lastRun": {
-    "completedAt": "2026-11-07T03:53:49Z",
-    "status": "watchdog_public_rate_limit_blocker",
+    "completedAt": "2026-11-07T05:16:52Z",
+    "status": "partial_verification_existing_watchdog_blocker",
     "outcome": "no_new_verified_publication",
-    "summary": "Nov 7 04:53 CET: watchdog run 42330866656 completed FAILURE because public HTML returned HTTP 429 for both Nov 6 posts. Blogger API independently confirms both exact slot labels LIVE, IDs 4131986460396362834 and 4754262093510490401; public HTML not verified. Evidence artifact 13557705046. No missing posts established and no recovery trigger issued. Reviewed intake duplicate-topic failure 42296864890 remains unresolved. Nov 7 morning/evening slots not due. Fresh source scan found no qualifying new announcement; no publication created. Public rate-limit must not be bypassed or watchdog failure suppressed.",
+    "summary": "Nov 7 06:16 CET: Fresh official-source scan found no qualifying novel announcement. GitHub watchdog run 42330866656 logs reconfirm Nov 6 Blogger API LIVE posts but public HTML HTTP 429, preserved evidence artifact 13557705046; no repair or new failure established. Latest repository-wide Actions runs cannot be enumerated by available connector, so current newest publisher/watchdog status not independently established. Nov 7 07:00/17:00 slots not yet due. Historical SAP–Cohere North public canonical URL independently accessible. No new article or recovery trigger.",
     "publicationCreated": false
   },
   "publications": [
@@ -22,7 +22,7 @@
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/41730869654",
       "evidenceRunCompletedAt": "2026-11-03T22:28:29Z",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": false,
+      "reverifiedOnCurrentRun": true,
       "publishedAt": null,
       "note": "Previously verified publication and Blogger ID recorded by Radar; public URL was not accessible to the latest Radar verification and must not be counted as a new publication on November 5."
     }
