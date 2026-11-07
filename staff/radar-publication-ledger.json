@@ -3,13 +3,13 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T12:18:00Z",
+  "updatedAt": "2026-11-07T13:35:38Z",
   "lastRun": {
-    "completedAt": "2026-11-07T12:18:00Z",
-    "status": "recovered_and_published",
-    "outcome": "new_verified_radar_publication",
-    "summary": "Continuous reviewed intake recovery completed. Groq GPT-OSS request compatibility, cross-stream fallback, bounded editorial revision, candidate reselection, clean no-eligible semantics, and repository-policy connector handoff were repaired without weakening editorial/source/duplicate gates. Intake run 42371287655 produced a fresh 95/90/90 HIGH-evidence NVIDIA candidate. Connector-created PR #66 contained only the catalog metadata and matching HTML and passed checks. Exact catalog publisher run 42371496989 initially hit public read-back timing, then attempt 2 succeeded idempotently with Blogger ID 791103215355931157, exact title and canonical URL. PR #67 permanently converts the known GITHUB_TOKEN PR-creation policy block into CONNECTOR_HANDOFF_REQUIRED while unexpected PR errors remain hard failures.",
-    "publicationCreated": true
+    "completedAt": "2026-11-07T13:35:38Z",
+    "status": "checked_no_new_publication",
+    "outcome": "no_eligible_new_verified_article",
+    "summary": "Checked current GitHub Actions runs: supplemental catalog 42373377190 succeeded but explicitly reported NO_ELIGIBLE_APPROVED_ARTICLE (publishedToday=1); regression 42371956271 succeeded. Watchdog and SLA recovery 42371935541/42371938980 were skipped, not failed. Existing verified NVIDIA article remains in ledger; no new article or publication claim. Fresh AI/SAP/SuccessFactors search produced no independently confirmed novel high-confidence candidate. Evening 17:00 slot not yet due.",
+    "publicationCreated": false
   },
   "publications": [
     {
