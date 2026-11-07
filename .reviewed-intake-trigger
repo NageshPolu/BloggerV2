@@ -1,2 +1,3 @@
-reviewed-intake recovery validation 2026-11-07T12:49:00+01:00
-source: user-requested production repair
+reviewed-intake recovery validation 2026-11-07T12:53:00+01:00
+main=f0452bb960ead9b0ac92e73058737676dec0cd0b
+cross-stream-fallback=true
