@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T11:12:45Z",
+  "updatedAt": "2026-11-07T11:28:03Z",
   "lastRun": {
-    "completedAt": "2026-11-07T11:12:45Z",
-    "status": "verified_production_blockers",
+    "completedAt": "2026-11-07T11:28:03Z",
+    "status": "production_repair_merged_verification_pending",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Nov 7 12:12 CET: Enumerated latest GitHub Actions runs. Reviewed intake #42364801534 failed closed because two distinct verified primary URLs were unavailable (113 tests passed). Watchdog #42360198065 blocked public verification with HTTP 429, although authenticated Blogger API confirms morning LIVE post ID 5146553932040872756 and exact slot label. Recovery #42360220567 blocked on watchdog evidence retrieval HTTPError, correctly avoided blind republishing. Latest staff build #42363318925, catalog #42360583495, regression #42359257525 succeeded. Fresh AI/SAP/SF search yielded no independently qualified new story. Public Blogger fetch still inaccessible. No recovery trigger or new publication. Existing editorial guards preserved.",
+    "summary": "Nov 7 12:28 CET: Concern confirmed. Publisher #42367563721 and watchdog #42367611084 succeeded and verified the Nov 7 morning post ID 5146553932040872756 at its exact public URL, but the public homepage/index had not surfaced it during independent observation. Continuous reviewed intake #42364801534 attempt 2 failed closed during editorial repair after Groq GPT-OSS request failures and Gemini HTTP 503. Root cause found in production Groq request contract: GPT-OSS was sent unsupported reasoning_format. PR #60 replaced it with supported include_reasoning=false, preserved all editorial/source/duplicate/publication gates, passed PR checks, merged to main as 4f609a6ff971d4d778059d741720e0ac5eb21cfb, and post-merge regression #42368214299 passed. Current GitHub connector cannot dispatch a brand-new workflow_dispatch run, so repaired intake has not yet produced a new verified article. No duplicate or blind publication was triggered.",
     "publicationCreated": false
   },
   "publications": [
