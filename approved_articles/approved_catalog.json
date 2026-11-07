@@ -775,5 +775,15 @@
     "source_date": "2026-11-03",
     "review_status": "approved_source_checked",
     "quality_score": 8.8
+  },
+  "scaling-agentic-ai-the-infrastructure-shift-in-compute-and-connectivity-20261106": {
+    "title": "Scaling Agentic AI: The Infrastructure Shift in Compute and Connectivity",
+    "label": "approved-scaling-agentic-ai-the-infrastructure-shift-in-compute-and-connectivity-20261106",
+    "source_hosts": [
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-06",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
