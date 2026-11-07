@@ -1,1 +1,3 @@
-Recover missing 2026-11-06 evening slot after 17:15 Europe/Amsterdam. Run existing main-branch guarded idempotent publisher for evening only. Verify exact Blogger label v2-2026-11-06-evening and public live URL; if already present reconcile without writing. Preserve editorial source/duplicate reviews. This file is trigger only, never article content.
+approved catalog publish trigger
+slug=scaling-agentic-ai-the-infrastructure-shift-in-compute-and-connectivity-20261106
+source_run=42371287655
