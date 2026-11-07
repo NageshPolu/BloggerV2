@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T02:46:10Z",
+  "updatedAt": "2026-11-07T03:53:49Z",
   "lastRun": {
-    "completedAt": "2026-11-07T02:46:10Z",
-    "status": "monitoring_complete_watchdog_queued_existing_intake_blocker",
+    "completedAt": "2026-11-07T03:53:49Z",
+    "status": "watchdog_public_rate_limit_blocker",
     "outcome": "no_new_verified_publication",
-    "summary": "Nov 7 03:46 CET: latest scheduled watchdog 42330866656 is in_progress (not a successful completed run); preceding watchdog 42309819839, publisher 42289784258, supplemental 42309958163 and staff build 42310321255 succeeded. Latest reviewed intake 42296864890 remains failed due duplicate-topic safeguard, no authorized repair verified. Both Nov 7 publication slots not yet due; no recovery trigger. Fresh official AI/SAP/SF source review found no sufficiently new verified publishable item. SAP's Nov 13 legacy homepage and workflow-page removals are previously announced; no article published or independently verified. Historical publications preserved.",
+    "summary": "Nov 7 04:53 CET: watchdog run 42330866656 completed FAILURE because public HTML returned HTTP 429 for both Nov 6 posts. Blogger API independently confirms both exact slot labels LIVE, IDs 4131986460396362834 and 4754262093510490401; public HTML not verified. Evidence artifact 13557705046. No missing posts established and no recovery trigger issued. Reviewed intake duplicate-topic failure 42296864890 remains unresolved. Nov 7 morning/evening slots not due. Fresh source scan found no qualifying new announcement; no publication created. Public rate-limit must not be bypassed or watchdog failure suppressed.",
     "publicationCreated": false
   },
   "publications": [
