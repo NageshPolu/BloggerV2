@@ -23,6 +23,10 @@ class ReviewedIntakeWorkflowConfigTests(unittest.TestCase):
         self.assertIn('.reviewed-intake-trigger', workflow)
         self.assertIn('git switch -c "$branch" origin/main', workflow)
         self.assertIn('gh pr create --base main',workflow)
+        self.assertIn('GitHub Actions is not permitted to create or approve pull requests', workflow)
+        self.assertIn('CONNECTOR_HANDOFF_REQUIRED branch=$branch', workflow)
+        self.assertIn('echo "$pr_output" >&2', workflow)
+        self.assertNotIn('gh pr create --base main --head "$branch" || true', workflow)
         self.assertNotIn('publish_approved_catalog.py',workflow)
         self.assertNotIn('publisher_guard.py --mode run',workflow)
 
