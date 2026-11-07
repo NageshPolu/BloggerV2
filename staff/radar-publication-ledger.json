@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-07T08:45:03Z",
+  "updatedAt": "2026-11-07T09:50:44Z",
   "lastRun": {
-    "completedAt": "2026-11-07T08:45:03Z",
-    "status": "partial_verified_scan_existing_intake_failure",
+    "completedAt": "2026-11-07T09:50:44Z",
+    "status": "partial_scan_verification_limited",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Nov 7 09:45 CET: Checked primary AI/SAP/SF sources and inspected GitHub morning publisher run 42346786906 (test/publish jobs success), reviewed-intake run 42352117992 (candidate rejected, staging skipped), production agent.yml contract, and ledger. OpenAI Nov 6 GPT-6 Cyber and Nov 7 Hacktron/BioBasicsBench announcements surfaced as candidates, but independent prior-post comparison and exact-article staging not completed; no publication claimed. Repository-wide latest-run enumeration and public Blogger verification remain incomplete. Morning scheduled slot has successful publisher job; evening not due. Prior watchdog 429 and evidence access issues remain unverified as repaired. No production trigger or editorial bypass.",
+    "summary": "Nov 7 10:50 CET: Fresh official SAP/SuccessFactors search confirmed previously announced Nov 13 legacy homepage and workflow-page deletions; SAP TechEd Oct 28 announcement is not new. Checked main agent.yml guarded publishing contract and reporting ledger. Public November 7 SmartRecruiters article retrieval failed; latest repository-wide GitHub Actions enumeration unavailable via connected actions. No new Radar article verified or staged, no recovery trigger or production repair attempted. Morning slot prior publisher success reported but not independently reverified; evening not due. Historical publications preserved.",
     "publicationCreated": false
   },
   "publications": [
