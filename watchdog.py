@@ -1,6 +1,7 @@
 """Independent Blogger publication watchdog for Content Agent V3."""
 import html
 import json
+import os
 import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -112,6 +113,11 @@ def main():
             else:
                 failures.append(failure)
             print(json.dumps(failure), file=sys.stderr)
+    if blocked and os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+            summary.write('### Public HTML verification degraded (Blogger API LIVE)\\n')
+            for item in blocked:
+                summary.write(f"- {item['date']} {item['slot']}: HTTP 429, public HTML unverified; no republish.\\n")
     if blocked:
         print(json.dumps({'status': 'DEGRADED',
                           'reason': 'PUBLIC_HTML_UNVERIFIED',
