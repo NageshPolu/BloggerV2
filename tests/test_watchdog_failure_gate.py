@@ -1,5 +1,6 @@
 import unittest
-from staff.watchdog_failure_gate import classify_reports
+from unittest.mock import patch
+from staff.watchdog_failure_gate import classify_reports, reports_from_job_logs
 
 
 class WatchdogFailureGateTests(unittest.TestCase):
@@ -21,6 +22,21 @@ class WatchdogFailureGateTests(unittest.TestCase):
             'verified_by_blogger_api':True,'public_html_verified':False,
             'post_id':'1','url':'https://www.nageshpolu.com/a.html'
         }, {'status':'FAIL','error':'evening missing'}]),'PUBLISHING_RECOVERY_ALLOWED')
+
+    def test_log_fallback_uses_exact_failed_verify_job(self):
+        import json
+        jobs = json.dumps({'jobs':[{'id': 42, 'name':'verify', 'conclusion':'failure', 'run_id':123}]}).encode()
+        logs = b'2026-11-08T02:37:51Z {"status":"BLOCKED","reason":"PUBLIC_HTTP_429","slot":"morning","post_id":"12345","url":"https://www.nageshpolu.com/a.html","verified_by_blogger_api":true,"public_html_verified":false}\\n'
+        with patch('staff.watchdog_failure_gate.api_get', side_effect=[jobs, logs]):
+            reports = reports_from_job_logs('123', 'token')
+        self.assertEqual(classify_reports(reports), 'PUBLIC_VERIFICATION_BLOCKED')
+
+    def test_log_fallback_refuses_missing_evidence(self):
+        import json
+        jobs = json.dumps({'jobs':[{'id': 42, 'name':'verify', 'conclusion':'failure', 'run_id':123}]}).encode()
+        with patch('staff.watchdog_failure_gate.api_get', side_effect=[jobs, b'No verification report']):
+            with self.assertRaises(RuntimeError):
+                reports_from_job_logs('123', 'token')
 
     def test_no_evidence_fails_closed(self):
         self.assertEqual(classify_reports([]),'EVIDENCE_UNAVAILABLE')

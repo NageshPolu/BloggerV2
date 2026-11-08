@@ -67,12 +67,51 @@ def originating_reports(run_id, token):
     return reports
 
 
+
+def reports_from_job_logs(run_id, token):
+    """Read only the exact originating watchdog verify job when artifact download fails.
+
+    GitHub's artifact ZIP endpoint can fail on its redirect even when the
+    evidence exists. Job logs provide a separate, read-only evidence path.
+    Never infer a missing publication from an unavailable or partial log.
+    """
+    import re
+    jobs = json.loads(api_get(
+        f'{API}/actions/runs/{run_id}/jobs?per_page=100', token
+    )).get('jobs', [])
+    verified = [j for j in jobs if j.get('name') == 'verify'
+                and j.get('conclusion') == 'failure'
+                and str(j.get('run_id', run_id)) == run_id]
+    if len(verified) != 1:
+        raise RuntimeError('Exact failed watchdog verify job unavailable')
+    raw = api_get(f"{API}/actions/jobs/{verified[0]['id']}/logs", token)
+    reports = []
+    for line in raw.decode('utf-8', errors='replace').splitlines():
+        match = re.search(r'\{\s*"status"\s*:\s*"(?:FAIL|BLOCKED|COMPLETE)"[^\n]*\}', line)
+        if not match:
+            continue
+        try:
+            report = json.loads(match.group(0))
+        except ValueError:
+            continue
+        if report.get('status') in ('FAIL', 'BLOCKED', 'COMPLETE') and report.get('slot') in ('morning', 'evening'):
+            reports.append(report)
+    # Fail closed on incomplete or contradictory evidence.
+    slots = [r['slot'] for r in reports]
+    if not reports or len(slots) != len(set(slots)):
+        raise RuntimeError('Incomplete or ambiguous watchdog log evidence')
+    return reports
+
 def main():
     try:
-        state = classify_reports(originating_reports(
-            os.environ.get('WATCHDOG_RUN_ID', ''),
-            os.environ.get('GH_TOKEN', '')
-        ))
+        run_id = os.environ.get('WATCHDOG_RUN_ID', '')
+        token = os.environ.get('GH_TOKEN', '')
+        try:
+            reports = originating_reports(run_id, token)
+        except Exception as artifact_error:
+            print('Artifact evidence retrieval unavailable (' + type(artifact_error).__name__ + '); checking exact watchdog job logs.', file=sys.stderr)
+            reports = reports_from_job_logs(run_id, token)
+        state = classify_reports(reports)
     except Exception as exc:
         print('RECOVERY_BLOCKED: watchdog evidence unavailable; no blind publisher run. ' +
               type(exc).__name__, file=sys.stderr)
