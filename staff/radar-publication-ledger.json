@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T04:09:47Z",
+  "updatedAt": "2026-11-08T05:24:36Z",
   "lastRun": {
-    "completedAt": "2026-11-08T04:09:47Z",
+    "completedAt": "2026-11-08T05:24:36Z",
     "status": "blocked_verification",
-    "outcome": "watchdog_public_http_429_and_recovery_evidence_http_error",
-    "summary": "Fresh AI/SAP/SF scan found OpenAI BioBasicsBench and Hacktron announcements but catalog novelty/editorial clearance not established. Latest watchdog 42439345727 failed because public Blogger HTML returned HTTP 429 for both Nov 7 slots; Blogger API independently confirmed both posts LIVE with IDs 5146553932040872756 and 6523762926196317771. Automatic recovery 42439370337 failed closed because watchdog evidence retrieval raised HTTPError; no blind republishing. Latest publisher 42423411875 successful; Nov 8 morning/evening slots not due at 05:09 CET. Historical Radar public URLs not independently retrievable. No new verified Radar publication.",
+    "outcome": "previous_watchdog_http429_and_recovery_evidence_http_error_unresolved",
+    "summary": "Fresh primary-source scan found no newly cleared article. Inspected exact logs for watchdog 42439345727: Blogger API verified both Nov 7 slot posts LIVE, but public HTML HTTP 429 blocked independent verification. Recovery 42439370337 passed 119 tests then failed closed fetching watchdog evidence (HTTPError). No blind recovery or code change. Latest-run enumeration unavailable, so cannot establish whether later runs repaired this. Nov 8 slots not due at 06:24 CET. No new Radar publication.",
     "publicationCreated": false
   },
   "publications": [
