@@ -109,10 +109,10 @@ class WatchdogSchedulingTests(unittest.TestCase):
         now = datetime.fromisoformat('2026-11-05T13:24:00+00:00')
         blocked = watchdog.PublicVerificationBlocked('HTTP 429', post_id='123',
             url='https://www.nageshpolu.com/a.html', title='Article', label='v2-2026-11-05-morning')
-        with patch.object(watchdog, 'Blogger'), \\
-             patch.object(watchdog, 'due_checks', return_value=[('morning','2026-11-05')]), \\
-             patch.object(watchdog, 'verify_slot', side_effect=blocked), \\
-             patch.object(watchdog, 'REPORT') as report, \\
+        with patch.object(watchdog, 'Blogger'), \
+             patch.object(watchdog, 'due_checks', return_value=[('morning','2026-11-05')]), \
+             patch.object(watchdog, 'verify_slot', side_effect=blocked), \
+             patch.object(watchdog, 'REPORT') as report, \
              patch.object(watchdog, 'datetime') as clock:
             clock.now.return_value = now
             watchdog.main()  # No exception: API-confirmed LIVE, HTML still unverified.
@@ -122,10 +122,10 @@ class WatchdogSchedulingTests(unittest.TestCase):
         now = datetime.fromisoformat('2026-11-05T21:24:00+00:00')
         blocked = watchdog.PublicVerificationBlocked('HTTP 429', post_id='123',
             url='https://www.nageshpolu.com/a.html', title='Article', label='v2-2026-11-05-morning')
-        with patch.object(watchdog, 'Blogger'), \\
-             patch.object(watchdog, 'due_checks', return_value=[('morning','2026-11-05'),('evening','2026-11-05')]), \\
-             patch.object(watchdog, 'verify_slot', side_effect=[blocked, RuntimeError('evening missing')]), \\
-             patch.object(watchdog, 'REPORT'), \\
+        with patch.object(watchdog, 'Blogger'), \
+             patch.object(watchdog, 'due_checks', return_value=[('morning','2026-11-05'),('evening','2026-11-05')]), \
+             patch.object(watchdog, 'verify_slot', side_effect=[blocked, RuntimeError('evening missing')]), \
+             patch.object(watchdog, 'REPORT'), \
              patch.object(watchdog, 'datetime') as clock:
             clock.now.return_value = now
             with self.assertRaisesRegex(RuntimeError, 'evening missing'):
