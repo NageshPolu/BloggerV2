@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T01:38:23Z",
+  "updatedAt": "2026-11-08T02:25:22Z",
   "lastRun": {
-    "completedAt": "2026-11-08T01:38:23Z",
+    "completedAt": "2026-11-08T02:25:22Z",
     "status": "partial_verification",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Fresh primary-source AI/SAP/SuccessFactors checks found no independently validated novel catalog-ready article. Latest workflow listing verified: publisher 42423411875 success, watchdog 42424945297 success after earlier 42423443434 failure, recovery 42424970037 skipped, reviewed intake 42409781012 success, supplemental catalog 42417843920 success, dashboard build 42430877503 success. Earlier watchdog failure root cause not proven; no unsafe speculative repair. Both historical Blogger canonical URLs blocked for fresh retrieval; preserve historical evidence with reverifiedOnCurrentRun=false. November 8 07:00 and 17:00 slots not yet due. No new Radar publication.",
+    "summary": "Fresh primary-source OpenAI, SAP News and SAP SuccessFactors documentation checks did not establish a novel independently verified catalog-ready article. Latest GitHub Actions listing: publisher 42423411875 success; watchdog 42424945297 success following failed 42423443434; recovery 42424970037 skipped; reviewed intake 42409781012 success; supplemental catalog 42417843920 success; dashboard build 42430877503 success. Historical watchdog failure cause not independently established; no speculative repair. November 8 morning/evening slots not due at 03:25 CET. No new public article verified. Existing historical publication records preserved; public URL revalidation not established.",
     "publicationCreated": false
   },
   "publications": [
