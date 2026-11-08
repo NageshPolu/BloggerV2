@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T08:35:18Z",
+  "updatedAt": "2026-11-08T09:04:21Z",
   "lastRun": {
-    "completedAt": "2026-11-08T08:35:18Z",
+    "completedAt": "2026-11-08T09:04:21Z",
     "status": "partial_verification",
     "outcome": "morning_slot_unverified_latest_run_listing_unavailable",
-    "summary": "Fresh three-stream primary-source search completed; no new independently cleared and duplicate-checked article. Important correction: SAP SuccessFactors API HTTP Basic Authentication deletion is November 12, 2027 per SAP latest June 12, 2026 revision, not November 2026; UI identity deprecation is distinct. Prior publisher 42423411875 successful; watchdog 42439345727 and recovery 42439370337 confirmed failed, but cannot enumerate newer runs. November 8 morning exact LIVE label remains unverified, so no blind trigger. Public Blogger fetch was rate-limited; historical articles retained and not freshly reverified. No production changes or new publication.",
+    "summary": "Fresh global AI, SAP and SAP SuccessFactors search performed; no newly verified duplicate-cleared article. Checked prior failed watchdog 42439345727 and recovery 42439370337 job conclusions; latest runs cannot be enumerated with available GitHub connector. November 8 morning slot is due but LIVE label and absence cannot be established; no unsafe recovery trigger. Both historical public Blogger URLs inaccessible to current web retrieval (Google anti-bot/other access failure), historical evidence preserved. No new publication or production repair verified.",
     "publicationCreated": false
   },
   "publications": [
