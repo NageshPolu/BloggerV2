@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T14:52:17.106Z",
+  "updatedAt": "2026-11-08T16:27:57.682Z",
   "lastRun": {
-    "completedAt": "2026-11-08T14:52:17.106Z",
-    "status": "monitoring_complete_production_checks_green",
+    "completedAt": "2026-11-08T16:27:57.682Z",
+    "status": "partial_verification_latest_workflow_unavailable",
     "outcome": "no_new_verified_publication",
-    "summary": "Fresh official-source scan of global AI, SAP and SuccessFactors. OpenAI Nov 7 Hacktron partnership and BioBasicsBench research identified, but not yet cleared against complete Blogger catalog and editorial threshold. SAP Oct 26 AI highlights and Oct 12 SuccessFactors 2H release remain previously announced. GitHub latest reviewed intake 42488895625 succeeded; supplemental 42481195662, publisher 42475981441, watchdog 42478512361 and regression 42467721301 succeeded; recovery 42478532355 skipped. No exact new public Blogger URL/post ID verified. No dispatch, publication, or repair performed; due-slot public label verification remains unavailable.",
+    "summary": "Fresh primary-source review found previously announced SAP SuccessFactors November 13 deletions (legacy home page, Outlook continuous feedback, legacy alerts, invalid-approver workflow page) and November 18 MIME-type removal. Not new; no catalog-cleared article. Read production agent.yml and recent repository commits including #68-#71 recovery safeguards. Current GitHub Actions run list/logs, Groq drafting, exact live slot labels and public Blogger post identities could not be independently accessed in this execution; therefore no green production or publication claim, no recovery dispatch. Existing ledger publications preserved.",
     "publicationCreated": false
   },
   "publications": [
