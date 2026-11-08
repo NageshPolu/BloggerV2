@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import urllib.request
+from urllib.parse import urlsplit
 import zipfile
 
 REPO = 'NageshPolu/BloggerV2'
@@ -35,6 +36,21 @@ def classify_reports(reports):
     return 'EVIDENCE_UNAVAILABLE'
 
 
+class SafeGitHubRedirect(urllib.request.HTTPRedirectHandler):
+    """Do not forward GitHub API credentials to signed artifact/log hosts."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urlsplit(newurl)
+        if target.scheme != 'https':
+            raise RuntimeError('Refusing non-HTTPS GitHub evidence redirect')
+        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if redirected is not None and target.hostname != urlsplit(req.full_url).hostname:
+            for key in list(redirected.headers):
+                if key.lower() in ('authorization', 'cookie'):
+                    del redirected.headers[key]
+        return redirected
+
+
 def api_get(url, token):
     request = urllib.request.Request(url, headers={
         'Accept': 'application/vnd.github+json',
@@ -42,7 +58,7 @@ def api_get(url, token):
         'User-Agent': 'BloggerV2-Watchdog-Recovery/1.0',
         'X-GitHub-Api-Version': '2022-11-28'
     })
-    with urllib.request.urlopen(request, timeout=20) as response:
+    with urllib.request.build_opener(SafeGitHubRedirect()).open(request, timeout=20) as response:
         return response.read(2_000_000)
 
 
