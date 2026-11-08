@@ -87,7 +87,7 @@ def reports_from_job_logs(run_id, token):
     raw = api_get(f"{API}/actions/jobs/{verified[0]['id']}/logs", token)
     reports = []
     for line in raw.decode('utf-8', errors='replace').splitlines():
-        match = re.search(r'\\{\\s*"status"\\s*:\\s*"(?:FAIL|BLOCKED|COMPLETE)"[^\\n]*\\}', line)
+        match = re.search(r'\{\s*"status"\s*:\s*"(?:FAIL|BLOCKED|COMPLETE)"[^\n]*\}', line)
         if not match:
             continue
         try:
