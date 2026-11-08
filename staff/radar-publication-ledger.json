@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T13:36:57.882Z",
+  "updatedAt": "2026-11-08T14:12:48.000Z",
   "lastRun": {
-    "completedAt": "2026-11-08T13:36:57.882Z",
+    "completedAt": "2026-11-08T14:12:48.000Z",
     "status": "monitoring_complete_production_checks_green",
     "outcome": "no_new_verified_publication",
-    "summary": "Fresh scan identified previously announced SAP SuccessFactors Nov 13 legacy homepage and Outlook continuous-feedback add-in removals; these are urgent customer readiness reminders but not newly announced changes. Nov 2026 mobile matrix updates are scheduled for availability after production release. Latest supplemental catalog 42481195662 succeeded; latest publisher 42475981441, watchdog 42478512361, regression 42467721301 and reviewed intake 42472274308 succeeded; latest auto-recovery 42478532355 skipped. Historical failures superseded. Exact live Blogger URL/post ID not independently verified on this run; no new publication or dispatch. 17:00 Amsterdam slot not yet due at checked time.",
+    "summary": "Fresh official-source check: SAP 2H 2026 SuccessFactors announcement (Oct 12), SAP Q3 AI highlights (Oct 26), SAP IAS deprecation guidance, and Nov 4 Somerset SuccessFactors case study. No newly announced duplicate-cleared high-priority article qualified. Latest reviewed intake run 42485915813 succeeded at 13:41 UTC; latest supplemental 42481195662, publisher 42475981441, watchdog 42478512361, regression 42467721301 succeeded. Latest recovery 42478532355 skipped. Historical failures superseded. Morning slot had earlier Blogger API live evidence; exact public URL not independently verified this run. Evening slot not due at 15:12 Amsterdam. No dispatch or publication.",
     "publicationCreated": false
   },
   "publications": [
