@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T06:28:20Z",
+  "updatedAt": "2026-11-08T07:35:00Z",
   "lastRun": {
-    "completedAt": "2026-11-08T06:28:20Z",
+    "completedAt": "2026-11-08T07:35:00Z",
     "status": "partial_verification",
-    "outcome": "morning_slot_due_latest_runs_not_enumerable",
-    "summary": "Fresh three-stream source scan found no independently cleared novel article. November 8 morning slot is past 07:15 CET grace, but latest GitHub Actions runs and exact v2-2026-11-08-morning LIVE label could not be enumerated, so absence is unproven and no blind recovery trigger issued. Previous watchdog 42439345727 failed public HTML HTTP 429 despite Blogger API LIVE verification for November 7; recovery 42439370337 failed closed on evidence retrieval HTTPError. These historical failures remain unresolved by current evidence. SAP–Cohere North public URL reverified; second historical Radar URL inaccessible. No new verified publication.",
+    "outcome": "morning_slot_due_unverified_latest_runs_unavailable",
+    "summary": "Three-stream fresh source search: no new candidate cleared source, novelty, catalog and editorial gates. At 08:35 CET, November 8 morning slot is due, but current GitHub Actions run enumeration and exact Blogger LIVE slot label are unavailable; absence cannot be proven and no blind recovery trigger was sent. Prior watchdog 42439345727 failed public HTML HTTP 429 despite November 7 Blogger API LIVE evidence; recovery 42439370337 failed closed on evidence retrieval. Publisher workflow contract inspected; trigger is a signal, not article content. Both historical Radar canonical URLs were inaccessible to public recheck; existing attribution preserved. No new verified publication.",
     "publicationCreated": false
   },
   "publications": [
@@ -22,7 +22,7 @@
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/41730869654",
       "evidenceRunCompletedAt": "2026-11-03T22:28:29Z",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": true,
+      "reverifiedOnCurrentRun": false,
       "publishedAt": null,
       "note": "Previously verified publication and Blogger ID recorded by Radar; public URL was not accessible to the latest Radar verification and must not be counted as a new publication on November 5."
     },
