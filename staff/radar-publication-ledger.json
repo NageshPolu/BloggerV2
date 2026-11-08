@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T18:35:00Z",
+  "updatedAt": "2026-11-08T18:49:51Z",
   "lastRun": {
-    "completedAt": "2026-11-08T18:35:00Z",
+    "completedAt": "2026-11-08T18:49:51Z",
     "status": "partial_verification_public_readback_unavailable",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Fresh official SAP SuccessFactors source review confirms November 13 legacy home page, Outlook continuous feedback, legacy alert and invalid-approver removals; previously announced, not new. Current GitHub Actions listing verified latest reviewed intake 42500913533 success, publisher 42499642650 success, supplemental catalog 42493661457 success, regression 42467721301 success; watchdog 42499828335 skipped, automatic recovery 42499832947 skipped. Publisher job tests, Groq diagnosis and publish steps succeeded, but exact current public HTML verification was unavailable. November 8 evening slot has a publisher-confirmed article (6G, Blogger ID 342032849382238581) but independent public readback could not be established; no new Radar article or recovery dispatch. Prior verified ledger publications preserved.",
+    "summary": "Fresh SAP primary-source review: Nov 13 SuccessFactors legacy home page and Outlook feedback add-in removals are previously announced; SAP Nov 4 sovereign cloud announcement is previously published. GitHub latest reviewed intake 42500913533 success, publisher 42499642650 success, supplemental catalog 42493661457 success, regression 42467721301 success; latest watchdog 42499828335 skipped, preceding watchdog 42498815876 success; latest recovery 42499832947 skipped. Publisher workflow contract checked: trigger signals use main-branch guarded publisher, never article content. Public evening post identity was reported in prior run but not independently reverified here. No new qualified reviewed catalog item, no recovery dispatch. Historical publications retained.",
     "publicationCreated": false
   },
   "publications": [
