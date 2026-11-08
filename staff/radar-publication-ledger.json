@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T10:50:00Z",
+  "updatedAt": "2026-11-08T12:15:30Z",
   "lastRun": {
-    "completedAt": "2026-11-08T10:50:00Z",
-    "status": "monitoring_complete_recovery_unverified",
+    "completedAt": "2026-11-08T12:15:30Z",
+    "status": "monitoring_complete_production_checks_green",
     "outcome": "no_new_verified_publication",
-    "summary": "Checked official OpenAI November 4-6 announcements and SAP November 2-3/2H release notices; no independently duplicate-cleared new article. GitHub latest reviewed intake 42472274308 succeeded at 10:38Z; supplemental 42468035363 succeeded; main regression 42467721301 succeeded. Earlier scheduled watchdog 42467330464 failed because public HTML returned HTTP 429, while Blogger API confirmed LIVE post 4850154949201202848 for 2026-11-08 morning. Subsequent watchdog/recovery runs skipped, not a demonstrated clean recheck. No duplicate recovery triggered. Existing historical Radar publications unchanged; public URL re-verification not independently completed.",
+    "summary": "Fresh official-source scan across AI, SAP and SuccessFactors: OpenAI Nov 5-6 announcements, SAP Nov 2 and Nov 6 reporting, and SuccessFactors 2H 2026 release preparation. No independently novel duplicate-cleared exact-catalog article staged. Latest main publisher 42475981441 succeeded (11:29Z), watchdog 42478512361 succeeded (12:04Z), automatic recovery 42478532355 skipped because no action required; reviewed intake 42472274308 and main regression 42467721301 succeeded. Earlier Nov 8 morning public-readback HTTP 429 is historical; latest watchdog green, but exact public Blogger post URL/ID not independently reverified in this scan. No dispatch or publishing changes made.",
     "publicationCreated": false
   },
   "publications": [
