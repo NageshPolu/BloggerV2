@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T21:17:04Z",
+  "updatedAt": "2026-11-08T21:48:19Z",
   "lastRun": {
-    "completedAt": "2026-11-08T21:17:04Z",
-    "status": "production_green_pr73_ci_failed",
+    "completedAt": "2026-11-08T21:48:19Z",
+    "status": "production_prior_success_pr73_ci_failed_unresolved",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Verified current GitHub Actions. Latest main-branch publisher 42513622979 succeeded; watchdog 42520404250 succeeded; reviewed intake 42519993723 succeeded. New failures 42522187528 (publisher test job) and 42522187514 (regression) are pull_request checks for improvement/radar-discovery-funnel PR #73, not main production publisher. Both failed unit-test steps; publishing skipped. Exact test traceback not accessible through connector, so root cause and safe repair not certified. Official SAP sources reconfirm Nov 13 Outlook add-in removal, IAS migration and proxy-access import/OData V2 deletion, previously announced. No eligible novel duplicate-cleared article established, no dispatch. Reporting improvement PR #73 remains unmerged.",
+    "summary": "Fresh GitHub Actions listing: latest main publisher 42513622979 success, reviewed intake 42519993723 success, watchdog 42520404250 success; later watchdog 42522205280 skipped and recovery 42522217027 skipped. PR #73 branch publisher test run 42522187528 and regression 42522187514 failed unit-test steps; exact traceback unavailable, root cause not verified and PR remains unmerged. Official SAP Help reconfirmed previously announced Nov 13 2026 legacy home page, Outlook feedback, invalid approver and legacy alert deletions, and Nov 18 MIME change. No newly verified duplicate-cleared article, no authorized recovery trigger or new publication. Global AI and SAP-wide scan not exhaustive.",
     "publicationCreated": false
   },
   "publications": [
