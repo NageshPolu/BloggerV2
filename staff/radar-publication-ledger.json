@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T18:49:51Z",
+  "updatedAt": "2026-11-08T20:29:00Z",
   "lastRun": {
-    "completedAt": "2026-11-08T18:49:51Z",
-    "status": "partial_verification_public_readback_unavailable",
+    "completedAt": "2026-11-08T20:29:00Z",
+    "status": "partial_verification_actions_listing_unavailable",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Fresh SAP primary-source review: Nov 13 SuccessFactors legacy home page and Outlook feedback add-in removals are previously announced; SAP Nov 4 sovereign cloud announcement is previously published. GitHub latest reviewed intake 42500913533 success, publisher 42499642650 success, supplemental catalog 42493661457 success, regression 42467721301 success; latest watchdog 42499828335 skipped, preceding watchdog 42498815876 success; latest recovery 42499832947 skipped. Publisher workflow contract checked: trigger signals use main-branch guarded publisher, never article content. Public evening post identity was reported in prior run but not independently reverified here. No new qualified reviewed catalog item, no recovery dispatch. Historical publications retained.",
+    "summary": "Fresh SAP primary-source review reconfirmed Nov 13 2026 legacy home page, Outlook feedback, legacy alert, invalid approver removals. Important scope distinction: EC integration basic authentication deletion is Nov 12 2027 per SAP July 17 2026 revision, not Nov 2026. Global AI and SAP-wide freshness not exhaustively verified. GitHub connector returned recent commits through #71 and ledger; latest Actions run listing and logs unavailable through current connector, public GitHub Actions web access disabled. No new publisher execution or verified new Blogger publication established; no recovery dispatch attempted because missing-slot state cannot be safely established. Prior verified publications preserved.",
     "publicationCreated": false
   },
   "publications": [
