@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T16:27:57.682Z",
+  "updatedAt": "2026-11-08T18:35:00Z",
   "lastRun": {
-    "completedAt": "2026-11-08T16:27:57.682Z",
-    "status": "partial_verification_latest_workflow_unavailable",
-    "outcome": "no_new_verified_publication",
-    "summary": "Fresh primary-source review found previously announced SAP SuccessFactors November 13 deletions (legacy home page, Outlook continuous feedback, legacy alerts, invalid-approver workflow page) and November 18 MIME-type removal. Not new; no catalog-cleared article. Read production agent.yml and recent repository commits including #68-#71 recovery safeguards. Current GitHub Actions run list/logs, Groq drafting, exact live slot labels and public Blogger post identities could not be independently accessed in this execution; therefore no green production or publication claim, no recovery dispatch. Existing ledger publications preserved.",
+    "completedAt": "2026-11-08T18:35:00Z",
+    "status": "partial_verification_public_readback_unavailable",
+    "outcome": "no_new_verified_radar_publication",
+    "summary": "Fresh official SAP SuccessFactors source review confirms November 13 legacy home page, Outlook continuous feedback, legacy alert and invalid-approver removals; previously announced, not new. Current GitHub Actions listing verified latest reviewed intake 42500913533 success, publisher 42499642650 success, supplemental catalog 42493661457 success, regression 42467721301 success; watchdog 42499828335 skipped, automatic recovery 42499832947 skipped. Publisher job tests, Groq diagnosis and publish steps succeeded, but exact current public HTML verification was unavailable. November 8 evening slot has a publisher-confirmed article (6G, Blogger ID 342032849382238581) but independent public readback could not be established; no new Radar article or recovery dispatch. Prior verified ledger publications preserved.",
     "publicationCreated": false
   },
   "publications": [
