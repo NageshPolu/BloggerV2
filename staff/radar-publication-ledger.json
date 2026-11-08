@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T05:24:36Z",
+  "updatedAt": "2026-11-08T06:28:20Z",
   "lastRun": {
-    "completedAt": "2026-11-08T05:24:36Z",
-    "status": "blocked_verification",
-    "outcome": "previous_watchdog_http429_and_recovery_evidence_http_error_unresolved",
-    "summary": "Fresh primary-source scan found no newly cleared article. Inspected exact logs for watchdog 42439345727: Blogger API verified both Nov 7 slot posts LIVE, but public HTML HTTP 429 blocked independent verification. Recovery 42439370337 passed 119 tests then failed closed fetching watchdog evidence (HTTPError). No blind recovery or code change. Latest-run enumeration unavailable, so cannot establish whether later runs repaired this. Nov 8 slots not due at 06:24 CET. No new Radar publication.",
+    "completedAt": "2026-11-08T06:28:20Z",
+    "status": "partial_verification",
+    "outcome": "morning_slot_due_latest_runs_not_enumerable",
+    "summary": "Fresh three-stream source scan found no independently cleared novel article. November 8 morning slot is past 07:15 CET grace, but latest GitHub Actions runs and exact v2-2026-11-08-morning LIVE label could not be enumerated, so absence is unproven and no blind recovery trigger issued. Previous watchdog 42439345727 failed public HTML HTTP 429 despite Blogger API LIVE verification for November 7; recovery 42439370337 failed closed on evidence retrieval HTTPError. These historical failures remain unresolved by current evidence. SAP–Cohere North public URL reverified; second historical Radar URL inaccessible. No new verified publication.",
     "publicationCreated": false
   },
   "publications": [
@@ -22,7 +22,7 @@
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/41730869654",
       "evidenceRunCompletedAt": "2026-11-03T22:28:29Z",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": false,
+      "reverifiedOnCurrentRun": true,
       "publishedAt": null,
       "note": "Previously verified publication and Blogger ID recorded by Radar; public URL was not accessible to the latest Radar verification and must not be counted as a new publication on November 5."
     },
