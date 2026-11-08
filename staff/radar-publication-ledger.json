@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T20:29:00Z",
+  "updatedAt": "2026-11-08T21:17:04Z",
   "lastRun": {
-    "completedAt": "2026-11-08T20:29:00Z",
-    "status": "partial_verification_actions_listing_unavailable",
+    "completedAt": "2026-11-08T21:17:04Z",
+    "status": "production_green_pr73_ci_failed",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Fresh SAP primary-source review reconfirmed Nov 13 2026 legacy home page, Outlook feedback, legacy alert, invalid approver removals. Important scope distinction: EC integration basic authentication deletion is Nov 12 2027 per SAP July 17 2026 revision, not Nov 2026. Global AI and SAP-wide freshness not exhaustively verified. GitHub connector returned recent commits through #71 and ledger; latest Actions run listing and logs unavailable through current connector, public GitHub Actions web access disabled. No new publisher execution or verified new Blogger publication established; no recovery dispatch attempted because missing-slot state cannot be safely established. Prior verified publications preserved.",
+    "summary": "Verified current GitHub Actions. Latest main-branch publisher 42513622979 succeeded; watchdog 42520404250 succeeded; reviewed intake 42519993723 succeeded. New failures 42522187528 (publisher test job) and 42522187514 (regression) are pull_request checks for improvement/radar-discovery-funnel PR #73, not main production publisher. Both failed unit-test steps; publishing skipped. Exact test traceback not accessible through connector, so root cause and safe repair not certified. Official SAP sources reconfirm Nov 13 Outlook add-in removal, IAS migration and proxy-access import/OData V2 deletion, previously announced. No eligible novel duplicate-cleared article established, no dispatch. Reporting improvement PR #73 remains unmerged.",
     "publicationCreated": false
   },
   "publications": [
