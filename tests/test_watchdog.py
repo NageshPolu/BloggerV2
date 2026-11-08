@@ -105,6 +105,32 @@ class WatchdogSchedulingTests(unittest.TestCase):
         self.assertEqual(caught.exception.post_id,'123')
         self.assertIn('Blogger API confirms LIVE',str(caught.exception))
 
+    def test_api_live_public_429_is_degraded_not_publication_failure(self):
+        now = datetime.fromisoformat('2026-11-05T13:24:00+00:00')
+        blocked = watchdog.PublicVerificationBlocked('HTTP 429', post_id='123',
+            url='https://www.nageshpolu.com/a.html', title='Article', label='v2-2026-11-05-morning')
+        with patch.object(watchdog, 'Blogger'), \
+             patch.object(watchdog, 'due_checks', return_value=[('morning','2026-11-05')]), \
+             patch.object(watchdog, 'verify_slot', side_effect=blocked), \
+             patch.object(watchdog, 'REPORT') as report, \
+             patch.object(watchdog, 'datetime') as clock:
+            clock.now.return_value = now
+            watchdog.main()  # No exception: API-confirmed LIVE, HTML still unverified.
+            self.assertTrue(report.__truediv__.called)
+
+    def test_mixed_missing_publication_and_429_still_fails(self):
+        now = datetime.fromisoformat('2026-11-05T21:24:00+00:00')
+        blocked = watchdog.PublicVerificationBlocked('HTTP 429', post_id='123',
+            url='https://www.nageshpolu.com/a.html', title='Article', label='v2-2026-11-05-morning')
+        with patch.object(watchdog, 'Blogger'), \
+             patch.object(watchdog, 'due_checks', return_value=[('morning','2026-11-05'),('evening','2026-11-05')]), \
+             patch.object(watchdog, 'verify_slot', side_effect=[blocked, RuntimeError('evening missing')]), \
+             patch.object(watchdog, 'REPORT'), \
+             patch.object(watchdog, 'datetime') as clock:
+            clock.now.return_value = now
+            with self.assertRaisesRegex(RuntimeError, 'evening missing'):
+                watchdog.main()
+
     def test_public_html_wrong_title_still_fails(self):
         now = datetime.fromisoformat('2026-11-05T13:24:00+00:00')
         post = {'id':'123', 'status':'LIVE',
