@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T10:37:31Z",
+  "updatedAt": "2026-11-08T10:50:00Z",
   "lastRun": {
-    "completedAt": "2026-11-08T10:37:31Z",
-    "status": "monitoring_complete_no_new_publication",
-    "outcome": "no_fresh_qualified_topic_or_verified_new_post",
-    "summary": "Checked fresh official Google and SAP announcements, latest accessible GitHub Actions inventory, prior Radar publications, and production recovery evidence. No newly qualified article for publication. Latest visible main regression 42467721301 passed; supplemental workflow 42468035363 passed. Scheduled watchdog 42467330464 and automatic recovery 42467350358 failed earlier; later watchdog/recovery workflow_run events were skipped, not evidence of successful recovery. No new LIVE Blogger post independently verified; no recovery trigger issued. Historical Radar posts retained, current public re-verification unavailable.",
+    "completedAt": "2026-11-08T10:50:00Z",
+    "status": "monitoring_complete_recovery_unverified",
+    "outcome": "no_new_verified_publication",
+    "summary": "Checked official OpenAI November 4-6 announcements and SAP November 2-3/2H release notices; no independently duplicate-cleared new article. GitHub latest reviewed intake 42472274308 succeeded at 10:38Z; supplemental 42468035363 succeeded; main regression 42467721301 succeeded. Earlier scheduled watchdog 42467330464 failed because public HTML returned HTTP 429, while Blogger API confirmed LIVE post 4850154949201202848 for 2026-11-08 morning. Subsequent watchdog/recovery runs skipped, not a demonstrated clean recheck. No duplicate recovery triggered. Existing historical Radar publications unchanged; public URL re-verification not independently completed.",
     "publicationCreated": false
   },
   "publications": [
