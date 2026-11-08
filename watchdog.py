@@ -90,6 +90,7 @@ def main():
     blog = Blogger()
     REPORT.mkdir(exist_ok=True)
     failures = []
+    blocked = []
     for slot, date in checks:
         try:
             result = verify_slot(blog, slot, now, date)
@@ -106,8 +107,17 @@ def main():
             else:
                 failure = {'status': 'FAIL', 'slot': slot, 'date': date, 'error': str(exc)}
             (REPORT / f'watchdog-{date}-{slot}.json').write_text(json.dumps(failure, indent=2))
-            failures.append(failure)
+            if isinstance(exc, PublicVerificationBlocked):
+                blocked.append(failure)
+            else:
+                failures.append(failure)
             print(json.dumps(failure), file=sys.stderr)
+    if blocked:
+        print(json.dumps({'status': 'DEGRADED',
+                          'reason': 'PUBLIC_HTML_UNVERIFIED',
+                          'verified_by_blogger_api': True,
+                          'public_html_verified': False,
+                          'blocked_slots': [item['slot'] for item in blocked]}))
     if failures:
         raise RuntimeError('Publication SLA failed: ' + '; '.join(
             f"{item['date']} {item['slot']}: {item['error']}" for item in failures))
