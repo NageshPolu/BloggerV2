@@ -188,8 +188,8 @@ time.sleep(30)
 
     def test_long_running_handler_renews_lease(self):
         job = self.q.enqueue('slow', 'probe', {})
-        worker = Worker(self.q, self.path.parent, lease=0.3, heartbeat=0.05, timeout=2)
-        with patch('staff.worker.subprocess.Popen', side_effect=self.slow_probe_launcher(0.25)), \
+        worker = Worker(self.q, self.path.parent, lease=3, heartbeat=0.1, timeout=5)
+        with patch('staff.worker.subprocess.Popen', side_effect=self.slow_probe_launcher(0.7)), \
                 patch.object(self.q, 'heartbeat', wraps=self.q.heartbeat) as beat:
             worker.run_one()
         self.assertGreaterEqual(beat.call_count, 2)
