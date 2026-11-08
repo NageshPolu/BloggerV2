@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T12:15:30Z",
+  "updatedAt": "2026-11-08T13:36:57.882Z",
   "lastRun": {
-    "completedAt": "2026-11-08T12:15:30Z",
+    "completedAt": "2026-11-08T13:36:57.882Z",
     "status": "monitoring_complete_production_checks_green",
     "outcome": "no_new_verified_publication",
-    "summary": "Fresh official-source scan across AI, SAP and SuccessFactors: OpenAI Nov 5-6 announcements, SAP Nov 2 and Nov 6 reporting, and SuccessFactors 2H 2026 release preparation. No independently novel duplicate-cleared exact-catalog article staged. Latest main publisher 42475981441 succeeded (11:29Z), watchdog 42478512361 succeeded (12:04Z), automatic recovery 42478532355 skipped because no action required; reviewed intake 42472274308 and main regression 42467721301 succeeded. Earlier Nov 8 morning public-readback HTTP 429 is historical; latest watchdog green, but exact public Blogger post URL/ID not independently reverified in this scan. No dispatch or publishing changes made.",
+    "summary": "Fresh scan identified previously announced SAP SuccessFactors Nov 13 legacy homepage and Outlook continuous-feedback add-in removals; these are urgent customer readiness reminders but not newly announced changes. Nov 2026 mobile matrix updates are scheduled for availability after production release. Latest supplemental catalog 42481195662 succeeded; latest publisher 42475981441, watchdog 42478512361, regression 42467721301 and reviewed intake 42472274308 succeeded; latest auto-recovery 42478532355 skipped. Historical failures superseded. Exact live Blogger URL/post ID not independently verified on this run; no new publication or dispatch. 17:00 Amsterdam slot not yet due at checked time.",
     "publicationCreated": false
   },
   "publications": [
