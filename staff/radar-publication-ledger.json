@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T21:48:19Z",
+  "updatedAt": "2026-11-08T22:49:55Z",
   "lastRun": {
-    "completedAt": "2026-11-08T21:48:19Z",
-    "status": "production_prior_success_pr73_ci_failed_unresolved",
+    "completedAt": "2026-11-08T22:49:55Z",
+    "status": "partial_verified_production_green_pr73_ci_failed",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Fresh GitHub Actions listing: latest main publisher 42513622979 success, reviewed intake 42519993723 success, watchdog 42520404250 success; later watchdog 42522205280 skipped and recovery 42522217027 skipped. PR #73 branch publisher test run 42522187528 and regression 42522187514 failed unit-test steps; exact traceback unavailable, root cause not verified and PR remains unmerged. Official SAP Help reconfirmed previously announced Nov 13 2026 legacy home page, Outlook feedback, invalid approver and legacy alert deletions, and Nov 18 MIME change. No newly verified duplicate-cleared article, no authorized recovery trigger or new publication. Global AI and SAP-wide scan not exhaustive.",
+    "summary": "Fresh official AI review found Nov 4 Images 2.6 and Nov 5 GPT-6 Cyber and Nov 6 Hacktron/BioBasicsBench; topics previously surfaced and not cleared against live Blogger history for publication. SAP-wide and SuccessFactors review found no newly verified duplicate-cleared candidate. GitHub latest main supplemental catalog run 42528530353 passed both tests and publish job, but exact public post identity not established. Main publisher 42513622979 passed, intake 42519993723 passed, watchdog 42520404250 passed; later watchdog 42522205280 and recovery 42522217027 skipped. PR #73 CI runs 42522187514 and 42522187528 failed unit tests, precise traceback unavailable, PR unmerged. Due morning/evening slot identities not independently checked against Blogger labels, so no recovery dispatch. No new verified Radar publication; preserved historical records.",
     "publicationCreated": false
   },
   "publications": [
