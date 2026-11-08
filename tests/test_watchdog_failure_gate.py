@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from staff.watchdog_failure_gate import classify_reports, reports_from_job_logs
+from staff.watchdog_failure_gate import classify_reports, reports_from_job_logs, SafeGitHubRedirect
 
 
 class WatchdogFailureGateTests(unittest.TestCase):
@@ -37,6 +37,24 @@ class WatchdogFailureGateTests(unittest.TestCase):
         with patch('staff.watchdog_failure_gate.api_get', side_effect=[jobs, b'No verification report']):
             with self.assertRaises(RuntimeError):
                 reports_from_job_logs('123', 'token')
+
+    def test_signed_redirect_strips_api_authorization(self):
+        import urllib.request
+        req = urllib.request.Request('https://api.github.com/repos/example/actions/artifacts/1/zip', headers={'Authorization':'Bearer secret', 'Cookie':'session=secret'})
+        redirected = SafeGitHubRedirect().redirect_request(req, None, 302, 'Found', {}, 'https://results-receiver.actions.githubusercontent.com/archive.zip')
+        self.assertFalse(any(k.lower() in ('authorization', 'cookie') for k in redirected.headers))
+
+    def test_same_host_redirect_retains_api_authorization(self):
+        import urllib.request
+        req = urllib.request.Request('https://api.github.com/start', headers={'Authorization':'Bearer secret'})
+        redirected = SafeGitHubRedirect().redirect_request(req, None, 302, 'Found', {}, 'https://api.github.com/next')
+        self.assertTrue(any(k.lower() == 'authorization' for k in redirected.headers))
+
+    def test_non_https_redirect_refused(self):
+        import urllib.request
+        req = urllib.request.Request('https://api.github.com/start', headers={'Authorization':'Bearer secret'})
+        with self.assertRaises(RuntimeError):
+            SafeGitHubRedirect().redirect_request(req, None, 302, 'Found', {}, 'http://example.com/unsafe')
 
     def test_no_evidence_fails_closed(self):
         self.assertEqual(classify_reports([]),'EVIDENCE_UNAVAILABLE')
