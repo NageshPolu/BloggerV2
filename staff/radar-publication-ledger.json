@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T02:25:22Z",
+  "updatedAt": "2026-11-08T03:23:21Z",
   "lastRun": {
-    "completedAt": "2026-11-08T02:25:22Z",
+    "completedAt": "2026-11-08T03:23:21Z",
     "status": "partial_verification",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Fresh primary-source OpenAI, SAP News and SAP SuccessFactors documentation checks did not establish a novel independently verified catalog-ready article. Latest GitHub Actions listing: publisher 42423411875 success; watchdog 42424945297 success following failed 42423443434; recovery 42424970037 skipped; reviewed intake 42409781012 success; supplemental catalog 42417843920 success; dashboard build 42430877503 success. Historical watchdog failure cause not independently established; no speculative repair. November 8 morning/evening slots not due at 03:25 CET. No new public article verified. Existing historical publication records preserved; public URL revalidation not established.",
+    "summary": "Fresh official SAP SuccessFactors release-document checks confirmed previously announced November 13 legacy home-page and workflow-page removals; November 2026 mobile documentation mentions enhancements but no verified new editorially cleared article. GitHub connector confirmed watchdog run 42424945297 succeeded and inspected main publisher workflow contract; latest workflow enumeration and live Blogger verification unavailable, so production recovery not asserted. November 8 publishing slots not yet due at 04:23 CET. No new publication; historical entries retained.",
     "publicationCreated": false
   },
   "publications": [
