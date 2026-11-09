@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T07:54:20Z",
+  "updatedAt": "2026-11-09T08:48:21Z",
   "lastRun": {
-    "completedAt": "2026-11-09T07:54:20Z",
-    "status": "pr73_syntax_repair_ci_verified_morning_slot_unverified",
+    "completedAt": "2026-11-09T08:48:21Z",
+    "status": "partial_verification_latest_runs_and_morning_slot_unavailable",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Nov 9 08:54 CET: PR #73 repair commit fcf4aaeb now confirmed green: regression run 42574813707 unit success; Content Agent V3 Publisher PR CI run 42574813709 test success, publish skipped as expected for PR. No production deployment or article publication implied. Last inspected main watchdog 42564635995 successful but verified prior-day slots; Nov 9 morning slot v2-2026-11-09-morning still not independently established. Current latest main workflow runs and Blogger slot identity not accessible through available connector; no unsafe recovery trigger. Official SAP Help reviewed November 13 deprecations and November mobile features, with no duplicate-cleared approved article. Public Blogger HTML redirected to Google anti-bot challenge; historical publications retained, not reverified.",
+    "summary": "Nov 9 09:48 CET: Fresh official-source checks across AI, SAP and SuccessFactors found no independently duplicate-cleared approved candidate. Confirmed PR #73 regression CI run 42574813707 unit success; inspected main agent.yml publisher guard, Groq probe and autonomous-trigger slot contract. GitHub connector lacks list-latest-runs endpoint; latest production publisher/watchdog/deployment runs and v2-2026-11-09-morning exact live Blogger identity could not be verified; public feed inaccessible. No recovery trigger or publication attempted because duplicate/in-flight preconditions cannot be established. Historical publications retained, current public re-verification unavailable.",
     "publicationCreated": false
   },
   "publications": [
