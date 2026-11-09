@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T17:43:08Z",
+  "updatedAt": "2026-11-09T19:40:12Z",
   "lastRun": {
-    "completedAt": "2026-11-09T17:43:08Z",
-    "status": "partial_latest_runs_and_public_identity_unverified",
+    "completedAt": "2026-11-09T19:40:12Z",
+    "status": "partial_public_blogger_verification_blocked_intake_in_progress",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Nov 9 18:43 CET: fresh official-source search reviewed AI, SAP News and SuccessFactors 2H 2026 help; no new duplicate-cleared eligible article. Rechecked publisher run 42654258630: test and publish jobs successful, Groq diagnostic and publish/evidence steps successful; watchdog 42654504174 verify job skipped. Latest overall workflow run ordering, exact public Blogger slot URLs/IDs, and in-progress recovery exclusion not independently established. No recovery or article published; no historical publication counted anew.",
+    "summary": "Nov 9 20:40 CET: fresh searches across AI/SAP/SuccessFactors yielded no independently duplicate-cleared article. Latest Actions listed: reviewed intake 42685276829 in progress; supplemental catalog 42677404614 success; main publisher 42654258630 success; watchdog 42654504174 skipped; automatic SLA recovery 42654517557 skipped; AI Staff build 42665885550 success. Blogger morning/evening label endpoints inaccessible; exact canonical URLs and IDs not verified. No recovery trigger while concurrent intake remains active; no new publication claimed.",
     "publicationCreated": false
   },
   "publications": [
