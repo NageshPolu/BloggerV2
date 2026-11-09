@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T05:35:00Z",
+  "updatedAt": "2026-11-09T05:43:33Z",
   "lastRun": {
-    "completedAt": "2026-11-09T05:35:00Z",
+    "completedAt": "2026-11-09T05:43:33Z",
     "status": "partial_verified_main_green_pr73_ci_failed",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Fresh November 9 primary-source search: SAP News India interview dated Nov 9 is low urgency; OpenAI Pierre acquisition and responsible infrastructure announcements are recent but not independently duplicate-cleared or editorial-reviewed; no qualifying SuccessFactors new item verified. Latest main watchdog 42564635995 success at 04:58Z, automatic recovery 42564656397 skipped; latest main publisher 42533768884 success, intake 42519993723 success. PR73 tests 42522187514 and 42522187528 remain failed on feature branch, not production outage. At 06:35 Amsterdam neither Nov 9 07:00 nor 17:00 publication slot is due; no trigger. No exact new live Blogger post verified. Partial source coverage only.",
+    "summary": "Nov 9 06:43 CET: Fresh checks of global AI, SAP-wide and SuccessFactors primary sources found no independently duplicate-cleared and editorial-approved new candidate. Latest main publisher 42533768884 success, watchdog 42564635995 success, auto-recovery 42564656397 skipped, reviewed intake 42519993723 success; feature-branch PR73 test runs 42522187514/42522187528 failed, unchanged. Public Blogger post/slot-label verification not completed; no publication or recovery claimed. Nov 9 07:00 slot not due until 07:15 CET; 17:00 not due. No production changes. Partial coverage.",
     "publicationCreated": false
   },
   "publications": [
