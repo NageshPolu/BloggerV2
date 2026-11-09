@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T09:58:08Z",
+  "updatedAt": "2026-11-09T11:16:25Z",
   "lastRun": {
-    "completedAt": "2026-11-09T09:58:08Z",
-    "status": "verified_latest_github_runs_public_blogger_identity_unverified",
+    "completedAt": "2026-11-09T11:16:25Z",
+    "status": "github_runs_verified_morning_slot_label_visible_exact_identity_unverified",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Nov 9 10:58 CET: GitHub Actions latest run listing successfully retrieved. Main publisher run 42572724768 success (06:23Z); supplemental catalog run 42594960843 success (09:38Z); reviewed intake 42580606337 success (07:38Z); latest watchdog 42574842958 skipped (06:43Z), not a success verification. PR #73 tests 42574813707/42574813709 succeeded. Morning 07:00 slot remains unverified at exact Blogger label and canonical URL; public feed inaccessible, so no duplicate-risk recovery trigger. Official-source AI/SAP/SF review did not establish a new duplicate-cleared approved candidate. No new article independently verified; preserved historical entries.",
+    "summary": "Nov 9 12:16 CET: main publisher 42572724768 success; supplemental 42594960843 success; reviewed intake 42602298639 success. Latest watchdog 42574842958 and SLA recovery 42574847962 skipped, not green verification. Public Blogger article page exposes exact v2-2026-11-09-morning label, so morning slot presence is evidenced; its exact canonical article URL/ID not independently mapped. Previously verified Cohere article publicly reverified. PR #73 tests green, PR still open. Fresh SAP and AI checks found no approved duplicate-cleared new candidate. No publication or recovery trigger.",
     "publicationCreated": false
   },
   "publications": [
@@ -22,7 +22,7 @@
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/41730869654",
       "evidenceRunCompletedAt": "2026-11-03T22:28:29Z",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": false,
+      "reverifiedOnCurrentRun": true,
       "publishedAt": null,
       "note": "Previously verified publication and Blogger ID recorded by Radar; public URL was not accessible to the latest Radar verification and must not be counted as a new publication on November 5."
     },
