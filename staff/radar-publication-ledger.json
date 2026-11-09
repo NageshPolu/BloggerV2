@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T02:28:00Z",
+  "updatedAt": "2026-11-09T03:30:37Z",
   "lastRun": {
-    "completedAt": "2026-11-09T02:28:00Z",
+    "completedAt": "2026-11-09T03:30:37Z",
     "status": "partial_verified_main_green_pr73_ci_failed",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Fresh official-source review: SAP TechEd Oct 28 and SuccessFactors 2H release notices previously announced; OpenAI news feed latest Nov 6, no new duplicate-cleared topic verified. Main publisher 42533768884, watchdog 42537603154, intake 42519993723, supplemental 42528530353 succeeded; automatic recovery 42537623612 skipped. PR #73 regression 42522187514 and publisher 42522187528 failed, root-cause traceback not obtained; remains open. No exact new Blogger URL/title/ID verified, no safe missed-slot recovery initiated. Prior publications preserved.",
+    "summary": "Official-source searches reviewed OpenAI November 4–6 news, SAP TechEd October 27–28 and SAP SuccessFactors 2H release November 13–14 production schedule; no independently verified new duplicate-cleared topic. Latest available main publisher 42533768884, watchdog 42537603154, reviewed intake 42519993723, supplemental 42528530353 succeeded; recovery 42537623612 skipped. PR 73 CI failures 42522187514/42522187528 remain isolated to unmerged branch; traceback not obtained, no speculative repair. November 9 morning/evening slots not due at 04:30 Amsterdam. No exact new Blogger title/URL/post ID independently verified; no publisher/recovery dispatch. Existing publication records preserved.",
     "publicationCreated": false
   },
   "publications": [
