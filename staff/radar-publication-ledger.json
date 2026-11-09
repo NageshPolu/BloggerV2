@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-08T22:49:55Z",
+  "updatedAt": "2026-11-09T00:24:39Z",
   "lastRun": {
-    "completedAt": "2026-11-08T22:49:55Z",
-    "status": "partial_verified_production_green_pr73_ci_failed",
+    "completedAt": "2026-11-09T00:24:39Z",
+    "status": "partial_verified_main_green_pr73_ci_failed",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Fresh official AI review found Nov 4 Images 2.6 and Nov 5 GPT-6 Cyber and Nov 6 Hacktron/BioBasicsBench; topics previously surfaced and not cleared against live Blogger history for publication. SAP-wide and SuccessFactors review found no newly verified duplicate-cleared candidate. GitHub latest main supplemental catalog run 42528530353 passed both tests and publish job, but exact public post identity not established. Main publisher 42513622979 passed, intake 42519993723 passed, watchdog 42520404250 passed; later watchdog 42522205280 and recovery 42522217027 skipped. PR #73 CI runs 42522187514 and 42522187528 failed unit tests, precise traceback unavailable, PR unmerged. Due morning/evening slot identities not independently checked against Blogger labels, so no recovery dispatch. No new verified Radar publication; preserved historical records.",
+    "summary": "Fresh official-source scan across SAP and SuccessFactors reconfirmed Nov 13 2026 legacy home page, Outlook continuous feedback add-in, invalid approver page and legacy alert removals, and confirmed separate Nov 12 2027 EC/API basic-auth deprecation; no newly verified duplicate-cleared topic. Global AI fresh search did not establish a new eligible primary-source topic. Latest main publisher 42533768884 succeeded including Groq diagnostic and publish/verify steps; watchdog 42537603154 succeeded, recovery 42537623612 skipped; latest reviewed intake 42519993723 succeeded, supplemental 42528530353 succeeded. New public Blogger URL/title/ID and exact slot labels not independently verified. PR #73 tests 42522187514 and 42522187528 failed; job step identified but traceback unavailable. No article staged/published by Radar, no recovery dispatched. Existing verified history preserved.",
     "publicationCreated": false
   },
   "publications": [
