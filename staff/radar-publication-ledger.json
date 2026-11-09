@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T22:47:13Z",
+  "updatedAt": "2026-11-09T23:42:50Z",
   "lastRun": {
-    "completedAt": "2026-11-09T22:47:13Z",
-    "status": "production_workflows_verified_public_slot_identity_unverified",
+    "completedAt": "2026-11-09T23:42:50Z",
+    "status": "latest_publisher_and_watchdog_green_public_slot_identity_unverified",
     "outcome": "no_new_verified_publication",
-    "summary": "Nov 9 23:47 CET: latest 100 GitHub runs inspected: main publisher 42654258630, supplemental catalog 42677404614, reviewed intake 42685276829 all succeeded; latest watchdog 42654504174 and recovery 42654517557 skipped; earlier watchdog 42632084632 succeeded. Nov 9 OpenAI ChatGPT Enterprise AWS Marketplace official announcement verified, but article not staged or published without duplicate/editorial approval. SAP SuccessFactors Nov 13 legacy home page deletion is previously announced. November 9 morning/evening labels appear on public blog, but individual canonical URLs and IDs remain unverified because label endpoints inaccessible; no unsafe recovery. SAP Cohere North historical article reverified publicly. No new publication.",
+    "summary": "Nov 10 00:42 CET: latest GitHub run history enumerated. Publisher 42721647792 success (tests, Groq diagnostic, guarded publish/verify and evidence steps); watchdog 42721737217 success (independent Blogger SLA verification); recovery 42721777645 skipped. Nov 9 morning/evening exact public canonical URLs and Blogger IDs not independently established, so no new publication credited and no unsafe recovery triggered. OpenAI AWS Marketplace announcement Nov 9 previously reported; SAP SuccessFactors Nov 13 deprecations previously announced. No new qualifying duplicate-cleared article. Research partial.",
     "publicationCreated": false
   },
   "publications": [
@@ -22,7 +22,7 @@
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/41730869654",
       "evidenceRunCompletedAt": "2026-11-03T22:28:29Z",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": true,
+      "reverifiedOnCurrentRun": false,
       "publishedAt": null,
       "note": "Previously verified publication and Blogger ID recorded by Radar; public URL was not accessible to the latest Radar verification and must not be counted as a new publication on November 5."
     },
