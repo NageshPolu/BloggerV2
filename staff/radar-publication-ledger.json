@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T20:55:55Z",
+  "updatedAt": "2026-11-09T22:39:55Z",
   "lastRun": {
-    "completedAt": "2026-11-09T20:55:55Z",
-    "status": "partial_latest_run_order_and_public_article_identity_unverified",
-    "outcome": "no_new_verified_radar_publication",
-    "summary": "Nov 9 21:55 CET: reviewed intake run 42685276829 now confirmed successful including guard regression, editorial preparation, staging and evidence steps. Prior publisher/catalog/watchdog evidence retained but connector cannot enumerate newest runs, so latest execution order and live Nov 9 morning/evening canonical article identities remain unverified. Official OpenAI news index lists Nov 9 ChatGPT Enterprise AWS Marketplace announcement; candidate requires primary article validation, duplicate review and catalog editorial gate. No recovery triggered or publication credited.",
+    "completedAt": "2026-11-09T22:39:55Z",
+    "status": "verified_workflow_order_public_slot_identity_unverified",
+    "outcome": "new_primary_ai_announcement_verified_no_new_radar_publication",
+    "summary": "Nov 9 23:39 CET: GitHub Actions latest 100 runs enumerated. Latest main publisher 42654258630 succeeded, supplemental 42677404614 succeeded, reviewed intake 42685276829 succeeded; watchdog 42654504174 and SLA recovery 42654517557 skipped, earlier watchdog 42632084632 succeeded. No newer production failures observed. OpenAI Nov 9 ChatGPT Enterprise AWS Marketplace availability independently confirmed from primary source; catalog duplicate screening and exact staged article contract not completed, so not published. Both Nov 9 Blogger slot canonical URLs and IDs still unverified due public feed/label access restriction; no duplicate-risk recovery invoked. Existing publications preserved.",
     "publicationCreated": false
   },
   "publications": [
