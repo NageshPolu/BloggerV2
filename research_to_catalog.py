@@ -201,7 +201,8 @@ def radar_reporting(status, info):
 def write_report(status, **info):
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     payload = {"status": status, "recordedAt": datetime.now(timezone.utc).isoformat(), **info}
-    payload["radarReporting"] = radar_reporting(status, payload)\n    REPORT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    payload["radarReporting"] = radar_reporting(status, payload)
+    REPORT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print("Catalog intake:", json.dumps(payload))
 
 
