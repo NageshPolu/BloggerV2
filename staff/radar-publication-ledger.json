@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T19:44:55Z",
+  "updatedAt": "2026-11-09T20:55:55Z",
   "lastRun": {
-    "completedAt": "2026-11-09T19:44:55Z",
-    "status": "partial_exact_blogger_identity_unverified_intake_in_progress",
+    "completedAt": "2026-11-09T20:55:55Z",
+    "status": "partial_latest_run_order_and_public_article_identity_unverified",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Nov 9 20:44 CET: latest Actions confirmed intake 42685276829 in progress (regression green), catalog 42677404614 success, main publisher 42654258630 success with Groq diagnostic, watchdog 42654504174 skipped and previous watchdog 42632084632 success. Public Cohere article reverified. Blogger site exposes both v2-2026-11-09-morning and evening labels, but label endpoints and exact individual canonical URLs/IDs could not be verified. No recovery trigger; no new Radar publication. Official SAP documentation checked; no duplicate-cleared novel article staged.",
+    "summary": "Nov 9 21:55 CET: reviewed intake run 42685276829 now confirmed successful including guard regression, editorial preparation, staging and evidence steps. Prior publisher/catalog/watchdog evidence retained but connector cannot enumerate newest runs, so latest execution order and live Nov 9 morning/evening canonical article identities remain unverified. Official OpenAI news index lists Nov 9 ChatGPT Enterprise AWS Marketplace announcement; candidate requires primary article validation, duplicate review and catalog editorial gate. No recovery triggered or publication credited.",
     "publicationCreated": false
   },
   "publications": [
@@ -22,7 +22,7 @@
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/41730869654",
       "evidenceRunCompletedAt": "2026-11-03T22:28:29Z",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": true,
+      "reverifiedOnCurrentRun": false,
       "publishedAt": null,
       "note": "Previously verified publication and Blogger ID recorded by Radar; public URL was not accessible to the latest Radar verification and must not be counted as a new publication on November 5."
     },
