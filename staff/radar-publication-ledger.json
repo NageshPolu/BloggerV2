@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T11:51:06Z",
+  "updatedAt": "2026-11-09T13:18:00Z",
   "lastRun": {
-    "completedAt": "2026-11-09T11:51:06Z",
-    "status": "production_runs_verified_public_morning_identity_unverified",
+    "completedAt": "2026-11-09T13:18:00Z",
+    "status": "latest_runs_verified_public_article_identity_unverified",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Nov 9 12:51 CET: GitHub latest main publisher 42572724768 success, supplemental 42594960843 success, intake 42602298639 success; latest watchdog 42574842958 and SLA recovery 42574847962 skipped. PR #73 remains open, tests 42574813707/709 success. Previous public morning label evidence retained but canonical article URL and Blogger ID not independently mapped this run; public label page access failed. No new reviewed duplicate-cleared candidate, no publication or recovery trigger. SAP IAS guidance reviewed; no newly announced urgent item confirmed.",
+    "summary": "Nov 9 14:18 CET: Latest supplemental catalog run 42618689415 succeeded (test and publish jobs), reviewed intake 42602298639 succeeded, main publisher 42572724768 succeeded (Groq diagnostic and guarded publication steps). Latest watchdog 42574842958 and SLA recovery 42574847962 were skipped. Morning label previously observed, but canonical URL/Blogger ID not independently verified; no recovery trigger. Fresh SAP November 9 Gartner recognition articles and India interview found, no eligible new practical release; AI and SuccessFactors review partial. No new article credited.",
     "publicationCreated": false
   },
   "publications": [
