@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T05:43:33Z",
+  "updatedAt": "2026-11-09T06:42:52Z",
   "lastRun": {
-    "completedAt": "2026-11-09T05:43:33Z",
-    "status": "partial_verified_main_green_pr73_ci_failed",
+    "completedAt": "2026-11-09T06:42:52Z",
+    "status": "partial_pr73_syntax_repair_ci_pending_morning_slot_unverified",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Nov 9 06:43 CET: Fresh checks of global AI, SAP-wide and SuccessFactors primary sources found no independently duplicate-cleared and editorial-approved new candidate. Latest main publisher 42533768884 success, watchdog 42564635995 success, auto-recovery 42564656397 skipped, reviewed intake 42519993723 success; feature-branch PR73 test runs 42522187514/42522187528 failed, unchanged. Public Blogger post/slot-label verification not completed; no publication or recovery claimed. Nov 9 07:00 slot not due until 07:15 CET; 17:00 not due. No production changes. Partial coverage.",
+    "summary": "Nov 9 07:42 CET: Inspected previous main watchdog run 42564635995 (success at 05:58 CET), which verified Nov 8 morning/evening slots, not Nov 9. Nov 9 07:00 morning slot overdue after 07:15 but latest schedule run and exact LIVE slot label could not be independently checked; no recovery trigger due to duplicate-safety uncertainty. Main publisher run 42533768884 success historically, not evidence of current slot. Retrieved PR73 regression job 128857890912 full logs and diagnosed SyntaxError in research_to_catalog.py line 204 from literal escaped newline. Applied one-line syntax repair to PR73 branch in commit fcf4aaebc68230a719cf35e4cb00d25c88b9a935; post-change CI not yet verified (commit workflow query returned none). No article published; public Blogger HTML access redirected to Google rate-limit challenge. Official SAP sources reviewed; no novel approved candidate established.",
     "publicationCreated": false
   },
   "publications": [
