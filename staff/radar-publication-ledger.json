@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T13:18:00Z",
+  "updatedAt": "2026-11-09T15:25:08Z",
   "lastRun": {
-    "completedAt": "2026-11-09T13:18:00Z",
-    "status": "latest_runs_verified_public_article_identity_unverified",
+    "completedAt": "2026-11-09T15:25:08Z",
+    "status": "production_runs_green_public_identity_unverified",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Nov 9 14:18 CET: Latest supplemental catalog run 42618689415 succeeded (test and publish jobs), reviewed intake 42602298639 succeeded, main publisher 42572724768 succeeded (Groq diagnostic and guarded publication steps). Latest watchdog 42574842958 and SLA recovery 42574847962 were skipped. Morning label previously observed, but canonical URL/Blogger ID not independently verified; no recovery trigger. Fresh SAP November 9 Gartner recognition articles and India interview found, no eligible new practical release; AI and SuccessFactors review partial. No new article credited.",
+    "summary": "Nov 9 16:25 CET: inspected current GitHub Actions history. Main publisher 42624413344 succeeded with test, Groq diagnostic, guarded publication and evidence steps; watchdog 42632084632 succeeded with independent Blogger SLA verification and evidence; latest automatic SLA recovery 42632158699 skipped; reviewed intake 42627242650 succeeded; supplemental catalog 42618689415 succeeded. Morning slot public canonical URL and Blogger ID still unverified because Blogger feed/label endpoint inaccessible; evening 17:00 slot not due. No duplicate-risk trigger. Fresh SAP Nov 9 ERP Gartner recognitions and India interview do not qualify as actionable new releases; AI and SuccessFactors checks partial. No new publication credited.",
     "publicationCreated": false
   },
   "publications": [
