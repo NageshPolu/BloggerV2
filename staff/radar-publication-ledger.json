@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T01:28:42Z",
+  "updatedAt": "2026-11-09T02:28:00Z",
   "lastRun": {
-    "completedAt": "2026-11-09T01:28:42Z",
+    "completedAt": "2026-11-09T02:28:00Z",
     "status": "partial_verified_main_green_pr73_ci_failed",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Fresh primary SAP TechEd source scan found previously announced Oct 27-Nov 2 Joule Work/Business AI Platform updates, not independently cleared as novel. No fresh verified duplicate-cleared AI or SuccessFactors article established. GitHub latest main publisher 42533768884 success, watchdog 42537603154 success, reviewed intake 42519993723 success, supplemental 42528530353 success; recovery 42537623612 skipped. PR #73 regression 42522187514 and publisher test 42522187528 failed in unittest step, traceback not available. Exact public post/title/ID and due slot labels not independently verified. No publishing/recovery action attempted. Historical publications preserved.",
+    "summary": "Fresh official-source review: SAP TechEd Oct 28 and SuccessFactors 2H release notices previously announced; OpenAI news feed latest Nov 6, no new duplicate-cleared topic verified. Main publisher 42533768884, watchdog 42537603154, intake 42519993723, supplemental 42528530353 succeeded; automatic recovery 42537623612 skipped. PR #73 regression 42522187514 and publisher 42522187528 failed, root-cause traceback not obtained; remains open. No exact new Blogger URL/title/ID verified, no safe missed-slot recovery initiated. Prior publications preserved.",
     "publicationCreated": false
   },
   "publications": [
