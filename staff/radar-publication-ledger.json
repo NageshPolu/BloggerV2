@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T19:40:12Z",
+  "updatedAt": "2026-11-09T19:44:55Z",
   "lastRun": {
-    "completedAt": "2026-11-09T19:40:12Z",
-    "status": "partial_public_blogger_verification_blocked_intake_in_progress",
+    "completedAt": "2026-11-09T19:44:55Z",
+    "status": "partial_exact_blogger_identity_unverified_intake_in_progress",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Nov 9 20:40 CET: fresh searches across AI/SAP/SuccessFactors yielded no independently duplicate-cleared article. Latest Actions listed: reviewed intake 42685276829 in progress; supplemental catalog 42677404614 success; main publisher 42654258630 success; watchdog 42654504174 skipped; automatic SLA recovery 42654517557 skipped; AI Staff build 42665885550 success. Blogger morning/evening label endpoints inaccessible; exact canonical URLs and IDs not verified. No recovery trigger while concurrent intake remains active; no new publication claimed.",
+    "summary": "Nov 9 20:44 CET: latest Actions confirmed intake 42685276829 in progress (regression green), catalog 42677404614 success, main publisher 42654258630 success with Groq diagnostic, watchdog 42654504174 skipped and previous watchdog 42632084632 success. Public Cohere article reverified. Blogger site exposes both v2-2026-11-09-morning and evening labels, but label endpoints and exact individual canonical URLs/IDs could not be verified. No recovery trigger; no new Radar publication. Official SAP documentation checked; no duplicate-cleared novel article staged.",
     "publicationCreated": false
   },
   "publications": [
@@ -22,7 +22,7 @@
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/41730869654",
       "evidenceRunCompletedAt": "2026-11-03T22:28:29Z",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": false,
+      "reverifiedOnCurrentRun": true,
       "publishedAt": null,
       "note": "Previously verified publication and Blogger ID recorded by Radar; public URL was not accessible to the latest Radar verification and must not be counted as a new publication on November 5."
     },
