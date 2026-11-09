@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T15:25:08Z",
+  "updatedAt": "2026-11-09T16:28:38Z",
   "lastRun": {
-    "completedAt": "2026-11-09T15:25:08Z",
-    "status": "production_runs_green_public_identity_unverified",
+    "completedAt": "2026-11-09T16:28:38Z",
+    "status": "partial_verification_evening_slot_unconfirmed",
     "outcome": "no_new_verified_radar_publication",
-    "summary": "Nov 9 16:25 CET: inspected current GitHub Actions history. Main publisher 42624413344 succeeded with test, Groq diagnostic, guarded publication and evidence steps; watchdog 42632084632 succeeded with independent Blogger SLA verification and evidence; latest automatic SLA recovery 42632158699 skipped; reviewed intake 42627242650 succeeded; supplemental catalog 42618689415 succeeded. Morning slot public canonical URL and Blogger ID still unverified because Blogger feed/label endpoint inaccessible; evening 17:00 slot not due. No duplicate-risk trigger. Fresh SAP Nov 9 ERP Gartner recognitions and India interview do not qualify as actionable new releases; AI and SuccessFactors checks partial. No new publication credited.",
+    "summary": "Nov 9 17:28 CET: fresh official-source research found OpenAI Nov 6 GPT-6 Cyber and Nov 5 Images 2.6 announcements; both require full duplicate/editorial/catalog checks before publication. SAP/SuccessFactors research partial. Rechecked known main publisher 42624413344 and watchdog 42632084632: job steps succeeded, but GitHub connector does not provide latest-run listing, so cannot certify these are current. 17:00 evening slot passed 17:15 grace, but exact LIVE label/post identity and absence of active publisher/recovery could not be established; public Blogger label endpoint inaccessible. No trigger issued to avoid duplicates. No article independently verified, publicationCreated=false.",
     "publicationCreated": false
   },
   "publications": [
