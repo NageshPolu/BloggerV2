@@ -785,5 +785,15 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "nvidia-s-openshell-and-sovereign-ai-blueprint-accelerating-secure-agentic-20261109": {
+    "title": "NVIDIA’s OpenShell and Sovereign AI Blueprint: Accelerating Secure Agentic Deployment in Korea",
+    "label": "approved-nvidia-s-openshell-and-sovereign-ai-blueprint-accelerating-secure-agentic-20261109",
+    "source_hosts": [
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-09",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
