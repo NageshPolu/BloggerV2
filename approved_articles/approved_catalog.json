@@ -785,5 +785,15 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "architecting-sovereign-and-agentic-ai-lessons-from-the-2026-nvidia-ai-day-20261109": {
+    "title": "Architecting Sovereign and Agentic AI: Lessons from the 2026 NVIDIA AI Day Seoul",
+    "label": "approved-architecting-sovereign-and-agentic-ai-lessons-from-the-2026-nvidia-ai-day-20261109",
+    "source_hosts": [
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-09",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
