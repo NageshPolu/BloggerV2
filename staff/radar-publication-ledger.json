@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-10T06:14:40Z",
+  "updatedAt": "2026-11-10T06:58:22Z",
   "lastRun": {
-    "completedAt": "2026-11-10T06:14:40Z",
-    "status": "partial_research_latest_runs_unverified",
+    "completedAt": "2026-11-10T06:58:22Z",
+    "status": "partial_latest_runs_unverified_morning_slot_unconfirmed",
     "outcome": "no_new_verified_publication",
-    "summary": "Nov 10 07:14 CET: Fresh AI/SAP/SuccessFactors search found no newly qualified duplicate-cleared topic. Official SAP documentation reconfirmed Nov 13 deprecations (previously reported). Checked publisher 42721647792 and watchdog 42723687133 job steps successful, but GitHub connector cannot enumerate latest repository-wide runs; no current health certification. Morning 07:00 slot is still inside 15-minute grace; evening not due. Public Blogger URLs redirected to Google's automated-access restriction; historical records retained, current re-verification false. No article, repair or trigger.",
+    "summary": "Nov 10 07:58 CET: Fresh primary-source AI/SAP/SuccessFactors research found no new duplicate-cleared publishable topic. Rechecked successful historical publisher 42721647792, watchdog 42723687133, supplemental 42740737643, but latest repository-wide run enumeration is unsupported by connector; current execution ordering and morning slot v2-2026-11-10-morning cannot be certified. Public morning label endpoint inaccessible; no duplicate-risk recovery trigger. Historical SAP-Cohere North URL/title reverified; Scaling Agentic AI URL blocked by Google automated-access challenge. No new post, repair, or trigger.",
     "publicationCreated": false
   },
   "publications": [
@@ -22,7 +22,7 @@
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/41730869654",
       "evidenceRunCompletedAt": "2026-11-03T22:28:29Z",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": false,
+      "reverifiedOnCurrentRun": true,
       "publishedAt": null,
       "note": "Previously verified publication and Blogger ID recorded by Radar; public URL was not accessible to the latest Radar verification and must not be counted as a new publication on November 5."
     },
