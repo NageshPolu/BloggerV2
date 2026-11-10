@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "architecting-2h-2026-sap-successfactors-joule-workflows-implementation-and-20261110": {
+    "title": "Architecting 2H 2026 SAP SuccessFactors Joule Workflows: Implementation and Governance",
+    "label": "approved-architecting-2h-2026-sap-successfactors-joule-workflows-implementation-and-20261110",
+    "source_hosts": [
+      "news.sap.com",
+      "pages.community.sap.com"
+    ],
+    "source_date": "2026-11-10",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
