@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-09T23:42:50Z",
+  "updatedAt": "2026-11-10T01:22:19Z",
   "lastRun": {
-    "completedAt": "2026-11-09T23:42:50Z",
-    "status": "latest_publisher_and_watchdog_green_public_slot_identity_unverified",
+    "completedAt": "2026-11-10T01:22:19Z",
+    "status": "latest_watchdog_green_no_new_verified_publication",
     "outcome": "no_new_verified_publication",
-    "summary": "Nov 10 00:42 CET: latest GitHub run history enumerated. Publisher 42721647792 success (tests, Groq diagnostic, guarded publish/verify and evidence steps); watchdog 42721737217 success (independent Blogger SLA verification); recovery 42721777645 skipped. Nov 9 morning/evening exact public canonical URLs and Blogger IDs not independently established, so no new publication credited and no unsafe recovery triggered. OpenAI AWS Marketplace announcement Nov 9 previously reported; SAP SuccessFactors Nov 13 deprecations previously announced. No new qualifying duplicate-cleared article. Research partial.",
+    "summary": "Nov 10 02:22 CET: GitHub Actions repository-wide latest runs enumerated. Latest watchdog 42723687133 success, automatic recovery 42723722845 skipped; latest publisher 42721647792 success including tests and Groq diagnostics. Publicly reverified historical Scaling Agentic AI article; SAP–Cohere URL hit Google automated-access restriction. Nov 10 07:00/17:00 slots not yet due. Fresh AI/SAP/SF research partial, no novel duplicate-cleared approved article. No publisher trigger or production changes.",
     "publicationCreated": false
   },
   "publications": [
@@ -36,7 +36,7 @@
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42371496989",
       "evidenceRunCompletedAt": "2026-11-07T12:16:58Z",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": false,
+      "reverifiedOnCurrentRun": true,
       "publishedAt": null,
       "note": "Reviewed intake candidate from run 42371287655 was staged and merged through the approved catalog. Exact catalog publisher run 42371496989 attempt 2 succeeded idempotently and verified the LIVE Blogger post with exact title, canonical URL and Blogger ID."
     }
