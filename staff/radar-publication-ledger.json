@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-10T05:00:06Z",
+  "updatedAt": "2026-11-10T06:14:40Z",
   "lastRun": {
-    "completedAt": "2026-11-10T05:00:06Z",
+    "completedAt": "2026-11-10T06:14:40Z",
     "status": "partial_research_latest_runs_unverified",
     "outcome": "no_new_verified_publication",
-    "summary": "Nov 10 06:00 CET: Fresh official-source research covered AI, SAP and SuccessFactors; no new fully qualified duplicate-cleared article. Public URLs for both historically verified articles were accessible with matching titles. GitHub connector could read staff ledger but could not enumerate latest repository-wide workflow runs; current production health and Groq review not certified. Nov 10 morning/evening slots not yet due. No publication, repair or trigger.",
+    "summary": "Nov 10 07:14 CET: Fresh AI/SAP/SuccessFactors search found no newly qualified duplicate-cleared topic. Official SAP documentation reconfirmed Nov 13 deprecations (previously reported). Checked publisher 42721647792 and watchdog 42723687133 job steps successful, but GitHub connector cannot enumerate latest repository-wide runs; no current health certification. Morning 07:00 slot is still inside 15-minute grace; evening not due. Public Blogger URLs redirected to Google's automated-access restriction; historical records retained, current re-verification false. No article, repair or trigger.",
     "publicationCreated": false
   },
   "publications": [
@@ -22,7 +22,7 @@
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/41730869654",
       "evidenceRunCompletedAt": "2026-11-03T22:28:29Z",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": true,
+      "reverifiedOnCurrentRun": false,
       "publishedAt": null,
       "note": "Previously verified publication and Blogger ID recorded by Radar; public URL was not accessible to the latest Radar verification and must not be counted as a new publication on November 5."
     },
@@ -36,7 +36,7 @@
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42371496989",
       "evidenceRunCompletedAt": "2026-11-07T12:16:58Z",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": true,
+      "reverifiedOnCurrentRun": false,
       "publishedAt": null,
       "note": "Reviewed intake candidate from run 42371287655 was staged and merged through the approved catalog. Exact catalog publisher run 42371496989 attempt 2 succeeded idempotently and verified the LIVE Blogger post with exact title, canonical URL and Blogger ID."
     }
