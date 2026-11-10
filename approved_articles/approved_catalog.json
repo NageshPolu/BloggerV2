@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "google-cloud-s-8th-generation-tpu-expansion-the-shift-to-specialized-ai-ag-20261110": {
+    "title": "Google Cloud's 8th Generation TPU Expansion: The Shift to Specialized AI Agent Hardware",
+    "label": "approved-google-cloud-s-8th-generation-tpu-expansion-the-shift-to-specialized-ai-ag-20261110",
+    "source_hosts": [
+      "blog.google",
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-10",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
