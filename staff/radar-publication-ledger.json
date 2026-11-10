@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-10T03:36:21Z",
+  "updatedAt": "2026-11-10T04:09:52Z",
   "lastRun": {
-    "completedAt": "2026-11-10T03:36:21Z",
-    "status": "partial_latest_run_enumeration_unavailable",
+    "completedAt": "2026-11-10T04:09:52Z",
+    "status": "verified_workflows_no_new_publication",
     "outcome": "no_new_verified_publication",
-    "summary": "Nov 10 04:36 CET: Fresh AI/SAP/SuccessFactors search; no novel duplicate-cleared approved article. Rechecked previously identified publisher 42721647792 (test/publish successful, Groq diagnostic and guarded publishing steps passed) and watchdog 42723687133 (SLA verification successful); latest repository-wide ordering unavailable via connector. Both historical public article URLs accessible with matching titles; no new article. Nov 10 morning/evening slots not due. No recovery or production changes.",
+    "summary": "Nov 10 05:09 CET: Fresh AI/SAP/SuccessFactors searches yielded no new fully validated duplicate-cleared article. Repository-wide Actions enumeration verified latest supplemental catalog 42740737643 success (NOT_DUE), reviewed intake 42739645006 success, watchdog 42723687133 success, main publisher 42721647792 success, recovery 42723722845 skipped, dashboard build 42736905829 success. No Nov 10 slots due yet. No new public article verified, no repair or trigger issued.",
     "publicationCreated": false
   },
   "publications": [
