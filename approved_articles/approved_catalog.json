@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "google-cloud-tpu-8tx-and-8i-max-solving-enterprise-agent-security-and-memo-20261110": {
+    "title": "Google Cloud TPU 8tx and 8i Max: Solving Enterprise Agent Security and Memory Bottlenecks",
+    "label": "approved-google-cloud-tpu-8tx-and-8i-max-solving-enterprise-agent-security-and-memo-20261110",
+    "source_hosts": [
+      "blog.google",
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-10",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
