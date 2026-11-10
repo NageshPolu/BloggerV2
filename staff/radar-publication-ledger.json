@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-10T09:05:20Z",
+  "updatedAt": "2026-11-10T09:43:02Z",
   "lastRun": {
-    "completedAt": "2026-11-10T09:05:20Z",
-    "status": "news_first_completed_latest_workflow_unverified",
-    "outcome": "new_actionable_successfactors_notice_no_verified_new_publication",
-    "summary": "Nov 10 10:05 CET: Fresh independent AI, SAP, and SuccessFactors searches. Identified SAP SuccessFactors 2H 2026 ACS URL validation change, announced Oct 2 and taking effect Nov 13; existing invalid entries deleted May 14 2027. SAP Nov 9 ERP recognition is not a release. No verified new Blogger article; latest workflow ordering and exact Nov 10 morning slot not verified, so no recovery dispatch or publication claim.",
+    "completedAt": "2026-11-10T09:43:02Z",
+    "status": "news_verified_latest_workflow_unverified",
+    "outcome": "new_google_tpu_and_sap_astrazeneca_news_no_verified_publication",
+    "summary": "Nov 10 10:43 CET: Verified Nov 9 Google Cloud TPU 8tx and 8i Max announcements against Google primary and Reuters; Nov 10 SAP-AstraZeneca RISE with SAP and Business AI announcement against SAP News. SuccessFactors 2H release and ACS notices previously reported; no new verified SF item. Existing two public Blogger article URLs independently accessible. Latest GitHub workflow enumeration and exact Nov 10 morning slot still unavailable; no safe recovery dispatch and no new verified post.",
     "publicationCreated": false
   },
   "publications": [
