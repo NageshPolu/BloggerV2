@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-10T09:43:02Z",
+  "updatedAt": "2026-11-10T20:22:43Z",
   "lastRun": {
-    "completedAt": "2026-11-10T09:43:02Z",
-    "status": "news_verified_latest_workflow_unverified",
-    "outcome": "new_google_tpu_and_sap_astrazeneca_news_no_verified_publication",
-    "summary": "Nov 10 10:43 CET: Verified Nov 9 Google Cloud TPU 8tx and 8i Max announcements against Google primary and Reuters; Nov 10 SAP-AstraZeneca RISE with SAP and Business AI announcement against SAP News. SuccessFactors 2H release and ACS notices previously reported; no new verified SF item. Existing two public Blogger article URLs independently accessible. Latest GitHub workflow enumeration and exact Nov 10 morning slot still unavailable; no safe recovery dispatch and no new verified post.",
+    "completedAt": "2026-11-10T20:22:43Z",
+    "status": "publisher_runs_success_public_independent_verification_blocked",
+    "outcome": "morning_and_evening_publisher_PASS_in_logs_public_urls_not_independently_accessible",
+    "summary": "Nov 10: actual GitHub Actions run listing verified. Morning publisher run 42768170616 PASS post 961151991981738750; evening run 42854036460 PASS post 2024583441043719754. Independent public URL access failed in verification environment, so neither added as independently verified ledger publication. Latest supplemental run 42887279290 succeeded with NO_ELIGIBLE_APPROVED_ARTICLE; intake run 42887275198 succeeded. No recovery dispatched. Previous historical entries preserved.",
     "publicationCreated": false
   },
   "publications": [
