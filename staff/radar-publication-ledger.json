@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-10T04:09:52Z",
+  "updatedAt": "2026-11-10T05:00:06Z",
   "lastRun": {
-    "completedAt": "2026-11-10T04:09:52Z",
-    "status": "verified_workflows_no_new_publication",
+    "completedAt": "2026-11-10T05:00:06Z",
+    "status": "partial_research_latest_runs_unverified",
     "outcome": "no_new_verified_publication",
-    "summary": "Nov 10 05:09 CET: Fresh AI/SAP/SuccessFactors searches yielded no new fully validated duplicate-cleared article. Repository-wide Actions enumeration verified latest supplemental catalog 42740737643 success (NOT_DUE), reviewed intake 42739645006 success, watchdog 42723687133 success, main publisher 42721647792 success, recovery 42723722845 skipped, dashboard build 42736905829 success. No Nov 10 slots due yet. No new public article verified, no repair or trigger issued.",
+    "summary": "Nov 10 06:00 CET: Fresh official-source research covered AI, SAP and SuccessFactors; no new fully qualified duplicate-cleared article. Public URLs for both historically verified articles were accessible with matching titles. GitHub connector could read staff ledger but could not enumerate latest repository-wide workflow runs; current production health and Groq review not certified. Nov 10 morning/evening slots not yet due. No publication, repair or trigger.",
     "publicationCreated": false
   },
   "publications": [
