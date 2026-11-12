@@ -1,0 +1,62 @@
+name: Publish newly approved catalog articles
+on:
+  push:
+    branches: [main]
+    paths:
+      - approved_articles/approved_catalog.json
+permissions:
+  contents: write
+concurrency:
+  group: approved-catalog-handoff
+  cancel-in-progress: false
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate newly approved entries and dispatch exact slugs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY' > /tmp/new-approved-slugs
+          import json, subprocess
+          from pathlib import Path
+          current = json.loads(Path("approved_articles/approved_catalog.json").read_text())
+          previous = json.loads(subprocess.check_output(["git", "show", "HEAD^:approved_articles/approved_catalog.json"], text=True))
+          for slug, entry in current.items():
+              if slug in previous:
+                  continue
+              if entry.get("review_status") != "approved_source_checked" or entry.get("quality_score", 0) < 8:
+                  raise SystemExit("New catalog entry lacks independent editorial approval: " + slug)
+              if entry.get("label") != "approved-" + slug:
+                  raise SystemExit("Catalog label mismatch: " + slug)
+              if not (Path("approved_articles") / (slug + ".html")).is_file():
+                  raise SystemExit("Approved HTML missing: " + slug)
+              import re
+              if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+                  raise SystemExit("Unsafe slug")
+              print(slug)
+          PY
+          if [[ ! -s /tmp/new-approved-slugs ]]; then
+            echo "No newly approved catalog entries; no publisher dispatch."
+            exit 0
+          fi
+          git fetch origin autonomous-trigger
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -B autonomous-trigger origin/autonomous-trigger
+          while IFS= read -r slug; do
+            printf '%s\n' "approved-catalog-handoff:${slug}:${GITHUB_RUN_ID}" > .autonomous-trigger
+            git add .autonomous-trigger
+            git commit -m "Publish approved article ${slug}"
+            git push origin HEAD:autonomous-trigger
+            echo "Dispatched exact approved article: ${slug}"
+          done < /tmp/new-approved-slugs
