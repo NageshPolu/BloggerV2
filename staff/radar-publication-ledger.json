@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-12T14:32:08Z",
+  "updatedAt": "2026-11-12T16:39:20Z",
   "lastRun": {
-    "completedAt": "2026-11-12T14:32:08Z",
+    "completedAt": "2026-11-12T16:39:20Z",
     "status": "news_verified_publication_unconfirmed",
-    "outcome": "new_sap_primary_news_no_new_publication_verified",
-    "summary": "Nov 12 15:32 CET: searched official AI, SAP, SuccessFactors sources. Newly identified SAP Nov 12 cloud product carbon footprint customer/product activity-based emissions reporting; SAP Nov 12 hybrid AI buyer research and Trek Bikes feature. OpenAI Nov 12 Gilbert + Tobin case study identified; Holiday Extras and children safety already alerted earlier, not repeated. No newly verified SuccessFactors release; Nov 13 Outlook add-in deletion remains previously reported. Latest publisher 43237535517 tests success but publish skipped; PR #77 open; AWS and SF article HTML present but absent approved catalog. No exact Blogger post independently verified. No recovery dispatched because exact morning LIVE label absence could not be conclusively established.",
+    "outcome": "sap_successfactors_deadline_clarification_and_publisher_evening_pass_external_unverified",
+    "summary": "Nov 12 17:39 CET: independent official-source searches across global AI, SAP and SuccessFactors. High-value correction: SAP SuccessFactors UI basic authentication/third-party direct IdP integration deletion Nov 13 2026; API basic auth and EC Payroll point-to-point have separate Nov 12 2027 deadlines per current SAP Help, not Nov 20 2026. Outlook Continuous Feedback add-in deletion Nov 13. SAP Oct 28 Joule Work/Business AI TechEd announcements and AWS Nov 11 AgentCore Web Search reviewed, not claimed new today. Latest publisher workflow 43258114329 success and evening exact PASS log post 3661593049869550955, title Optimizing Industrial Circularity, URL https://www.nageshpolu.com/2026/11/optimizing-industrial-circularity.html; independent public canonical URL could not be accessed via web, so no NEW publication ledger append. Intake run 43253154118 attempt 2 completed success but NO_ELIGIBLE_CANDIDATE; latest intake 43260866814 in progress. 17:00 evening recovery not dispatched because publisher already reports evening PASS. No editorial or duplicate checks bypassed.",
     "publicationCreated": false
   },
   "publications": [
