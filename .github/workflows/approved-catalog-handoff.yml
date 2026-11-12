@@ -5,7 +5,8 @@ on:
     paths:
       - approved_articles/approved_catalog.json
 permissions:
-  contents: write
+  contents: read
+  actions: write
 concurrency:
   group: approved-catalog-handoff
   cancel-in-progress: false
@@ -49,14 +50,9 @@ jobs:
             echo "No newly approved catalog entries; no publisher dispatch."
             exit 0
           fi
-          git fetch origin autonomous-trigger
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -B autonomous-trigger origin/autonomous-trigger
+          # GITHUB_TOKEN pushes cannot start downstream workflows. A workflow_dispatch can.
+          # The publisher checks the slug against the approved catalog on main.
           while IFS= read -r slug; do
-            printf '%s\n' "approved-catalog-handoff:${slug}:${GITHUB_RUN_ID}" > .autonomous-trigger
-            git add .autonomous-trigger
-            git commit -m "Publish approved article ${slug}"
-            git push origin HEAD:autonomous-trigger
-            echo "Dispatched exact approved article: ${slug}"
+            gh workflow run agent.yml --ref main -f approved_slug="$slug"
+            echo "Requested guarded publication of approved article: $slug"
           done < /tmp/new-approved-slugs
