@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-12T05:34:20Z",
+  "updatedAt": "2026-11-12T07:22:58Z",
   "lastRun": {
-    "completedAt": "2026-11-12T05:34:20Z",
-    "status": "news_scanned_new_verified_ai_announcement_no_new_publication",
-    "outcome": "new_ai_intelligence_no_new_verified_publication_no_recovery_due",
-    "summary": "Nov 12 06:34 CET: fresh AI, SAP, SuccessFactors source searches identified Nov 10 IBM-Microsoft Imagine Enterprise agent platform as previously unreported actionable enterprise AI news. SAP UI authentication removal Nov 13 reconfirmed, not new. No independently verified new Blogger post. Latest GitHub workflow listing unavailable through connector; no recovery due before 07:15. No publishing dispatched.",
+    "completedAt": "2026-11-12T07:22:58Z",
+    "status": "new_verified_aws_agentcore_news_publication_unverified",
+    "outcome": "new_ai_intelligence_morning_publisher_pass_public_canonical_inaccessible",
+    "summary": "Nov 12 08:22 CET: AWS Nov 11 announced Bedrock AgentCore Web Search API. SAP and SuccessFactors no new qualifying announcements; Nov 13 UI auth deadline remains. Latest morning publisher 43167791812 succeeded with reported title/URL/post ID, but independent public Blogger URL/label verification blocked by web access, so no new LIVE publication certified. Latest watchdog and recovery skipped; no duplicate dispatch.",
     "publicationCreated": false
   },
   "publications": [
