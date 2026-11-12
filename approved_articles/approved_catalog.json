@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "moving-beyond-experiments-new-silicon-and-open-standards-for-ai-agent-infr-20261110": {
+    "title": "Moving Beyond Experiments: New Silicon and Open Standards for AI Agent Infrastructure",
+    "label": "approved-moving-beyond-experiments-new-silicon-and-open-standards-for-ai-agent-infr-20261110",
+    "source_hosts": [
+      "blog.google",
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-10",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
