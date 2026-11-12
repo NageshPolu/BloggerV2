@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-12T13:10:00Z",
+  "updatedAt": "2026-11-12T14:32:08Z",
   "lastRun": {
-    "completedAt": "2026-11-12T13:10:00Z",
+    "completedAt": "2026-11-12T14:32:08Z",
     "status": "news_verified_publication_unconfirmed",
-    "outcome": "new_official_news_alert_no_new_publication_verified",
-    "summary": "Nov 12 14:10 CET: independently searched global AI, SAP, SuccessFactors. OpenAI Nov 10 Businesses in ChatGPT beta verified: Business Hub claimed profiles, aggregated mentions/clicks, US eligible Business Agents; Nov 9 ChatGPT Enterprise AWS Marketplace available. SAP and SuccessFactors searches found no additional new announcement; SAP Nov 13 UI Basic Auth/third-party IdP deletion and Outlook feedback add-in deletion verified as existing deadlines (API Basic Auth separate 2027). PR #75 and #76 merged, but AWS and SF article files lack catalog registration and exact Blogger publication verification. Latest publisher run 43220287787 publish job skipped (PR event). No exact LIVE post verified, no recovery dispatch.",
+    "outcome": "new_sap_primary_news_no_new_publication_verified",
+    "summary": "Nov 12 15:32 CET: searched official AI, SAP, SuccessFactors sources. Newly identified SAP Nov 12 cloud product carbon footprint customer/product activity-based emissions reporting; SAP Nov 12 hybrid AI buyer research and Trek Bikes feature. OpenAI Nov 12 Gilbert + Tobin case study identified; Holiday Extras and children safety already alerted earlier, not repeated. No newly verified SuccessFactors release; Nov 13 Outlook add-in deletion remains previously reported. Latest publisher 43237535517 tests success but publish skipped; PR #77 open; AWS and SF article HTML present but absent approved catalog. No exact Blogger post independently verified. No recovery dispatched because exact morning LIVE label absence could not be conclusively established.",
     "publicationCreated": false
   },
   "publications": [
