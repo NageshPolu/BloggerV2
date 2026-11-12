@@ -1,0 +1,27 @@
+<article>
+<h1>SAP SuccessFactors November 13, 2026 Deletions: Home Page, Outlook Feedback and IAS Readiness Checklist</h1>
+<p><strong>Updated November 12, 2026.</strong> SAP has scheduled several distinct SuccessFactors removals for the <strong>November 13, 2026</strong> production release. This is an implementation checklist based on previously published SAP deprecation notices, not a claim that SAP announced all three changes today.</p>
+<h2>1. Legacy Home Page experience is deleted</h2>
+<p>The legacy Home Page experience introduced in 2H 2020 reaches end of maintenance on November 12, 2026 and is scheduled for deletion November 13. The updated home page is already generally available, and SAP reports the latest experience is enabled by default in 1H 2026. Validate employee navigation, role-specific cards, quick actions, mobile access and support instructions. Do not assume legacy-specific navigation will remain available after deletion.</p>
+<h2>2. Microsoft Outlook Continuous Feedback add-in is deleted</h2>
+<p>The Outlook toolbar add-in for giving Continuous Feedback is scheduled for removal November 13, 2026. SAP identifies alternative feedback entry points: the Continuous Feedback module, home page Give Feedback quick actions and Microsoft Teams quick actions. Performance &amp; Goals owners should inventory usage, test the chosen alternative with representative users and update communications. The removed add-in can no longer be configured in Continuous Performance Management Configuration.</p>
+<h2>3. UI Basic Authentication and direct third-party IdP integration are deleted</h2>
+<p>SAP schedules deletion of SuccessFactors <strong>UI Basic Authentication</strong> and direct third-party corporate identity-provider integration for November 13, 2026. Affected tenants must use SAP Cloud Identity Services – Identity Authentication (IAS). This is not a blanket November 2026 deadline for every API integration: SAP lists general API Basic Authentication deletion separately for <strong>November 12, 2027</strong>, with other product-specific milestones.</p>
+<h2>Owner-by-owner cutover checklist</h2>
+<ol>
+<li><strong>Platform owner:</strong> confirm the latest home page is enabled, and test custom cards, navigation and key quick actions for employees, managers and administrators.</li>
+<li><strong>Performance &amp; Goals owner:</strong> confirm Outlook add-in dependency, configure or communicate supported feedback alternatives and test permissions.</li>
+<li><strong>Identity owner:</strong> validate IAS authentication and corporate SSO, including a fallback administrator access procedure.</li>
+<li><strong>Integration owner:</strong> separate UI authentication from API, Onboarding, OpenText and Employee Central Payroll credentials; track their distinct deadlines.</li>
+<li><strong>Service desk:</strong> prepare troubleshooting guidance for login failures, missing home page navigation and feedback-entry changes.</li>
+<li><strong>Release manager:</strong> capture evidence of test outcomes, owners, issues and rollback or contingency procedures before the production release.</li>
+</ol>
+<h2>What should customers do today?</h2>
+<p>Complete a focused regression test in the relevant tenant, verify affected personas and permission roles, document remaining exceptions and obtain business sign-off. Because the deletions are scheduled for the next production release, avoid recommending continued reliance on the removed experiences as a long-term workaround.</p>
+<h2>Official SAP references</h2>
+<ul>
+<li><a href="https://help.sap.com/docs/successfactors-release-information/8e0d540f96474717bbf18df51e54e522/a82d5ce17326482caadcedeb0477111a.html">Deprecation of Legacy Home Page Experience</a></li>
+<li><a href="https://help.sap.com/docs/successfactors-release-information/8e0d540f96474717bbf18df51e54e522/7e89b6cda646498b91d407b657cb9bb4.html">Deletion of Microsoft Outlook Add-in for Providing Continuous Feedback</a></li>
+<li><a href="https://help.sap.com/docs/successfactors-release-information/8e0d540f96474717bbf18df51e54e522/1083c36fc3c34515a37266ce52811f7e.html">Deprecation of Basic Authentication and direct IdP integration</a></li>
+</ul>
+</article>
