@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-12T21:16:02Z",
+  "updatedAt": "2026-11-12T22:10:39Z",
   "lastRun": {
-    "completedAt": "2026-11-12T21:16:02Z",
-    "status": "news_checked_no_new_alert_latest_intake_success_public_unverified",
-    "outcome": "three_streams_checked_no_new_distinct_verified_alert_no_new_publication",
-    "summary": "Nov 12 22:16 CET: checked current official global AI, SAP, and SAP SuccessFactors sources; no distinct new verified news beyond earlier alerts. Latest reviewed intake run 43292220850 completed successfully; supplemental catalog 43292225052 succeeded. Latest main publisher 43258114329 succeeded, watchdog 43285263143 succeeded, recovery 43285313540 skipped; dashboard deployment 43304395213 succeeded. Exact evening article canonical URL inaccessible independently, so no new public post verified. No recovery or publication dispatched; prior historical entries preserved.",
+    "completedAt": "2026-11-12T22:10:39Z",
+    "status": "news_checked_latest_publisher_watchdog_pass_public_canonical_unverified",
+    "outcome": "three_streams_checked_no_new_distinct_verified_alert_two_slots_confirmed_by_blogger_api_not_independently_public",
+    "summary": "Nov 12 23:10 CET: fresh global AI, SAP and SuccessFactors searches yielded no distinct verified new alert. Latest publisher 43311856089 succeeded and verified both Nov 12 morning (1990934234817791306) and evening (3661593049869550955) Blogger labels via API; latest watchdog 43314816422 confirms both COMPLETE; recovery 43314865613 skipped; deployment 43304395213 succeeded. Independent public canonical URL checks failed, so no new publication ledger entry or recovery dispatch.",
     "publicationCreated": false
   },
   "publications": [
