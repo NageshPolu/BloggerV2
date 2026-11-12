@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-12T12:38:47Z",
+  "updatedAt": "2026-11-12T13:10:00Z",
   "lastRun": {
-    "completedAt": "2026-11-12T12:38:47Z",
+    "completedAt": "2026-11-12T13:10:00Z",
     "status": "news_verified_publication_unconfirmed",
-    "outcome": "new_news_alert_no_new_publication_verified",
-    "summary": "Nov 12 13:38 CET: fresh vendor searches identified OpenAI Nov 12 Holiday Extras Codex case study (32.5% conversion lift; 19% to 9% error rate; 6 months to 2 weeks rebuild) and Nov 12 OpenAI $2m children-safety research commitment. SAP IAG October release notes flag Identity Authentication API v1 decommission Nov 30; SAP press releases show no new Nov 12 announcement; no newly verified SuccessFactors release announcement. PR #75 remains draft/unreviewed; latest publisher 43192002680 was overall success but no exact new public post verified. No duplicate recovery dispatched because exact morning label absence unconfirmed.",
+    "outcome": "new_official_news_alert_no_new_publication_verified",
+    "summary": "Nov 12 14:10 CET: independently searched global AI, SAP, SuccessFactors. OpenAI Nov 10 Businesses in ChatGPT beta verified: Business Hub claimed profiles, aggregated mentions/clicks, US eligible Business Agents; Nov 9 ChatGPT Enterprise AWS Marketplace available. SAP and SuccessFactors searches found no additional new announcement; SAP Nov 13 UI Basic Auth/third-party IdP deletion and Outlook feedback add-in deletion verified as existing deadlines (API Basic Auth separate 2027). PR #75 and #76 merged, but AWS and SF article files lack catalog registration and exact Blogger publication verification. Latest publisher run 43220287787 publish job skipped (PR event). No exact LIVE post verified, no recovery dispatch.",
     "publicationCreated": false
   },
   "publications": [
