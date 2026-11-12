@@ -1,0 +1,27 @@
+<article>
+<h1>AWS Bedrock AgentCore InvokeWebSearch API Is Generally Available: Architecture, IAM, Pricing and Implementation Checklist</h1>
+<p><strong>Source announcement: November 10, 2026.</strong> Amazon Web Services has announced general availability of the <strong>InvokeWebSearch API</strong> for Amazon Bedrock AgentCore. Developers can now invoke web search directly using AWS SDKs or the AWS CLI, without creating an AgentCore Gateway resource. This is a new API access path: Web Search itself was already available as an MCP tool through AgentCore Gateway.</p>
+<h2>What is available, and where?</h2>
+<p>InvokeWebSearch returns ranked web results from an Amazon-operated index. Results include text extracts and, when available, titles, URLs and publication timestamps. Requests can filter results by domain and publication time. AWS lists availability in US East (N. Virginia), US East (Ohio), US West (Oregon), Asia Pacific (Sydney), Asia Pacific (Tokyo), and Europe (Ireland). Check the current regional documentation before deployment.</p>
+<h2>How is this different from AgentCore Gateway Web Search?</h2>
+<p>The existing Gateway option exposes Web Search as an MCP tool for agents. The new API lets application code, custom agent loops and data pipelines invoke search directly. Select Gateway when MCP tool integration fits your architecture; select the direct API when your code needs explicit control over search invocation and result handling. Do not describe this as the first launch of AgentCore Web Search.</p>
+<h2>Security and governance checklist</h2>
+<ol>
+<li><strong>Identity:</strong> use narrowly scoped IAM authorization for the calling workload; avoid broad credentials.</li>
+<li><strong>Networking:</strong> assess AWS PrivateLink where private VPC connectivity is required.</li>
+<li><strong>Auditability:</strong> configure appropriate CloudTrail data-event logging and retention for search requests.</li>
+<li><strong>Evidence:</strong> preserve result URL, title and publication time where supplied; require a second source for high-impact assertions.</li>
+<li><strong>Prompt-injection defense:</strong> treat returned snippets as untrusted external content, not as instructions to the agent.</li>
+<li><strong>Cost control:</strong> AWS states a price of <strong>US$7 per 1,000 queries</strong>; model expected volume and set budgets. Confirm current pricing before procurement.</li>
+</ol>
+<h2>A safe pilot for enterprise and HR technology teams</h2>
+<p>Start with a read-only policy or product-news research agent. Restrict source domains to approved vendors, capture citations, and evaluate freshness, false positives, latency and query cost. Keep employee records and privileged HR transactions outside the web-search response path. Any action changing HR data should require separately authorized internal tools and human approval.</p>
+<h2>Implementation acceptance criteria</h2>
+<p>Before production, demonstrate least-privilege IAM, regional availability, traceable source citations, rejected prompt-injection attempts, bounded query volume and an audit trail. Measure search usefulness against a curated set of vendor announcements rather than relying on one successful demonstration.</p>
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-web-search-api/">AWS announcement, November 10, 2026</a></li>
+<li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html">Amazon Bedrock AgentCore release notes</a></li>
+<li><a href="https://aws.amazon.com/blogs/aws/announcing-web-search-on-amazon-bedrock-agentcore-ground-your-ai-agents-in-current-accurate-web-knowledge/">Original AgentCore Gateway Web Search announcement, June 17, 2026</a></li>
+</ul>
+</article>
