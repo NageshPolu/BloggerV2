@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-12T07:22:58Z",
+  "updatedAt": "2026-11-12T10:09:03Z",
   "lastRun": {
-    "completedAt": "2026-11-12T07:22:58Z",
-    "status": "new_verified_aws_agentcore_news_publication_unverified",
-    "outcome": "new_ai_intelligence_morning_publisher_pass_public_canonical_inaccessible",
-    "summary": "Nov 12 08:22 CET: AWS Nov 11 announced Bedrock AgentCore Web Search API. SAP and SuccessFactors no new qualifying announcements; Nov 13 UI auth deadline remains. Latest morning publisher 43167791812 succeeded with reported title/URL/post ID, but independent public Blogger URL/label verification blocked by web access, so no new LIVE publication certified. Latest watchdog and recovery skipped; no duplicate dispatch.",
+    "completedAt": "2026-11-12T10:09:03Z",
+    "status": "news_checked_editorial_gate_pending",
+    "outcome": "no_new_publication_verified",
+    "summary": "Nov 12 11:09 CET: fresh AI/SAP/SuccessFactors source review; no qualifying unreported announcement confirmed. SAP November 13 UI authentication and legacy home page removals remain urgent existing deadlines. PR #75 with AWS InvokeWebSearch and SAP SuccessFactors deprecation drafts remains open without independent reviews; neither is in approved catalog. Latest publisher run 43192002680 completed success overall, but publish job 131093601642 was SKIPPED; watchdog and recovery also skipped. No exact new public canonical URL/post ID verified; no recovery dispatched because morning publisher ran and exact absence is unconfirmed.",
     "publicationCreated": false
   },
   "publications": [
