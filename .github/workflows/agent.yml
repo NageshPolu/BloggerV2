@@ -8,6 +8,11 @@ on:
     paths: ['.autonomous-trigger']
   workflow_dispatch:
     inputs:
+      approved_slug:
+        description: 'Exact approved article slug from the main catalog; not article content'
+        type: string
+        required: false
+        default: ''
       mode:
         type: choice
         options: [preflight, research, run]
@@ -56,6 +61,7 @@ jobs:
       RUN_MODE: ${{ github.event_name == 'push' && 'run' || inputs.mode || 'run' }}
       RUN_SLOT: ${{ inputs.slot || 'auto' }}
       TRIGGER_MESSAGE: ${{ github.event.head_commit.message }}
+      APPROVED_SLUG: ${{ inputs.approved_slug || '' }}
       IMMEDIATE: ${{ inputs.immediate || 'false' }}
     steps:
       - uses: actions/checkout@v4
@@ -114,6 +120,16 @@ jobs:
       - name: Research, validate, publish and verify
         shell: bash
         run: |
+          # Catalog handoff is an explicit dispatch. Publish strictly from main
+          # using the same guarded exact-article publisher as existing recovery pushes.
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && -n "$APPROVED_SLUG" ]]; then
+            if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+              echo "Approved catalog dispatch must target main." >&2
+              exit 1
+            fi
+            python publish_approved_catalog.py "$APPROVED_SLUG"
+            exit $?
+          fi
           # A reviewed article slug selects HTML and metadata committed on main.
           # The guarded publisher rejects duplicates, invalid sources and wrong destinations.
           if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" =~ ^Publish[[:space:]]approved[[:space:]]article[[:space:]]([a-z0-9-]+)$ ]]; then
