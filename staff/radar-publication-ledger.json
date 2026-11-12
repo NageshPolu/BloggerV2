@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-12T10:09:03Z",
+  "updatedAt": "2026-11-12T12:38:47Z",
   "lastRun": {
-    "completedAt": "2026-11-12T10:09:03Z",
-    "status": "news_checked_editorial_gate_pending",
-    "outcome": "no_new_publication_verified",
-    "summary": "Nov 12 11:09 CET: fresh AI/SAP/SuccessFactors source review; no qualifying unreported announcement confirmed. SAP November 13 UI authentication and legacy home page removals remain urgent existing deadlines. PR #75 with AWS InvokeWebSearch and SAP SuccessFactors deprecation drafts remains open without independent reviews; neither is in approved catalog. Latest publisher run 43192002680 completed success overall, but publish job 131093601642 was SKIPPED; watchdog and recovery also skipped. No exact new public canonical URL/post ID verified; no recovery dispatched because morning publisher ran and exact absence is unconfirmed.",
+    "completedAt": "2026-11-12T12:38:47Z",
+    "status": "news_verified_publication_unconfirmed",
+    "outcome": "new_news_alert_no_new_publication_verified",
+    "summary": "Nov 12 13:38 CET: fresh vendor searches identified OpenAI Nov 12 Holiday Extras Codex case study (32.5% conversion lift; 19% to 9% error rate; 6 months to 2 weeks rebuild) and Nov 12 OpenAI $2m children-safety research commitment. SAP IAG October release notes flag Identity Authentication API v1 decommission Nov 30; SAP press releases show no new Nov 12 announcement; no newly verified SuccessFactors release announcement. PR #75 remains draft/unreviewed; latest publisher 43192002680 was overall success but no exact new public post verified. No duplicate recovery dispatched because exact morning label absence unconfirmed.",
     "publicationCreated": false
   },
   "publications": [
