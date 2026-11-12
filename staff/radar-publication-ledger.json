@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-12T00:47:51Z",
+  "updatedAt": "2026-11-12T02:41:44Z",
   "lastRun": {
-    "completedAt": "2026-11-12T00:47:51Z",
+    "completedAt": "2026-11-12T02:41:44Z",
     "status": "news_scanned_no_new_qualified_alert_public_verification_incomplete",
     "outcome": "no_new_verified_publication_no_recovery_due",
-    "summary": "Nov 12 01:47 CET: official AI, SAP and SuccessFactors sources reviewed; no new qualified alert. Latest supplemental catalog 43129544124 success; intake 43113468238 success; publisher 43104069457 success; watchdog 43110405179 success; recovery 43110457332 skipped. November 11 public canonical posts not independently reverified in this run; no new Blogger ID/URL certified. No November 12 publishing slot yet due.",
+    "summary": "Nov 12 03:41 CET: fresh AI, SAP, SuccessFactors official-source searches; no novel verified alert. Latest GitHub runs: supplemental catalog 43129544124 success, intake 43113468238 success, publisher 43104069457 success, watchdog 43110405179 success, recovery 43110457332 skipped. PR #74 open. No exact new public Blogger canonical URL/title/post ID independently verified. November 12 07:00 and 17:00 slots not due; no recovery dispatched.",
     "publicationCreated": false
   },
   "publications": [
