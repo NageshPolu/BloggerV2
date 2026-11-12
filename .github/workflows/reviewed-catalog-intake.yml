@@ -60,6 +60,27 @@ jobs:
           fi
           echo "Research stream: $slot"
           python research_to_catalog.py --slot "$slot"
+      - name: Require explicit intake outcome evidence
+        if: success()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("reports/catalog-intake.json")
+          if not path.is_file():
+              raise SystemExit("INTAKE_BLOCKED: missing outcome evidence; workflow cannot report success")
+          outcome = json.loads(path.read_text(encoding="utf-8"))
+          status = outcome.get("status")
+          print(f"INTAKE_OUTCOME={status}")
+          if status == "NO_ELIGIBLE_CANDIDATE":
+              print("INTAKE_NO_PUBLICATION: independent editor rejected candidates or none met freshness/duplicate gates")
+              # A valid no-news cycle is not a publication; preserve honest status.
+          elif status != "REVIEWED_PR_CANDIDATE":
+              raise SystemExit("INTAKE_BLOCKED: no independently reviewed candidate was staged")
+          if outcome.get("bloggerPostCreated") is not False:
+              raise SystemExit("INTAKE_BLOCKED: intake must never claim Blogger publication")
+          PY
       - name: Stage reviewed article as an auditable pull request
         if: success()
         shell: bash
