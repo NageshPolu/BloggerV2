@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-13T02:33:06Z",
+  "updatedAt": "2026-11-13T03:07:19Z",
   "lastRun": {
-    "completedAt": "2026-11-13T02:33:06Z",
-    "status": "news_verified_google_search_update_latest_workflows_checked_no_new_publication",
-    "outcome": "new_verified_global_ai_alert_google_gemini_4_hydrogen_search; SAP product carbon footprint Nov12 noted; no independently verified new Blogger publication",
-    "summary": "Nov 13 03:33 CET: Google announced Gemini 4 Hydrogen in Search on Nov 12; SAP Nov 12 product-level cloud carbon footprint methodology identified. SuccessFactors Nov 13 UI basic-auth deletion already alerted. Latest publisher 43311856089 success, watchdog 43333365224 success, recovery 43333398183 skipped, reviewed intake 43317826654 success, supplemental 43330660130 success, dashboard 43347955594 success. No Nov 13 07:00/17:00 slot due. No exact new public Blogger canonical/title/post ID verified; no publishing or recovery dispatched.",
+    "completedAt": "2026-11-13T03:07:19Z",
+    "status": "no_new_verified_news_latest_workflows_checked_no_new_publication",
+    "outcome": "no_new_nonduplicate_news_alert; no independently verified new public Blogger publication",
+    "summary": "Nov 13 04:07 CET: Fresh checks of global AI, SAP and SuccessFactors did not establish a distinct new alert beyond previously reported Nov 12 Google/SAP news and Nov 13 SuccessFactors authentication changes. Latest publisher 43311856089 success; watchdog 43333365224 success; recovery 43333398183 skipped; reviewed intake 43317826654 success; supplemental 43330660130 success; dashboard 43347955594 success. Nov 13 morning/evening slots not due. No exact new public canonical/title/post ID verified; no publication/recovery dispatched.",
     "publicationCreated": false
   },
   "publications": [
