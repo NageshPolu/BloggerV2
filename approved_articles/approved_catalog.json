@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "operationalizing-the-sap-successfactors-2h-2026-release-a-practical-implem-20261113": {
+    "title": "Operationalizing the SAP SuccessFactors 2H 2026 Release: A Practical Implementation Guide",
+    "label": "approved-operationalizing-the-sap-successfactors-2h-2026-release-a-practical-implem-20261113",
+    "source_hosts": [
+      "news.sap.com",
+      "pages.community.sap.com"
+    ],
+    "source_date": "2026-11-13",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
