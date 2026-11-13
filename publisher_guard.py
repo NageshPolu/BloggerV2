@@ -1,4 +1,5 @@
 """Deterministic safety guards layered over the Blogger publisher."""
+import os
 import re
 from difflib import SequenceMatcher
 import agent
@@ -147,23 +148,30 @@ def _sap_hr_ai_topic(article):
 
 
 def generate_unique_article(make_article, slot, now, history, max_candidates=3):
-    """Bounded topic diversification without bypassing editorial review."""
+    """Diversify verified evidence for retries without bypassing editorial review."""
     excluded = []
-    for attempt in range(max_candidates):
-        # Keep real Blogger history for both AI review and deterministic duplicate checks.
-        # Synthetic entries only warn the writer about already rejected candidates.
-        editorial_history = ([{'title': title} for title in excluded] + list(history))
-        article, review = make_article(slot, now, editorial_history)
-        match = duplicate_title_match(article.get('title', ''), history)
-        repeated = duplicate_title_match(article.get('title', ''),
-                                         [{'title': title} for title in excluded])
-        if not match and not repeated:
-            return article, review
-        # The entire source-grounded article is discarded; a new independent
-        # review is required for the next candidate. No duplicate is published.
-        excluded.append(article.get('title', '').strip())
-        if match:
-            excluded.append(match['title'])
+    previous_variant = os.environ.get('BLOGGER_RESEARCH_VARIANT')
+    try:
+        for attempt in range(max_candidates):
+            # The source selector changes, not the author/reviewer quality contract.
+            os.environ['BLOGGER_RESEARCH_VARIANT'] = str(attempt)
+            # Keep real Blogger history for independent editorial/deterministic checks.
+            editorial_history = ([{'title': title} for title in excluded] + list(history))
+            article, review = make_article(slot, now, editorial_history)
+            match = duplicate_title_match(article.get('title', ''), history)
+            repeated = duplicate_title_match(article.get('title', ''),
+                                             [{'title': title} for title in excluded])
+            if not match and not repeated:
+                return article, review
+            # Discard the source-grounded duplicate; independently review next topic.
+            excluded.append(article.get('title', '').strip())
+            if match:
+                excluded.append(match['title'])
+    finally:
+        if previous_variant is None:
+            os.environ.pop('BLOGGER_RESEARCH_VARIANT', None)
+        else:
+            os.environ['BLOGGER_RESEARCH_VARIANT'] = previous_variant
     raise RuntimeError('No unique topic passed deterministic duplicate screening '
                        'after bounded diversification; no article published.')
 
