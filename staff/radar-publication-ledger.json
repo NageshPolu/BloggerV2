@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-13T06:59:32.327Z",
+  "updatedAt": "2026-11-13T07:06:34Z",
   "lastRun": {
-    "completedAt": "2026-11-13T06:59:32.327Z",
-    "status": "guarded_recovery_running_publication_unverified",
-    "outcome": "Morning 2026-11-13 previous publisher failed; exact label absent when API checked; guarded recovery run 43381962783 in progress; no new post verified",
-    "summary": "2026-11-13 Amsterdam morning: publisher 43378347418 failed after 4 bounded attempts (Gemini 503, oversized draft, editorial scores below strict thresholds); Blogger label v2-2026-11-13-morning not found in the failed publisher's preflight checks. Recovery triggered by autonomous-trigger commit 1797c0b via existing guarded workflow, run 43381962783 in progress. Root input-budget fix PR 78 merged bb1e387 and regression tests passed. No exact public canonical URL/title/post ID independently verified and no second dispatch.",
+    "completedAt": "2026-11-13T07:06:34Z",
+    "status": "publication_failed_duplicate_gate",
+    "outcome": "No new Blogger publication verified. Recovery run 43381962783 failed deterministic duplicate screening on four attempts. No further trigger dispatched.",
+    "summary": "Fresh radar: SAP SuccessFactors 2H 2026 production deployment scheduled November 13-14; official release guidance reviewed. Global AI: Reuters Nov 12 reports AI industry litigation, with no vendor-primary corroboration in this run. SAP broad: no new verified distinct update. GitHub latest publisher 43381962783 FAILED: all four attempts 'No unique topic passed deterministic duplicate screening after bounded diversification'; previous 43378347418 also failed. PR 78 merged, regression run 43382404337 passed. Latest watchdog 43383164081 skipped, recovery 43383169768 skipped. No verified new canonical URL/title/Blogger ID; no recovery dispatch to avoid repeat without new exact Blogger ABSENT verification.",
     "publicationCreated": false
   },
   "publications": [
