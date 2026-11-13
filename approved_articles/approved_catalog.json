@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "standardization-and-ai-readiness-lessons-from-somerset-council-s-sap-succe-20261113": {
+    "title": "Standardization and AI Readiness: Lessons from Somerset Council's SAP SuccessFactors Migration",
+    "label": "approved-standardization-and-ai-readiness-lessons-from-somerset-council-s-sap-succe-20261113",
+    "source_hosts": [
+      "news.sap.com",
+      "pages.community.sap.com"
+    ],
+    "source_date": "2026-11-13",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
