@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-13T03:07:19Z",
+  "updatedAt": "2026-11-13T04:18:24Z",
   "lastRun": {
-    "completedAt": "2026-11-13T03:07:19Z",
-    "status": "no_new_verified_news_latest_workflows_checked_no_new_publication",
-    "outcome": "no_new_nonduplicate_news_alert; no independently verified new public Blogger publication",
-    "summary": "Nov 13 04:07 CET: Fresh checks of global AI, SAP and SuccessFactors did not establish a distinct new alert beyond previously reported Nov 12 Google/SAP news and Nov 13 SuccessFactors authentication changes. Latest publisher 43311856089 success; watchdog 43333365224 success; recovery 43333398183 skipped; reviewed intake 43317826654 success; supplemental 43330660130 success; dashboard 43347955594 success. Nov 13 morning/evening slots not due. No exact new public canonical/title/post ID verified; no publication/recovery dispatched.",
+    "completedAt": "2026-11-13T04:18:24Z",
+    "status": "new_verified_sap_research_news_workflow_latest_unavailable_no_publication",
+    "outcome": "new SAP CX research alert; no independently verified new public Blogger publication",
+    "summary": "Nov 13 05:18 CET: Verified SAP Nov 12 Hybrid AI Buyer research (4800 respondents; 93% CX leaders feel prepared vs 6% report end-to-end connected systems), distinct from prior SAP emissions news. No distinct new AI or SuccessFactors update. GitHub connector lacks general latest workflow run listing; prior workflow states not reasserted as latest. Nov 13 publishing slots not due. No publication or recovery dispatched.",
     "publicationCreated": false
   },
   "publications": [
