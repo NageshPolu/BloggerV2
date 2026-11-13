@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-13T04:48:08Z",
+  "updatedAt": "2026-11-13T06:35:11Z",
   "lastRun": {
-    "completedAt": "2026-11-13T04:48:08Z",
-    "status": "verified_ai_marketplace_news_no_new_publication",
-    "outcome": "OpenAI ChatGPT Enterprise AWS Marketplace announcement verified; no independently verified new Blogger publication",
-    "summary": "13 Nov 05:48 CET: Verified OpenAI Nov 10 ChatGPT Enterprise availability in AWS Marketplace, actionable procurement development not previously alerted. No distinct new SAP or SuccessFactors announcements; UI basic auth deadline remains previously covered. Queried actual latest 100 GitHub workflow runs: publisher 43311856089 success, watchdog 43333365224 success, recovery 43333398183 skipped, supplemental 43330660130 success, intake 43317826654 success, dashboard 43347955594 success. Nov 13 morning/evening slots not due. No editorially approved exact article or independent canonical Blogger post verification; no publishing/recovery dispatched.",
+    "completedAt": "2026-11-13T06:35:11Z",
+    "status": "publisher_failure_morning_slot_unverified",
+    "outcome": "Latest publisher 43378347418 failed in publish job; exact morning Blogger publication not independently verified; no recovery dispatched without confirmed ABSENT gate",
+    "summary": "13 Nov 07:35 CET: Checked fresh OpenAI/Google and SAP/SAP SuccessFactors official sources; no novel qualifying news beyond prior alerts. Latest publisher 43378347418 failed at Research, validate, publish and verify; tests passed. Watchdog 43379549371 skipped, recovery 43379568680 skipped, prior watchdog 43377061048 succeeded, dashboard 43347955594 succeeded. Morning slot due, exact LIVE/ABSENT state not established; no unsafe duplicate recovery. No new verified public canonical Blogger URL/post ID.",
     "publicationCreated": false
   },
   "publications": [
