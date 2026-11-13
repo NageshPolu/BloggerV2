@@ -3,13 +3,13 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-13T08:37:25Z",
+  "updatedAt": "2026-11-13T08:56:37.467Z",
   "lastRun": {
-    "completedAt": "2026-11-13T08:37:25Z",
-    "status": "news_verified_publication_unverified",
-    "outcome": "Meaningful verified news identified; no new public Blogger publication verified. Morning recovery failure persists; no duplicate dispatch without exact current Blogger label absence verification.",
-    "summary": "Fresh primary-source radar 2026-11-13 09:37 Amsterdam: Microsoft Nov 12 IDC-sponsored Frontier Firms AI ROI research; SAP Nov 11 ABAP agentic AI execution backbone; SAP SuccessFactors Nov 13 UI basic-auth deletion, 2H production deployment and latest homepage automatic enablement. Corrected historical misstatement: API basic-auth deletion is Nov 12 2027, changed by SAP June 12 2026, not Nov 20 2026. Latest publisher 43381962783 failed duplicate screening; latest watchdog 43383164081 skipped; latest recovery 43383169768 skipped; latest reviewed intake 43387196910 success does not prove publication; latest dashboard deployment 43347955594 success. No independently verified new exact canonical URL/title/post ID. No recovery dispatched because fresh authoritative Blogger label absence check unavailable.",
-    "publicationCreated": false
+    "completedAt": "2026-11-13T08:56:37.467Z",
+    "status": "verified_new_publication",
+    "outcome": "2026-11-13 morning Blogger post verified LIVE: https://www.nageshpolu.com/2026/11/modernizing-legacy-hr-architecture.html",
+    "summary": "Morning 2026-11-13 missing slot independently confirmed ABSENT by Blogger watchdog 43377061048 attempt 2. Source-diversity fix PR 79 merged cd814b1 and regressions passed. Automatic guarded recovery 43396896238 succeeded with exact LIVE post 4995511292169206878 and canonical URL. Independent Blogger API and public page title recheck watchdog 43377061048 attempt 3 returned COMPLETE. Evening 17:00 slot not yet due; no duplicate recovery dispatched.",
+    "publicationCreated": true
   },
   "publications": [
     {
@@ -39,6 +39,19 @@
       "reverifiedOnCurrentRun": false,
       "publishedAt": null,
       "note": "Reviewed intake candidate from run 42371287655 was staged and merged through the approved catalog. Exact catalog publisher run 42371496989 attempt 2 succeeded idempotently and verified the LIVE Blogger post with exact title, canonical URL and Blogger ID."
+    },
+    {
+      "bloggerId": "4995511292169206878",
+      "title": "Modernizing Legacy HR Architecture: A Blueprint for Standardized SuccessFactors Implementation",
+      "url": "https://www.nageshpolu.com/2026/11/modernizing-legacy-hr-architecture.html",
+      "source": "Unified SAP & SuccessFactors Intelligence Radar",
+      "eventType": "verified_published_article",
+      "evidenceRunId": "43396896238",
+      "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/43396896238",
+      "verifiedHistorically": true,
+      "reverifiedOnCurrentRun": true,
+      "publishedAt": null,
+      "note": "13 Nov 2026 morning recovered by guarded publisher run 43396896238 (PASS). Independent read-only watchdog run 43377061048 attempt 3 returned COMPLETE, confirmed exact LIVE Blogger ID, title, canonical URL and public HTML title; no duplicate."
     }
   ],
   "accountingPolicy": {
