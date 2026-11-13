@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "beyond-automation-how-the-2h-2026-sap-successfactors-release-targets-opera-20261113": {
+    "title": "Beyond Automation: How the 2H 2026 SAP SuccessFactors Release Targets Operational Strategy",
+    "label": "approved-beyond-automation-how-the-2h-2026-sap-successfactors-release-targets-opera-20261113",
+    "source_hosts": [
+      "news.sap.com",
+      "pages.community.sap.com"
+    ],
+    "source_date": "2026-11-13",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
