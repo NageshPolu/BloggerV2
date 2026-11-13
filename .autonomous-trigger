@@ -1,3 +1,6 @@
-approved catalog publish trigger
-slug=scaling-agentic-ai-the-infrastructure-shift-in-compute-and-connectivity-20261106
-source_run=42371287655
+guarded missed-slot recovery only
+slot=morning
+date=2026-11-13
+origin_failed_run=43378347418
+reason=morning_label_absent_on_Blogger_read_at_failed_run; no subsequent publisher or recovery active
+unique_recovery=20261113-morning-43378347418-1
