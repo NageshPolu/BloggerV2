@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-13T04:18:24Z",
+  "updatedAt": "2026-11-13T04:48:08Z",
   "lastRun": {
-    "completedAt": "2026-11-13T04:18:24Z",
-    "status": "new_verified_sap_research_news_workflow_latest_unavailable_no_publication",
-    "outcome": "new SAP CX research alert; no independently verified new public Blogger publication",
-    "summary": "Nov 13 05:18 CET: Verified SAP Nov 12 Hybrid AI Buyer research (4800 respondents; 93% CX leaders feel prepared vs 6% report end-to-end connected systems), distinct from prior SAP emissions news. No distinct new AI or SuccessFactors update. GitHub connector lacks general latest workflow run listing; prior workflow states not reasserted as latest. Nov 13 publishing slots not due. No publication or recovery dispatched.",
+    "completedAt": "2026-11-13T04:48:08Z",
+    "status": "verified_ai_marketplace_news_no_new_publication",
+    "outcome": "OpenAI ChatGPT Enterprise AWS Marketplace announcement verified; no independently verified new Blogger publication",
+    "summary": "13 Nov 05:48 CET: Verified OpenAI Nov 10 ChatGPT Enterprise availability in AWS Marketplace, actionable procurement development not previously alerted. No distinct new SAP or SuccessFactors announcements; UI basic auth deadline remains previously covered. Queried actual latest 100 GitHub workflow runs: publisher 43311856089 success, watchdog 43333365224 success, recovery 43333398183 skipped, supplemental 43330660130 success, intake 43317826654 success, dashboard 43347955594 success. Nov 13 morning/evening slots not due. No editorially approved exact article or independent canonical Blogger post verification; no publishing/recovery dispatched.",
     "publicationCreated": false
   },
   "publications": [
