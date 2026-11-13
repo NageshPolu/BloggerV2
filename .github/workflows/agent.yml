@@ -58,6 +58,12 @@ jobs:
       BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
       BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
       GEMINI_MODEL: gemini-3.7-flash
+      # Keep free-model requests below oversized-payload limits.
+      # Source, duplicate and independent editorial validation remain unchanged.
+      ARTICLE_SOURCE_CHARS: '2500'
+      ARTICLE_MAX_SOURCES: '3'
+      ARTICLE_HISTORY_TITLES: '25'
+      GROQ_MAX_OUTPUT_TOKENS: '3000'
       RUN_MODE: ${{ github.event_name == 'push' && 'run' || inputs.mode || 'run' }}
       RUN_SLOT: ${{ inputs.slot || 'auto' }}
       TRIGGER_MESSAGE: ${{ github.event.head_commit.message }}
