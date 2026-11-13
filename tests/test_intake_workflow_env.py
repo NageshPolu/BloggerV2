@@ -12,9 +12,18 @@ class ReviewedIntakeWorkflowConfigTests(unittest.TestCase):
         self.assertIn("ARTICLE_SOURCE_CHARS: '3500'",workflow)
         self.assertIn("ARTICLE_MAX_SOURCES: '3'",workflow)
         self.assertIn("ARTICLE_HISTORY_TITLES: '35'",workflow)
-        # Default scheduled publisher keeps its original, unmodified budgets.
+        # Production publisher now uses smaller free-tier input budgets after
+        # repeated Groq 413s; strict editorial and publication checks are intact.
         publisher=Path('.github/workflows/agent.yml').read_text()
-        self.assertNotIn('ARTICLE_MAX_SOURCES',publisher)
+        for key, value in (
+            ('ARTICLE_SOURCE_CHARS', '2500'),
+            ('ARTICLE_MAX_SOURCES', '3'),
+            ('ARTICLE_HISTORY_TITLES', '25'),
+            ('GROQ_MAX_OUTPUT_TOKENS', '3000'),
+        ):
+            self.assertIn(f"{key}: '{value}'", publisher)
+        self.assertIn('python publisher_guard.py "${args[@]}"', publisher)
+        self.assertIn('python publish_approved_catalog.py "$APPROVED_SLUG"', publisher)
         agent=Path('agent.py').read_text()
         self.assertIn("ARTICLE_SOURCE_CHARS', '9000'",agent)
         self.assertIn('python -m unittest discover -s tests -v',workflow)
