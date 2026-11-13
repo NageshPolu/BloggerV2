@@ -625,6 +625,11 @@ def sap_seed_candidates(limit=20):
         'https://pages.community.sap.com/topics/successfactors/product-release-road-map',
         'https://help.sap.com/docs/successfactors-release-information/discovering-successfactors-changes-with-what-s-new-viewer-60550f77db4f4f7a877944080c45ae35/sap-successfactors-what-s-new-viewer',
         'https://help.sap.com/docs/successfactors-platform/using-admin-center/release-center-9a60315b7d2143bfa97500dd09c2a311',
+        # Newer SAP-authored, feature-specific coverage supplies genuinely
+        # different source material from the recurring Autonomous HCM overview.
+        'https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/2h-release-maintain-a-compliant-job-ready-workforce-with-sap-successfactors/ba-p/14506905',
+        'https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/2h-2026-release-highlights-of-sap-best-practices-for-sap-successfactors/ba-p/14492925',
+        'https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/',
     ]
     for url in seeds:
         if allowed_url(url, 'morning'):
@@ -669,6 +674,13 @@ def public_research(slot, now):
     feed_urls = feed_candidates(slot, now)
     seed_urls = sap_seed_candidates() if slot == 'morning' else []
     urls = list(dict.fromkeys(sitemap_urls + feed_urls + seed_urls))
+    # A failed duplicate candidate must not be regenerated from the same
+    # first four sources on every attempt. Rotate official source discovery,
+    # preserving all original URL/host/evidence checks and strict editorial review.
+    rotation = min(2, max(0, int(os.getenv('BLOGGER_RESEARCH_VARIANT', '0'))))
+    if rotation and urls:
+        offset = min(len(urls) - 1, rotation * 4)
+        urls = urls[offset:] + urls[:offset]
     sources, diagnostics = {}, {
         'slot': slot,
         'now_utc': now.astimezone(timezone.utc).isoformat(),

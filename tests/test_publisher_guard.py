@@ -5,6 +5,23 @@ from unittest import mock
 
 
 class PublisherGuardTests(unittest.TestCase):
+    def test_duplicate_retry_rotates_research_sources_and_restores_environment(self):
+        import os
+        history = [{'title': 'SAP SuccessFactors Joule Assistant Operational Guide'}]
+        observed = []
+        def generate(slot, now, recent):
+            variant = os.environ.get('BLOGGER_RESEARCH_VARIANT')
+            observed.append(variant)
+            title = ('SAP SuccessFactors Joule Assistant Operational Guide' if variant == '0'
+                     else 'SAP SuccessFactors Time Tracking California Meal Break Sample')
+            return {'title': title}, {'quality': 95}
+        with mock.patch.dict(os.environ, {'BLOGGER_RESEARCH_VARIANT': 'persist'}):
+            article, review = publisher_guard.generate_unique_article(
+                generate, 'morning', None, history)
+            self.assertEqual(os.environ['BLOGGER_RESEARCH_VARIANT'], 'persist')
+        self.assertEqual(observed, ['0', '1'])
+        self.assertIn('California', article['title'])
+
     def test_rejected_duplicate_rewrites_to_new_distinct_topic(self):
         history = [{'title': 'SuccessFactors Onboarding Rehire Configuration'}]
         generated = iter([
