@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-13T07:06:34Z",
+  "updatedAt": "2026-11-13T08:37:25Z",
   "lastRun": {
-    "completedAt": "2026-11-13T07:06:34Z",
-    "status": "publication_failed_duplicate_gate",
-    "outcome": "No new Blogger publication verified. Recovery run 43381962783 failed deterministic duplicate screening on four attempts. No further trigger dispatched.",
-    "summary": "Fresh radar: SAP SuccessFactors 2H 2026 production deployment scheduled November 13-14; official release guidance reviewed. Global AI: Reuters Nov 12 reports AI industry litigation, with no vendor-primary corroboration in this run. SAP broad: no new verified distinct update. GitHub latest publisher 43381962783 FAILED: all four attempts 'No unique topic passed deterministic duplicate screening after bounded diversification'; previous 43378347418 also failed. PR 78 merged, regression run 43382404337 passed. Latest watchdog 43383164081 skipped, recovery 43383169768 skipped. No verified new canonical URL/title/Blogger ID; no recovery dispatch to avoid repeat without new exact Blogger ABSENT verification.",
+    "completedAt": "2026-11-13T08:37:25Z",
+    "status": "news_verified_publication_unverified",
+    "outcome": "Meaningful verified news identified; no new public Blogger publication verified. Morning recovery failure persists; no duplicate dispatch without exact current Blogger label absence verification.",
+    "summary": "Fresh primary-source radar 2026-11-13 09:37 Amsterdam: Microsoft Nov 12 IDC-sponsored Frontier Firms AI ROI research; SAP Nov 11 ABAP agentic AI execution backbone; SAP SuccessFactors Nov 13 UI basic-auth deletion, 2H production deployment and latest homepage automatic enablement. Corrected historical misstatement: API basic-auth deletion is Nov 12 2027, changed by SAP June 12 2026, not Nov 20 2026. Latest publisher 43381962783 failed duplicate screening; latest watchdog 43383164081 skipped; latest recovery 43383169768 skipped; latest reviewed intake 43387196910 success does not prove publication; latest dashboard deployment 43347955594 success. No independently verified new exact canonical URL/title/post ID. No recovery dispatched because fresh authoritative Blogger label absence check unavailable.",
     "publicationCreated": false
   },
   "publications": [
