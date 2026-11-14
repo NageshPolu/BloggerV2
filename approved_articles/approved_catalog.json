@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "the-new-era-of-high-utility-ai-from-clinical-reasoning-to-consumer-finance-20261113": {
+    "title": "The New Era of High-Utility AI: From Clinical Reasoning to Consumer Finance",
+    "label": "approved-the-new-era-of-high-utility-ai-from-clinical-reasoning-to-consumer-finance-20261113",
+    "source_hosts": [
+      "blog.google",
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-13",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
