@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "clinical-ai-architecture-why-on-premise-gpu-inference-is-redefining-patien-20261113": {
+    "title": "Clinical AI Architecture: Why On-Premise GPU Inference is Redefining Patient Data Privacy",
+    "label": "approved-clinical-ai-architecture-why-on-premise-gpu-inference-is-redefining-patien-20261113",
+    "source_hosts": [
+      "blog.google",
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-13",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
