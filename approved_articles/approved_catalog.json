@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "mastering-standard-processes-in-sap-successfactors-2h-2026-20261114": {
+    "title": "Mastering Standard Processes in SAP SuccessFactors 2H 2026",
+    "label": "approved-mastering-standard-processes-in-sap-successfactors-2h-2026-20261114",
+    "source_hosts": [
+      "news.sap.com",
+      "pages.community.sap.com"
+    ],
+    "source_date": "2026-11-14",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
