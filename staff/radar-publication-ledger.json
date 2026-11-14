@@ -3,13 +3,13 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-13T08:56:37.467Z",
+  "updatedAt": "2026-11-14T06:52:00Z",
   "lastRun": {
-    "completedAt": "2026-11-13T08:56:37.467Z",
-    "status": "verified_new_publication",
-    "outcome": "2026-11-13 morning Blogger post verified LIVE: https://www.nageshpolu.com/2026/11/modernizing-legacy-hr-architecture.html",
-    "summary": "Morning 2026-11-13 missing slot independently confirmed ABSENT by Blogger watchdog 43377061048 attempt 2. Source-diversity fix PR 79 merged cd814b1 and regressions passed. Automatic guarded recovery 43396896238 succeeded with exact LIVE post 4995511292169206878 and canonical URL. Independent Blogger API and public page title recheck watchdog 43377061048 attempt 3 returned COMPLETE. Evening 17:00 slot not yet due; no duplicate recovery dispatched.",
-    "publicationCreated": true
+    "completedAt": "2026-11-14T06:52:00Z",
+    "status": "partial_verification",
+    "summary": "Official-source scan across AI, SAP and SuccessFactors completed. AWS Nov 13 AgentCore runtime V2 session-start architecture guidance identified; other surfaced items previously alerted or not newly qualifying. Current GitHub publisher/watchdog runs and exact 2026-11-14 morning Blogger label could not be independently established. No dispatch or publication claimed.",
+    "outcome": "NEWS_FOUND: practitioner guidance only; ARTICLE_APPROVED: none; PUBLISHER_TRIGGERED: no; BLOGGER_API_LIVE: unverified; PUBLIC_URL_VERIFIED: unverified.",
+    "publicationCreated": false
   },
   "publications": [
     {
@@ -49,7 +49,7 @@
       "evidenceRunId": "43396896238",
       "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/43396896238",
       "verifiedHistorically": true,
-      "reverifiedOnCurrentRun": true,
+      "reverifiedOnCurrentRun": false,
       "publishedAt": null,
       "note": "13 Nov 2026 morning recovered by guarded publisher run 43396896238 (PASS). Independent read-only watchdog run 43377061048 attempt 3 returned COMPLETE, confirmed exact LIVE Blogger ID, title, canonical URL and public HTML title; no duplicate."
     }
