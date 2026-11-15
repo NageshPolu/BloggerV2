@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "clinical-ai-architecture-deploying-local-gpu-reasoning-to-protect-patient-20261113": {
+    "title": "Clinical AI Architecture: Deploying Local GPU Reasoning to Protect Patient Data",
+    "label": "approved-clinical-ai-architecture-deploying-local-gpu-reasoning-to-protect-patient-20261113",
+    "source_hosts": [
+      "blog.google",
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-13",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
