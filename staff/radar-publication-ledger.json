@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-15T06:45:44Z",
+  "updatedAt": "2026-11-15T12:12:00Z",
   "lastRun": {
-    "completedAt": "2026-11-15T06:45:44Z",
+    "completedAt": "2026-11-15T12:12:00Z",
     "status": "partial_verification",
-    "summary": "Fresh official AI, SAP and SuccessFactors searches completed. No newly qualifying news since prior alert. Latest publisher 43685206954 succeeded, watchdog 43685420868 skipped, recovery 43685424704 skipped. Exact public Blogger identity and 15 November morning label remain unverified; no new post counted or recovery dispatched.",
-    "outcome": "NEWS_FOUND: no newly qualifying topic; ARTICLE_APPROVED: none newly verified; PUBLISHER_TRIGGERED: no new dispatch; BLOGGER_API_LIVE: unverified for new post; PUBLIC_URL_VERIFIED: unverified.",
+    "summary": "Verified AWS AgentCore runtime V2 announcement (12 Nov) as newly actionable intelligence: faster isolated agent sessions and new resource limits; no SAP-wide or SuccessFactors new announcement. Latest publisher 43700088211 succeeded overall but publishing job skipped; latest watchdog 43703803270 succeeded and recovery 43703823534 skipped. Reviewed-intake 43705055378 succeeded, final candidate evidence not independently established. Open draft PR #83 awaits factual review. No new public Blogger post independently verified.",
+    "outcome": "NEWS_FOUND: AWS AgentCore runtime V2; ARTICLE_APPROVED: none newly verified; PUBLISHER_TRIGGERED: no new dispatch; BLOGGER_API_LIVE: no new publication verified; PUBLIC_URL_VERIFIED: no new URL verified.",
     "publicationCreated": false
   },
   "publications": [
