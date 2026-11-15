@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-14T08:48:42Z",
+  "updatedAt": "2026-11-15T06:28:47Z",
   "lastRun": {
-    "completedAt": "2026-11-14T08:48:42Z",
+    "completedAt": "2026-11-15T06:28:47Z",
     "status": "partial_verification",
-    "summary": "Fresh official-source searches across AI, SAP and SuccessFactors completed. No independently verified novel high-value announcement beyond previously alerted topics. Approved catalog and radar ledger read; latest GitHub workflow runs and exact live Blogger morning label/public post ID could not be independently verified; no publication or recovery dispatched.",
-    "outcome": "NEWS_FOUND: no new qualifying topic; ARTICLE_APPROVED: none newly established; PUBLISHER_TRIGGERED: no; BLOGGER_API_LIVE: unverified; PUBLIC_URL_VERIFIED: unverified.",
+    "summary": "Fresh AI/SAP/SuccessFactors searches completed; no newly qualifying verified alert. Latest publisher 43685206954 succeeded but exact Blogger API/public post identity and 15 Nov morning label remain unverified. No intake or recovery dispatched; no new public publication counted.",
+    "outcome": "NEWS_FOUND: none newly qualifying; ARTICLE_APPROVED: none newly verified; PUBLISHER_TRIGGERED: existing run 43685206954 only; BLOGGER_API_LIVE: unverified for new post; PUBLIC_URL_VERIFIED: unverified.",
     "publicationCreated": false
   },
   "publications": [
