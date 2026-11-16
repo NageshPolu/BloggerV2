@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-15T12:12:00Z",
+  "updatedAt": "2026-11-16T12:20:16Z",
   "lastRun": {
-    "completedAt": "2026-11-15T12:12:00Z",
+    "completedAt": "2026-11-16T12:20:16Z",
     "status": "partial_verification",
-    "summary": "Verified AWS AgentCore runtime V2 announcement (12 Nov) as newly actionable intelligence: faster isolated agent sessions and new resource limits; no SAP-wide or SuccessFactors new announcement. Latest publisher 43700088211 succeeded overall but publishing job skipped; latest watchdog 43703803270 succeeded and recovery 43703823534 skipped. Reviewed-intake 43705055378 succeeded, final candidate evidence not independently established. Open draft PR #83 awaits factual review. No new public Blogger post independently verified.",
-    "outcome": "NEWS_FOUND: AWS AgentCore runtime V2; ARTICLE_APPROVED: none newly verified; PUBLISHER_TRIGGERED: no new dispatch; BLOGGER_API_LIVE: no new publication verified; PUBLIC_URL_VERIFIED: no new URL verified.",
+    "summary": "New verified OpenAI and King's Trust £1m UK AI skills partnership announced 16 Nov, targeting up to 25,000 young people in 18 months. No qualifying new SAP-wide or SAP SuccessFactors announcement established. Latest publisher run 43858289680 succeeded tests but publish job skipped; latest watchdog 43858337815 and recovery 43858349453 skipped. Earlier recovery 43832548268 failed; no independently verified new LIVE Blogger post. Reviewed intake 43850664220 completed; open draft PRs #84 and #85 remain unapproved. No new publication dispatched.",
+    "outcome": "NEWS_FOUND: OpenAI King's Trust partnership; ARTICLE_APPROVED: none; PUBLISHER_TRIGGERED: none new; BLOGGER_API_LIVE: no new post verified; PUBLIC_URL_VERIFIED: no new URL verified.",
     "publicationCreated": false
   },
   "publications": [
