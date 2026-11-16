@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "enterprise-physical-ai-deploying-autonomous-agents-and-securing-workflows-20261115": {
+    "title": "Enterprise Physical AI: Deploying Autonomous Agents and Securing Workflows Post-Seoul",
+    "label": "approved-enterprise-physical-ai-deploying-autonomous-agents-and-securing-workflows-20261115",
+    "source_hosts": [
+      "blog.google",
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-15",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
