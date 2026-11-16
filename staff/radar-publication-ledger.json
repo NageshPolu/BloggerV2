@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-16T12:20:16Z",
+  "updatedAt": "2026-11-16T23:06:14Z",
   "lastRun": {
-    "completedAt": "2026-11-16T12:20:16Z",
+    "completedAt": "2026-11-16T23:06:14Z",
     "status": "partial_verification",
-    "summary": "New verified OpenAI and King's Trust £1m UK AI skills partnership announced 16 Nov, targeting up to 25,000 young people in 18 months. No qualifying new SAP-wide or SAP SuccessFactors announcement established. Latest publisher run 43858289680 succeeded tests but publish job skipped; latest watchdog 43858337815 and recovery 43858349453 skipped. Earlier recovery 43832548268 failed; no independently verified new LIVE Blogger post. Reviewed intake 43850664220 completed; open draft PRs #84 and #85 remain unapproved. No new publication dispatched.",
-    "outcome": "NEWS_FOUND: OpenAI King's Trust partnership; ARTICLE_APPROVED: none; PUBLISHER_TRIGGERED: none new; BLOGGER_API_LIVE: no new post verified; PUBLIC_URL_VERIFIED: no new URL verified.",
+    "summary": "Fresh independent AI, SAP and SuccessFactors searches found no additional qualifying verified alert beyond previously reported 16 Nov items. Latest publisher 43929894508 workflow succeeded but no new publication established; latest watchdog 43933860333 succeeded and recovery 43933919688 skipped. Latest reviewed intake 43941442129 succeeded at workflow level; article approval not established. Open draft PR #86 remains unmerged. No new publishing or recovery dispatched; public Blogger URL/post ID not independently verified.",
+    "outcome": "NEWS_FOUND: no additional qualifying verified news; ARTICLE_APPROVED: none newly verified; PUBLISHER_TRIGGERED: none new; BLOGGER_API_LIVE: no new post verified; PUBLIC_URL_VERIFIED: no new URL verified.",
     "publicationCreated": false
   },
   "publications": [
