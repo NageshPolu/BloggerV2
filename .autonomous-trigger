@@ -1,6 +1,6 @@
 guarded missed-slot recovery only
 slot=morning
-date=2026-11-13
-origin_failed_run=43378347418
-reason=morning_label_absent_on_Blogger_read_at_failed_run; no subsequent publisher or recovery active
-unique_recovery=20261113-morning-43378347418-1
+date=2026-11-16
+origin_failed_run=43816407436
+reason=morning publisher editorial rejection; source-diversification repair on main 81e91ba4bffc282211fedf328ff9caa7a27bd85a
+unique_recovery=20261116-morning-43816407436-1
