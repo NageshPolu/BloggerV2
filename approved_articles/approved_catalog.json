@@ -785,5 +785,15 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "nvidia-sc26-scaling-ai-factories-with-co-packaged-optics-and-quantum-slurm-20261116": {
+    "title": "NVIDIA SC26: Scaling AI Factories with Co-Packaged Optics and Quantum-Slurm Integration",
+    "label": "approved-nvidia-sc26-scaling-ai-factories-with-co-packaged-optics-and-quantum-slurm-20261116",
+    "source_hosts": [
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-16",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
