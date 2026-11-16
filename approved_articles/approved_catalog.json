@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "architecting-standardized-sap-successfactors-deployments-for-ai-readiness-20261116": {
+    "title": "Architecting Standardized SAP SuccessFactors Deployments for AI Readiness",
+    "label": "approved-architecting-standardized-sap-successfactors-deployments-for-ai-readiness-20261116",
+    "source_hosts": [
+      "news.sap.com",
+      "pages.community.sap.com"
+    ],
+    "source_date": "2026-11-16",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
