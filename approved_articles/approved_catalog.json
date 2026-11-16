@@ -785,5 +785,15 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "high-volume-recruitment-automation-strategy-and-implementation-with-sap-su-20261116": {
+    "title": "High-Volume Recruitment Automation: Strategy and Implementation with SAP SuccessFactors 2H 2026",
+    "label": "approved-high-volume-recruitment-automation-strategy-and-implementation-with-sap-su-20261116",
+    "source_hosts": [
+      "news.sap.com"
+    ],
+    "source_date": "2026-11-16",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
