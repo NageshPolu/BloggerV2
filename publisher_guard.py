@@ -157,7 +157,16 @@ def generate_unique_article(make_article, slot, now, history, max_candidates=3):
             os.environ['BLOGGER_RESEARCH_VARIANT'] = str(attempt)
             # Keep real Blogger history for independent editorial/deterministic checks.
             editorial_history = ([{'title': title} for title in excluded] + list(history))
-            article, review = make_article(slot, now, editorial_history)
+            try:
+                article, review = make_article(slot, now, editorial_history)
+            except RuntimeError as exc:
+                # An independently rejected draft must never be published. Try
+                # the next official-source research variant instead of failing
+                # the entire slot on the first low-scoring candidate.
+                if 'Editorial gate rejected after bounded revision:' not in str(exc):
+                    raise
+                excluded.append('Rejected editorial candidate from research variant ' + str(attempt))
+                continue
             match = duplicate_title_match(article.get('title', ''), history)
             repeated = duplicate_title_match(article.get('title', ''),
                                              [{'title': title} for title in excluded])
