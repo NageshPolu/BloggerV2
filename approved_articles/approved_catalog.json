@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "smartrecruiters-for-sap-successfactors-practical-implementation-and-data-a-20261116": {
+    "title": "SmartRecruiters for SAP SuccessFactors: Practical Implementation and Data Architecture",
+    "label": "approved-smartrecruiters-for-sap-successfactors-practical-implementation-and-data-a-20261116",
+    "source_hosts": [
+      "news.sap.com",
+      "pages.community.sap.com"
+    ],
+    "source_date": "2026-11-16",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
