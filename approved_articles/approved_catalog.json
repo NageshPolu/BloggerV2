@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "smartrecruiters-for-sap-successfactors-architecting-a-unified-talent-acqui-20261117": {
+    "title": "SmartRecruiters for SAP SuccessFactors: Architecting a Unified Talent Acquisition Ecosystem",
+    "label": "approved-smartrecruiters-for-sap-successfactors-architecting-a-unified-talent-acqui-20261117",
+    "source_hosts": [
+      "news.sap.com",
+      "pages.community.sap.com"
+    ],
+    "source_date": "2026-11-17",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
