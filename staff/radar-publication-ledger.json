@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-16T23:06:14Z",
+  "updatedAt": "2026-11-17T09:42:54Z",
   "lastRun": {
-    "completedAt": "2026-11-16T23:06:14Z",
+    "completedAt": "2026-11-17T09:42:54Z",
     "status": "partial_verification",
-    "summary": "Fresh independent AI, SAP and SuccessFactors searches found no additional qualifying verified alert beyond previously reported 16 Nov items. Latest publisher 43929894508 workflow succeeded but no new publication established; latest watchdog 43933860333 succeeded and recovery 43933919688 skipped. Latest reviewed intake 43941442129 succeeded at workflow level; article approval not established. Open draft PR #86 remains unmerged. No new publishing or recovery dispatched; public Blogger URL/post ID not independently verified.",
-    "outcome": "NEWS_FOUND: no additional qualifying verified news; ARTICLE_APPROVED: none newly verified; PUBLISHER_TRIGGERED: none new; BLOGGER_API_LIVE: no new post verified; PUBLIC_URL_VERIFIED: no new URL verified.",
+    "summary": "Fresh official-source searches across global AI, SAP and SuccessFactors found no additional verified high-priority item beyond previously alerted developments. Latest publisher 44030834916 and supplemental 44057405778 completed successfully at workflow level; reviewed intake 44040258861 completed successfully, but article-level outcomes and exact public Blogger title/URL/post ID remain unverified. Latest watchdog 44031902031 and recovery 44031910495 skipped. PR #86 remains open. No intake, recovery or publishing dispatched.",
+    "outcome": "NEWS_FOUND: no new qualifying verified alert; ARTICLE_APPROVED: none newly established; PUBLISHER_TRIGGERED: none new; BLOGGER_API_LIVE: no new exact post verified; PUBLIC_URL_VERIFIED: none newly verified.",
     "publicationCreated": false
   },
   "publications": [
