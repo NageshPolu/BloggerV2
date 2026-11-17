@@ -785,5 +785,15 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "from-desk-to-supercomputer-nvidia-s-dgx-spark-and-the-new-era-of-local-hpc-20261116": {
+    "title": "From Desk to Supercomputer: NVIDIA’s DGX Spark and the New Era of Local HPC Development",
+    "label": "approved-from-desk-to-supercomputer-nvidia-s-dgx-spark-and-the-new-era-of-local-hpc-20261116",
+    "source_hosts": [
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-16",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
