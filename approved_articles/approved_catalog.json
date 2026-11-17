@@ -785,5 +785,15 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "nvidia-dgx-spark-desktop-scale-hpc-for-researchers-20261116": {
+    "title": "NVIDIA DGX Spark: Desktop‑Scale HPC for Researchers",
+    "label": "approved-nvidia-dgx-spark-desktop-scale-hpc-for-researchers-20261116",
+    "source_hosts": [
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-16",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
