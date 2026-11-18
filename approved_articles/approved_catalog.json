@@ -785,5 +785,15 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "nvidia-rtx-spark-compact-desktops-empowering-local-ai-workflows-20261118": {
+    "title": "NVIDIA RTX Spark Compact Desktops: Empowering Local AI Workflows",
+    "label": "approved-nvidia-rtx-spark-compact-desktops-empowering-local-ai-workflows-20261118",
+    "source_hosts": [
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-18",
+    "review_status": "approved_source_checked",
+    "quality_score": 10.0
   }
 }
