@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "standardizing-sap-successfactors-a-practical-guide-to-accelerating-hr-tran-20261118": {
+    "title": "Standardizing SAP SuccessFactors: A Practical Guide to Accelerating HR Transformation",
+    "label": "approved-standardizing-sap-successfactors-a-practical-guide-to-accelerating-hr-tran-20261118",
+    "source_hosts": [
+      "news.sap.com",
+      "pages.community.sap.com"
+    ],
+    "source_date": "2026-11-18",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
