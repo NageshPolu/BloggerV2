@@ -3,12 +3,12 @@
   "stream": "Unified SAP & SuccessFactors Intelligence Radar",
   "owner": "BloggerV2",
   "schedule": "hourly",
-  "updatedAt": "2026-11-18T00:43:00Z",
+  "updatedAt": "2026-11-18T19:39:48Z",
   "lastRun": {
-    "completedAt": "2026-11-18T00:43:00Z",
+    "completedAt": "2026-11-18T19:39:48Z",
     "status": "partial_verification",
-    "summary": "Fresh official-source searches checked global AI, SAP and SAP SuccessFactors. No additional high-priority, independently verified new announcement beyond previously alerted topics. Approved catalog and open editorial PRs checked; live Blogger history, latest publisher/watchdog/deployment run status and exact slot labels not independently verified. No intake, merge, recovery or publishing dispatched.",
-    "outcome": "NEWS_FOUND: no additional qualifying alert; ARTICLE_APPROVED: none newly verified; PUBLISHER_TRIGGERED: none; BLOGGER_API_LIVE: no new exact post verified; PUBLIC_URL_VERIFIED: none.",
+    "summary": "Fresh official-source AI, SAP and SuccessFactors searches identified Microsoft–Intel Azure infrastructure collaboration (announced Nov 17; posted Nov 18) and an SAP Autonomous HCM event held Nov 18. Other SAP/SuccessFactors releases reviewed were previously alerted. Approved catalog and open editorial PRs checked. Current public Blogger slot labels, exact live Blogger history, intake budget and latest publisher/watchdog run evidence not independently established. No intake, merge, recovery or publishing dispatched.",
+    "outcome": "NEWS_FOUND: Microsoft–Intel Azure collaboration, no verified new SAP or SuccessFactors release; ARTICLE_APPROVED: none; PUBLISHER_TRIGGERED: none; BLOGGER_API_LIVE: no new exact post verified; PUBLIC_URL_VERIFIED: none.",
     "publicationCreated": false
   },
   "publications": [
