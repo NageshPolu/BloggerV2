@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "google-gemini-4-hydrogen-and-flow-enterprise-implementation-and-workflow-s-20261112": {
+    "title": "Google Gemini 4 Hydrogen and Flow: Enterprise Implementation and Workflow Strategies",
+    "label": "approved-google-gemini-4-hydrogen-and-flow-enterprise-implementation-and-workflow-s-20261112",
+    "source_hosts": [
+      "blog.google",
+      "deepmind.google"
+    ],
+    "source_date": "2026-11-12",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
