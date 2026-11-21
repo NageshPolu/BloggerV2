@@ -785,5 +785,16 @@
     "source_date": "2026-11-06",
     "review_status": "approved_source_checked",
     "quality_score": 9.5
+  },
+  "ai-agents-in-action-operationalizing-real-time-data-and-physical-simulatio-20261120": {
+    "title": "AI Agents in Action: Operationalizing Real-Time Data and Physical Simulation",
+    "label": "approved-ai-agents-in-action-operationalizing-real-time-data-and-physical-simulatio-20261120",
+    "source_hosts": [
+      "blog.google",
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-20",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
