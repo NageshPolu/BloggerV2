@@ -133,6 +133,12 @@ def http(url, method='GET', data=None, headers=None, timeout=30):
                         reason = 'system_message'
                     elif 'input' in message and 'token' in message:
                         reason = 'input_token_limit'
+                    elif ('token' in message and ('limit' in message or 'too many' in message)):
+                        reason = 'token_limit'
+                    elif 'include_reasoning' in message:
+                        reason = 'reasoning_parameter'
+                    elif 'model' in message and ('not found' in message or 'deprecat' in message):
+                        reason = 'model_unavailable'
                 except (ValueError, AttributeError, OSError, TypeError):
                     pass
                 raise RuntimeError(f'{host} HTTP 400 ({reason})') from None
@@ -284,9 +290,12 @@ def _groq_generate(prompt, schema, purpose):
     if not key:
         raise RuntimeError('GROQ_API_KEY is not configured')
     # Different primary models for authoring and independent editorial review.
+    # Keep editorial review on a different model family from the writer.
+    # Qwen 3.8 is the current free-tier drafting fallback; Llama 3.3
+    # 70B was retired for free-tier use in August 2026.
     models = (['openai/gpt-oss-120b']
               if purpose == 'review' else
-              ['openai/gpt-oss-20b'])
+              ['openai/gpt-oss-20b', 'qwen/qwen3.8-27b'])
     # Never use the drafting model as a fallback reviewer: an independent
     # editorial model is required. If Groq rejects access, fail closed.
     errors = []
@@ -307,6 +316,11 @@ def _groq_generate(prompt, schema, purpose):
                 'temperature': 0.2,
                 'max_completion_tokens': int(os.getenv('GROQ_MAX_OUTPUT_TOKENS', '8192')),
             }
+            if model.startswith('qwen/'):
+                # Qwen supports hidden reasoning for JSON mode; GPT-OSS
+                # instead uses include_reasoning.
+                payload.pop('include_reasoning', None)
+                payload['reasoning_format'] = 'hidden'
             response = json.loads(http(
                 'https://api.groq.com/openai/v1/chat/completions',
                 'POST', payload, {'Authorization': 'Bearer ' + key}, timeout=75))
