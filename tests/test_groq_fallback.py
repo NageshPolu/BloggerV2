@@ -20,7 +20,7 @@ class GroqFallbackTests(unittest.TestCase):
                 with mock.patch.object(agent, "_record_gemini_attempt"):
                     result = agent._groq_generate("Return JSON", {"type": "object"}, "draft")
         self.assertEqual(result["title"], "Source-checked draft")
-        requests = [json.loads(c.args[2]) for c in http_mock.call_args_list]
+        requests = [c.args[2] for c in http_mock.call_args_list]
         self.assertEqual([r["model"] for r in requests],
                          ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"])
         self.assertEqual(requests[1]["reasoning_format"], "hidden")
@@ -33,7 +33,7 @@ class GroqFallbackTests(unittest.TestCase):
                     with self.assertRaisesRegex(RuntimeError, "Groq unavailable for review"):
                         agent._groq_generate("Review", {"type": "object"}, "review")
         self.assertEqual(http_mock.call_count, 1)
-        self.assertEqual(json.loads(http_mock.call_args.args[2])["model"],
+        self.assertEqual(http_mock.call_args.args[2]["model"],
                          "openai/gpt-oss-120b")
 
 
