@@ -8,23 +8,15 @@ import agent
 
 
 class GroqFallbackTests(unittest.TestCase):
-    def test_draft_uses_supported_qwen_fallback_on_groq_400(self):
-        ok = json.dumps({
-            "choices": [{"finish_reason": "stop",
-                         "message": {"content": '{"title":"Source-checked draft"}'}}]
-        }).encode()
+    def test_draft_413_fails_closed_without_calling_forbidden_qwen(self):
         with mock.patch.dict(os.environ, {"GROQ_API_KEY": "test-only"}, clear=False):
-            with mock.patch.object(agent, "http", side_effect=[
-                RuntimeError("api.groq.com HTTP 400 (invalid_request_unclassified)"), ok
-            ]) as http_mock:
-                with mock.patch.object(agent, "_record_gemini_attempt"):
-                    result = agent._groq_generate("Return JSON", {"type": "object"}, "draft")
-        self.assertEqual(result["title"], "Source-checked draft")
-        requests = [c.args[2] for c in http_mock.call_args_list]
-        self.assertEqual([r["model"] for r in requests],
-                         ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"])
-        self.assertEqual(requests[1]["reasoning_format"], "hidden")
-        self.assertNotIn("include_reasoning", requests[1])
+            with mock.patch.object(agent, "http", side_effect=RuntimeError("api.groq.com HTTP 413")) as http_mock:
+                with mock.patch.object(agent, "_record_gemini_attempt") as record:
+                    with self.assertRaisesRegex(RuntimeError, "Groq unavailable for draft"):
+                        agent._groq_generate("Return JSON", {"type": "object"}, "draft")
+        self.assertEqual(http_mock.call_count, 1)
+        self.assertEqual(http_mock.call_args.args[2]["model"], "openai/gpt-oss-20b")
+        self.assertTrue(any(c.args[0].get("status") == "REQUEST_SIZE" for c in record.call_args_list))
 
     def test_review_never_falls_back_to_drafting_model(self):
         with mock.patch.dict(os.environ, {"GROQ_API_KEY": "test-only"}, clear=False):
