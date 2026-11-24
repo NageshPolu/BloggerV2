@@ -629,6 +629,47 @@ def feed_candidates(slot, now, limit=24):
                     return found
     return found
 
+def sap_feature_topic_candidates(variant):
+    """Official, feature-specific 2H 2026 evidence bundles for diverse SAP topics.
+
+    Each deterministic retry starts with a distinct SAP Help feature rather
+    than re-reading the same generic release announcement / customer story.
+    Every page must still pass approved-domain, live-fetch, text and independent
+    editorial validation. URLs alone do not authorize publication.
+    """
+    base = 'https://help.sap.com/docs/successfactors-release-information/8e0d540f96474717bbf18df51e54e522/'
+    bundles = [
+        # Administrative release operations.
+        [base + 'e20f368b561b4cf6a8374d8a944669de.html',
+         base + '9a60315b7d2143bfa97500dd09c2a311.html'],
+        # Time valuation rule enhancements and effective dating.
+        [base + 'f6c1e1e7826743029f2e386254282859.html',
+         'https://help.sap.com/docs/PRODUCTS/8e0d540f96474717bbf18df51e54e522/8e461d5062cf4375adb7bc679937e9c5.html'],
+        # Succession nomination / model administration.
+        [base + 'ef5452faa8454c39add15b3accd59177.html',
+         'https://help.sap.com/docs/successfactors-succession-and-development/succession-management-with-mdf-position-based-nomination-and-integration-to-recruiting-test-script/update-succession-nominations-optional'],
+        # AI-assisted Learning administration.
+        [base + '2481872d3b76459c96e4aa3591c38f6f.html',
+         base + '5f6390091ead45dcb2dfde40accec1a5.html'],
+        # Administrator benefits console.
+        [base + 'd5a0b5b56ac24735951c623bb323e806.html',
+         'https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/second-half-2026-release-what-s-new-in-sap-successfactors-hcm/ba-p/14509247'],
+        # Business data audit observability.
+        [base + '1cf09593610646df867af7bff06e4b17.html',
+         base + 'e20f368b561b4cf6a8374d8a944669de.html'],
+        # Recruiting-specific administration.
+        [base + '5c2f288400534160a696e3d427f5cedc.html',
+         'https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/'],
+        # Succession model import/version validation.
+        [base + 'e5705b005ae14d929a6b2f806044cc62.html',
+         base + 'ef5452faa8454c39add15b3accd59177.html'],
+        # Time tracking planned shift classification.
+        ['https://help.sap.com/docs/PRODUCTS/8e0d540f96474717bbf18df51e54e522/e3c93c347fe445cebb3479190d0235d0.html',
+         base + '98642d87f082487e8021a94192dd45b2.html'],
+    ]
+    return bundles[max(0, int(variant)) % len(bundles)]
+
+
 def sap_seed_candidates(limit=20):
     """Discover SAP SuccessFactors pages from official SAP hubs when sitemap/feed discovery is sparse."""
     found = []
@@ -685,12 +726,12 @@ def public_research(slot, now):
     sitemap_urls = sitemap_candidates(slot, now)
     feed_urls = feed_candidates(slot, now)
     seed_urls = sap_seed_candidates() if slot == 'morning' else []
-    urls = list(dict.fromkeys(sitemap_urls + feed_urls + seed_urls))
-    # A failed duplicate candidate must not be regenerated from the same
-    # first four sources on every attempt. Rotate official source discovery,
-    # preserving all original URL/host/evidence checks and strict editorial review.
-    rotation = min(2, max(0, int(os.getenv('BLOGGER_RESEARCH_VARIANT', '0'))))
-    if rotation and urls:
+    rotation = max(0, int(os.getenv('BLOGGER_RESEARCH_VARIANT', '0')))
+    # Give every morning retry a DIFFERENT verified primary feature topic.
+    # Generic SAP release and customer-story pages remain fallback only.
+    focus_urls = sap_feature_topic_candidates(rotation) if slot == 'morning' else []
+    urls = list(dict.fromkeys(focus_urls + sitemap_urls + feed_urls + seed_urls))
+    if slot != 'morning' and rotation and urls:
         offset = min(len(urls) - 1, rotation * 4)
         urls = urls[offset:] + urls[:offset]
     sources, diagnostics = {}, {
@@ -699,6 +740,8 @@ def public_research(slot, now):
         'sitemap_candidates': sitemap_urls,
         'feed_candidates': feed_urls,
         'seed_candidates': seed_urls,
+        'feature_focus': focus_urls,
+        'research_variant': rotation,
         'candidates': [],
     }
     REPORT.mkdir(exist_ok=True)
@@ -871,7 +914,12 @@ def make_article(slot, now, history):
         'paragraphs (array of objects with heading, text, source_urls). '
         'Every paragraph must cite exact URLs from the supplied sources. Keep headings concise. '
         'Include a direct opening answer, useful descriptive headings and practical implications. '
-        'Research lead (not evidence): ' + research + '\nPRIMARY EVIDENCE: ' + evidence, slot, ARTICLE_SCHEMA, 'draft')
+        'Research lead (not evidence): ' + research
+        + '. For the morning article, focus on the FIRST official primary source feature '
+          'as the central topic. Avoid broad 2H release roundups, generic HR '
+          'transformation stories, or combining unrelated feature announcements. '
+          'Use other supplied sources only as supporting, directly related evidence.'
+        + '\nPRIMARY EVIDENCE: ' + evidence, slot, ARTICLE_SCHEMA, 'draft')
     used, words = validate_article_structure(article, sources)
     initial_words = words
     repaired = False
