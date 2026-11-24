@@ -1,0 +1,50 @@
+{
+  "title": "Editorial verification: SAP TechWolf completion and architectural readiness",
+  "event_date": "2026-11-16",
+  "article_draft_origin": "Groq GPT-OSS-20B draft, recovered from GitHub Actions run 45390584590 artifact 14917479759",
+  "editorial_revision": "Independently reviewed and substantively rewritten by GPT-6 using SAP's primary releases",
+  "reviewed_on": "2026-11-24",
+  "primary_sources": [
+    "https://news.sap.com/2026/11/sap-completes-acquisition-of-techwolf/",
+    "https://news.sap.com/2026/10/sap-to-acquire-techwolf-evidence-based-work-age-of-ai/"
+  ],
+  "cross_check": [
+    {
+      "claim": "Transaction completed",
+      "status": "supported",
+      "source": "November 16 SAP completion notice"
+    },
+    {
+      "claim": "Context graph for work spans tasks, skills and external labor market",
+      "status": "supported",
+      "source": "October 6 SAP acquisition announcement"
+    },
+    {
+      "claim": "TechWolf expected to ground workforce agent queries and make token usage more efficient",
+      "status": "supported_as_SAP_intention_not_proven_outcome",
+      "source": "November 16 and October 6 releases"
+    },
+    {
+      "claim": "Exact SuccessFactors tenant availability, API, licensing, processing regions or enablement dates",
+      "status": "unknown_not_asserted",
+      "source": "Neither public announcement establishes customer rollout specifics"
+    }
+  ],
+  "draft_claims_removed": [
+    "Unsubstantiated assertion that new integration is fully embedded or generally available for customer tenants",
+    "Unsubstantiated guarantee that grounding prevents hallucinations",
+    "Unsubstantiated enterprise cost saving or accuracy benchmark",
+    "Unsubstantiated deployment dates or licensing details"
+  ],
+  "editorial_controls": {
+    "two_primary_sources": true,
+    "link_citations": 12,
+    "hard_source_allowlist": "news.sap.com",
+    "independent_review_model": "GPT-6",
+    "draft_model": "openai/gpt-oss-20b",
+    "no_duplicate_new_post_assertion": true,
+    "live_publisher_required": true,
+    "public_blogger_readback_required": true
+  },
+  "quality_score": 9.1
+}

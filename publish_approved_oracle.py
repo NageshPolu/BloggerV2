@@ -17,6 +17,10 @@ TITLE = "Oracle and OpenAI Bring Enterprise Apps to ChatGPT: What Is Available, 
 LABEL = "approved-oracle-openai-2026-10-28"
 SOURCE_HOSTS = {"openai.com", "www.oracle.com"}
 DEST_HOSTS = {"nageshpolu.com", "www.nageshpolu.com"}
+# Set only by a catalog entry explicitly approved for a particular same-day
+# publication slot. All older approved articles keep their existing behavior.
+EXTRA_LABELS = []
+POST_CATEGORY = "AI News"
 
 
 def validate_content(content):
@@ -80,12 +84,20 @@ def main():
                                + "Matched title: " + repr(conflict["title"])
                                + "; URL: " + repr(conflict["url"])
                                + "; rule: " + conflict["reason"])
+    # The daily slot label is an additional idempotency key. Do not allow a
+    # manually reviewed handoff to create a second post in an occupied slot.
+    for slot_label in EXTRA_LABELS:
+        if slot_label.startswith("v2-"):
+            occupying = agent.single_post(blog.posts(slot_label))
+            if occupying and (not labeled or str(occupying["id"]) != str(labeled["id"])):
+                raise RuntimeError("Target daily publication slot already occupied; refusing duplicate.")
     post = labeled
     if post and post.get("title") != TITLE:
         raise RuntimeError("Approved label belongs to unrelated post.")
     if not post:
         post = blog.call("/posts", "POST",
-                         {"title": TITLE, "content": content, "labels": [LABEL, "AI News"]},
+                         {"title": TITLE, "content": content,
+                          "labels": [LABEL, POST_CATEGORY] + EXTRA_LABELS},
                          {"isDraft": "true"})
     post_id = str(post["id"])
     current = blog.call("/posts/" + post_id, query={"view": "ADMIN"})
