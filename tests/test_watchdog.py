@@ -22,20 +22,24 @@ class WatchdogSchedulingTests(unittest.TestCase):
         self.assertIsNone(
             watchdog.expected_slot(datetime.fromisoformat('2026-11-02T06:14:00+00:00')))
 
-    def test_evening_not_due_before_grace_period(self):
+    def test_evening_detected_five_minutes_after_deadline(self):
+        # Real Nov 24 17:06 CET watchdog must fail a missing evening slot.
         self.assertEqual(
-            watchdog.expected_slot(datetime.fromisoformat('2026-11-02T16:14:00+00:00')),
+            watchdog.expected_slot(datetime.fromisoformat('2026-11-24T16:04:00+00:00')),
             'morning')
         self.assertEqual(
-            watchdog.expected_slot(datetime.fromisoformat('2026-11-02T16:15:00+00:00')),
+            watchdog.expected_slot(datetime.fromisoformat('2026-11-24T16:06:00+00:00')),
             'evening')
+        self.assertEqual(
+            watchdog.due_checks(datetime.fromisoformat('2026-11-24T16:06:00+00:00')),
+            [('morning', '2026-11-24'), ('evening', '2026-11-24')])
 
     def test_dst_summer_slots_remain_local_time_aware(self):
         self.assertEqual(
             watchdog.expected_slot(datetime.fromisoformat('2026-09-07T05:15:00+00:00')),
             'morning')
         self.assertEqual(
-            watchdog.expected_slot(datetime.fromisoformat('2026-09-07T15:15:00+00:00')),
+            watchdog.expected_slot(datetime.fromisoformat('2026-09-07T15:05:00+00:00')),
             'evening')
 
     def test_overdue_slot_invokes_real_verification(self):

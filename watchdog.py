@@ -29,7 +29,7 @@ def expected_slot(now):
     for slot in ('evening', 'morning'):
         target = target_time(local.date().isoformat(), slot)
         minutes = (local - target).total_seconds() / 60
-        if minutes >= 15:
+        if minutes >= (5 if slot == 'evening' else 15):
             return slot
     return None
 
@@ -70,8 +70,12 @@ def due_checks(now):
     """Verify every due slot, not only the most recent one."""
     local = now.astimezone(AMSTERDAM)
     date = local.date().isoformat()
+    # Alert five minutes after the promised 17:00 slot: on 24 Nov the
+    # 17:06 CET watchdog passed despite no evening post because the prior
+    # 15-minute grace period had not expired. Preserve morning's grace.
     due = [(slot, date) for slot in ('morning', 'evening')
-           if local >= target_time(date, slot) + timedelta(minutes=15)]
+           if local >= target_time(date, slot) +
+           timedelta(minutes=5 if slot == 'evening' else 15)]
     if due:
         return due
     # After local midnight, inspect both slots from yesterday until today's
