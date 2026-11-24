@@ -43,6 +43,12 @@ def load_article(slug):
     return article_path, title, label, set(hosts)
 
 
+def _today_amsterdam():
+    import datetime
+    import agent
+    return datetime.datetime.now(agent.AMSTERDAM).date().isoformat()
+
+
 def approved_slot_metadata(slug):
     """Optional manually reviewed same-day catch-up, not a general bypass."""
     item = json.loads(CATALOG.read_text(encoding="utf-8"))[slug]
@@ -53,9 +59,7 @@ def approved_slot_metadata(slug):
     if not match or item.get("category") != "SAP SuccessFactors" or match.group(2) != "morning":
         raise RuntimeError("Unsupported or invalid approved daily-slot metadata.")
     # Prevent future-dated, misdated or historical relabeling as today's work.
-    import datetime
-    import agent
-    if match.group(1) != datetime.datetime.now(agent.AMSTERDAM).date().isoformat():
+    if match.group(1) != _today_amsterdam():
         raise RuntimeError("Approved catch-up label does not match current Amsterdam date.")
     evidence_file = ARTICLES / (slug + ".review.json")
     if not evidence_file.is_file():
