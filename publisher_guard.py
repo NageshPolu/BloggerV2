@@ -162,12 +162,23 @@ def generate_unique_article(make_article, slot, now, history, max_candidates=5):
             try:
                 article, review = make_article(slot, now, editorial_history)
             except RuntimeError as exc:
-                # An independently rejected draft must never be published. Try
-                # the next official-source research variant instead of failing
-                # the entire slot on the first low-scoring candidate.
-                if 'Editorial gate rejected after bounded revision:' not in str(exc):
+                # Missing verified sources or an independently rejected candidate
+                # must NEVER be published. For morning only, test a different
+                # authoritative topic bundle instead of reverting to recycled
+                # generic release announcements.
+                error = str(exc)
+                no_sources = (slot == 'morning' and
+                              'Fewer than 2 readable primary source(s)' in error)
+                quality_rejection = 'Editorial gate rejected after bounded revision:' in error
+                if not (no_sources or quality_rejection):
                     raise
-                excluded.append('Rejected editorial candidate from research variant ' + str(attempt))
+                selection_trace.append({
+                    'variant': attempt,
+                    'outcome': ('REJECTED_UNVERIFIABLE_SOURCES' if no_sources
+                                else 'REJECTED_INDEPENDENT_EDITORIAL'),
+                    'reason': error[:300],
+                })
+                excluded.append('Rejected topic from research variant ' + str(attempt))
                 continue
             match = duplicate_title_match(article.get('title', ''), history)
             repeated = duplicate_title_match(article.get('title', ''),

@@ -630,46 +630,36 @@ def feed_candidates(slot, now, limit=24):
     return found
 
 def sap_feature_topic_candidates(variant):
-    """Official, feature-specific 2H 2026 evidence bundles for diverse SAP topics.
+    """Distinct, readable, first-party SAP News article pairs.
 
-    Each deterministic retry starts with a distinct SAP Help feature rather
-    than re-reading the same generic release announcement / customer story.
-    Every page must still pass approved-domain, live-fetch, text and independent
-    editorial validation. URLs alone do not authorize publication.
+    Runtime evidence 2026-11-24: help.sap.com article pages are JS shells with
+    insufficient text; community.sap.com returns HTTP 403 on GitHub runners.
+    news.sap.com full articles passed the same source_page reader in production.
+    Source verification still happens LIVE on every attempt, and 2 sources
+    plus independent editorial review remain mandatory.
     """
-    base = 'https://help.sap.com/docs/successfactors-release-information/8e0d540f96474717bbf18df51e54e522/'
+    base = "https://news.sap.com/"
     bundles = [
-        # Administrative release operations.
-        [base + 'e20f368b561b4cf6a8374d8a944669de.html',
-         base + '9a60315b7d2143bfa97500dd09c2a311.html'],
-        # Time valuation rule enhancements and effective dating.
-        [base + 'f6c1e1e7826743029f2e386254282859.html',
-         'https://help.sap.com/docs/PRODUCTS/8e0d540f96474717bbf18df51e54e522/8e461d5062cf4375adb7bc679937e9c5.html'],
-        # Succession nomination / model administration.
-        [base + 'ef5452faa8454c39add15b3accd59177.html',
-         'https://help.sap.com/docs/successfactors-succession-and-development/succession-management-with-mdf-position-based-nomination-and-integration-to-recruiting-test-script/update-succession-nominations-optional'],
-        # AI-assisted Learning administration.
-        [base + '2481872d3b76459c96e4aa3591c38f6f.html',
-         base + '5f6390091ead45dcb2dfde40accec1a5.html'],
-        # Administrator benefits console.
-        [base + 'd5a0b5b56ac24735951c623bb323e806.html',
-         'https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/second-half-2026-release-what-s-new-in-sap-successfactors-hcm/ba-p/14509247'],
-        # Business data audit observability.
-        [base + '1cf09593610646df867af7bff06e4b17.html',
-         base + 'e20f368b561b4cf6a8374d8a944669de.html'],
-        # Recruiting-specific administration.
-        [base + '5c2f288400534160a696e3d427f5cedc.html',
-         'https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/'],
-        # Succession model import/version validation.
-        [base + 'e5705b005ae14d929a6b2f806044cc62.html',
-         base + 'ef5452faa8454c39add15b3accd59177.html'],
-        # Time tracking planned shift classification.
-        ['https://help.sap.com/docs/PRODUCTS/8e0d540f96474717bbf18df51e54e522/e3c93c347fe445cebb3479190d0235d0.html',
-         base + '98642d87f082487e8021a94192dd45b2.html'],
+        # The completed transaction and its original technical context.
+        [base + "2026/11/sap-completes-acquisition-of-techwolf/",
+         base + "2026/10/sap-to-acquire-techwolf-evidence-based-work-age-of-ai/"],
+        # Governed workforce metrics: newer customer implementation + analysis.
+        [base + "2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/",
+         base + "2026/08/people-analytics-powering-workforce-decision-making/"],
+        # Workforce Scheduling operations and compliant time capture.
+        [base + "2026/09/sap-recognized-gartner-magic-quadrant-workforce-management-technology/",
+         base + "2026/04/sap-successfactors-1h-2026-release/"],
+        # Connected recruiting and recruiting experience.
+        [base + "2026/11/sap-recognized-gartner-peer-insights-talent-acquisition/",
+         base + "2026/06/future-of-hiring-sap-runs-smartrecruiters/"],
+        # Concrete admin audit/permissions AI agents and related 2H release.
+        [base + "2026/10/ai-release-highlights-q3-2026/",
+         base + "2026/10/sap-successfactors-2h-2026-release/"],
+        # Pay transparency as an EC + People Intelligence data design topic.
+        [base + "2026/05/eu-pay-transparency-deadline-what-hr-leaders-need-to-do/",
+         base + "2026/02/new-capabilities-advance-pay-equity-aeu-pay-transparency-compliance/"],
     ]
-    # Put admin-relevant Benefits, Time, Succession and Learning topics first.
-    order = [4, 1, 2, 3, 0, 5, 6, 7, 8]
-    return bundles[order[max(0, int(variant)) % len(order)]]
+    return bundles[max(0, int(variant)) % len(bundles)]
 
 
 def sap_seed_candidates(limit=20):
@@ -725,17 +715,22 @@ def ai_source_window(age_days, has_fresh):
 
 
 def public_research(slot, now):
-    sitemap_urls = sitemap_candidates(slot, now)
-    feed_urls = feed_candidates(slot, now)
-    seed_urls = sap_seed_candidates() if slot == 'morning' else []
     rotation = max(0, int(os.getenv('BLOGGER_RESEARCH_VARIANT', '0')))
-    # Give every morning retry a DIFFERENT verified primary feature topic.
-    # Generic SAP release and customer-story pages remain fallback only.
-    focus_urls = sap_feature_topic_candidates(rotation) if slot == 'morning' else []
-    urls = list(dict.fromkeys(focus_urls + sitemap_urls + feed_urls + seed_urls))
-    if slot != 'morning' and rotation and urls:
-        offset = min(len(urls) - 1, rotation * 4)
-        urls = urls[offset:] + urls[:offset]
+    if slot == 'morning':
+        # Do not silently fall back to old omnibus releases and customer stories
+        # when a topic bundle is unreadable. The caller tries the NEXT distinct
+        # topic with its own two authoritative, LIVE-fetched primary sources.
+        focus_urls = sap_feature_topic_candidates(rotation)
+        sitemap_urls, feed_urls, seed_urls = [], [], []
+        urls = list(focus_urls)
+    else:
+        sitemap_urls = sitemap_candidates(slot, now)
+        feed_urls = feed_candidates(slot, now)
+        seed_urls, focus_urls = [], []
+        urls = list(dict.fromkeys(sitemap_urls + feed_urls))
+        if rotation and urls:
+            offset = min(len(urls) - 1, rotation * 4)
+            urls = urls[offset:] + urls[:offset]
     sources, diagnostics = {}, {
         'slot': slot,
         'now_utc': now.astimezone(timezone.utc).isoformat(),
