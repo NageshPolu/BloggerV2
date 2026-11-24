@@ -49,7 +49,7 @@ def approved_slot_metadata(slug):
     label = item.get("slot_label")
     if label is None:
         return [], "AI News"
-    match = re.fullmatch(r"v2-(20\\d{2}-\\d{2}-\\d{2})-(morning|evening)", label)
+    match = re.fullmatch(r"v2-(20[0-9]{2}-[0-9]{2}-[0-9]{2})-(morning|evening)", label)
     if not match or item.get("category") != "SAP SuccessFactors" or match.group(2) != "morning":
         raise RuntimeError("Unsupported or invalid approved daily-slot metadata.")
     # Prevent future-dated, misdated or historical relabeling as today's work.
