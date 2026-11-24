@@ -1,7 +1,6 @@
 guarded BloggerV2 publication recovery
-slot=morning
+slot=evening
 date=2026-11-24
-origin_failed_run=45385714560
-repair_main_commit=ca3e1e9df48401b3737350ab54178f5ff839efc9
-reason=Use verified readable SAP News feature bundles, skip source failures safely; retain two source verification, independent review, duplicate screening and exact URL readback
-unique_recovery=20261124-morning-pr90-45385714560
+origin_missing_evening=45423125829
+reason=At 20:16 Europe/Amsterdam 24-Nov evening slot overdue; perform exact-slot idempotent publication through publisher_guard; preserve source, freshness, duplicate and independent reviewer gates
+unique_recovery=20261124-evening-45423125829
