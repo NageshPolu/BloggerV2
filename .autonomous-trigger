@@ -1,4 +1,7 @@
-approved-source-checked catalog handoff
-slug=scaling-agentic-ai-the-infrastructure-shift-in-compute-and-connectivity-20261106
-reason=Publish pre-reviewed evergreen AI infrastructure article, independent duplicate and exact Blogger public checks; queued after running morning recovery
-unique=20261124-approved-ai-infrastructure-45385714560
+guarded BloggerV2 publication recovery
+slot=morning
+date=2026-11-24
+origin_failed_run=45385714560
+repair_main_commit=ca3e1e9df48401b3737350ab54178f5ff839efc9
+reason=Use verified readable SAP News feature bundles, skip source failures safely; retain two source verification, independent review, duplicate screening and exact URL readback
+unique_recovery=20261124-morning-pr90-45385714560
