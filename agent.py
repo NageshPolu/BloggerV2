@@ -290,12 +290,11 @@ def _groq_generate(prompt, schema, purpose):
     if not key:
         raise RuntimeError('GROQ_API_KEY is not configured')
     # Different primary models for authoring and independent editorial review.
-    # Keep editorial review on a different model family from the writer.
-    # Qwen 3.8 is the current free-tier drafting fallback; Llama 3.3
-    # 70B was retired for free-tier use in August 2026.
+    # Qwen is denied by this project's key (HTTP 403 observed 2026-11-23).
+    # Keep a separate independent review model; never bypass editorial checks.
     models = (['openai/gpt-oss-120b']
               if purpose == 'review' else
-              ['openai/gpt-oss-20b', 'qwen/qwen3.8-27b'])
+              ['openai/gpt-oss-20b'])
     # Never use the drafting model as a fallback reviewer: an independent
     # editorial model is required. If Groq rejects access, fail closed.
     errors = []
@@ -316,11 +315,10 @@ def _groq_generate(prompt, schema, purpose):
                 'temperature': 0.2,
                 'max_completion_tokens': int(os.getenv('GROQ_MAX_OUTPUT_TOKENS', '8192')),
             }
-            if model.startswith('qwen/'):
-                # Qwen supports hidden reasoning for JSON mode; GPT-OSS
-                # instead uses include_reasoning.
-                payload.pop('include_reasoning', None)
-                payload['reasoning_format'] = 'hidden'
+            # Diagnose real body size safely without logging prompt or credentials.
+            _record_gemini_attempt({'provider': 'groq', 'purpose': purpose,
+                                    'model': model, 'status': 'REQUEST_SIZE',
+                                    'request_bytes': len(json.dumps(payload).encode('utf-8'))})
             response = json.loads(http(
                 'https://api.groq.com/openai/v1/chat/completions',
                 'POST', payload, {'Authorization': 'Bearer ' + key}, timeout=75))
@@ -847,14 +845,20 @@ def make_article(slot, now, history):
                 + ' days. Prefer the newest supplied announcement. Verify the announcement date, '
                   'not merely the page crawl date; do not reuse old news.'))
     # Bound evidence size so free-tier generation has predictable context/output budgets.
-    compact_sources = {url: text[:int(os.getenv('ARTICLE_SOURCE_CHARS', '9000'))]
-                       for url, text in list(sources.items())[:int(os.getenv('ARTICLE_MAX_SOURCES', '4'))]}
+    # Bound input independently of larger workflow environment defaults.
+    # Production evidence showed Groq HTTP 413 on full drafts, while tiny
+    # model probes passed. Retain at least two sources for the SAP article.
+    source_chars = min(1200, max(700, int(os.getenv('ARTICLE_SOURCE_CHARS', '9000'))))
+    source_count = min(3, max(2, int(os.getenv('ARTICLE_MAX_SOURCES', '4'))))
+    compact_sources = {url: text[:source_chars]
+                       for url, text in list(sources.items())[:source_count]}
     evidence = json.dumps(compact_sources)
     research = ('Public-source discovery only. Select one coherent topic supported by the supplied '
                 'primary evidence. For evening AI, one authoritative fresh announcement is sufficient '
                 'when it supports all factual claims; cite additional supplied primary sources when a '
                 'claim requires them. Do not add facts from model memory or web search.')
-    recent_titles = [p.get('title', '') for p in history[:int(os.getenv('ARTICLE_HISTORY_TITLES', '100'))] if p.get('title')]
+    recent_limit = min(10, max(0, int(os.getenv('ARTICLE_HISTORY_TITLES', '100'))))
+    recent_titles = [p.get('title', '')[:160] for p in history[:recent_limit] if p.get('title')]
     article = gemini(
         'Return JSON only. Write an original 750-900 word English article for nageshpolu.com. The final article MUST contain at least 650 words. Use 6-7 substantive paragraphs, normally 100-140 words each. '
         'Choose a materially different practitioner topic/angle from every title in RECENT TITLES. Do not merely rewrite or rename a recent topic. '
@@ -928,7 +932,7 @@ def make_article(slot, now, history):
                 + '-day source window; SuccessFactors advice valid currently), '
                 'and reasons (array of strings). Do not inflate scores to meet a threshold. '
                 'Subject: ' + subject + '. Current UTC: ' + now.isoformat()
-                + '\\nARTICLE: ' + json.dumps(article) + '\\nRECENT POSTS: ' + json.dumps(review_post_summaries(history, limit=int(os.getenv('ARTICLE_HISTORY_TITLES', '100'))))
+                + '\\nARTICLE: ' + json.dumps(article) + '\\nRECENT POSTS: ' + json.dumps(review_post_summaries(history, limit=recent_limit))
                 + '\\nPRIMARY EVIDENCE: ' + evidence, slot, REVIEW_SCHEMA, 'review')
         except RuntimeError as exc:
             # Never publish without an independent editorial review.
