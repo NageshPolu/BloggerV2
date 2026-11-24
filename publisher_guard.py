@@ -1,6 +1,7 @@
 """Deterministic safety guards layered over the Blogger publisher."""
 import os
 import re
+import json
 from difflib import SequenceMatcher
 import agent
 
@@ -147,9 +148,10 @@ def _sap_hr_ai_topic(article):
     return any(term in text for term in SAP_AI_TERMS)
 
 
-def generate_unique_article(make_article, slot, now, history, max_candidates=3):
+def generate_unique_article(make_article, slot, now, history, max_candidates=5):
     """Diversify verified evidence for retries without bypassing editorial review."""
     excluded = []
+    selection_trace = []
     previous_variant = os.environ.get('BLOGGER_RESEARCH_VARIANT')
     try:
         for attempt in range(max_candidates):
@@ -170,6 +172,13 @@ def generate_unique_article(make_article, slot, now, history, max_candidates=3):
             match = duplicate_title_match(article.get('title', ''), history)
             repeated = duplicate_title_match(article.get('title', ''),
                                              [{'title': title} for title in excluded])
+            selection_trace.append({
+                'variant': attempt,
+                'candidate_title': article.get('title', '')[:250],
+                'historical_duplicate': match,
+                'repeated_candidate': repeated,
+                'outcome': 'ACCEPTED' if not match and not repeated else 'REJECTED_DUPLICATE',
+            })
             if not match and not repeated:
                 return article, review
             # Discard the source-grounded duplicate; independently review next topic.
@@ -177,6 +186,11 @@ def generate_unique_article(make_article, slot, now, history, max_candidates=3):
             if match:
                 excluded.append(match['title'])
     finally:
+        # Persist structured, non-secret rejection evidence: the next incident
+        # can distinguish a genuine repeated topic from fuzzy-title collisions.
+        agent.REPORT.mkdir(exist_ok=True)
+        (agent.REPORT / 'topic-selection-diagnostics.json').write_text(
+            json.dumps({'slot': slot, 'attempted': selection_trace}, indent=2))
         if previous_variant is None:
             os.environ.pop('BLOGGER_RESEARCH_VARIANT', None)
         else:
