@@ -26,7 +26,7 @@ class BoundedPromptTests(unittest.TestCase):
             "event_date": "2026-11-24",
             "paragraphs": [
                 {"heading": "Practical check " + str(i),
-                 "text": ("Supported implementation finding " * 25),
+                 "text": ("Supported implementation finding " * 40),
                  "source_urls": [urls[i % 2]]} for i in range(6)
             ],
         }
