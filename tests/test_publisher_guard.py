@@ -5,6 +5,24 @@ from unittest import mock
 
 
 class PublisherGuardTests(unittest.TestCase):
+    def test_official_feature_sources_change_across_research_variants(self):
+        seen = [agent.sap_feature_topic_candidates(i) for i in range(5)]
+        self.assertEqual(len({bundle[0] for bundle in seen}), 5)
+        self.assertIn('d5a0b5b56ac24735951c623bb323e806', seen[0][0])
+        self.assertTrue(all(agent.allowed_url(url, 'morning')
+                            for bundle in seen for url in bundle))
+
+    def test_unique_feature_can_be_selected_after_three_duplicate_candidates(self):
+        history = [{'title': 'Existing Topic'}]
+        generated = iter(['Existing Topic', 'Existing Topic',
+                          'Existing Topic', 'Novel Release Center Feature'])
+        def generate(slot, now, recent):
+            return {'title': next(generated)}, {'quality': 95}
+        article, review = publisher_guard.generate_unique_article(
+            generate, 'morning', None, history, max_candidates=5)
+        self.assertEqual(article['title'], 'Novel Release Center Feature')
+        self.assertEqual(review['quality'], 95)
+
     def test_duplicate_retry_rotates_research_sources_and_restores_environment(self):
         import os
         history = [{'title': 'SAP SuccessFactors Joule Assistant Operational Guide'}]
