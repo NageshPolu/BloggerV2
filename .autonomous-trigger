@@ -1,7 +1,7 @@
 guarded missed-slot recovery only
 slot=morning
-date=2026-11-23
-origin_failed_run=45203723052
-repair_main_commit=a47b6882c795ffeb2906ec91033a43307cfa7d61
-reason=missing verified morning publication after provider fallback repair; keep existing editorial and duplicate gates
-unique_recovery=20261123-morning-45203723052-pr87
+date=2026-11-24
+origin_failed_run=45313243970
+repair_main_commit=4a6bf5fe0ca99f234628e8e7f532fcd8196881de
+reason=24 Nov morning missing; bounded Groq provider payload repair, maintain source, duplicate and independent review gates
+unique_recovery=20261124-morning-pr88-45313243970
