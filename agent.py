@@ -667,7 +667,7 @@ def sap_feature_topic_candidates(variant):
         ['https://help.sap.com/docs/PRODUCTS/8e0d540f96474717bbf18df51e54e522/e3c93c347fe445cebb3479190d0235d0.html',
          base + '98642d87f082487e8021a94192dd45b2.html'],
     ]
-    return bundles[max(0, int(variant)) % len(bundles)]
+    # Put admin-relevant Benefits, Time, Succession and Learning topics first.\n    order = [4, 1, 2, 3, 0, 5, 6, 7, 8]\n    return bundles[order[max(0, int(variant)) % len(order)]]
 
 
 def sap_seed_candidates(limit=20):
