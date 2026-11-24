@@ -1,7 +1,4 @@
-guarded BloggerV2 current-date recovery
-slot=morning
-date=2026-11-24
-origin_failed_run=45379857878
-repair_main_commit=c80ee9bf9a47287dedfe3099f2723d556c21357d
-reason=Previous recovery exhausted same-topic candidates; use official feature topic bundles with every original quality, duplicate and ID verification gate
-unique_recovery=20261124-morning-pr89-45379857878
+approved-source-checked catalog handoff
+slug=scaling-agentic-ai-the-infrastructure-shift-in-compute-and-connectivity-20261106
+reason=Publish pre-reviewed evergreen AI infrastructure article, independent duplicate and exact Blogger public checks; queued after running morning recovery
+unique=20261124-approved-ai-infrastructure-45385714560
