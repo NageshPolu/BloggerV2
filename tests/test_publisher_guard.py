@@ -8,9 +8,55 @@ class PublisherGuardTests(unittest.TestCase):
     def test_official_feature_sources_change_across_research_variants(self):
         seen = [agent.sap_feature_topic_candidates(i) for i in range(5)]
         self.assertEqual(len({bundle[0] for bundle in seen}), 5)
-        self.assertIn('d5a0b5b56ac24735951c623bb323e806', seen[0][0])
+        self.assertIn('/2026/11/sap-completes-acquisition-of-techwolf/', seen[0][0])
+        self.assertTrue(all(len(bundle) == 2 for bundle in seen))
+        self.assertTrue(all(url.startswith('https://news.sap.com/')
+                            for bundle in seen for url in bundle))
         self.assertTrue(all(agent.allowed_url(url, 'morning')
                             for bundle in seen for url in bundle))
+
+    def test_unreadable_official_feature_pair_tries_new_pair_without_bypass(self):
+        history = []
+        attempts = []
+        def generate(slot, now, recent):
+            import os
+            variant = int(os.environ['BLOGGER_RESEARCH_VARIANT'])
+            attempts.append(variant)
+            if variant == 0:
+                raise RuntimeError('Fewer than 2 readable primary source(s) discovered from approved publisher discovery.')
+            return {'title': 'Verified distinct topic'}, {'quality': 97}
+        article, review = publisher_guard.generate_unique_article(
+            generate, 'morning', None, history, max_candidates=3)
+        self.assertEqual(attempts, [0, 1])
+        self.assertEqual(article['title'], 'Verified distinct topic')
+        self.assertEqual(review['quality'], 97)
+
+    def test_unreadable_official_sources_fail_closed_after_variants(self):
+        def generate(slot, now, recent):
+            raise RuntimeError('Fewer than 2 readable primary source(s) discovered from approved publisher discovery.')
+        with self.assertRaisesRegex(RuntimeError, 'No unique topic'):
+            publisher_guard.generate_unique_article(
+                generate, 'morning', None, [], max_candidates=2)
+
+    def test_morning_research_does_not_revert_to_recycled_generic_sitemaps(self):
+        from datetime import datetime, timezone
+        import tempfile
+        from pathlib import Path
+        urls = agent.sap_feature_topic_candidates(0)
+        with tempfile.TemporaryDirectory() as directory:
+            with mock.patch.object(agent, 'REPORT', Path(directory)):
+                with mock.patch.dict('os.environ', {'BLOGGER_RESEARCH_VARIANT': '0'}):
+                    with mock.patch.object(agent, 'sitemap_candidates', side_effect=AssertionError('sitemap called')):
+                        with mock.patch.object(agent, 'feed_candidates', side_effect=AssertionError('feed called')):
+                            with mock.patch.object(agent, 'sap_seed_candidates', side_effect=AssertionError('seed called')):
+                                with mock.patch.object(agent, 'source_page', side_effect=[
+                                    ('<time>2026</time>', 'Source article one ' * 30),
+                                    ('<time>2026</time>', 'Source article two ' * 30),
+                                ]) as sources:
+                                    got, freshness = agent.public_research(
+                                        'morning', datetime(2026, 11, 24, tzinfo=timezone.utc))
+        self.assertEqual(list(got), urls)
+        self.assertEqual(sources.call_count, 2)
 
     def test_unique_feature_can_be_selected_after_three_duplicate_candidates(self):
         history = [{'title': 'Existing Topic'}]
