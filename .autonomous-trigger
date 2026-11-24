@@ -1,7 +1,7 @@
-guarded missed-slot recovery only
+guarded BloggerV2 current-date recovery
 slot=morning
 date=2026-11-24
-origin_failed_run=45313243970
-repair_main_commit=4a6bf5fe0ca99f234628e8e7f532fcd8196881de
-reason=24 Nov morning missing; bounded Groq provider payload repair, maintain source, duplicate and independent review gates
-unique_recovery=20261124-morning-pr88-45313243970
+origin_failed_run=45379857878
+repair_main_commit=c80ee9bf9a47287dedfe3099f2723d556c21357d
+reason=Previous recovery exhausted same-topic candidates; use official feature topic bundles with every original quality, duplicate and ID verification gate
+unique_recovery=20261124-morning-pr89-45379857878
