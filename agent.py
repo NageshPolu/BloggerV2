@@ -833,6 +833,39 @@ def review_post_summaries(history, limit=100):
     ]
 
 
+
+def trim_minor_article_overshoot(article, sources, max_words=1100):
+    """Remove complete trailing sentences from modest length overruns.
+
+    This is only a candidate edit: all downstream evidence and independent
+    review gates still run on the adjusted article. Never cut a sentence in
+    half, remove a paragraph/citation or trim below the 600-word minimum.
+    """
+    used, words = validate_article_structure(article, sources)
+    if words <= max_words or words > 1350:
+        return article
+    revised = json.loads(json.dumps(article))
+    for _ in range(40):
+        if words <= max_words:
+            break
+        choices = []
+        for index, paragraph in enumerate(revised['paragraphs']):
+            sentences = re.split(r'(?<=[.!?])\s+(?=[A-Z0-9])', paragraph['text'].strip())
+            if len(sentences) < 2:
+                continue
+            remaining = ' '.join(sentences[:-1]).strip()
+            removed = len(sentences[-1].split())
+            if removed < 3 or len(remaining.split()) < 60 or words - removed < 600:
+                continue
+            choices.append((len(paragraph['text'].split()), index, remaining))
+        if not choices:
+            break
+        _, index, remaining = max(choices)
+        revised['paragraphs'][index]['text'] = remaining
+        used, words = validate_article_structure(revised, sources)
+    return revised
+
+
 def repair_editorial_revision_length(article, sources, evidence, slot, now,
                                      minimum_cited, freshness_days):
     """Restore editorial rewrite length with bounded evidence-grounded repairs.
@@ -841,6 +874,7 @@ def repair_editorial_revision_length(article, sources, evidence, slot, now,
     editorial re-review. Factual source coverage and freshness stay mandatory.
     """
     for attempt in range(3):
+        article = trim_minor_article_overshoot(article, sources)
         used, words = validate_article_structure(article, sources)
         if len(used) < minimum_cited:
             raise RuntimeError('Editorial revision failed source coverage gate.')
@@ -919,6 +953,8 @@ def make_article(slot, now, history):
         + '\nPRIMARY EVIDENCE: ' + evidence, slot, ARTICLE_SCHEMA, 'draft')
     used, words = validate_article_structure(article, sources)
     initial_words = words
+    article = trim_minor_article_overshoot(article, sources)
+    used, words = validate_article_structure(article, sources)
     repaired = False
     for repair_attempt in range(2):
         if words >= 600:
@@ -963,6 +999,9 @@ def make_article(slot, now, history):
         if not 0 <= (now.date() - date).days <= freshness_days:
             raise RuntimeError('AI announcement date is stale or in the future.')
     for revision_round in range(3):
+        # Model revisions can add a few excess sentences. Fix length before
+        # independent source-grounded review rather than wasting provider quota.
+        article = trim_minor_article_overshoot(article, sources)
         try:
             review = gemini(
                 'You are an independent strict editor. Return JSON only. Do not trust the writer. '
