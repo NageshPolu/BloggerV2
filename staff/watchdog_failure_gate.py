@@ -171,8 +171,8 @@ def main():
         output = os.getenv('GITHUB_OUTPUT')
         if output:
             with open(output, 'a', encoding='utf-8') as file:
-                file.write('missing_date=' + date + '\\n')
-                file.write('missing_slots=' + ','.join(slots) + '\\n')
+                file.write('missing_date=' + date + '\n')
+                file.write('missing_slots=' + ','.join(slots) + '\n')
         print('Recovery targets:', date, ','.join(slots))
         return 0
     if state == 'PUBLIC_VERIFICATION_BLOCKED':
