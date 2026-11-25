@@ -1080,8 +1080,10 @@ class Blogger:
         return result
 
 
-def run_slot(blog, slot, now, immediate=False):
-    date = now.astimezone(AMSTERDAM).date().isoformat()
+def run_slot(blog, slot, now, immediate=False, intended_date=None):
+    # A bounded delayed recovery may label YESTERDAY'S missed slot, but
+    # Blogger's publication timestamp remains the actual time of publishing.
+    date = intended_date or now.astimezone(AMSTERDAM).date().isoformat()
     label = 'v2-' + date + '-' + slot
     target = target_time(date, slot)
     post = single_post(blog.posts(label))
@@ -1148,6 +1150,8 @@ def main():
     parser.add_argument('--mode', choices=['preflight', 'run', 'research'], default='preflight')
     parser.add_argument('--slot', choices=['auto', 'morning', 'evening'], default='auto')
     parser.add_argument('--immediate', action='store_true')
+    parser.add_argument('--catchup-date', default=None,
+                        help='Yesterday only, evening only, within 24 hours; never backdates Blogger')
     args = parser.parse_args()
     names = ['GEMINI_API_KEY'] if args.mode == 'research' else REQUIRED
     missing = [k for k in names if not os.getenv(k)]
@@ -1171,11 +1175,21 @@ def main():
         blog.posts(history=True)
         print('Blogger authorization and destination verified. No post created.')
         return
+    if args.catchup_date:
+        # Tight authorization envelope: never relabel an arbitrary historical
+        # article or change an actual Blogger publication timestamp.
+        local_date = now.astimezone(AMSTERDAM).date()
+        yesterday = (local_date - timedelta(days=1)).isoformat()
+        if (args.mode != 'run' or args.slot != 'evening'
+                or args.catchup_date != yesterday
+                or not (timedelta(0) <= now - target_time(yesterday, 'evening').astimezone(timezone.utc)
+                        <= timedelta(hours=24))):
+            raise RuntimeError('Catch-up permitted only for yesterday evening within 24 hours.')
     slots = due_slots(now) if args.slot == 'auto' else [args.slot]
     failures = []
     for slot in slots:
         try:
-            result = run_slot(blog, slot, now, args.immediate)
+            result = run_slot(blog, slot, now, args.immediate, args.catchup_date)
         except Exception as e:
             result = {'status': 'FAIL', 'error': str(e)}
             failures.append(slot)
