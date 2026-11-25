@@ -1,0 +1,93 @@
+"""Unattended Blogger escalation: duplicate safety and verified resolution."""
+import json
+import os
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest import mock
+
+from staff import blogger_sla_incident as incident
+
+
+class BloggerIncidentTests(unittest.TestCase):
+    def test_overnight_incident_belongs_to_original_calendar_day(self):
+        self.assertEqual(
+            incident.incident_date(datetime(2026, 11, 25, 6, 0, tzinfo=timezone.utc)),
+            "2026-11-24")
+        self.assertEqual(
+            incident.incident_date(datetime(2026, 11, 25, 6, 15, tzinfo=timezone.utc)),
+            "2026-11-25")
+
+    def test_failed_recovery_opens_one_issue_not_spam(self):
+        now = datetime(2026, 11, 25, 17, 30, tzinfo=timezone.utc)
+        with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "NageshPolu/BloggerV2",
+                                          "GITHUB_RUN_ID": "12345"}):
+            with mock.patch.object(incident, "find_issue", return_value=None):
+                with mock.patch.object(incident, "api_request", return_value={
+                        "html_url": "https://github.com/NageshPolu/BloggerV2/issues/123"}) as request:
+                    incident.open_incident(now)
+                    self.assertEqual(request.call_count, 1)
+                    self.assertEqual(request.call_args.args[1], "POST")
+                    payload = request.call_args.args[2]
+                    self.assertEqual(payload["title"], incident.PREFIX + "2026-11-25")
+                    self.assertIn("@NageshPolu", payload["body"])
+                    self.assertIn("/actions/runs/12345", payload["body"])
+            with mock.patch.object(incident, "find_issue", return_value={
+                    "number": 123, "state": "open", "html_url": "https://github.com/example/issues/123"}):
+                with mock.patch.object(incident, "api_request") as request:
+                    incident.open_incident(now)
+                    request.assert_not_called()
+
+    def test_unverified_or_missing_evening_never_closes_incident(self):
+        now = datetime(2026, 11, 25, 17, 30, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as dirname:
+            with mock.patch.object(incident, "REPORT", Path(dirname)):
+                with mock.patch("watchdog.due_checks", return_value=[
+                    ("morning", "2026-11-25"), ("evening", "2026-11-25")]):
+                    morning = {"status": "COMPLETE", "slot": "morning",
+                               "label": "v2-2026-11-25-morning", "post_id": "1",
+                               "url": "https://www.nageshpolu.com/morning"}
+                    (Path(dirname) / "watchdog-2026-11-25-morning.json").write_text(json.dumps(morning))
+                    with mock.patch.object(incident, "find_issue") as search:
+                        incident.resolve_incident(now)
+                        search.assert_not_called()
+
+    def test_both_exact_live_reports_can_resolve_existing_incident(self):
+        now = datetime(2026, 11, 25, 17, 30, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as dirname:
+            with mock.patch.object(incident, "REPORT", Path(dirname)):
+                with mock.patch("watchdog.due_checks", return_value=[
+                    ("morning", "2026-11-25"), ("evening", "2026-11-25")]):
+                    for slot, post_id in (("morning", "1"), ("evening", "2")):
+                        row = {"status": "COMPLETE", "slot": slot,
+                               "label": "v2-2026-11-25-" + slot,
+                               "post_id": post_id,
+                               "url": "https://www.nageshpolu.com/" + slot}
+                        (Path(dirname) / ("watchdog-2026-11-25-" + slot + ".json")).write_text(json.dumps(row))
+                    with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "NageshPolu/BloggerV2"}):
+                        with mock.patch.object(incident, "find_issue", return_value={
+                                "number": 123, "state": "open"}) as search:
+                            with mock.patch.object(incident, "api_request", return_value={
+                                    "html_url": "https://github.com/NageshPolu/BloggerV2/issues/123"}) as request:
+                                incident.resolve_incident(now)
+                                search.assert_called_once()
+                                self.assertEqual(request.call_count, 2)
+                                self.assertEqual(request.call_args.args[1], "PATCH")
+                                self.assertEqual(request.call_args.args[2], {"state": "closed"})
+
+    def test_ci_and_real_publication_have_different_queues(self):
+        root = Path(__file__).resolve().parents[1]
+        publisher = (root / ".github/workflows/agent.yml").read_text()
+        self.assertIn("github.event_name == 'pull_request'", publisher)
+        self.assertIn("'content-agent-v3-ci'", publisher)
+        self.assertIn("'content-agent-v3-publisher'", publisher)
+        recovery = (root / ".github/workflows/auto-recovery.yml").read_text()
+        self.assertIn("python staff/blogger_sla_incident.py open", recovery)
+        self.assertIn("python staff/blogger_sla_incident.py resolve", recovery)
+        self.assertIn("issues: write", recovery)
+        self.assertIn("python watchdog.py", recovery)
+
+
+if __name__ == "__main__":
+    unittest.main()
