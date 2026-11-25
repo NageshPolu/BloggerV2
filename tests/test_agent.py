@@ -124,6 +124,41 @@ class Rules(unittest.TestCase):
         self.assertTrue(all(set(p) == {'title', 'published', 'url'} for p in summaries))
         self.assertNotIn('untrusted-full-body-do-not-send', json.dumps(summaries))
 
+    def test_modest_1129_word_overshoot_trims_only_complete_sentences(self):
+        sources = {'https://news.sap.com/a': 'Verified evidence',
+                   'https://news.sap.com/b': 'Verified supporting evidence'}
+        unit = 'One concrete sentence has precise evidence and useful advice for practitioners.'
+        paragraphs = [
+            {'heading': 'Check ' + str(i), 'text': ' '.join([unit] * 16),
+             'source_urls': [list(sources)[i % 2]]} for i in range(7)
+        ]
+        article = {'title': 'Exact reviewed title',
+                   'description': 'Evidence-backed analysis',
+                   'paragraphs': paragraphs}
+        _, before = agent.validate_article_structure(article, sources)
+        self.assertGreater(before, 1100)
+        self.assertLessEqual(before, 1350)
+        revised = agent.trim_minor_article_overshoot(article, sources)
+        cited, after = agent.validate_article_structure(revised, sources)
+        self.assertTrue(600 <= after <= 1100)
+        self.assertEqual(set(cited), set(sources))
+        self.assertEqual(len(revised['paragraphs']), len(article['paragraphs']))
+        self.assertEqual(revised['title'], article['title'])
+        self.assertEqual(article['paragraphs'], paragraphs)
+        self.assertTrue(all(p['text'].endswith('.') for p in revised['paragraphs']))
+        self.assertFalse(agent.review_passes({}))  # Trimming cannot approve a post.
+
+    def test_excessive_overshoot_does_not_skip_editorial_repair(self):
+        sources = {'https://news.sap.com/a': 'Verified evidence'}
+        article = {'title':'Topic', 'description':'Evidence',
+                   'paragraphs': [{
+                       'heading': 'Check', 'source_urls': list(sources),
+                       'text': ('Long unchecked sentence carries no safe breakpoint ' * 220)
+                   }]}
+        before = article['paragraphs'][0]['text']
+        revised = agent.trim_minor_article_overshoot(article, sources)
+        self.assertEqual(revised['paragraphs'][0]['text'], before)
+
     def test_groq_draft_and_review_use_distinct_models(self):
         import json
         observed = []
