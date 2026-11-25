@@ -4,6 +4,41 @@ from staff.watchdog_failure_gate import classify_reports, reports_from_job_logs,
 
 
 class WatchdogFailureGateTests(unittest.TestCase):
+    def test_only_exact_missing_evening_slot_is_selected(self):
+        from staff.watchdog_failure_gate import missing_slot_targets
+        date = '2026-11-25'
+        reports = [
+            {'status':'BLOCKED', 'slot':'morning', 'date':date,
+             'reason':'PUBLIC_HTTP_429', 'verified_by_blogger_api':True,
+             'post_id':'1234', 'url':'https://www.nageshpolu.com/a.html',
+             'public_html_verified':False},
+            {'status':'FAIL', 'slot':'evening', 'date':date,
+             'error':'evening SLA missed: no Blogger post exists for v2-2026-11-25-evening'},
+        ]
+        self.assertEqual(missing_slot_targets(reports), (date, ['evening']))
+
+    def test_both_genuinely_missing_slots_prioritize_evening(self):
+        from staff.watchdog_failure_gate import missing_slot_targets
+        date = '2026-11-25'
+        reports = [
+            {'status':'FAIL','slot':slot,'date':date,
+             'error':f'{slot} SLA missed: no Blogger post exists for v2-{date}-{slot}'}
+            for slot in ('morning','evening')]
+        self.assertEqual(missing_slot_targets(reports), (date, ['evening','morning']))
+
+    def test_public_html_wrong_title_or_inconsistent_dates_never_trigger_repost(self):
+        from staff.watchdog_failure_gate import missing_slot_targets
+        self.assertIsNone(missing_slot_targets([
+            {'status':'FAIL','slot':'morning','date':'2026-11-25',
+             'error':'morning public verification failed: wrong title'}
+        ]))
+        self.assertIsNone(missing_slot_targets([
+            {'status':'FAIL','slot':'evening','date':'2026-11-24',
+             'error':'evening SLA missed: no Blogger post exists for v2-2026-11-24-evening'},
+            {'status':'FAIL','slot':'morning','date':'2026-11-25',
+             'error':'morning SLA missed: no Blogger post exists for v2-2026-11-25-morning'},
+        ]))
+
     def test_public_429_live_post_prevents_duplicate_recovery(self):
         self.assertEqual(classify_reports([{
             'status':'BLOCKED', 'reason':'PUBLIC_HTTP_429',
