@@ -10,6 +10,45 @@ import agent
 
 
 class BoundedPromptTests(unittest.TestCase):
+    def test_revisions_use_only_allowed_urls_but_reviewer_sees_full_evidence(self):
+        urls = ["https://news.sap.com/verified-a",
+                "https://news.sap.com/verified-b"]
+        sources = {u: "FULL_EVIDENCE_CONTENT_" + ("trusted feature detail " * 80)
+                   for u in urls}
+        article = {"title": "Distinct SAP practitioner controls",
+                   "description": "A specific review of release controls",
+                   "event_date": "2026-11-24",
+                   "paragraphs": [
+                       {"heading": "Check " + str(i),
+                        "text": "Evidence-linked practical control " * 40,
+                        "source_urls": [urls[i % 2]]}
+                       for i in range(6)]}
+        good = dict(quality=97, seo=95, geo=94, evidence="HIGH",
+                    supported=True, topical=True, fresh=True,
+                    duplicate=False, reasons=[])
+        bad = dict(good, quality=90, reasons=["Needs practical depth"])
+        prompts = {"review": [], "repair": [], "draft": []}
+        def generate(prompt, slot, schema, purpose="draft", search=False):
+            prompts[purpose].append(prompt)
+            if purpose == "review":
+                return bad if len(prompts["review"]) == 1 else good
+            return article
+        with tempfile.TemporaryDirectory() as directory:
+            with mock.patch.object(agent, "REPORT", Path(directory)), \\
+                 mock.patch.object(agent, "public_research", return_value=(sources, 2)), \\
+                 mock.patch.object(agent, "gemini", side_effect=generate):
+                result, review = agent.make_article(
+                    "morning", datetime(2026, 11, 24, tzinfo=timezone.utc), [])
+        self.assertIs(result, article)
+        self.assertTrue(agent.review_passes(review))
+        self.assertEqual(len(prompts["repair"]), 1)
+        self.assertIn("FULL_EVIDENCE_CONTENT_", prompts["review"][-1])
+        self.assertNotIn("FULL_EVIDENCE_CONTENT_", prompts["repair"][0])
+        self.assertIn("AUTHORIZED CITATION URLS", prompts["repair"][0])
+        for url in urls:
+            self.assertIn(url, prompts["repair"][0])
+        self.assertIn("PRIMARY EVIDENCE:", prompts["review"][-1])
+
     def test_source_and_history_evidence_bounded_without_skipping_review(self):
         urls = [
             "https://news.sap.com/example/" + str(i)
