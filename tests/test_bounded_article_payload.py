@@ -33,10 +33,10 @@ class BoundedPromptTests(unittest.TestCase):
             if purpose == "review":
                 return bad if len(prompts["review"]) == 1 else good
             return article
-        with tempfile.TemporaryDirectory() as directory:
-            with mock.patch.object(agent, "REPORT", Path(directory)), \\
-                 mock.patch.object(agent, "public_research", return_value=(sources, 2)), \\
-                 mock.patch.object(agent, "gemini", side_effect=generate):
+        with (tempfile.TemporaryDirectory() as directory,
+              mock.patch.object(agent, "REPORT", Path(directory)),
+              mock.patch.object(agent, "public_research", return_value=(sources, 2)),
+              mock.patch.object(agent, "gemini", side_effect=generate)):
                 result, review = agent.make_article(
                     "morning", datetime(2026, 11, 24, tzinfo=timezone.utc), [])
         self.assertIs(result, article)
