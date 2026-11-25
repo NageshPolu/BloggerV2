@@ -110,25 +110,50 @@ def open_incident(now):
     print("Opened Blogger SLA incident:", result.get("html_url", ""))
 
 
+def verify_prior_day(now, date):
+    """Verify yesterday's two labels directly when current-day watchdog moved on.
+
+    Never use a publisher success flag as evidence. This applies only to the
+    immediately previous local calendar day and uses the independent LIVE/API
+    and public exact-title verifier, including its HTTP429 fail-closed handling.
+    """
+    yesterday = (now.astimezone(AMSTERDAM).date() - timedelta(days=1)).isoformat()
+    if date != yesterday:
+        raise RuntimeError("Historical incident resolution limited to yesterday.")
+    import watchdog
+    blog = watchdog.Blogger()
+    return [watchdog.verify_slot(blog, slot, now, date)
+            for slot in ("morning", "evening")]
+
+
 def resolve_incident(now):
-    due, verified = due_slot_reports(now)
-    if not verified:
-        print("Not resolving: no COMPLETE Blogger API + public verification for every due slot.")
-        return
-    date = incident_date(now)
-    title = PREFIX + date
     repository = os.environ["GITHUB_REPOSITORY"]
-    issue = find_issue(repository, title)
-    if not issue or issue.get("state") != "open":
-        print("All due Blogger slots verified; no open issue for", date)
-        return
-    evidence = "\n".join("- " + item["slot"] + ": " + item["url"] +
-                          " (post " + str(item["post_id"]) + ")" for item in due)
-    api_request("/repos/" + repository + "/issues/" + str(issue["number"]) + "/comments",
-                "POST", {"body": "Recovered and independently verified LIVE by BloggerV2 watchdog:\n" + evidence})
-    result = api_request("/repos/" + repository + "/issues/" + str(issue["number"]),
-                         "PATCH", {"state": "closed"})
-    print("Resolved Blogger SLA incident:", result.get("html_url", ""))
+    primary = incident_date(now)
+    yesterday = (now.astimezone(AMSTERDAM).date() - timedelta(days=1)).isoformat()
+    dates = [primary] + ([yesterday] if primary != yesterday else [])
+    for date in dates:
+        issue = find_issue(repository, PREFIX + date)
+        if not issue or issue.get("state") != "open":
+            continue
+        if date == primary:
+            due, verified = due_slot_reports(now)
+        else:
+            try:
+                due = verify_prior_day(now, date)
+                verified = True
+            except RuntimeError as exc:
+                due, verified = [], False
+                print("Prior-day issue remains open; independent verification failed:", str(exc))
+        if not verified:
+            print("Keeping issue open: incomplete exact Blogger LIVE and public verification for", date)
+            continue
+        evidence = "\n".join("- " + item["slot"] + ": " + item["url"] +
+                              " (post " + str(item["post_id"]) + ")" for item in due)
+        api_request("/repos/" + repository + "/issues/" + str(issue["number"]) + "/comments",
+                    "POST", {"body": "Recovered and independently verified LIVE by BloggerV2 watchdog:\n" + evidence})
+        result = api_request("/repos/" + repository + "/issues/" + str(issue["number"]),
+                             "PATCH", {"state": "closed"})
+        print("Resolved Blogger SLA incident:", result.get("html_url", ""))
 
 
 if __name__ == "__main__":
