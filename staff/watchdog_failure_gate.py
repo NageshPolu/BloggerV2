@@ -36,6 +36,34 @@ def classify_reports(reports):
     return 'EVIDENCE_UNAVAILABLE'
 
 
+
+def missing_slot_targets(reports):
+    """Return verified missing Blogger slot labels, never LIVE/public-429 slots."""
+    import datetime
+    dates = set()
+    slots = []
+    for item in reports:
+        if item.get('status') != 'FAIL':
+            continue
+        slot, date = item.get('slot'), item.get('date')
+        if slot not in ('morning', 'evening') or not isinstance(date, str):
+            continue
+        try:
+            datetime.date.fromisoformat(date)
+        except ValueError:
+            continue
+        expected_error = (f'{slot} SLA missed: no Blogger post exists for '
+                          f'v2-{date}-{slot}')
+        if item.get('error') != expected_error:
+            continue
+        dates.add(date)
+        if slot not in slots:
+            slots.append(slot)
+    if not slots or len(dates) != 1:
+        return None
+    return (next(iter(dates)), [s for s in ('evening', 'morning') if s in slots])
+
+
 class SafeGitHubRedirect(urllib.request.HTTPRedirectHandler):
     """Do not forward GitHub API credentials to signed artifact/log hosts."""
 
@@ -134,6 +162,18 @@ def main():
         return 1
     print('Watchdog failure classification: ' + state)
     if state == 'PUBLISHING_RECOVERY_ALLOWED':
+        targets = missing_slot_targets(reports)
+        if not targets:
+            print('RECOVERY_BLOCKED: no exact missing Blogger labels in watchdog evidence; '
+                  'do not retry LIVE or merely public-429 posts.', file=sys.stderr)
+            return 1
+        date, slots = targets
+        output = os.getenv('GITHUB_OUTPUT')
+        if output:
+            with open(output, 'a', encoding='utf-8') as file:
+                file.write('missing_date=' + date + '\n')
+                file.write('missing_slots=' + ','.join(slots) + '\n')
+        print('Recovery targets:', date, ','.join(slots))
         return 0
     if state == 'PUBLIC_VERIFICATION_BLOCKED':
         print('LIVE post already confirmed by Blogger API; public HTML HTTP 429 remains unresolved. '

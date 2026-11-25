@@ -35,27 +35,43 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
       - name: Classify originating watchdog failure before publishing recovery
+        id: missing
         env:
           GH_TOKEN: ${{ github.token }}
           WATCHDOG_RUN_ID: ${{ github.event.workflow_run.id }}
         run: python staff/watchdog_failure_gate.py
-      - name: Recover due slots using existing guarded idempotent publisher
+      - name: Recover only slots proven missing in watchdog evidence
         shell: bash
+        env:
+          MISSING_DATE: ${{ steps.missing.outputs.missing_date }}
+          MISSING_SLOTS: ${{ steps.missing.outputs.missing_slots }}
         run: |
-          # Before 07:00, watchdog verifies yesterday's two slots. A missing
-          # previous evening may be caught up as a new LIVE publication NOW,
-          # labelled with the original due date (no Blogger timestamp backdating).
-          # Missing previous morning remains a failure on final watchdog check.
-          local_hour=$(TZ=Europe/Amsterdam date +%H)
-          # Watchdog continues checking yesterday until 07:15 local.
-          local_minute=$(TZ=Europe/Amsterdam date +%H%M)
-          if (( 10#$local_minute < 715 )); then
-            catchup_date=$(TZ=Europe/Amsterdam date -d yesterday +%F)
-            python publisher_guard.py --mode run --slot evening --catchup-date "$catchup_date"
-            python watchdog.py
-            exit $?
-          fi
-          python publisher_guard.py --mode run --slot auto
+          set -euo pipefail
+          # Never retry an API-confirmed LIVE morning merely because its
+          # public HTML returns HTTP429. Only exact missing Blogger labels
+          # from the originating watchdog artifact are eligible.
+          [[ "$MISSING_DATE" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || exit 1
+          [[ "$MISSING_SLOTS" =~ ^(morning|evening)(,(morning|evening))?$ ]] || exit 1
+          local_date=$(TZ=Europe/Amsterdam date +%F)
+          previous_date=$(TZ=Europe/Amsterdam date -d yesterday +%F)
+          local_hhmm=$(TZ=Europe/Amsterdam date +%H%M)
+          # Prior evening may be published now with its original slot label,
+          # subject to the agent's strict yesterday-only/24h guard.
+          for slot in ${MISSING_SLOTS//,/ }; do
+            if (( 10#$local_hhmm < 715 )); then
+              if [[ "$MISSING_DATE" != "$previous_date" || "$slot" != "evening" ]]; then
+                echo "Unsupported historical missing slot; do not backdate or republish"
+                exit 1
+              fi
+              python publisher_guard.py --mode run --slot evening --catchup-date "$previous_date"
+            else
+              if [[ "$MISSING_DATE" != "$local_date" ]]; then
+                echo "Missing slot is not today; refusing misdated recovery"
+                exit 1
+              fi
+              python publisher_guard.py --mode run --slot "$slot"
+            fi
+          done
           python watchdog.py
       - name: Upload recovery evidence
         if: always()

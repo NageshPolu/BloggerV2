@@ -16,7 +16,7 @@ class PublisherWorkflowRolloverTests(unittest.TestCase):
     def test_overnight_recovery_rechecks_both_original_due_slots(self):
         recovery = (Path(__file__).resolve().parents[1] /
                     '.github/workflows/auto-recovery.yml').read_text(encoding='utf-8')
-        self.assertIn('python publisher_guard.py --mode run --slot evening --catchup-date "$catchup_date"', recovery)
+        self.assertIn('python publisher_guard.py --mode run --slot evening --catchup-date "$previous_date"', recovery)
         self.assertIn('python watchdog.py', recovery)
         self.assertLess(recovery.index('python publisher_guard.py --mode run --slot evening'),
                         recovery.index('python watchdog.py'))
@@ -31,7 +31,9 @@ class PublisherWorkflowRolloverTests(unittest.TestCase):
         self.assertIn('python watchdog.py', watchdog)
         self.assertIn("github.event.workflow_run.event == 'workflow_run'", recovery)
         self.assertIn('python staff/watchdog_failure_gate.py', recovery)
-        self.assertIn('python publisher_guard.py --mode run --slot auto', recovery)
+        self.assertIn('python publisher_guard.py --mode run --slot "$slot"', recovery)
+        self.assertNotIn('python publisher_guard.py --mode run --slot auto', recovery)
+        self.assertIn('MISSING_SLOTS: ${{ steps.missing.outputs.missing_slots }}', recovery)
         # All triggered recovery runs keep the existing shared publisher lock.
         self.assertIn('group: content-agent-v3-publisher', recovery)
         self.assertNotIn('BloggerV2 Automatic SLA Recovery"', watchdog)
