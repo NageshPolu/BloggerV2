@@ -1080,6 +1080,16 @@ class Blogger:
         return result
 
 
+def validate_catchup_date(mode, slot, catchup_date, now):
+    """Only yesterday evening, within 24h; Blogger publication stays real-time."""
+    today = now.astimezone(AMSTERDAM).date()
+    yesterday = (today - timedelta(days=1)).isoformat()
+    target = target_time(yesterday, 'evening').astimezone(timezone.utc)
+    if (mode != 'run' or slot != 'evening' or catchup_date != yesterday
+            or not (timedelta(0) <= now - target <= timedelta(hours=24))):
+        raise RuntimeError('Catch-up permitted only for yesterday evening within 24 hours.')
+
+
 def run_slot(blog, slot, now, immediate=False, intended_date=None):
     # A bounded delayed recovery may label YESTERDAY'S missed slot, but
     # Blogger's publication timestamp remains the actual time of publishing.
@@ -1176,15 +1186,7 @@ def main():
         print('Blogger authorization and destination verified. No post created.')
         return
     if args.catchup_date:
-        # Tight authorization envelope: never relabel an arbitrary historical
-        # article or change an actual Blogger publication timestamp.
-        local_date = now.astimezone(AMSTERDAM).date()
-        yesterday = (local_date - timedelta(days=1)).isoformat()
-        if (args.mode != 'run' or args.slot != 'evening'
-                or args.catchup_date != yesterday
-                or not (timedelta(0) <= now - target_time(yesterday, 'evening').astimezone(timezone.utc)
-                        <= timedelta(hours=24))):
-            raise RuntimeError('Catch-up permitted only for yesterday evening within 24 hours.')
+        validate_catchup_date(args.mode, args.slot, args.catchup_date, now)
     slots = due_slots(now) if args.slot == 'auto' else [args.slot]
     failures = []
     for slot in slots:
