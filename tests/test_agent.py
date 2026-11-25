@@ -8,6 +8,34 @@ import agent
 
 
 class Rules(unittest.TestCase):
+    def test_previous_evening_catchup_is_yesterday_only_and_within_24h(self):
+        now = datetime.fromisoformat('2026-11-25T07:55:00+00:00')
+        agent.validate_catchup_date('run', 'evening', '2026-11-24', now)
+        for mode, slot, date, when in [
+            ('preflight', 'evening', '2026-11-24', now),
+            ('run', 'morning', '2026-11-24', now),
+            ('run', 'evening', '2026-11-23', now),
+            ('run', 'evening', '2026-11-24',
+             datetime.fromisoformat('2026-11-25T17:01:00+00:00')),
+        ]:
+            with self.assertRaisesRegex(RuntimeError, 'Catch-up permitted only'):
+                agent.validate_catchup_date(mode, slot, date, when)
+
+    def test_recovered_evening_uses_prior_label_without_changing_live_publish_time(self):
+        from unittest.mock import MagicMock
+        now = datetime.fromisoformat('2026-11-25T07:55:00+00:00')
+        post = {'id': '88', 'status': 'LIVE',
+                'title': 'Verified AI article',
+                'url': 'https://www.nageshpolu.com/2026/11/verified-ai.html'}
+        blog = MagicMock()
+        blog.posts.return_value = [post]
+        blog.call.return_value = post
+        with patch.object(agent, 'http', return_value=b'<html>Verified AI article</html>'):
+            got = agent.run_slot(blog, 'evening', now, intended_date='2026-11-24')
+        self.assertEqual(got['status'], 'PASS')
+        blog.posts.assert_called_once_with('v2-2026-11-24-evening')
+        self.assertFalse(any(call.args[0].endswith('/publish') for call in blog.call.call_args_list))
+
     def test_summer_and_winter_keep_amsterdam_seven(self):
         for date, hour in [('2026-09-07', 5), ('2026-12-07', 6)]:
             target = agent.target_time(date, 'morning')

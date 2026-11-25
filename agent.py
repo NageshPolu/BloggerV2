@@ -640,6 +640,11 @@ def sap_feature_topic_candidates(variant):
     """
     base = "https://news.sap.com/"
     bundles = [
+        # Published 25 Nov: compare SAP Japan's 2025 HR-cloud adoption announcement
+        # with the confirmed 2026 go-live. Two independent SAP press releases
+        # about the SAME deployment; avoid rehashing the TechWolf topic.
+        [base + "japan/2026/11/1125_js-corp-sap-successfactors-hr-payroll-go-live/",
+         base + "japan/2025/05/0530_js-adopts-sap-successfactors-for-hr-digital-transformation/"],
         # The completed transaction and its original technical context.
         [base + "2026/11/sap-completes-acquisition-of-techwolf/",
          base + "2026/10/sap-to-acquire-techwolf-evidence-based-work-age-of-ai/"],
@@ -1080,8 +1085,20 @@ class Blogger:
         return result
 
 
-def run_slot(blog, slot, now, immediate=False):
-    date = now.astimezone(AMSTERDAM).date().isoformat()
+def validate_catchup_date(mode, slot, catchup_date, now):
+    """Only yesterday evening, within 24h; Blogger publication stays real-time."""
+    today = now.astimezone(AMSTERDAM).date()
+    yesterday = (today - timedelta(days=1)).isoformat()
+    target = target_time(yesterday, 'evening').astimezone(timezone.utc)
+    if (mode != 'run' or slot != 'evening' or catchup_date != yesterday
+            or not (timedelta(0) <= now - target <= timedelta(hours=24))):
+        raise RuntimeError('Catch-up permitted only for yesterday evening within 24 hours.')
+
+
+def run_slot(blog, slot, now, immediate=False, intended_date=None):
+    # A bounded delayed recovery may label YESTERDAY'S missed slot, but
+    # Blogger's publication timestamp remains the actual time of publishing.
+    date = intended_date or now.astimezone(AMSTERDAM).date().isoformat()
     label = 'v2-' + date + '-' + slot
     target = target_time(date, slot)
     post = single_post(blog.posts(label))
@@ -1148,6 +1165,8 @@ def main():
     parser.add_argument('--mode', choices=['preflight', 'run', 'research'], default='preflight')
     parser.add_argument('--slot', choices=['auto', 'morning', 'evening'], default='auto')
     parser.add_argument('--immediate', action='store_true')
+    parser.add_argument('--catchup-date', default=None,
+                        help='Yesterday only, evening only, within 24 hours; never backdates Blogger')
     args = parser.parse_args()
     names = ['GEMINI_API_KEY'] if args.mode == 'research' else REQUIRED
     missing = [k for k in names if not os.getenv(k)]
@@ -1171,11 +1190,13 @@ def main():
         blog.posts(history=True)
         print('Blogger authorization and destination verified. No post created.')
         return
+    if args.catchup_date:
+        validate_catchup_date(args.mode, args.slot, args.catchup_date, now)
     slots = due_slots(now) if args.slot == 'auto' else [args.slot]
     failures = []
     for slot in slots:
         try:
-            result = run_slot(blog, slot, now, args.immediate)
+            result = run_slot(blog, slot, now, args.immediate, args.catchup_date)
         except Exception as e:
             result = {'status': 'FAIL', 'error': str(e)}
             failures.append(slot)

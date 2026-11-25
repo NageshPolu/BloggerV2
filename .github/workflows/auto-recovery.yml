@@ -38,12 +38,16 @@ jobs:
       - name: Recover due slots using existing guarded idempotent publisher
         shell: bash
         run: |
-          # The watchdog checks previous-day slots after midnight. The publisher
-          # does not support historical dates, so never silently publish them today.
+          # Before 07:00, watchdog verifies yesterday's two slots. A missing
+          # previous evening may be caught up as a new LIVE publication NOW,
+          # labelled with the original due date (no Blogger timestamp backdating).
+          # Missing previous morning remains a failure on final watchdog check.
           local_hour=$(TZ=Europe/Amsterdam date +%H)
           if (( 10#$local_hour < 7 )); then
-            echo "Previous-day SLA may be missing; historical recovery unsupported. Failing closed."
-            exit 1
+            catchup_date=$(TZ=Europe/Amsterdam date -d yesterday +%F)
+            python publisher_guard.py --mode run --slot evening --catchup-date "$catchup_date"
+            python watchdog.py
+            exit $?
           fi
           python publisher_guard.py --mode run --slot auto
       - name: Upload recovery evidence

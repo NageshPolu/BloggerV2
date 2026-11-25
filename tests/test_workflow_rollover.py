@@ -8,6 +8,19 @@ class PublisherWorkflowRolloverTests(unittest.TestCase):
         self.workflow = (Path(__file__).resolve().parents[1] /
                          '.github/workflows/agent.yml').read_text(encoding='utf-8')
 
+    def test_delayed_evening_cron_uses_guarded_previous_day_date(self):
+        self.assertIn('github.event.schedule', self.workflow)
+        self.assertIn('CATCHUP_DATE=$(TZ=Europe/Amsterdam date -d yesterday +%F)', self.workflow)
+        self.assertIn('args+=(--catchup-date "$CATCHUP_DATE")', self.workflow)
+
+    def test_overnight_recovery_rechecks_both_original_due_slots(self):
+        recovery = (Path(__file__).resolve().parents[1] /
+                    '.github/workflows/auto-recovery.yml').read_text(encoding='utf-8')
+        self.assertIn('python publisher_guard.py --mode run --slot evening --catchup-date "$catchup_date"', recovery)
+        self.assertIn('python watchdog.py', recovery)
+        self.assertLess(recovery.index('python publisher_guard.py --mode run --slot evening'),
+                        recovery.index('python watchdog.py'))
+
     def test_amsterdam_date_is_frozen_before_retry_loop(self):
         self.assertIn('start_local_date=$(TZ=Europe/Amsterdam date +%F)', self.workflow)
         self.assertIn('current_local_date=$(TZ=Europe/Amsterdam date +%F)', self.workflow)
