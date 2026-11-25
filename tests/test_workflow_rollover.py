@@ -21,6 +21,21 @@ class PublisherWorkflowRolloverTests(unittest.TestCase):
         self.assertLess(recovery.index('python publisher_guard.py --mode run --slot evening'),
                         recovery.index('python watchdog.py'))
 
+    def test_independent_intake_completion_verifies_due_blogger_slots(self):
+        root = Path(__file__).resolve().parents[1]
+        watchdog = (root / '.github/workflows/watchdog.yml').read_text(encoding='utf-8')
+        recovery = (root / '.github/workflows/auto-recovery.yml').read_text(encoding='utf-8')
+        self.assertIn('"BloggerV2 Continuous Reviewed Article Intake"', watchdog)
+        self.assertIn("github.event.workflow_run.event == 'schedule'", watchdog)
+        self.assertIn("github.event.workflow_run.head_branch == 'main'", watchdog)
+        self.assertIn('python watchdog.py', watchdog)
+        self.assertIn("github.event.workflow_run.event == 'workflow_run'", recovery)
+        self.assertIn('python staff/watchdog_failure_gate.py', recovery)
+        self.assertIn('python publisher_guard.py --mode run --slot auto', recovery)
+        # All triggered recovery runs keep the existing shared publisher lock.
+        self.assertIn('group: content-agent-v3-publisher', recovery)
+        self.assertNotIn('BloggerV2 Automatic SLA Recovery"', watchdog)
+
     def test_amsterdam_date_is_frozen_before_retry_loop(self):
         self.assertIn('start_local_date=$(TZ=Europe/Amsterdam date +%F)', self.workflow)
         self.assertIn('current_local_date=$(TZ=Europe/Amsterdam date +%F)', self.workflow)

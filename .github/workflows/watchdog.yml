@@ -2,7 +2,9 @@ name: Content Agent V3 Watchdog
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["Content Agent V3 Publisher"]
+    # Editorial intake is an independently scheduled fallback when GitHub
+    # skips the publisher/watchdog crons around 17:00 Amsterdam.
+    workflows: ["Content Agent V3 Publisher", "BloggerV2 Continuous Reviewed Article Intake"]
     types: [completed]
   schedule:
     # Redundant verification opportunities after each Amsterdam slot.
@@ -18,7 +20,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main')
+    # Only trusted scheduled publisher/intake completions can trigger the fallback.
+    # Even a failed intake must verify the Blogger SLA and raise an incident.
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main' && (github.event.workflow_run.name == 'Content Agent V3 Publisher' || github.event.workflow_run.name == 'BloggerV2 Continuous Reviewed Article Intake'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
