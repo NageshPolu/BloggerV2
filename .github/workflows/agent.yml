@@ -168,8 +168,27 @@ jobs:
               exit 1
             fi
           fi
+          # A delayed EVENING cron may start after Amsterdam midnight, when
+          # --slot auto would otherwise produce a false-green zero-post run.
+          # Catch up only yesterday's evening label, and publish with today's
+          # actual Blogger timestamp. agent.py enforces the 24-hour envelope.
+          CATCHUP_DATE=""
+          if [[ "${{ github.event_name }}" == "schedule" && "${{ github.event.schedule }}" == "47 14-19 * * *" && "$RUN_MODE" == "run" && "$RUN_SLOT" == "auto" ]]; then
+            local_hour=$(TZ=Europe/Amsterdam date +%H)
+            if (( 10#$local_hour < 7 )); then
+              RUN_SLOT=evening
+              CATCHUP_DATE=$(TZ=Europe/Amsterdam date -d yesterday +%F)
+            fi
+          fi
+          # Exact human-authorized recovery signal. Arbitrary dates still
+          # rejected by agent's previous-day/24-hour protection.
+          if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" =~ ^Backfill[[:space:]]overdue[[:space:]]evening[[:space:]](20[0-9]{2}-[0-9]{2}-[0-9]{2}) ]]; then
+            RUN_SLOT=evening
+            CATCHUP_DATE="${BASH_REMATCH[1]}"
+          fi
           echo "Resolved publisher slot: $RUN_SLOT"
           args=(--mode "$RUN_MODE" --slot "$RUN_SLOT")
+          if [[ -n "$CATCHUP_DATE" ]]; then args+=(--catchup-date "$CATCHUP_DATE"); fi
           if [[ "$IMMEDIATE" == "true" ]]; then args+=(--immediate); fi
 
           # Freeze the Amsterdam calendar date for this run. If retries cross
