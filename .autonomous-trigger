@@ -1,7 +1,7 @@
 guarded BloggerV2 missing evening recovery
 slot=evening
 date=2026-11-25
-prior_failed_run=45676056123
-repair_main_commit=a34924939c08ef5b75be3b37adade8892a0ed8d7
-reason=Retry 25-Nov AI evening publication after counting first visible description paragraph correctly; preserve unchanged 600-1100 words, source freshness, deduplication, independent review and exact LIVE Blogger/public checks
-unique_recovery=20261125-evening-pr100-after-45676056123
+origin_failed_run=45677691039
+repair_main_commit=2c1f7dcf50450ac1617385f4831d5efa093ad13a
+reason=Retry 25-Nov evening with compact Groq editorial revisions to avoid HTTP413, retain full evidence in independent reviewer, 600-1100 rendered words, source freshness, duplicate protection and exact LIVE/public readback
+unique_recovery=20261125-evening-pr101-45677691039
