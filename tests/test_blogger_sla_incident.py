@@ -49,9 +49,13 @@ class BloggerIncidentTests(unittest.TestCase):
                                "label": "v2-2026-11-25-morning", "post_id": "1",
                                "url": "https://www.nageshpolu.com/morning"}
                     (Path(dirname) / "watchdog-2026-11-25-morning.json").write_text(json.dumps(morning))
-                    with mock.patch.object(incident, "find_issue") as search:
-                        incident.resolve_incident(now)
-                        search.assert_not_called()
+                    with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "NageshPolu/BloggerV2"}):
+                        with mock.patch.object(incident, "find_issue", side_effect=[
+                                {"number": 123, "state": "open"}, None]) as search:
+                            with mock.patch.object(incident, "api_request") as request:
+                                incident.resolve_incident(now)
+                                self.assertEqual(search.call_count, 2)
+                                request.assert_not_called()
 
     def test_both_exact_live_reports_can_resolve_existing_incident(self):
         now = datetime(2026, 11, 25, 17, 30, tzinfo=timezone.utc)
@@ -66,15 +70,45 @@ class BloggerIncidentTests(unittest.TestCase):
                                "url": "https://www.nageshpolu.com/" + slot}
                         (Path(dirname) / ("watchdog-2026-11-25-" + slot + ".json")).write_text(json.dumps(row))
                     with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "NageshPolu/BloggerV2"}):
-                        with mock.patch.object(incident, "find_issue", return_value={
-                                "number": 123, "state": "open"}) as search:
+                        with mock.patch.object(incident, "find_issue", side_effect=[
+                                {"number": 123, "state": "open"}, None]) as search:
                             with mock.patch.object(incident, "api_request", return_value={
                                     "html_url": "https://github.com/NageshPolu/BloggerV2/issues/123"}) as request:
                                 incident.resolve_incident(now)
-                                search.assert_called_once()
+                                self.assertEqual(search.call_count, 2)
                                 self.assertEqual(request.call_count, 2)
                                 self.assertEqual(request.call_args.args[1], "PATCH")
                                 self.assertEqual(request.call_args.args[2], {"state": "closed"})
+
+    def test_recovered_yesterday_closes_historical_incident_after_morning_deadline(self):
+        now = datetime(2026, 11, 25, 17, 30, tzinfo=timezone.utc)
+        verified = [
+            {"status": "COMPLETE", "slot": slot, "post_id": post_id,
+             "url": "https://www.nageshpolu.com/" + slot,
+             "label": "v2-2026-11-24-" + slot}
+            for slot, post_id in (("morning", "1"), ("evening", "2"))
+        ]
+        with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "NageshPolu/BloggerV2"}):
+            with mock.patch.object(incident, "find_issue", side_effect=[
+                    None, {"number": 96, "state": "open"}]):
+                with mock.patch.object(incident, "verify_prior_day", return_value=verified) as verify:
+                    with mock.patch.object(incident, "api_request", return_value={
+                            "html_url": "https://github.com/NageshPolu/BloggerV2/issues/96"}) as request:
+                        incident.resolve_incident(now)
+                        verify.assert_called_once_with(now, "2026-11-24")
+                        self.assertEqual(request.call_count, 2)
+                        self.assertEqual(request.call_args.args[2], {"state": "closed"})
+
+    def test_unverified_yesterday_remains_open_no_matter_what(self):
+        now = datetime(2026, 11, 25, 17, 30, tzinfo=timezone.utc)
+        with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "NageshPolu/BloggerV2"}):
+            with mock.patch.object(incident, "find_issue", side_effect=[
+                    None, {"number": 96, "state": "open"}]):
+                with mock.patch.object(incident, "verify_prior_day",
+                                       side_effect=RuntimeError("HTTP 429 public unverified")):
+                    with mock.patch.object(incident, "api_request") as request:
+                        incident.resolve_incident(now)
+                        request.assert_not_called()
 
     def test_ci_and_real_publication_have_different_queues(self):
         root = Path(__file__).resolve().parents[1]
