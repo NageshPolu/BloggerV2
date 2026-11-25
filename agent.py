@@ -877,6 +877,21 @@ def trim_minor_article_overshoot(article, sources, max_words=1100):
     return revised
 
 
+
+def compact_repair_source_context(sources):
+    """Keep author revisions below free-model payload limits.
+
+    The previous complete source evidence remains available to the
+    independent reviewer on every validation pass. A repair is allowed only
+    to restate existing cited claims, never invent new factual information.
+    """
+    return ('\\nAUTHORIZED CITATION URLS: ' + json.dumps(sorted(sources)) +
+            '\\nRevise only factual claims already in ARTICLE. Do not invent '
+            'additional claims, numbers, quotes, dates or URLs. The final '
+            'independent reviewer verifies all claims against FULL EVIDENCE.')
+
+
+
 def repair_editorial_revision_length(article, sources, evidence, slot, now,
                                      minimum_cited, freshness_days):
     """Restore editorial rewrite length with bounded evidence-grounded repairs.
@@ -918,7 +933,7 @@ def repair_editorial_revision_length(article, sources, evidence, slot, now,
             'paragraphs must contain heading, text, source_urls. '
             'Current word count: ' + str(words)
             + '\\nARTICLE: ' + json.dumps(article)
-            + '\\nPRIMARY EVIDENCE: ' + evidence, slot, ARTICLE_SCHEMA, 'repair')
+            + compact_repair_source_context(sources), slot, ARTICLE_SCHEMA, 'repair')
     raise RuntimeError('Editorial revision length gate did not complete.')
 
 
@@ -982,7 +997,7 @@ def make_article(slot, now, history):
             'generic commentary, hype, or unsupported predictions. Every paragraph must cite exact URLs '
             'from PRIMARY EVIDENCE. Required JSON keys: title, description, event_date, paragraphs; each '
             'paragraph must contain heading, text, source_urls. '
-            '\nDRAFT: ' + json.dumps(article) + '\nPRIMARY EVIDENCE: ' + evidence, slot, ARTICLE_SCHEMA, 'repair')
+            '\nDRAFT: ' + json.dumps(article) + compact_repair_source_context(sources), slot, ARTICLE_SCHEMA, 'repair')
         used, words = validate_article_structure(article, sources)
 
     diagnostics = {
@@ -1053,7 +1068,7 @@ def make_article(slot, now, history):
             'RECENT TITLES TO AVOID: ' + json.dumps(recent_titles)
             + '\\nARTICLE: ' + json.dumps(article)
             + '\\nEDITORIAL FEEDBACK: ' + json.dumps(review)
-            + '\\nPRIMARY EVIDENCE: ' + evidence, slot, ARTICLE_SCHEMA, 'repair')
+            + compact_repair_source_context(sources), slot, ARTICLE_SCHEMA, 'repair')
         article = repair_editorial_revision_length(
             article, sources, evidence, slot, now, minimum_cited, freshness_days)
 
