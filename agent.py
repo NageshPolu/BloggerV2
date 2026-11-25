@@ -640,6 +640,11 @@ def sap_feature_topic_candidates(variant):
     """
     base = "https://news.sap.com/"
     bundles = [
+        # Published 25 Nov: compare SAP Japan's 2025 HR-cloud adoption announcement
+        # with the confirmed 2026 go-live. Two independent SAP press releases
+        # about the SAME deployment; avoid rehashing the TechWolf topic.
+        [base + "japan/2026/11/1125_js-corp-sap-successfactors-hr-payroll-go-live/",
+         base + "japan/2025/05/0530_js-adopts-sap-successfactors-for-hr-digital-transformation/"],
         # The completed transaction and its original technical context.
         [base + "2026/11/sap-completes-acquisition-of-techwolf/",
          base + "2026/10/sap-to-acquire-techwolf-evidence-based-work-age-of-ai/"],
