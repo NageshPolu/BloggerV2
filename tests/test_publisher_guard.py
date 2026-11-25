@@ -8,7 +8,8 @@ class PublisherGuardTests(unittest.TestCase):
     def test_official_feature_sources_change_across_research_variants(self):
         seen = [agent.sap_feature_topic_candidates(i) for i in range(5)]
         self.assertEqual(len({bundle[0] for bundle in seen}), 5)
-        self.assertIn('/2026/11/sap-completes-acquisition-of-techwolf/', seen[0][0])
+        self.assertIn('/japan/2026/11/1125_js-corp-sap-successfactors-hr-payroll-go-live/', seen[0][0])
+        self.assertIn('/japan/2025/05/0530_js-adopts-sap-successfactors-for-hr-digital-transformation/', seen[0][1])
         self.assertTrue(all(len(bundle) == 2 for bundle in seen))
         self.assertTrue(all(url.startswith('https://news.sap.com/')
                             for bundle in seen for url in bundle))
