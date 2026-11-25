@@ -1,8 +1,6 @@
-Source-verified DeepMind 23-Nov-2026 quantum algorithms editorial rescue for missing evening 25-Nov slot
+Publisher workflow synchronized from main; run explicit independently reviewed 25 Nov DeepMind article recovery.
 exact_slot=v2-2026-11-25-evening
-source=https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/
 independent_editor=required
 blogger_live_public_readback=required
-no_unreviewed_fallback=true
 incident=102
-unique=20261125-quantum-source-reviewed-pr103
+unique=20261125-deepmind-reviewed-sync-020674
