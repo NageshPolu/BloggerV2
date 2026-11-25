@@ -6,6 +6,7 @@ on:
 permissions:
   contents: read
   actions: read
+  issues: write
 concurrency:
   group: content-agent-v3-publisher
   cancel-in-progress: false
@@ -43,13 +44,16 @@ jobs:
           # labelled with the original due date (no Blogger timestamp backdating).
           # Missing previous morning remains a failure on final watchdog check.
           local_hour=$(TZ=Europe/Amsterdam date +%H)
-          if (( 10#$local_hour < 7 )); then
+          # Watchdog continues checking yesterday until 07:15 local.
+          local_minute=$(TZ=Europe/Amsterdam date +%H%M)
+          if (( 10#$local_minute < 715 )); then
             catchup_date=$(TZ=Europe/Amsterdam date -d yesterday +%F)
             python publisher_guard.py --mode run --slot evening --catchup-date "$catchup_date"
             python watchdog.py
             exit $?
           fi
           python publisher_guard.py --mode run --slot auto
+          python watchdog.py
       - name: Upload recovery evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -59,3 +63,15 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      - name: Open one unattended GitHub issue when recovery fails
+        if: failure()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python staff/blogger_sla_incident.py open
+      - name: Resolve incident only after independent LIVE verification
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python staff/blogger_sla_incident.py resolve

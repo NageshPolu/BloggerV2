@@ -12,6 +12,7 @@ on:
     - cron: '*/15 * * * *'
 permissions:
   contents: read
+  issues: write
 concurrency:
   group: content-agent-v3-watchdog
   cancel-in-progress: false
@@ -40,3 +41,9 @@ jobs:
           path: reports/
           if-no-files-found: ignore
           retention-days: 30
+      - name: Close resolved Blogger SLA incident after complete LIVE verification
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python staff/blogger_sla_incident.py resolve

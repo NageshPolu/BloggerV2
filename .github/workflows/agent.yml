@@ -30,8 +30,11 @@ on:
     - cron: '47 14-19 * * *'
 permissions:
   contents: read
+# CI tests must not occupy the same queue as actual publication/recovery.
+# GitHub retains only one pending run per concurrency group; previously PR
+# checks could replace/cancel a pending production recovery.
 concurrency:
-  group: content-agent-v3-publisher
+  group: ${{ github.event_name == 'pull_request' && 'content-agent-v3-ci' || 'content-agent-v3-publisher' }}
   cancel-in-progress: false
 jobs:
   test:
