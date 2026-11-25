@@ -114,8 +114,24 @@ class Rules(unittest.TestCase):
         ]}
         used, words = agent.validate_article_structure(
             article, {'https://blogs.nvidia.com/a':'evidence'})
-        self.assertEqual(words, 4)
+        # Blogger renders description as the first visible paragraph.
+        self.assertEqual(words, 5)
         self.assertEqual(used, {'https://blogs.nvidia.com/a'})
+
+    def test_rendered_description_fills_five_word_body_shortfall_without_padding(self):
+        url = 'https://blogs.nvidia.com/verified'
+        article = {'title':'Verified AI News',
+                   'description':'Official research confirms a new enterprise deployment milestone',
+                   'paragraphs':[{'heading':'Analysis', 'text':' '.join(['grounded'] * 595),
+                                  'source_urls':[url]}]}
+        used, words = agent.validate_article_structure(article, {url:'Official evidence'})
+        self.assertEqual(words, 603)
+        self.assertEqual(used, {url})
+        html = agent.render(article)
+        self.assertIn(article['description'], html)
+        # The published text remains untouched; its independent source/quality
+        # review continues on exactly the article rendered to Blogger.
+        self.assertEqual(len(article['paragraphs'][0]['text'].split()), 595)
 
     def test_ai_source_window_prefers_48h_then_uses_bounded_fallback(self):
         self.assertEqual(agent.ai_source_window(0, False), 'fresh')
@@ -311,7 +327,7 @@ class Rules(unittest.TestCase):
                             'source_urls': list(sources)}],
         }
         with patch.object(agent, 'gemini', return_value=short) as generate:
-            with self.assertRaisesRegex(RuntimeError, 'after 2 bounded repairs: 450 words'):
+            with self.assertRaisesRegex(RuntimeError, 'after 2 bounded repairs: 454 words'):
                 agent.repair_editorial_revision_length(
                     short, sources, '{}', 'morning',
                     datetime.fromisoformat('2026-11-05T08:00:00+00:00'), 2, 2)
