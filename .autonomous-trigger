@@ -1,6 +1,7 @@
 guarded BloggerV2 publication recovery
-slot=evening
-date=2026-11-24
-origin_missing_evening=45423125829
-reason=At 20:16 Europe/Amsterdam 24-Nov evening slot overdue; perform exact-slot idempotent publication through publisher_guard; preserve source, freshness, duplicate and independent reviewer gates
-unique_recovery=20261124-evening-45423125829
+slot=morning
+date=2026-11-25
+reason=Overdue 25-Nov 07:00 Amsterdam post absent, execute existing exact-slot idempotent source and independent-editor validated publisher on main after PR93 length-boundary repair
+prior_missed_evening_date=2026-11-24
+repair_main_commit=4ea5851fc7fe3bd161c5c7ae8b859eeb569f6d3e
+unique_recovery=20261125-morning-pr93-45571686669
