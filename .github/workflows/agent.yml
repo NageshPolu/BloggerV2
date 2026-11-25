@@ -8,6 +8,11 @@ on:
     paths: ['.autonomous-trigger']
   workflow_dispatch:
     inputs:
+      approved_slug:
+        description: 'Exact approved article slug from the main catalog; not article content'
+        type: string
+        required: false
+        default: ''
       mode:
         type: choice
         options: [preflight, research, run]
@@ -25,8 +30,11 @@ on:
     - cron: '47 14-19 * * *'
 permissions:
   contents: read
+# CI tests must not occupy the same queue as actual publication/recovery.
+# GitHub retains only one pending run per concurrency group; previously PR
+# checks could replace/cancel a pending production recovery.
 concurrency:
-  group: content-agent-v3-publisher
+  group: ${{ github.event_name == 'pull_request' && 'content-agent-v3-ci' || 'content-agent-v3-publisher' }}
   cancel-in-progress: false
 jobs:
   test:
@@ -42,7 +50,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
   publish:
     needs: test
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push'
+    if: (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push') && vars.BLOGGER_PUBLISH_OWNER != 'hosted'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -53,9 +61,16 @@ jobs:
       BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
       BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
       GEMINI_MODEL: gemini-3.7-flash
+      # Keep free-model requests below oversized-payload limits.
+      # Source, duplicate and independent editorial validation remain unchanged.
+      ARTICLE_SOURCE_CHARS: '2500'
+      ARTICLE_MAX_SOURCES: '3'
+      ARTICLE_HISTORY_TITLES: '25'
+      GROQ_MAX_OUTPUT_TOKENS: '3000'
       RUN_MODE: ${{ github.event_name == 'push' && 'run' || inputs.mode || 'run' }}
       RUN_SLOT: ${{ inputs.slot || 'auto' }}
       TRIGGER_MESSAGE: ${{ github.event.head_commit.message }}
+      APPROVED_SLUG: ${{ inputs.approved_slug || '' }}
       IMMEDIATE: ${{ inputs.immediate || 'false' }}
     steps:
       - uses: actions/checkout@v4
@@ -114,6 +129,22 @@ jobs:
       - name: Research, validate, publish and verify
         shell: bash
         run: |
+          # Catalog handoff is an explicit dispatch. Publish strictly from main
+          # using the same guarded exact-article publisher as existing recovery pushes.
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && -n "$APPROVED_SLUG" ]]; then
+            if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+              echo "Approved catalog dispatch must target main." >&2
+              exit 1
+            fi
+            python publish_approved_catalog.py "$APPROVED_SLUG"
+            exit $?
+          fi
+          # One-time independently reviewed editorial rescue. Never skip the
+          # existing live-source, external-editor or Blogger readback gates.
+          if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" == "Publish independently reviewed DeepMind quantum research 2026-11-25" ]]; then
+            python editorial_recovery_deepmind_20261125.py
+            exit $?
+          fi
           # A reviewed article slug selects HTML and metadata committed on main.
           # The guarded publisher rejects duplicates, invalid sources and wrong destinations.
           if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" =~ ^Publish[[:space:]]approved[[:space:]]article[[:space:]]([a-z0-9-]+)$ ]]; then
@@ -146,8 +177,27 @@ jobs:
               exit 1
             fi
           fi
+          # A delayed EVENING cron may start after Amsterdam midnight, when
+          # --slot auto would otherwise produce a false-green zero-post run.
+          # Catch up only yesterday's evening label, and publish with today's
+          # actual Blogger timestamp. agent.py enforces the 24-hour envelope.
+          CATCHUP_DATE=""
+          if [[ "${{ github.event_name }}" == "schedule" && "${{ github.event.schedule }}" == "47 14-19 * * *" && "$RUN_MODE" == "run" && "$RUN_SLOT" == "auto" ]]; then
+            local_hour=$(TZ=Europe/Amsterdam date +%H)
+            if (( 10#$local_hour < 7 )); then
+              RUN_SLOT=evening
+              CATCHUP_DATE=$(TZ=Europe/Amsterdam date -d yesterday +%F)
+            fi
+          fi
+          # Exact human-authorized recovery signal. Arbitrary dates still
+          # rejected by agent's previous-day/24-hour protection.
+          if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" =~ ^Backfill[[:space:]]overdue[[:space:]]evening[[:space:]](20[0-9]{2}-[0-9]{2}-[0-9]{2}) ]]; then
+            RUN_SLOT=evening
+            CATCHUP_DATE="${BASH_REMATCH[1]}"
+          fi
           echo "Resolved publisher slot: $RUN_SLOT"
           args=(--mode "$RUN_MODE" --slot "$RUN_SLOT")
+          if [[ -n "$CATCHUP_DATE" ]]; then args+=(--catchup-date "$CATCHUP_DATE"); fi
           if [[ "$IMMEDIATE" == "true" ]]; then args+=(--immediate); fi
 
           # Freeze the Amsterdam calendar date for this run. If retries cross
@@ -182,3 +232,4 @@ jobs:
           path: reports/
           if-no-files-found: ignore
           retention-days: 30
+
