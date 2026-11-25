@@ -885,8 +885,8 @@ def compact_repair_source_context(sources):
     independent reviewer on every validation pass. A repair is allowed only
     to restate existing cited claims, never invent new factual information.
     """
-    return ('\\nAUTHORIZED CITATION URLS: ' + json.dumps(sorted(sources)) +
-            '\\nRevise only factual claims already in ARTICLE. Do not invent '
+    return ('\nAUTHORIZED CITATION URLS: ' + json.dumps(sorted(sources)) +
+            '\nRevise only factual claims already in ARTICLE. Do not invent '
             'additional claims, numbers, quotes, dates or URLs. The final '
             'independent reviewer verifies all claims against FULL EVIDENCE.')
 
