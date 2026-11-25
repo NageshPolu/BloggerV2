@@ -61,7 +61,7 @@ def missing_slot_targets(reports):
             slots.append(slot)
     if not slots or len(dates) != 1:
         return None
-    return (next(iter(dates)), [s for s in ('morning', 'evening') if s in slots])
+    return (next(iter(dates)), [s for s in ('evening', 'morning') if s in slots])
 
 
 class SafeGitHubRedirect(urllib.request.HTTPRedirectHandler):
