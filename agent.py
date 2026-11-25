@@ -820,7 +820,13 @@ def validate_article_structure(article, sources):
         if not isinstance(cited, list) or not cited or any(u not in sources for u in cited):
             raise RuntimeError('Article contains missing or unverified citations.')
         used.update(cited)
-    words = len(' '.join(p['text'] for p in article['paragraphs']).split())
+    # render() emits description as the FIRST visible paragraph on Blogger.
+    # Count it toward the actual displayed article length; excluding it
+    # wrongly rejected fully rendered 600+ word articles (25 Nov evening:
+    # 595 paragraph words plus a 140-160 character visible description).
+    # Headings and generated source-link labels remain excluded.
+    words = len((article['description'] + ' ' +
+                 ' '.join(p['text'] for p in article['paragraphs'])).split())
     return used, words
 
 
