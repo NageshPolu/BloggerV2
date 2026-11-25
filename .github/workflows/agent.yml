@@ -139,6 +139,12 @@ jobs:
             python publish_approved_catalog.py "$APPROVED_SLUG"
             exit $?
           fi
+          # One-time independently reviewed editorial rescue. Never skip the
+          # existing live-source, external-editor or Blogger readback gates.
+          if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" == "Publish independently reviewed DeepMind quantum research 2026-11-25" ]]; then
+            python editorial_recovery_deepmind_20261125.py
+            exit $?
+          fi
           # A reviewed article slug selects HTML and metadata committed on main.
           # The guarded publisher rejects duplicates, invalid sources and wrong destinations.
           if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" =~ ^Publish[[:space:]]approved[[:space:]]article[[:space:]]([a-z0-9-]+)$ ]]; then
