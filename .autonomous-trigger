@@ -1,9 +1,7 @@
-guarded BloggerV2 exact previous-evening catch-up
+guarded BloggerV2 missing evening recovery
 slot=evening
-date=2026-11-24
-prior_watchdog_failure=45544951714
-allowed_window=yesterday-only-and-under-24-hours
-delivery_timestamp=actual-now-never-backdated
-repair_main_commit=7f679e4eceeda4cb527499141b39ae1783a8bcfb
-preserve=live-label-reconciliation-approved-sources-anti-duplicate-independent-review-public-readback
-unique_recovery=20261125-nov24-evening-after-pr94
+date=2026-11-25
+origin_failed_publisher=45639086151
+origin_failed_intake=45669839705
+reason=25 Nov 17:00 Europe/Amsterdam evening post missing at 19:30; use main guarded publisher with duplicate, primary-source, freshness, independent reviewer and public Blogger checks
+unique_recovery=20261125-evening-after-failed-intake-45669839705
