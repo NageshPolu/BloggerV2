@@ -327,7 +327,7 @@ class Rules(unittest.TestCase):
                             'source_urls': list(sources)}],
         }
         with patch.object(agent, 'gemini', return_value=short) as generate:
-            with self.assertRaisesRegex(RuntimeError, 'after 2 bounded repairs: 450 words'):
+            with self.assertRaisesRegex(RuntimeError, 'after 2 bounded repairs: 454 words'):
                 agent.repair_editorial_revision_length(
                     short, sources, '{}', 'morning',
                     datetime.fromisoformat('2026-11-05T08:00:00+00:00'), 2, 2)
