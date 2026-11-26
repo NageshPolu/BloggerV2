@@ -38,6 +38,23 @@ class ReviewedRescueTests(unittest.TestCase):
         self.assertIn('OFFICIAL LIVE EVIDENCE:', reviewer.call_args.args[0])
         self.assertIn('322', reviewer.call_args.args[0])
 
+    def test_official_evidence_after_20k_is_still_checked_before_review(self):
+        # Public publisher page can exceed source_page's research preview cap.
+        # A true 0.93 result near the end must be independently verified, not
+        # invented or silently skipped due truncated source data.
+        html = ('<html><body>GPT-6 protein-design capabilities. ' +
+                ('Background navigation text. ' * 1300) +
+                self.source + '</body></html>')
+        original_preview = ' '.join(html.replace('<html><body>', '')
+                                    .replace('</body></html>', '').split())[:20000]
+        self.assertNotIn('0.93', original_preview)
+        with (patch.object(agent,'source_page',return_value=(html, original_preview)),
+              patch.object(agent,'publication_date',return_value=date(2026,11,24)),
+              patch.object(agent,'gemini',return_value=self.approved) as reviewer):
+            article, review = rescue.reviewed_recovery_candidate('evening', self.now, [])
+        self.assertIn('0.93', reviewer.call_args.args[0])
+        self.assertTrue(agent.review_passes(review))
+
     def test_reviewer_rejection_never_publishes_or_approves(self):
         poor = dict(self.approved, supported=False, quality=89,
                     reasons=['Unverified claim'])
