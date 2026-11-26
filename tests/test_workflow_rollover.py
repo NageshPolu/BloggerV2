@@ -8,6 +8,21 @@ class PublisherWorkflowRolloverTests(unittest.TestCase):
         self.workflow = (Path(__file__).resolve().parents[1] /
                          '.github/workflows/agent.yml').read_text(encoding='utf-8')
 
+    def test_early_scheduled_runs_target_local_morning_and_evening(self):
+        # These provide native Blogger scheduled publication before the
+        # deadlines, rather than relying only on GitHub at 07:00/17:00.
+        self.assertIn("17 2,3 * * *", self.workflow)
+        self.assertIn("17 12,13 * * *", self.workflow)
+        self.assertIn("RUN_SLOT=morning", self.workflow)
+        self.assertIn("RUN_SLOT=evening", self.workflow)
+        self.assertIn("Preparing Blogger's native 07:00 Amsterdam schedule.", self.workflow)
+        self.assertIn("Preparing Blogger's native 17:00 Amsterdam schedule.", self.workflow)
+        agent_path = (Path(__file__).resolve().parents[1] / 'agent.py')
+        agent_text = agent_path.read_text(encoding='utf-8')
+        self.assertIn("'publishDate': target.isoformat()", agent_text)
+        self.assertIn("if current.get('status') == 'SCHEDULED'", agent_text)
+        self.assertIn("return {'status': 'SCHEDULED'", agent_text)
+
     def test_delayed_evening_cron_uses_guarded_previous_day_date(self):
         self.assertIn('github.event.schedule', self.workflow)
         self.assertIn('CATCHUP_DATE=$(TZ=Europe/Amsterdam date -d yesterday +%F)', self.workflow)
