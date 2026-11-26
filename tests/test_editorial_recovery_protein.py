@@ -42,7 +42,7 @@ class ReviewedRescueTests(unittest.TestCase):
         poor = dict(self.approved, supported=False, quality=89,
                     reasons=['Unverified claim'])
         with (patch.object(agent,'source_page',return_value=('<html>official</html>',self.source)),
-              patch.object(agent,'publication_date',return_value=date(2026,11,23)),
+              patch.object(agent,'publication_date',return_value=date(2026,11,24)),
               patch.object(agent,'gemini',return_value=poor)):
             with self.assertRaisesRegex(RuntimeError, 'Independent editorial review rejected'):
                 rescue.reviewed_recovery_candidate('evening', self.now, [])
@@ -50,7 +50,7 @@ class ReviewedRescueTests(unittest.TestCase):
     def test_candidate_fails_if_official_source_or_freshness_is_missing(self):
         with patch.object(agent, 'source_page', return_value=('<html>no evidence</html>',
                                                                 'some unrelated text')):
-            with patch.object(agent,'publication_date',return_value=date(2026,11,23)):
+            with patch.object(agent,'publication_date',return_value=date(2026,11,24)):
                 with self.assertRaisesRegex(RuntimeError, 'body not found'):
                     rescue.reviewed_recovery_candidate('evening', self.now, [])
         with (patch.object(agent,'source_page',return_value=('<html>official</html>',self.source)),
@@ -63,7 +63,7 @@ class ReviewedRescueTests(unittest.TestCase):
         candidate = loads(rescue.CANDIDATE_PATH.read_text())
         history = [{'title':candidate['title']}]
         with (patch.object(agent,'source_page',return_value=('<html>official</html>',self.source)),
-              patch.object(agent,'publication_date',return_value=date(2026,11,23)),
+              patch.object(agent,'publication_date',return_value=date(2026,11,24)),
               patch.object(agent,'gemini') as reviewer):
             with self.assertRaisesRegex(RuntimeError, 'Duplicate Blogger headline'):
                 rescue.reviewed_recovery_candidate('evening', self.now, history)
