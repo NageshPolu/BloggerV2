@@ -797,5 +797,15 @@
     "quality_score": 9.1,
     "slot_label": "v2-2026-11-24-morning",
     "category": "SAP SuccessFactors"
+  },
+  "scaling-payroll-digitization-lessons-from-nihon-sogo-sumai-seikatsu-s-succ-20261125": {
+    "title": "Scaling Payroll Digitization: Lessons from Nihon Sogo Sumai Seikatsu's SuccessFactors Transition",
+    "label": "approved-scaling-payroll-digitization-lessons-from-nihon-sogo-sumai-seikatsu-s-succ-20261125",
+    "source_hosts": [
+      "news.sap.com"
+    ],
+    "source_date": "2026-11-25",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
