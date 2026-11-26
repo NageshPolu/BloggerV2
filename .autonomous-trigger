@@ -1,6 +1,6 @@
-Publisher workflow synchronized from main; run explicit independently reviewed 25 Nov DeepMind article recovery.
-exact_slot=v2-2026-11-25-evening
-independent_editor=required
-blogger_live_public_readback=required
-incident=102
-unique=20261125-deepmind-reviewed-sync-020674
+Automated missing morning publication recovery for Europe/Amsterdam 26 November 2026
+slot=morning
+date=2026-11-26
+origin=missed_0700_amsterdam_20261126
+reason=No morning 26-Nov publisher/watchdog execution after local deadline 07:00 through 08:54; preserve normal news sourcing, separate review, duplicate and Blogger verification.
+unique=20261126-morning-sla-recovery-0854
