@@ -150,6 +150,12 @@ jobs:
             python editorial_recovery_deepmind_20261125.py
             exit $?
           fi
+          # Emergency 26-Nov AI publication using first-party source text and
+          # fresh, separate high-threshold editorial review before Blogger write.
+          if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" == "Publish independently reviewed OpenAI protein research 2026-11-26" ]]; then
+            python editorial_recovery_protein_20261126.py
+            exit $?
+          fi
           # A reviewed article slug selects HTML and metadata committed on main.
           # The guarded publisher rejects duplicates, invalid sources and wrong destinations.
           if [[ "${{ github.event_name }}" == "push" && "$TRIGGER_MESSAGE" =~ ^Publish[[:space:]]approved[[:space:]]article[[:space:]]([a-z0-9-]+)$ ]]; then
