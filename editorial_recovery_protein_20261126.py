@@ -24,6 +24,15 @@ def reviewed_recovery_candidate(slot, now, history):
     if candidate['event_date'] != ANNOUNCED.isoformat():
         raise RuntimeError('Candidate announcement date does not match source.')
     raw, source_text = agent.source_page(SOURCE_URL, 'evening')
+    # source_page returns only the first 20K visible characters for ordinary
+    # discovery. The 24-Nov OpenAI article is longer; later numerical
+    # findings (0.93 ESMFold2 TM-score) need the FULL official page.
+    # Reparse the same bounded HTTPS response, with no new URL or source.
+    parser = agent.PlainText()
+    parser.feed(raw)
+    full_text = ' '.join(' '.join(parser.parts).split())
+    if len(full_text) > len(source_text):
+        source_text = full_text[:60000]
     published = agent.publication_date(raw)
     if published != ANNOUNCED:
         raise RuntimeError('Official source published date could not be verified.')
