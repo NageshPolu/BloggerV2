@@ -1,10 +1,10 @@
-Guarded 26 November 2026 evening Blogger recovery
+Guarded source-grounded 26-Nov-2026 17:00 Amsterdam evening post recovery.
+date=2026-11-26
 slot=evening
-intended_date=2026-11-26
-source=https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/
-review=independent_model_quality_95_seo_90_geo_90_supported_high
-duplicate_guard=true
-blogger_live_api_and_public_readback=true
-queue_behind_active_workflow=45869504151
-idempotency_label=v2-2026-11-26-evening
-unique=20261126-protein-verified-fallback-1844
+official_source=https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/
+editorial_review=independent_HIGH_95_90_90
+fetch_source=complete_official_first_party_document
+duplicate_guard=exact_v2-2026-11-26-evening
+blogger_api_and_public_readback=required
+fix_main_commit=9f14eed30ebdf27c74d479cda91eb5c9d60e2af1
+unique=20261126-openai-protein-retry-1848
