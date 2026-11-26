@@ -1,6 +1,8 @@
-Automated missing morning publication recovery for Europe/Amsterdam 26 November 2026
-slot=morning
+Prepare source-grounded AI article before 17:00 Amsterdam on 26-Nov-2026.
+slot=evening
 date=2026-11-26
-origin=missed_0700_amsterdam_20261126
-reason=No morning 26-Nov publisher/watchdog execution after local deadline 07:00 through 08:54; preserve normal news sourcing, separate review, duplicate and Blogger verification.
-unique=20261126-morning-sla-recovery-0854
+mode=run
+immediate=false
+purpose=prestage_future_blogger_scheduled_post
+quality=independent_review+fresh_primary_sources+duplicate_guard+blogger_schedule_readback
+unique=20261126-evening-advance-staging-0900
