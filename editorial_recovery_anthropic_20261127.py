@@ -46,7 +46,7 @@ def reviewed_recovery_candidate(slot, now, history):
     # Separate relevant source windows keep reviewer requests within free-tier
     # payload limits while including evidence for EVERY numerical result.
     windows = [source_text[:2200]]
-    for required in ('1,800', '98%', '6.5%', '99.6%', '70%', '80%'):
+    for required in ('1,800', '98%', '8% to 10%', '700', '12 days', '70%', '80%', 'weakened assertions', 'seven more places'):
         pos = source_text.find(required)
         if pos < 0:
             raise RuntimeError('Official evidence missing research result ' + required)
