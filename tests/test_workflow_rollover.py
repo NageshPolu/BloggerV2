@@ -67,7 +67,7 @@ class PublisherWorkflowRolloverTests(unittest.TestCase):
         guard = self.workflow[self.workflow.index(condition):]
         self.assertIn('exit 1', guard[:350])
         self.assertLess(self.workflow.index(condition),
-                        self.workflow.index('if python publisher_guard.py "${args[@]}"; then'))
+                        self.workflow.index('python publisher_guard.py "${args[@]}" || rc=$?'))
 
 
 if __name__ == '__main__':

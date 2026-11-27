@@ -280,3 +280,20 @@ class PublisherGuardTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TopicExhaustionExitTests(unittest.TestCase):
+    def test_exhaustion_exits_3_so_workflow_does_not_retry(self):
+        publisher_guard.TOPIC_EXHAUSTED['hit'] = False
+        def generate(slot, now, recent):
+            raise RuntimeError('Fewer than 2 readable primary source(s) discovered from approved publisher discovery.')
+        with self.assertRaisesRegex(RuntimeError, 'No unique topic'):
+            publisher_guard.generate_unique_article(generate, 'morning', None, [], max_candidates=2)
+        self.assertTrue(publisher_guard.TOPIC_EXHAUSTED['hit'])
+        with mock.patch.object(publisher_guard, 'install'), \
+                mock.patch.object(publisher_guard.agent, 'main',
+                                  side_effect=RuntimeError('Slots failed: evening')):
+            with self.assertRaises(SystemExit) as ctx:
+                publisher_guard.main()
+        self.assertEqual(ctx.exception.code, publisher_guard.EXIT_TOPIC_EXHAUSTED)
+        publisher_guard.TOPIC_EXHAUSTED['hit'] = False
