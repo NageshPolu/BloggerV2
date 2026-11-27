@@ -1,0 +1,60 @@
+{
+ "date": "2026-01-01",
+ "slot": "evening",
+ "kind": "howto",
+ "title": "Gemini API Token Savings: Tool Retrieval and File Slicing",
+ "description": "How to cut Gemini API input tokens: defer tool schemas with Tool Retrieval and load only needed file parts with slicing, per Google's November 2026 posts.",
+ "paragraphs": [
+  {
+   "heading": "Two Gemini API features cut agent input tokens by loading less up front",
+   "text": "According to Google's 19 November 2026 and 23 November 2026 developer posts, you can reduce Gemini API input tokens in two ways. Tool Retrieval, in preview in the Interactions API, loads a tool's parameter schema only when the model needs it. File slicing lets the model inspect selected parts of an uploaded file, and billing covers only the tokens Gemini inspects.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+    "https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/"
+   ]
+  },
+  {
+   "heading": "Tool Retrieval is enabled by adding tool_search and setting defer_loading to true",
+   "text": "Google's 19 November 2026 post says developers add a tool_search tool to the request and set defer_loading: true on each tool to hold back. The model then sees only the name and description of each deferred tool, not its parameter schema. When it needs a tool, it requests it by name, the API loads the schema, and the model makes the function call, all within one request. Google says the search runs on the server, so there is no index to build or host.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
+   ]
+  },
+  {
+   "heading": "The interaction steps show which tools the model searched for and loaded",
+   "text": "In Google's example, interaction.steps contains a tool_search_call with function_names, a tool_search_result, and then a function_call. The post notes this helps you debug tool names and descriptions. After the function_call, normal function calling applies: your code runs the function and returns a function_result. Google also says the feature works with prefix caching, because deferred schemas stay out of the prompt prefix and the cached prefix stays stable across turns. Setting defer_loading: true on an mcp_server tool loads that server's tools on demand.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
+   ]
+  },
+  {
+   "heading": "Client-side retrieval fits custom registries, but adds one round trip per search",
+   "text": "If you have your own registry, an embedding index or per-user permission filters, Google says to declare tool_search with \"execution\": \"client\" and define its parameters. Your application then returns matching function schemas in a function_result. This adds one round trip per search, and tools do not need to be declared upfront, so new tools can be exposed mid-conversation. Google lists support for Gemini 3.6 and later models in the Interactions API, including all Gemini 4 models.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
+   ]
+  },
+  {
+   "heading": "Tool Retrieval has no separate charge, so measure savings against your own traffic",
+   "text": "According to the same post, input and output tokens are billed at the standard rates for the model called. Enabling tool_search adds a small, fixed block of input tokens, and each loaded schema is billed as input for the rest of the conversation. Savings occur when unloaded schemas outweigh loaded ones, which Google says is the usual case for large libraries. Google advises measuring against your own traffic, and notes that frequently used tools can stay undeferred. Google also says deferral helps tool selection stay accurate as a library grows, whereas sending every full schema on each request raises input token counts and adds latency.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
+   ]
+  },
+  {
+   "heading": "File slicing lets you skim a file cheaply, then re-read only the relevant pages at high resolution",
+   "text": "Google's 23 November 2026 post describes uploading a file once with the Files API and reusing its URI across turns and tool calls. Slicing is available by range, layer, resolution and frame rate, across all Gemini 4 models, and existing file size and page limits still apply. Documents take start_page, end_page, resolution and a page_text or page_image layer. Spreadsheets take sheet_index and visible_cells. Video and audio take start_offset and end_offset. Google's example skims a Word file with page_text, then re-reads one page at high resolution as page_image. LiteLLM reported that slicing cut prompt tokens by 67% for a PDF and 33% for a workbook, and Vercel said text extraction used 14x fewer tokens than rendering the whole PDF. These are partner-reported figures, not guarantees.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/"
+   ]
+  },
+  {
+   "heading": "Practical takeaway: defer rarely used tools and slice files before sending them whole",
+   "text": "For agents with large tool libraries, mark rarely used tools with defer_loading: true, keep frequent tools undeferred, and compare token counts on real traffic. Use client-side search if you need permission filtering. For document-heavy agents, skim with text or transcripts first, then request only the pages, sheets or segments that matter. Google's file slicing post says this avoids running LibreOffice, PDF renderers and ffmpeg in your own harness, because the API slices and renders server-side.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/",
+    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
+   ]
+  }
+ ]
+}
