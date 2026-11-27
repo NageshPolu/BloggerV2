@@ -125,3 +125,15 @@ class BloggerIncidentTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ScriptEntrypointImportTests(unittest.TestCase):
+    def test_script_run_by_path_can_import_root_watchdog(self):
+        import subprocess, sys, pathlib
+        root = pathlib.Path(__file__).resolve().parent.parent
+        code = ("import runpy,sys;sys.path[0]=str(sys.argv[1]);"
+                "m=runpy.run_path('staff/blogger_sla_incident.py',run_name='x');"
+                "import watchdog;print('ok')")
+        r = subprocess.run([sys.executable, "-c", code, str(root / "staff")],
+                           cwd=root, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)

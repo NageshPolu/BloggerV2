@@ -14,6 +14,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+# Run as `python staff/blogger_sla_incident.py`, sys.path[0] is staff/, so the
+# repo-root watchdog module must be made importable explicitly.
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 AMSTERDAM = ZoneInfo("Europe/Amsterdam")
 REPORT = Path("reports")
 PREFIX = "BloggerV2 publication SLA failure: "
