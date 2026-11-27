@@ -1174,6 +1174,14 @@ def run_slot(blog, slot, now, immediate=False, intended_date=None):
             if 'HTTP 429' not in str(exc) or verify_attempt == 3:
                 break
             time.sleep(10 * (verify_attempt + 1))
+    if public is None and 'HTTP 429' in str(public_error):
+        # Blogger API confirms the exact ID LIVE; only the public HTML check was
+        # rate-limited (GitHub runner IPs). Report DEGRADED, never PASS: the
+        # watchdog re-verifies later with backoff and only a COMPLETE report
+        # (public exact-title match) closes the incident. No republish occurs.
+        return {'status': 'DEGRADED', 'reason': 'PUBLIC_HTTP_429',
+                'post_id': post_id, 'url': current['url'], 'title': current['title'],
+                'verified_by_blogger_api': True, 'public_html_verified': False}
     if public is None:
         raise RuntimeError('Public URL verification failed after LIVE Blogger read-back: ' + str(public_error))
     if html.unescape(current['title']) not in public:
