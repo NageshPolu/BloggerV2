@@ -61,3 +61,21 @@ class ReviewedRescueTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class EvidencePayloadSizeTests(unittest.TestCase):
+    def test_evidence_payload_fits_when_every_figure_is_far_apart(self):
+        figures = ['1,800', '98%', '8% to 10%', '700', '12 days', '70%', '80%',
+                   'weakened assertions', 'seven more places']
+        filler = 'Background paragraph text about the migration. ' * 120
+        source = 'Migrating our Messages API to Rust. ' + ''.join(
+            filler + 'Figure ' + f + ' reported here. ' for f in figures) + filler
+        now = datetime(2026, 11, 27, 16, 10, tzinfo=timezone.utc)
+        approved = {'quality': 97, 'seo': 96, 'geo': 94, 'evidence': 'HIGH',
+                    'supported': True, 'topical': True, 'fresh': True,
+                    'duplicate': False, 'reasons': []}
+        with (patch.object(agent, 'source_page', return_value=('<html>official</html>', source)),
+              patch.object(agent, 'publication_date', return_value=date(2026, 11, 25)),
+              patch.object(agent, 'gemini', return_value=approved)):
+            candidate, review = rescue.reviewed_recovery_candidate('evening', now, [])
+        self.assertEqual(review, approved)
