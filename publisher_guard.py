@@ -2,6 +2,7 @@
 import os
 import re
 import json
+import sys
 from difflib import SequenceMatcher
 import agent
 
@@ -206,8 +207,16 @@ def generate_unique_article(make_article, slot, now, history, max_candidates=5):
             os.environ.pop('BLOGGER_RESEARCH_VARIANT', None)
         else:
             os.environ['BLOGGER_RESEARCH_VARIANT'] = previous_variant
+    TOPIC_EXHAUSTED['hit'] = True
     raise RuntimeError('No unique topic passed deterministic duplicate screening '
                        'after bounded diversification; no article published.')
+
+
+# Set when bounded diversification found no unique topic. That outcome is
+# deterministic for the run, so whole-process retries only burn the workflow
+# timeout (a 25 minute run on 2026-11-27); the workflow fails fast on exit 3.
+TOPIC_EXHAUSTED = {'hit': False}
+EXIT_TOPIC_EXHAUSTED = 3
 
 
 def install():
@@ -242,7 +251,14 @@ def install():
 
 def main():
     install()
-    agent.main()
+    try:
+        agent.main()
+    except RuntimeError:
+        if TOPIC_EXHAUSTED['hit']:
+            print('TOPIC_EXHAUSTED: no unique topic passed duplicate screening; '
+                  'retrying cannot help.', file=sys.stderr)
+            sys.exit(EXIT_TOPIC_EXHAUSTED)
+        raise
 
 
 if __name__ == '__main__':

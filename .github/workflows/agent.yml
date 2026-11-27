@@ -253,8 +253,14 @@ jobs:
               exit 1
             fi
             echo "Publisher attempt $attempt/$max_attempts"
-            if python publisher_guard.py "${args[@]}"; then
+            rc=0
+            python publisher_guard.py "${args[@]}" || rc=$?
+            if [[ "$rc" -eq 0 ]]; then
               exit 0
+            fi
+            if [[ "$rc" -eq 3 ]]; then
+              echo "::error::No unique topic passed duplicate screening; retrying is deterministic and futile. Stage a reviewed article for this slot."
+              exit 1
             fi
             if [[ "$attempt" -eq "$max_attempts" ]]; then
               echo "Publisher failed after $max_attempts attempts"
