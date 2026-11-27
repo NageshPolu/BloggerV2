@@ -1,4 +1,4 @@
-Guarded source-grounded 27-Nov-2026 17:00 Amsterdam evening post recovery (retry 2).
+Guarded source-grounded 27-Nov-2026 17:00 Amsterdam evening post recovery (retry 3).
 date=2026-11-27
 slot=evening
 official_source=https://www.anthropic.com/research/migrating-api-to-rust
@@ -6,4 +6,4 @@ editorial_review=independent_HIGH_95_90_90
 fetch_source=complete_official_first_party_document
 duplicate_guard=exact_v2-2026-11-27-evening
 blogger_api_and_public_readback=required
-unique=20261127-anthropic-rust-2132
+unique=20261127-anthropic-rust-2135
