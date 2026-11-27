@@ -17,12 +17,14 @@ BODY = ('Example engineering post. The service handled 1,800 requests and cut CP
 
 def candidate(**over):
     para = ' '.join(['The team reports that the service handled 1,800 requests per second '
-                     'and cut CPU by 70% in production, according to the source.'] * 9)
+                     'and cut CPU by 70% in production, according to the source.'] * 8)
+    lead = 'The source reports that the service handled 1,800 requests and cut CPU by 70% in production.'
     item = {'date': '2026-11-28', 'slot': 'evening', 'kind': 'news',
             'title': 'Example Lab Cuts Service CPU By 70% In Production Rewrite',
             'description': 'A first-party engineering post reports 70% lower CPU use and 1,800 requests in a production service rewrite, with practical lessons for engineering teams.',
-            'paragraphs': [{'heading': 'Section %d' % i, 'text': para, 'source_urls': [URL]}
-                           for i in range(4)]}
+            'paragraphs': [{'heading': 'Section %d' % i,
+                            'text': lead if i == 0 else para, 'source_urls': [URL]}
+                           for i in range(5)]}
     item.update(over)
     return item
 
@@ -78,6 +80,18 @@ class ReviewedCandidateTests(unittest.TestCase):
             p['source_urls'] = []
         with self.assertRaisesRegex(RuntimeError, 'between 1 and'):
             self.run_gate(item=item)
+
+    def test_geo_structure_rules_fail_closed(self):
+        long_lead = candidate()
+        long_lead['paragraphs'][0]['text'] = ' '.join(['word'] * 120) + ' 70% 1,800 reports'
+        with self.assertRaisesRegex(RuntimeError, 'Opening section'):
+            self.run_gate(item=long_lead)
+        with self.assertRaisesRegex(RuntimeError, 'Title longer'):
+            self.run_gate(item=candidate(title='X' * 80))
+        dup = candidate()
+        dup['paragraphs'][1]['heading'] = dup['paragraphs'][0]['heading']
+        with self.assertRaisesRegex(RuntimeError, 'distinct'):
+            self.run_gate(item=dup)
 
     def test_unapproved_host_is_rejected_by_agent_allowlist(self):
         with self.assertRaises(RuntimeError):

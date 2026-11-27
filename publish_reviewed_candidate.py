@@ -24,6 +24,9 @@ import publisher_guard
 
 BRANCH = 'autonomous-trigger'
 MAX_SOURCES = 3
+MAX_WORDS = 900          # concise: answer-first, no padding
+MAX_TITLE = 70           # fits a search result title
+MAX_LEAD_WORDS = 70      # the first paragraph must answer the question directly
 MAX_AGE_DAYS = {'news': 3, 'howto': 60}
 NUMBER = re.compile(r'\d[\d,.]*\d%?|\d%?')
 YEARS = {'2023', '2024', '2025', '2026', '2027'}
@@ -85,8 +88,19 @@ def reviewed_candidate_factory(date, slot):
                 raise RuntimeError('Source outside freshness window.')
             texts[url] = text
         cited, words = agent.validate_article_structure(candidate, texts)
-        if cited != set(urls) or not 600 <= words <= 1100:
+        if cited != set(urls) or not 600 <= words <= MAX_WORDS:
             raise RuntimeError('Source coverage or actual visible word count failed.')
+        paragraphs = candidate['paragraphs']
+        headings = [p['heading'].strip().casefold() for p in paragraphs]
+        if len(paragraphs) < 4 or len(set(headings)) != len(headings) or '' in headings:
+            raise RuntimeError('Need at least 4 sections with distinct non-empty headings.')
+        if len(candidate['title']) > MAX_TITLE:
+            raise RuntimeError('Title longer than %d characters.' % MAX_TITLE)
+        if len(paragraphs[0]['text'].split()) > MAX_LEAD_WORDS:
+            raise RuntimeError('Opening section must answer directly in %d words or fewer.' % MAX_LEAD_WORDS)
+        if not any(re.search(r'\b(according to|reports?|announced|states?|published)\b',
+                             p['text'], re.I) for p in paragraphs):
+            raise RuntimeError('Article must attribute claims to the cited source.')
         if any(p.get('title', '').strip().casefold() == candidate['title'].casefold()
                for p in history):
             raise RuntimeError('Duplicate Blogger headline rejected.')
@@ -115,7 +129,11 @@ def reviewed_candidate_factory(date, slot):
             'claims. Return strict JSON with quality, seo, geo 0-100; evidence HIGH/MEDIUM/LOW; '
             'supported, topical, fresh, duplicate booleans; reasons array. '
             'Reject invented figures, unsupported performance claims or claims the source '
-            'does not make. Acceptance criteria: quality >=95, seo >=90, geo >=90, '
+            'does not make. Also score SEO and GEO strictly: the first section must answer '
+            'the headline question directly; claims must be attributed to the named source '
+            'organisation with exact figures and dates; headings must be descriptive and '
+            'stand alone as answers an AI search engine could quote; no filler or hype; '
+            'concise and precise. Acceptance criteria: quality >=95, seo >=90, geo >=90, '
             'evidence HIGH, supported/topical/fresh true, duplicate false. Fail closed.'
             '\nARTICLE: ' + json.dumps({k: candidate[k] for k in ('title', 'description', 'paragraphs')}) +
             '\nRECENT POSTS: ' + json.dumps(agent.review_post_summaries(history, limit=10)) +
