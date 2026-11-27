@@ -797,5 +797,15 @@
     "quality_score": 9.1,
     "slot_label": "v2-2026-11-24-morning",
     "category": "SAP SuccessFactors"
+  },
+  "unifying-global-workforce-data-strategic-implementation-lessons-from-bests-20261127": {
+    "title": "Unifying Global Workforce Data: Strategic Implementation Lessons from Bestseller",
+    "label": "approved-unifying-global-workforce-data-strategic-implementation-lessons-from-bests-20261127",
+    "source_hosts": [
+      "news.sap.com"
+    ],
+    "source_date": "2026-11-27",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
