@@ -50,7 +50,7 @@ def reviewed_recovery_candidate(slot, now, history):
         pos = source_text.find(required)
         if pos < 0:
             raise RuntimeError('Official evidence missing research result ' + required)
-        windows.append(source_text[max(0, pos-520): min(len(source_text), pos+850)])
+        windows.append(source_text[max(0, pos-300): min(len(source_text), pos+500)])
     evidence = '\n'.join(windows)
     if len(evidence) > 12500:
         raise RuntimeError('Editorial evidence payload unexpectedly large.')
