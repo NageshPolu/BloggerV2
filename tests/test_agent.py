@@ -36,6 +36,35 @@ class Rules(unittest.TestCase):
         blog.posts.assert_called_once_with('v2-2026-11-24-evening')
         self.assertFalse(any(call.args[0].endswith('/publish') for call in blog.call.call_args_list))
 
+    def test_live_post_with_public_429_is_degraded_not_pass_or_failure(self):
+        from unittest.mock import MagicMock
+        now = datetime.fromisoformat('2026-11-27T10:53:00+00:00')
+        post = {'id': '77', 'status': 'LIVE', 'title': 'Live article',
+                'url': 'https://www.nageshpolu.com/2026/11/live-article.html'}
+        blog = MagicMock()
+        blog.posts.return_value = [post]
+        blog.call.return_value = post
+        with patch.object(agent, 'http', side_effect=RuntimeError('www.nageshpolu.com HTTP 429')), \
+             patch.object(agent.time, 'sleep'):
+            got = agent.run_slot(blog, 'morning', now)
+        self.assertEqual(got['status'], 'DEGRADED')
+        self.assertTrue(got['verified_by_blogger_api'])
+        self.assertFalse(got['public_html_verified'])
+        self.assertFalse(any(c.args[0].endswith('/publish') or c.args[1:2] == ('POST',)
+                             for c in blog.call.call_args_list))
+
+    def test_non_429_public_error_still_fails_closed(self):
+        from unittest.mock import MagicMock
+        now = datetime.fromisoformat('2026-11-27T10:53:00+00:00')
+        post = {'id': '77', 'status': 'LIVE', 'title': 'Live article',
+                'url': 'https://www.nageshpolu.com/2026/11/live-article.html'}
+        blog = MagicMock()
+        blog.posts.return_value = [post]
+        blog.call.return_value = post
+        with patch.object(agent, 'http', side_effect=RuntimeError('www.nageshpolu.com HTTP 404')):
+            with self.assertRaisesRegex(RuntimeError, 'Public URL verification failed'):
+                agent.run_slot(blog, 'morning', now)
+
     def test_summer_and_winter_keep_amsterdam_seven(self):
         for date, hour in [('2026-09-07', 5), ('2026-12-07', 6)]:
             target = agent.target_time(date, 'morning')
