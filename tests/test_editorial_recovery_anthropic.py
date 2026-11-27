@@ -13,8 +13,9 @@ class ReviewedRescueTests(unittest.TestCase):
         self.now = datetime(2026, 11, 27, 16, 10, tzinfo=timezone.utc)
         self.source = (
             'Migrating our Messages API to Rust. Traffic grew roughly 1,800 times. '
-            'The Rust API passed about 98% of tests; match rate ended at 99.6% after '
-            'falling to 6.5%. About 70% less CPU per request; memory fell by more than 80%. ' * 30
+            'The Rust API passed about 98% of tests. CPU usage fell by about 8% to 10%. '
+            'About 700 integration tests; 12 days of tests. About 70% less CPU per request; '
+            'Claude wrote more than 80% of merged code. weakened assertions seven more places. ' * 30
         )
         self.approved = {'quality': 97, 'seo': 96, 'geo': 94, 'evidence': 'HIGH',
                          'supported': True, 'topical': True, 'fresh': True,
