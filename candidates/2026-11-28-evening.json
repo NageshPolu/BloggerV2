@@ -7,21 +7,21 @@
  "paragraphs": [
   {
    "heading": "What does Gemini 4 Neon cost and what can it do?",
-   "text": "According to Google's 18 November 2026 announcement by Koray Kavukcuoglu, Gemini 4 Neon is priced at $3 per million input tokens and $15 per million output tokens, with a context window of 1 million tokens. Cached input tokens cost $0.15 per million, which Google describes as a 95% discount. The post positions the model for agentic coding and long-running agent work. For teams already running agents on another model, the practical question is whether the benchmark gains and the caching discount reduce cost per completed task, not whether the headline score is higher. The sections below summarise what Google reports and how to check it yourself.",
+   "text": "According to Google's 18 November 2026 announcement by Koray Kavukcuoglu, Gemini 4 Neon is priced at $3 per million input tokens and $15 per million output tokens, with a context window of 1 million tokens. Cached input tokens cost $0.15 per million, which Google describes as a 95% discount. The post positions the model for agentic coding and long-running agent work.",
    "source_urls": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
    ]
   },
   {
    "heading": "How does Gemini 4 Neon rank on independent agent benchmarks?",
-   "text": "Google's post reports that Gemini 4 Neon scores 61 on the Artificial Analysis Intelligence Index, ranking third overall at xhigh thinking. On the Artificial Analysis Coding Agent Index it ranks first with a score of 58.6. Google also lists a second-place ranking on the Vals Index at 70.9%, and a second-place ranking on the Agent Arena Index with a score of 1336. These are vendor-reported results, so treat them as a starting point and rerun them on your own workloads before changing production models.",
+   "text": "Google's post reports that Gemini 4 Neon scores 61 on the Artificial Analysis Intelligence Index, ranking third overall at xhigh thinking. On the Artificial Analysis Coding Agent Index it ranks first with a score of 58.6. Google also lists a second-place ranking on the Vals Index at 70.9%, and a second-place ranking on the Agent Arena Index with a score of 1336. These are vendor-reported results, so treat them as a starting point and rerun them on your own workloads before changing production models. Google also lists 70.5% on Terminal-Bench Science, 71.3% on HLE-Diamond and 84.0% on RiemannBench, which points to strength in scientific and mathematical reasoning as well as software work. Benchmarks like these are useful for shortlisting, but they rarely mirror the messy inputs, tool failures and ambiguous instructions that real agents meet in production, so a model that leads a public index can still lose on your own task mix.",
    "source_urls": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
    ]
   },
   {
    "heading": "Which coding and security results does Google report?",
-   "text": "The announcement states 65.2% on Terminal-Bench 4.1 and 46.2% on FrontierCode 2.0 at the default high setting. On security tasks, Google reports 90.5% on SEC-bench Pro and 70.7% on CWE-bench v2. For software engineering agents, it reports 39.0% on SWE-sweep when the model runs in Google Antigravity, versus 12.8% on the mini-SWE harness. The gap between those two numbers is a useful reminder that the agent harness around a model can change results as much as the model itself, so benchmark with the tooling you actually deploy.",
+   "text": "The announcement states 65.2% on Terminal-Bench 4.1 and 46.2% on FrontierCode 2.0 at the default high setting. On security tasks, Google reports 90.5% on SEC-bench Pro and 70.7% on CWE-bench v2. For software engineering agents, it reports 39.0% on SWE-sweep when the model runs in Google Antigravity, versus 12.8% on the mini-SWE harness. The gap between those two numbers is a useful reminder that the agent harness around a model can change results as much as the model itself, so benchmark with the tooling you actually deploy. If your agents use a custom scaffold, expect your numbers to land somewhere between those two figures, and record which harness version produced each result so later comparisons stay fair.",
    "source_urls": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
    ]
