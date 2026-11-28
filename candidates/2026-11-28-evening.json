@@ -7,14 +7,14 @@
  "paragraphs": [
   {
    "heading": "What does Gemini 4 Neon cost and what can it do?",
-   "text": "According to Google's 18 November 2026 announcement by Koray Kavukcuoglu, Gemini 4 Neon is priced at $3 per million input tokens and $15 per million output tokens, with a context window of 1 million tokens. Cached input tokens cost $0.15 per million, which Google describes as a 95% discount. The post positions the model for agentic coding and long-running agent work.",
+   "text": "According to Google's Gemini 4 Neon announcement, the model is priced at $3 per million input tokens and $15 per million output tokens, with a context window of 1 million tokens. Cached input tokens cost $0.15 per million, which Google describes as a 95% discount. The post positions the model for agentic coding and long-running agent work.",
    "source_urls": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
    ]
   },
   {
    "heading": "How does Gemini 4 Neon rank on independent agent benchmarks?",
-   "text": "Google's post reports that Gemini 4 Neon scores 61 on the Artificial Analysis Intelligence Index, ranking third overall at xhigh thinking. On the Artificial Analysis Coding Agent Index it ranks first with a score of 58.6. Google also lists a second-place ranking on the Vals Index at 70.9%, and a second-place ranking on the Agent Arena Index with a score of 1336. These are vendor-reported results, so treat them as a starting point and rerun them on your own workloads before changing production models. Google also lists 70.5% on Terminal-Bench Science, 71.3% on HLE-Diamond and 84.0% on RiemannBench, which points to strength in scientific and mathematical reasoning as well as software work. Benchmarks like these are useful for shortlisting, but they rarely mirror the messy inputs, tool failures and ambiguous instructions that real agents meet in production, so a model that leads a public index can still lose on your own task mix.",
+   "text": "Google's post reports that Gemini 4 Neon ranks first on the Artificial Analysis Coding Agent Index with a score of 58.6. Google also lists a second-place ranking on the Vals Index at 70.9%, and a second-place ranking on the Agent Arena Index with a score of 1336. These are vendor-reported results, so treat them as a starting point and rerun them on your own workloads before changing production models. Google also lists 70.5% on Terminal-Bench Science, 71.3% on HLE-Diamond and 84.0% on RiemannBench, which points to strength in scientific and mathematical reasoning as well as software work. Benchmarks like these are useful for shortlisting, but they rarely mirror the messy inputs, tool failures and ambiguous instructions that real agents meet in production, so a model that leads a public index can still lose on your own task mix.",
    "source_urls": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
    ]
@@ -35,14 +35,14 @@
   },
   {
    "heading": "How should you evaluate Gemini 4 Neon for your own agents?",
-   "text": "Start from the cost structure Google published. With cached input at $0.15 per million tokens against $3 for uncached input, agents that resend a long, stable prefix such as a system prompt, tool definitions or a code repository summary benefit most from caching. Output tokens cost $15 per million, so cap reasoning effort on routine steps and reserve the highest thinking setting for hard tasks. With a 1 million token context window, you can place larger codebases in context, but retrieval of only the relevant files usually costs less than sending everything.",
+   "text": "Start from the cost structure Google published. With cached input at $0.15 per million tokens against $3 for uncached input, agents that resend a long, stable prefix such as a system prompt, tool definitions or a code repository summary benefit most from caching. Output tokens cost $15 per million, so cap reasoning effort on routine steps and reserve the highest thinking setting for hard tasks. With a 1 million token context window, you can place larger codebases in context, but retrieval of only the relevant files usually costs less than sending everything, and it keeps responses faster and easier to audit. Log token counts per step from the first day, so you can see which stages dominate spend before you tune prompts or caching.",
    "source_urls": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
    ]
   },
   {
    "heading": "Practical takeaway: a short test plan before you switch",
-   "text": "Pick 20 to 50 real tasks from your own backlog and run them on your current model and on Gemini 4 Neon with the same harness, tools and prompts. Record pass rate, tokens used, cached versus uncached input and wall-clock time, then compare cost per completed task rather than price per token. Check refusals and shortcut behaviour by reading a sample of transcripts. Confirm the pricing and model identifiers on Google's announcement page before you deploy, because Google updated the post on 23 November 2026 and terms can change.",
+   "text": "Pick 20 to 50 real tasks from your own backlog and run them on your current model and on Gemini 4 Neon with the same harness, tools and prompts. Record pass rate, tokens used, cached versus uncached input and wall-clock time, then compare cost per completed task rather than price per token. Check refusals and shortcut behaviour by reading a sample of transcripts. Confirm the pricing and model identifiers on Google's announcement page before you deploy, because terms can change.",
    "source_urls": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
    ]
