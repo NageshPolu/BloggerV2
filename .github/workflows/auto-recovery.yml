@@ -1,0 +1,96 @@
+name: BloggerV2 Automatic SLA Recovery
+on:
+  workflow_run:
+    workflows: ["Content Agent V3 Watchdog"]
+    types: [completed]
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency:
+  group: content-agent-v3-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    # A trusted scheduled intake completion can trigger the watchdog even if
+    # GitHub skipped the regular 17:15 cron. Recover that watchdog failure,
+    # too. No loop: the watchdog only follows publisher/intake, not recovery.
+    if: github.event.workflow_run.conclusion == 'failure' && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_run') && github.event.workflow_run.head_branch == 'main' && vars.BLOGGER_PUBLISH_OWNER != 'hosted'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GEMINI_MODEL: gemini-3.7-flash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Classify originating watchdog failure before publishing recovery
+        id: missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WATCHDOG_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: python staff/watchdog_failure_gate.py
+      - name: Recover only slots proven missing in watchdog evidence
+        shell: bash
+        env:
+          MISSING_DATE: ${{ steps.missing.outputs.missing_date }}
+          MISSING_SLOTS: ${{ steps.missing.outputs.missing_slots }}
+        run: |
+          set -euo pipefail
+          # Never retry an API-confirmed LIVE morning merely because its
+          # public HTML returns HTTP429. Only exact missing Blogger labels
+          # from the originating watchdog artifact are eligible.
+          [[ "$MISSING_DATE" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || exit 1
+          [[ "$MISSING_SLOTS" =~ ^(morning|evening)(,(morning|evening))?$ ]] || exit 1
+          local_date=$(TZ=Europe/Amsterdam date +%F)
+          previous_date=$(TZ=Europe/Amsterdam date -d yesterday +%F)
+          local_hhmm=$(TZ=Europe/Amsterdam date +%H%M)
+          # Prior evening may be published now with its original slot label,
+          # subject to the agent's strict yesterday-only/24h guard.
+          for slot in ${MISSING_SLOTS//,/ }; do
+            if (( 10#$local_hhmm < 715 )); then
+              if [[ "$MISSING_DATE" != "$previous_date" || "$slot" != "evening" ]]; then
+                echo "Unsupported historical missing slot; do not backdate or republish"
+                exit 1
+              fi
+              python publisher_guard.py --mode run --slot evening --catchup-date "$previous_date"
+            else
+              if [[ "$MISSING_DATE" != "$local_date" ]]; then
+                echo "Missing slot is not today; refusing misdated recovery"
+                exit 1
+              fi
+              python publisher_guard.py --mode run --slot "$slot"
+            fi
+          done
+          python watchdog.py
+      - name: Upload recovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blogger-recovery-evidence
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Open one unattended GitHub issue when recovery fails
+        if: failure()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python staff/blogger_sla_incident.py open
+      - name: Resolve incident only after independent LIVE verification
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python staff/blogger_sla_incident.py resolve

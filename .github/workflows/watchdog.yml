@@ -1,18 +1,28 @@
 name: Content Agent V3 Watchdog
 on:
   workflow_dispatch:
+  workflow_run:
+    # Editorial intake is an independently scheduled fallback when GitHub
+    # skips the publisher/watchdog crons around 17:00 Amsterdam.
+    workflows: ["Content Agent V3 Publisher", "BloggerV2 Continuous Reviewed Article Intake"]
+    types: [completed]
   schedule:
     # Redundant verification opportunities after each Amsterdam slot.
-    - cron: '37 5-8 * * *'
+    - cron: '33 5-8 * * *'
     - cron: '37 15-18 * * *'
+    # Extra deadline checks reduce exposure to missed/delayed GitHub schedules.
+    - cron: '*/15 * * * *'
 permissions:
   contents: read
+  issues: write
 concurrency:
   group: content-agent-v3-watchdog
   cancel-in-progress: false
 jobs:
   verify:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    # Only trusted scheduled publisher/intake completions can trigger the fallback.
+    # Even a failed intake must verify the Blogger SLA and raise an incident.
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main' && (github.event.workflow_run.name == 'Content Agent V3 Publisher' || github.event.workflow_run.name == 'BloggerV2 Continuous Reviewed Article Intake'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -35,3 +45,9 @@ jobs:
           path: reports/
           if-no-files-found: ignore
           retention-days: 30
+      - name: Close resolved Blogger SLA incident after complete LIVE verification
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python staff/blogger_sla_incident.py resolve

@@ -1,0 +1,801 @@
+{
+  "joule-successfactors-identity-propagation-2026-10-28": {
+    "title": "Joule to SAP SuccessFactors: The Identity-Propagation Test Every Custom AI Agent Needs",
+    "label": "approved-joule-successfactors-identity-propagation-2026-10-28",
+    "source_hosts": [
+      "community.sap.com",
+      "help.sap.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "cloudflare-glm53-kv-cache-exposure-2026-10-28": {
+    "title": "Cloudflare GLM-5.3 AI Data Exposure: 155 Responses, the SGLang Fix, and What Enterprises Must Check",
+    "label": "approved-cloudflare-glm53-kv-cache-exposure-2026-10-28",
+    "source_hosts": [
+      "blog.cloudflare.com",
+      "github.com"
+    ],
+    "source_date": "2026-10-26",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
+  },
+  "sap-agent-memory-service-ga-2026-10-28": {
+    "title": "SAP Agent Memory Service Is Generally Available: How to Build AI Agents That Remember Without Exposing HR Data",
+    "label": "approved-sap-agent-memory-service-ga-2026-10-28",
+    "source_hosts": [
+      "community.sap.com",
+      "github.com"
+    ],
+    "source_date": "2026-10-27",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "sap-four-migration-modernization-assistants-early-adopter-2026-10-28": {
+    "title": "SAP's Four AI Migration Assistants Are Now in Customer Projects: What Is Available and What Is Still Planned?",
+    "label": "approved-sap-four-migration-modernization-assistants-early-adopter-2026-10-28",
+    "source_hosts": [
+      "news.sap.com",
+      "learning.sap.com",
+      "www.sap.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
+  },
+  "google-gemini-4-carbon-announced-cybersecurity-restricted-access-2026-10-28": {
+    "title": "Google Gemini 4 Carbon Announced: Cybersecurity Benchmarks, Restricted Access and What Enterprises Should Know",
+    "label": "approved-google-gemini-4-carbon-announced-cybersecurity-restricted-access-2026-10-28",
+    "source_hosts": [
+      "blog.google",
+      "deepmind.google",
+      "artificialanalysis.ai"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.1
+  },
+  "microsoft-copilot-harness-foundry-public-preview-pricing-2026-10-28": {
+    "title": "Microsoft Copilot Harness in Foundry: Public Preview, Pricing and Five Enterprise Tests",
+    "label": "approved-microsoft-copilot-harness-foundry-public-preview-pricing-2026-10-28",
+    "source_hosts": [
+      "blogs.microsoft.com",
+      "devblogs.microsoft.com",
+      "www.microsoft.com",
+      "github.blog",
+      "azure.microsoft.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.2
+  },
+  "github-agentic-workflows-general-availability-2026-10-28": {
+    "title": "GitHub Agentic Workflows Are Generally Available: Automate CI, Reviews and Repository Maintenance Safely",
+    "label": "approved-github-agentic-workflows-general-availability-2026-10-28",
+    "source_hosts": [
+      "github.blog",
+      "github.github.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
+  },
+  "anthropic-claude-enterprise-smart-reports-surveys-budgets-2026-10-28": {
+    "title": "Claude Enterprise Adds Smart Reports, Surveys and Pooled Budgets: What AI Leaders Can Actually Measure",
+    "label": "approved-anthropic-claude-enterprise-smart-reports-surveys-budgets-2026-10-28",
+    "source_hosts": [
+      "claude.com",
+      "support.claude.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
+  },
+  "sap-agent-gateway-inbound-a2a-ga-2026-10-28": {
+    "title": "SAP Agent Gateway Goes Live: Third-Party AI Can Invoke Joule Agents via A2A",
+    "label": "approved-sap-agent-gateway-inbound-a2a-ga-2026-10-28",
+    "source_hosts": [
+      "architecture.learning.sap.com",
+      "news.sap.com"
+    ],
+    "source_date": "2026-10-27",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.1
+  },
+  "google-connected-apps-platform-gemini-search-mcp-preview-2026-10-28": {
+    "title": "Google Opens Gemini and Search to Connected Apps: What the MCP Developer Preview Means for Businesses",
+    "label": "approved-google-connected-apps-platform-gemini-search-mcp-preview-2026-10-28",
+    "source_hosts": [
+      "blog.google",
+      "developers.google.com",
+      "techcrunch.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
+  },
+  "openai-servicenow-chatgpt-workflows-mcp-2026-10-28": {
+    "title": "ChatGPT Can Now Trigger ServiceNow Workflows: What Is Live, What Is Planned, and Six Enterprise Tests",
+    "label": "approved-openai-servicenow-chatgpt-workflows-mcp-2026-10-28",
+    "source_hosts": [
+      "openai.com",
+      "newsroom.servicenow.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
+  },
+  "smartrecruiters-five-job-fields-position-mapping-api-2026-10-28": {
+    "title": "Five SmartRecruiters Job Fields Position Mapping Misses: SAP's API Workaround and Safer Integration Design",
+    "label": "approved-smartrecruiters-five-job-fields-position-mapping-api-2026-10-28",
+    "source_hosts": [
+      "community.sap.com",
+      "developers.smartrecruiters.com",
+      "userapps.support.sap.com"
+    ],
+    "source_date": "2026-10-27",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
+  },
+  "sap-ai-model-cost-optimization-reuters-2026-10-29": {
+    "title": "SAP Is Switching to Lower-Cost AI Models: The Real Lesson Behind Its €2 Billion Efficiency Goal",
+    "label": "approved-sap-ai-model-cost-optimization-reuters-2026-10-29",
+    "source_hosts": [
+      "www.reuters.com",
+      "news.sap.com",
+      "help.sap.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.5
+  },
+  "anthropic-ipo-s1-enterprise-ai-risk-2026-10-29": {
+    "title": "Anthropic IPO Filing: $16.3B Revenue, $80.7B Net Loss and Five Enterprise AI Risks",
+    "label": "approved-anthropic-ipo-s1-enterprise-ai-risk-2026-10-29",
+    "source_hosts": [
+      "www.sec.gov",
+      "www.anthropic.com",
+      "www.reuters.com"
+    ],
+    "source_date": "2026-10-26",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
+  },
+  "sap-intel-physical-ai-ewm-robotics-poc-2026-10-29": {
+    "title": "SAP and Intel Demonstrate Warehouse Robots Controlled by SAP EWM: What Physical AI Really Means",
+    "label": "approved-sap-intel-physical-ai-ewm-robotics-poc-2026-10-29",
+    "source_hosts": [
+      "news.sap.com",
+      "www.intel.com",
+      "www.sdxcentral.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
+  },
+  "google-ai-mode-ads-10-countries-multiturn-2026-10-29": {
+    "title": "Google AI Mode Ads Expand to 10 Countries: What Marketers Can Actually Control",
+    "label": "approved-google-ai-mode-ads-10-countries-multiturn-2026-10-29",
+    "source_hosts": [
+      "blog.google",
+      "support.google.com",
+      "techcrunch.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "openai-codex-security-nodejs-brotli-rce-aws-lambda-2026-10-29": {
+    "title": "OpenAI Codex Security Credited for Node.js Brotli RCE: AWS Lambda Patch Checklist",
+    "label": "approved-openai-codex-security-nodejs-brotli-rce-aws-lambda-2026-10-29",
+    "source_hosts": [
+      "nodejs.org",
+      "aws.amazon.com",
+      "blog.qualys.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "glm53-multistage-cyberagent-evaluation-irregular-2026-10-29": {
+    "title": "GLM-5.3 Completed 3 of 13 Cyberattack Simulations: What AI Agent Buyers Must Test",
+    "label": "approved-glm53-multistage-cyberagent-evaluation-irregular-2026-10-29",
+    "source_hosts": [
+      "www.irregular.com",
+      "www.reuters.com",
+      "www.nist.gov",
+      "www.anthropic.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
+  },
+  "google-deepmind-genie-4-interactive-world-model-research-preview-2026-10-29": {
+    "title": "Google Genie 4: Real-Time AI Worlds With Audio, Access Limits and Business Uses",
+    "label": "approved-google-deepmind-genie-4-interactive-world-model-research-preview-2026-10-29",
+    "source_hosts": [
+      "deepmind.google",
+      "blog.google",
+      "techcrunch.com",
+      "arstechnica.com"
+    ],
+    "source_date": "2026-10-27",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
+  },
+  "sf-position-manager-change-reclassification-2h2026-20261029": {
+    "title": "One Manager Change, Two Updates: SAP SuccessFactors Position Reclassification in 2H 2026",
+    "label": "approved-sf-position-manager-change-reclassification-2h2026-20261029",
+    "source_hosts": [
+      "community.sap.com",
+      "help.sap.com"
+    ],
+    "source_date": "2026-10-26",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.7
+  },
+  "aws-backint-sap-ase-download-restriction-restore-migration-20261029": {
+    "title": "SAP ASE Backup Alert: AWS Backint Downloads Restricted Today and the Restore Risk for 2027",
+    "label": "approved-aws-backint-sap-ase-download-restriction-restore-migration-20261029",
+    "source_hosts": [
+      "docs.aws.amazon.com",
+      "aws.amazon.com"
+    ],
+    "source_date": "2026-09-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "sap-enterprise-ai-gateway-announced-integration-suite-agent-governance-20261029": {
+    "title": "SAP Enterprise AI Gateway: What TechEd Announced and What Architects Must Verify",
+    "label": "approved-sap-enterprise-ai-gateway-announced-integration-suite-agent-governance-20261029",
+    "source_hosts": [
+      "community.sap.com",
+      "news.sap.com",
+      "architecture.learning.sap.com",
+      "help.sap.com"
+    ],
+    "source_date": "2026-10-27",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "sap-bdc-iceberg-polaris-dremio-federation-teched-20261029": {
+    "title": "SAP Business Data Cloud Adds Iceberg, Polaris and Dremio: What Changes for Enterprise AI",
+    "label": "approved-sap-bdc-iceberg-polaris-dremio-federation-teched-20261029",
+    "source_hosts": [
+      "news.sap.com",
+      "www.sap.com"
+    ],
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "aws-devops-guru-new-customer-closure-migration-20261029": {
+    "title": "Amazon DevOps Guru Closes to New Customers Today: The 2027 Shutdown Migration Checklist",
+    "label": "approved-aws-devops-guru-new-customer-closure-migration-20261029",
+    "source_hosts": [
+      "docs.aws.amazon.com"
+    ],
+    "review_status": "approved_source_checked",
+    "quality_score": 9
+  },
+  "openai-chatgpt-pro-business-api-credits-claim-20261029": {
+    "title": "ChatGPT Pro and Business API Credits: Who Gets Up to $500 and How to Claim",
+    "label": "approved-openai-chatgpt-pro-business-api-credits-claim-20261029",
+    "source_hosts": [
+      "help.openai.com",
+      "developers.openai.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.2
+  },
+  "successfactors-onboarding-rehire-preview-dc-rollout-kba-3839948-20261029": {
+    "title": "SAP SuccessFactors Onboarding Rehire Fix: Preview Rollout Dates by Data Center and What to Test",
+    "label": "approved-successfactors-onboarding-rehire-preview-dc-rollout-kba-3839948-20261029",
+    "source_hosts": [
+      "userapps.support.sap.com",
+      "help.sap.com",
+      "community.sap.com"
+    ],
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "sap-joule-work-phased-rollout-cross-app-connectors-20261029": {
+    "title": "SAP Joule Work Is Rolling Out: Microsoft 365, Claude Cowork, ServiceNow and 7 Checks Before You Enable It",
+    "label": "approved-sap-joule-work-phased-rollout-cross-app-connectors-20261029",
+    "source_hosts": [
+      "news.sap.com",
+      "www.sap.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
+  },
+  "mistral-large4-open-weights-license-hardware-20261029": {
+    "title": "Mistral Large 4 Open Weights Released: License Limits, Hardware Reality and 7 Enterprise Checks",
+    "label": "approved-mistral-large4-open-weights-license-hardware-20261029",
+    "source_hosts": [
+      "huggingface.co",
+      "www.reuters.com"
+    ],
+    "source_date": "2026-10-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
+  },
+  "meta-teen-ai-safety-alerts-facebook-messenger-20261029": {
+    "title": "Meta AI Teen Safety Alerts Expand to Facebook and Messenger: What Parents Need to Know",
+    "label": "approved-meta-teen-ai-safety-alerts-facebook-messenger-20261029",
+    "source_hosts": [
+      "about.fb.com",
+      "techcrunch.com"
+    ],
+    "source_date": "2026-10-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.7
+  },
+  "docusign-sap-successfactors-agreement-management-extension-20261029": {
+    "title": "Docusign Agreement Management Now Available for SAP SuccessFactors: Offer Letters and Onboarding",
+    "label": "approved-docusign-sap-successfactors-agreement-management-extension-20261029",
+    "source_hosts": [
+      "investor.docusign.com",
+      "www.docusign.com",
+      "www.sap.com",
+      "help.sap.com"
+    ],
+    "source_date": "2026-10-26",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "google-gemini-direct-file-editing-pdf-slides-spreadsheets-20261029": {
+    "title": "Google Gemini Now Edits PDFs, Slides and Spreadsheets in Chat: What Works and What to Check",
+    "label": "approved-google-gemini-direct-file-editing-pdf-slides-spreadsheets-20261029",
+    "source_hosts": [
+      "blog.google",
+      "support.google.com"
+    ],
+    "source_date": "2026-10-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
+  },
+  "openai-model-spec-human-intent-gpt6-behavior-20261029": {
+    "title": "OpenAI's October 29 Model Spec: Human Intent, Agent Oversight and GPT-6's Less-Flattering Replies",
+    "label": "approved-openai-model-spec-human-intent-gpt6-behavior-20261029",
+    "source_hosts": [
+      "openai.com",
+      "model-spec.openai.com",
+      "help.openai.com",
+      "www.reuters.com"
+    ],
+    "source_date": "2026-10-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
+  },
+  "aws-step-functions-agentcore-gateway-ai-agent-tools-20261030": {
+    "title": "AWS Step Functions Now Run as AI Agent Tools: 10 Operations, IAM Risks and a Safe Pilot",
+    "label": "approved-aws-step-functions-agentcore-gateway-ai-agent-tools-20261030",
+    "source_hosts": [
+      "aws.amazon.com",
+      "docs.aws.amazon.com"
+    ],
+    "source_date": "2026-10-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
+  },
+  "openai-evals-read-only-oct31-agent-builder-nov30-20261030": {
+    "title": "OpenAI Evals Becomes Read-Only October 31: The Agent Builder and Prompt Shutdown Checklist",
+    "label": "approved-openai-evals-read-only-oct31-agent-builder-nov30-20261030",
+    "source_hosts": [
+      "developers.openai.com"
+    ],
+    "source_date": "2026-06-03",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "aws-agent-registry-namespace-shutdown-oct30-20261030": {
+    "title": "AWS Agent Registry Old Namespace Shuts Down October 30: Migration Checklist for AI Agents",
+    "label": "approved-aws-agent-registry-namespace-shutdown-oct30-20261030",
+    "source_hosts": [
+      "docs.aws.amazon.com"
+    ],
+    "source_date": "2026-08-06",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
+  },
+  "openai-google-microsoft-ai-training-policy-token-20261030": {
+    "title": "OpenAI, Google and Microsoft Back One AI Training Opt-Out: robots.txt Rules and 2027 Deadlines",
+    "label": "approved-openai-google-microsoft-ai-training-policy-token-20261030",
+    "source_hosts": [
+      "datatracker.ietf.org",
+      "openai.com",
+      "developers.google.com",
+      "blogs.bing.com",
+      "developers.openai.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.3
+  },
+  "cursor-claude-code-extension-marketplace-backdoor-20261030": {
+    "title": "Cursor Claude Code Extension Backdoor: Versions 2.1.312 and 2.1.313, Exposure Window and Response",
+    "label": "approved-cursor-claude-code-extension-marketplace-backdoor-20261030",
+    "source_hosts": [
+      "cursor.com",
+      "www.sophos.com",
+      "www.reuters.com",
+      "www.theregister.com",
+      "www.bleepingcomputer.com",
+      "www.wired.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.4
+  },
+  "openai-chatgpt-teen-violence-safety-controls-report-20261030": {
+    "title": "OpenAI Tightens ChatGPT Safety for Teens: What Changes Now and What Waits Until 2027",
+    "label": "approved-openai-chatgpt-teen-violence-safety-controls-report-20261030",
+    "source_hosts": [
+      "openai.com",
+      "www.reuters.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.7
+  },
+  "openai-gpt4o-gpt41-api-shutdown-jan14-2027-20261031": {
+    "title": "OpenAI Is Retiring Five GPT-4 API Snapshots on January 14, 2027",
+    "label": "approved-openai-gpt4o-gpt41-api-shutdown-jan14-2027-20261031",
+    "source_hosts": [
+      "developers.openai.com"
+    ],
+    "source_date": "2026-10-14",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "openai-gpt6-rosalind-research-limited-rollout-admin-preview-20261031": {
+    "title": "GPT-6 Rosalind Research Rolls Out: Access Rules, Admin Preview and API Limits",
+    "label": "approved-openai-gpt6-rosalind-research-limited-rollout-admin-preview-20261031",
+    "source_hosts": [
+      "help.openai.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.6
+  },
+  "aws-agentcore-insights-recurring-reports-stop-oct31-20261031": {
+    "title": "AWS Bedrock AgentCore Insights: Migrating Recurring Reports to FailureAnalysis Evaluations",
+    "label": "approved-aws-agentcore-insights-recurring-reports-stop-oct31-20261031",
+    "source_hosts": [
+      "docs.aws.amazon.com",
+      "aws.amazon.com"
+    ],
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "google-gemini-computer-use-ga-interactions-generatecontent-20261031": {
+    "title": "Gemini Computer-Using Agents Reach GA: Enterprise Browser Safety Checklist",
+    "label": "approved-google-gemini-computer-use-ga-interactions-generatecontent-20261031",
+    "source_hosts": [
+      "ai.google.dev"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.1
+  },
+  "sap-joule-studio-agent-builder-promo-classic-genai-dec2026-20261031": {
+    "title": "SAP Joule Studio December 2026: Premium Pricing Ahead, Classic AI Authoring Ends",
+    "label": "approved-sap-joule-studio-agent-builder-promo-classic-genai-dec2026-20261031",
+    "source_hosts": [
+      "news.sap.com",
+      "community.sap.com",
+      "www.sap.com"
+    ],
+    "source_date": "2026-10-26",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.7
+  },
+  "sap-cloud-sdk-python-cve2026-89111-two-affected-ranges-20261031": {
+    "title": "SAP Cloud SDK Python CVE-2026-89111: Two Vulnerable Version Ranges and the OAuth2 Fix",
+    "label": "approved-sap-cloud-sdk-python-cve2026-89111-two-affected-ranges-20261031",
+    "source_hosts": [
+      "github.com",
+      "pypi.org",
+      "support.sap.com",
+      "thehackernews.com"
+    ],
+    "source_date": "2026-10-13",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.2
+  },
+  "sap-successfactors-proxy-rights-all-modules-nov13-20261031": {
+    "title": "SAP SuccessFactors Proxy Rights: Automatic All-Module Access on November 13",
+    "label": "approved-sap-successfactors-proxy-rights-all-modules-nov13-20261031",
+    "source_hosts": [
+      "help.sap.com"
+    ],
+    "source_date": "2026-10-02",
+    "effective_date": "2026-11-13",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.2
+  },
+  "nvidia-nemotron-35-transcribe-offline-40-languages-20261031": {
+    "title": "NVIDIA Nemotron 3.5 Transcribe: 40 Languages, Local Audio, and the Real Limits",
+    "label": "approved-nvidia-nemotron-35-transcribe-offline-40-languages-20261031",
+    "source_hosts": [
+      "blogs.nvidia.com",
+      "huggingface.co",
+      "techcrunch.com",
+      "research.nvidia.com"
+    ],
+    "source_date": "2026-10-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "sap-successfactors-onboarding-event-hub-three-signals-nov13-20261031": {
+    "title": "SAP SuccessFactors Onboarding Adds Three Event Hub Signals: What to Test Before November 13",
+    "label": "approved-sap-successfactors-onboarding-event-hub-three-signals-nov13-20261031",
+    "source_hosts": [
+      "help.sap.com"
+    ],
+    "source_date": "2026-10-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.4
+  },
+  "nvidia-nemoclaw-three-agent-harnesses-openshell-20261031": {
+    "title": "NVIDIA NemoClaw Now Supports Three Agent Harnesses: What to Test Before Production",
+    "label": "approved-nvidia-nemoclaw-three-agent-harnesses-openshell-20261031",
+    "source_hosts": [
+      "developer.nvidia.com",
+      "github.com",
+      "www.nvidia.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.5
+  },
+  "ai-platform-security-incidents-nine-credential-thefts-llmjacking-20261031": {
+    "title": "Nine AI Platform Security Incidents in October 2026: The Credential Risk Behind LLMJacking",
+    "label": "approved-ai-platform-security-incidents-nine-credential-thefts-llmjacking-20261031",
+    "source_hosts": [
+      "www.wiz.io",
+      "fireworks.ai",
+      "blog.railway.com",
+      "status.northflank.com",
+      "docs.aws.amazon.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
+  },
+  "aws-agentcore-session-endpoints-live-web-preview-security-20261031": {
+    "title": "AWS AgentCore Session Endpoints: Live AI App Previews and Five Security Tests",
+    "label": "approved-aws-agentcore-session-endpoints-live-web-preview-security-20261031",
+    "source_hosts": [
+      "aws.amazon.com",
+      "docs.aws.amazon.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.5
+  },
+  "sap-successfactors-rehire-irreversible-switch-future-termination-20261031": {
+    "title": "SAP SuccessFactors Rehire Switch Cannot Be Reversed: What Changes on November 13",
+    "label": "approved-sap-successfactors-rehire-irreversible-switch-future-termination-20261031",
+    "source_hosts": [
+      "help.sap.com",
+      "userapps.support.sap.com",
+      "community.sap.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.9
+  },
+  "veracode-fall2026-ai-code-security-62percent-java31-20261031": {
+    "title": "AI Code Security Reaches 62%, but Java Stays at 31%: Five Enterprise Tests",
+    "label": "approved-veracode-fall2026-ai-code-security-62percent-java31-20261031",
+    "source_hosts": [
+      "www.veracode.com",
+      "www.techtarget.com",
+      "cwe.mitre.org",
+      "owasp.org",
+      "top10.owasp.org",
+      "asvs.owasp.org"
+    ],
+    "source_date": "2026-10-29",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "google-suncatcher-gemma4-orbital-tpu-first-response-20261031": {
+    "title": "Google Ran Gemma 4 in Orbit: What Project Suncatcher Proves and What It Does Not",
+    "label": "approved-google-suncatcher-gemma4-orbital-tpu-first-response-20261031",
+    "source_hosts": [
+      "blog.google",
+      "research.google",
+      "techcrunch.com",
+      "www.theverge.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.7
+  },
+  "nvidia-jetpack5-end-of-life-518-jetson-edge-ai-20261031": {
+    "title": "NVIDIA Ends JetPack 5 Updates: What Jetson AI Teams Must Do After 5.1.8",
+    "label": "approved-nvidia-jetpack5-end-of-life-518-jetson-edge-ai-20261031",
+    "source_hosts": [
+      "forums.developer.nvidia.com",
+      "developer.nvidia.com",
+      "docs.nvidia.com",
+      "www.nvidia.com"
+    ],
+    "source_date": "2026-10-30",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.5
+  },
+  "openai-chatgpt-codex-shared-usage-december-2026": {
+    "title": "ChatGPT and Codex Will Share Usage Limits in December 2026: What Changes",
+    "label": "approved-openai-chatgpt-codex-shared-usage-december-2026",
+    "source_hosts": [
+      "help.openai.com",
+      "community.openai.com"
+    ],
+    "source_date": "2026-11-01",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "openai-abu-dhabi-machine-readable-government-uae-inference-20261102": {
+    "title": "OpenAI and Abu Dhabi Launch Machine-Readable Government Pilot: What Is Live and What Is Only Signed",
+    "label": "approved-openai-abu-dhabi-machine-readable-government-uae-inference-20261102",
+    "source_hosts": [
+      "www.mediaoffice.abudhabi",
+      "www.reuters.com",
+      "www.thenationalnews.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "claude-linux-cve2026-98432-aws-patch-status-nov2-2026": {
+    "title": "Claude-Discovered Linux CVE-2026-98432: AWS Patch Status on November 2",
+    "label": "approved-claude-linux-cve2026-98432-aws-patch-status-nov2-2026",
+    "source_hosts": [
+      "www.anthropic.com",
+      "aws.amazon.com",
+      "explore.alas.aws.amazon.com",
+      "access.redhat.com",
+      "ubuntu.com"
+    ],
+    "source_date": "2026-11-01",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "hkma-project-sage-agentic-finance-identity-governance-20261102": {
+    "title": "Hong Kong Launches Project SAGE: AI Agent Identity, Payments and Governance Explained",
+    "label": "approved-hkma-project-sage-agentic-finance-identity-governance-20261102",
+    "source_hosts": [
+      "www.hkma.gov.hk",
+      "brdr.hkma.gov.hk",
+      "www.reuters.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.6
+  },
+  "sap-max-success-plan-cloud-choice-resell-available-nov2-2026": {
+    "title": "SAP Max Success Plan Now Available Through Cloud Choice and Resell Partners: What Changes",
+    "label": "approved-sap-max-success-plan-cloud-choice-resell-available-nov2-2026",
+    "source_hosts": [
+      "news.sap.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.4
+  },
+  "marvell-lumentum-115b-ai-optical-connectivity-deal-20261102": {
+    "title": "Marvell's $115 Billion Lumentum Deal: Why AI Infrastructure Is Moving Toward Optical Links",
+    "label": "approved-marvell-lumentum-115b-ai-optical-connectivity-deal-20261102",
+    "source_hosts": [
+      "investor.marvell.com",
+      "www.reuters.com",
+      "investor.nvidia.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.7
+  },
+  "anthropic-895b-compute-commitments-sec-amendment-20261102": {
+    "title": "Anthropic's $895.4B AI Compute Commitments: What the November 2 SEC Filing Actually Says",
+    "label": "approved-anthropic-895b-compute-commitments-sec-amendment-20261102",
+    "source_hosts": [
+      "www.sec.gov",
+      "apnews.com",
+      "www.ft.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
+  },
+  "gdpx-agent-benchmark-206-tasks-12-percent-20261102": {
+    "title": "GDPx Benchmark: Why the Best AI Agent Scored Just 12% on 206 Realistic Tasks",
+    "label": "approved-gdpx-agent-benchmark-206-tasks-12-percent-20261102",
+    "source_hosts": [
+      "newsletter.semianalysis.com",
+      "gdpx.semianalysis.com",
+      "shiftdelete.net",
+      "www.benchleader.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.1
+  },
+  "openai-lifeval-everyday-ai-agent-evaluation-20261102": {
+    "title": "OpenAI LifeVal Tests Everyday AI Agents: Why High Scores Are Not Finished Tasks",
+    "label": "approved-openai-lifeval-everyday-ai-agent-evaluation-20261102",
+    "source_hosts": [
+      "openai.com",
+      "www.bls.gov",
+      "www.timeuse.org",
+      "kingy.ai",
+      "fourweekmba.com",
+      "gdpx.semianalysis.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.7
+  },
+  "sap-successfactors-learning-canada-dst-one-hour-risk-nov2026": {
+    "title": "SAP SuccessFactors Learning Canada Time-Zone Alert: One-Hour Risk After November 1",
+    "label": "approved-sap-successfactors-learning-canada-dst-one-hour-risk-nov2026",
+    "source_hosts": [
+      "userapps.support.sap.com",
+      "news.gov.bc.ca",
+      "www.gov.mb.ca"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 9
+  },
+  "oracle-20b-ai-infrastructure-financing-sec-offerings-20261102": {
+    "title": "Oracle Files $20B Stock and Bond Offerings: What AI Cloud Customers Should Watch",
+    "label": "approved-oracle-20b-ai-infrastructure-financing-sec-offerings-20261102",
+    "source_hosts": [
+      "www.sec.gov",
+      "investor.oracle.com",
+      "www.reuters.com",
+      "www.oracle.com"
+    ],
+    "source_date": "2026-11-02",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.5
+  },
+  "sap-cohere-north-ga-sovereign-ai-architect-checklist-20261103": {
+    "title": "SAP Cohere North Is Generally Available: What Enterprise Architects Need to Know About Sovereign AI Agents",
+    "label": "approved-sap-cohere-north-ga-sovereign-ai-architect-checklist-20261103",
+    "source_hosts": [
+      "news.sap.com"
+    ],
+    "source_date": "2026-11-03",
+    "review_status": "approved_source_checked",
+    "quality_score": 8.8
+  },
+  "scaling-agentic-ai-the-infrastructure-shift-in-compute-and-connectivity-20261106": {
+    "title": "Scaling Agentic AI: The Infrastructure Shift in Compute and Connectivity",
+    "label": "approved-scaling-agentic-ai-the-infrastructure-shift-in-compute-and-connectivity-20261106",
+    "source_hosts": [
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-11-06",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
+  },
+  "sap-techwolf-successfactors-architect-readiness-checks-20261124": {
+    "title": "SAP Completes TechWolf Acquisition: Five Checks for SuccessFactors Architects",
+    "label": "approved-sap-techwolf-successfactors-architect-readiness-checks-20261124",
+    "source_hosts": [
+      "news.sap.com"
+    ],
+    "source_date": "2026-11-16",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.1,
+    "slot_label": "v2-2026-11-24-morning",
+    "category": "SAP SuccessFactors"
+  }
+}

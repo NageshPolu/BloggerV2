@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "stream": "Unified SAP & SuccessFactors Intelligence Radar",
+  "owner": "BloggerV2",
+  "schedule": "hourly",
+  "updatedAt": "2026-11-05T12:19:19Z",
+  "lastRun": {
+    "completedAt": "2026-11-05T12:19:19Z",
+    "status": "completed",
+    "outcome": "monitoring_only_no_new_publication",
+    "summary": "Latest hourly Radar check verified the guarded Blogger preflight and found no additional source-verified news topic eligible for publication.",
+    "publicationCreated": false,
+    "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/42022182134",
+    "note": "Evidence run was a no-post preflight; do not count it as publication."
+  },
+  "publications": [
+    {
+      "bloggerId": "5387040843924309889",
+      "title": "SAP–Cohere North is Generally Available",
+      "url": "https://www.nageshpolu.com/2026/11/sap-cohere-north-is-generally-available.html",
+      "source": "Unified SAP & SuccessFactors Intelligence Radar",
+      "eventType": "verified_published_article",
+      "evidenceRunId": "41730869654",
+      "evidenceRunUrl": "https://github.com/NageshPolu/BloggerV2/actions/runs/41730869654",
+      "evidenceRunCompletedAt": "2026-11-03T22:28:29Z",
+      "verifiedHistorically": true,
+      "reverifiedOnCurrentRun": false,
+      "publishedAt": null,
+      "note": "Previously verified publication and Blogger ID recorded by Radar; public URL was not accessible to the latest Radar verification and must not be counted as a new publication on November 5."
+    }
+  ],
+  "accountingPolicy": {
+    "uniqueKey": "Blogger post ID or canonical URL",
+    "dateBasis": "Europe/Amsterdam original Blogger publication timestamp",
+    "countOnlyIfInPublicBloggerFeed": true,
+    "neverCount": "GitHub preflights, draft articles, CI passes, attempts or duplicate publications",
+    "overlap": "If both Radar and BloggerV2 report the same Blogger ID/URL, count it once and attribute Radar as source."
+  }
+}

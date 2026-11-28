@@ -1,0 +1,56 @@
+{
+  "title": "Can GPT-6 Design Proteins? What OpenAI's Lab Results Actually Show",
+  "description": "OpenAI's GPT-6 protein-design experiments report 35 binding hits from 322 minibinders, while specialist models and laboratory validation remain essential.",
+  "event_date": "2026-11-24",
+  "paragraphs": [
+    {
+      "heading": "What was actually announced",
+      "text": "OpenAI's 24 November 2026 research report describes protein-design experiments using its GPT-6 family of general-purpose models. The models produced candidate three-dimensional protein shapes and amino-acid sequences using reasoning and code rather than calling a specialist biology model for every design step. That is a narrower, more important claim than announcing an autonomous drug-discovery platform. Researchers still used specialist models to convert some proposed shapes into sequences, filter promising candidates and predict folding. A laboratory partner, Onava, then manufactured and tested selected designs. This separation matters: generating a plausible design, selecting a laboratory candidate, showing it binds to a target and developing a useful medicine are different stages with different evidence requirements.",
+      "source_urls": [
+        "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"
+      ]
+    },
+    {
+      "heading": "The first laboratory signal: 35 of 322",
+      "text": "In the first experiment, GPT-6.2 designed structural shapes for small proteins called minibinders, with instructions specifying where they should attach to five different target proteins. Specialist tools, including SolubleMPNN, supplied amino-acid sequences and helped screen designs for testing. Onava tested 322 minibinders and observed binding for 35, or 10.9 percent, against their intended targets. The reported hits included five for PD-L1, three for IL-7Rα, one for TrkA, eight for VEGF-A and eighteen for IL-17A. OpenAI explicitly notes that a prior specialized RFdiffusion study reported higher hit rates and that laboratory filtering and test definitions complicate comparisons. The result is evidence of possible binding, not proof of therapeutic benefit.",
+      "source_urls": [
+        "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"
+      ]
+    },
+    {
+      "heading": "Can the model design sequences as well?",
+      "text": "The second laboratory experiment tackled a related but distinct problem. Researchers provided existing minibinder shapes, withheld their original amino-acid sequences and asked GPT-6.2 to create alternatives. In initial screens, 75 of 88 sequences targeting MDM2, 26 of 42 targeting VEGF-A and eight of 59 targeting PD-1 showed binding. The designs often differed substantially from the original sequences. In a further study of three unpublished structures, 14 of 107 proteins made from GPT-6.2-generated sequences also showed binding. Those unpublished examples are particularly relevant because they reduce, although do not eliminate, concerns that the model simply reproduced familiar protein sequences. Specialized models still assisted with selecting which laboratory candidates to make.",
+      "source_urls": [
+        "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"
+      ]
+    },
+    {
+      "heading": "What antibody redesign demonstrated",
+      "text": "OpenAI also tested whether the model could redesign the loops that help antibodies attach to targets. Starting with six small antibodies binding IL-4Rα, researchers masked the three binding loops and asked GPT-6.2 to propose replacements. Of 182 tested designs, 128, or roughly 70 percent, retained signs of binding. Another experiment modified binding loops from five therapeutic antibodies while preserving the remaining sequence. In that test, 179 of 272 tested antibody fragments, approximately 66 percent, still bound PD-1 or PD-L1. These results show flexibility in altering parts of known binding proteins, but do not demonstrate improved binding strength, selectivity, clinical safety or efficacy. Preserving binding is an initial functional measurement, not a full validation of a therapeutic candidate.",
+      "source_urls": [
+        "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"
+      ]
+    },
+    {
+      "heading": "Computational performance is uneven",
+      "text": "The broader evaluation included structure-guided protein design, molecular interactions and mutation-effect rankings. On a motif-scaffolding benchmark, an internal research model met the selected computational criteria in 43.7 percent of evaluated designs, compared with 27.8 percent for RFdiffusion. By contrast, predicting a complete protein's three-dimensional structure from its sequence remains a substantial weakness. OpenAI reported an average structural TM-score of 0.38 for its latest internal model, compared with 0.93 for the specialist ESMFold2 model. These figures cover different tasks; they cannot be combined into one overall measure of protein-science capability. A system that is strong at proposing constrained designs can still be much weaker at independently predicting whether a proposed sequence will fold correctly.",
+      "source_urls": [
+        "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"
+      ]
+    },
+    {
+      "heading": "Why specialist models still matter",
+      "text": "A useful way to read the announcement is as a hybrid research workflow. General-purpose models interpreted natural-language constraints, reasoned about chemistry and geometry, and used code to develop designs. Specialized tools remained critical for sequence assignment, structural prediction and candidate selection. Independent wet-lab tests then measured binding. OpenAI explicitly states that its results do not establish end-to-end, zero-shot generation of de novo minibinders without specialist assistance. Some computational benchmark improvements may also reflect patterns in public training data or the generation process rather than robust performance on unfamiliar proteins. These caveats should travel with any headline about general-purpose AI replacing purpose-built biology systems; the published work does not support that replacement claim.",
+      "source_urls": [
+        "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"
+      ]
+    },
+    {
+      "heading": "The practical takeaway for AI research",
+      "text": "For technology and research leaders, the transferable lesson is to evaluate each stage of an AI-assisted scientific workflow separately. Ask what the general model proposed, which specialist models filtered or transformed it, what independently observed laboratory evidence exists, and which biological properties remain untested. The OpenAI report offers concrete evidence that a general-purpose model can contribute meaningful candidate designs under carefully controlled experiments. It does not establish that a candidate binds strongly enough for a real application, acts selectively, remains stable, is safe, or treats a disease. Future claims should distinguish computational benchmarks from wet-lab measurements and both from clinical results. That distinction keeps the research interesting without inflating its readiness.",
+      "source_urls": [
+        "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"
+      ]
+    }
+  ]
+}
