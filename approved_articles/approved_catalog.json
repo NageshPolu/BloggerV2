@@ -797,5 +797,15 @@
     "quality_score": 9.1,
     "slot_label": "v2-2026-11-24-morning",
     "category": "SAP SuccessFactors"
+  },
+  "modernizing-payroll-at-scale-japan-housing-s-move-to-sap-successfactors-20261128": {
+    "title": "Modernizing Payroll at Scale: Japan Housing's Move to SAP SuccessFactors",
+    "label": "approved-modernizing-payroll-at-scale-japan-housing-s-move-to-sap-successfactors-20261128",
+    "source_hosts": [
+      "news.sap.com"
+    ],
+    "source_date": "2026-11-28",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
