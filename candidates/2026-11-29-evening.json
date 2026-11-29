@@ -2,7 +2,7 @@
  "date": "2026-11-29",
  "slot": "evening",
  "kind": "howto",
- "title": "Claude Fable 5.2: Pricing, Benchmarks and How to Test It",
+ "title": "Fable 5.2 vs Opus 5.5: A Cost-Per-Task Testing Guide",
  "description": "Claude Fable 5.2 costs $8 per million input tokens and $40 per million output; Anthropic reports 45.3% on FrontierCode 2.0 at High effort. How to test it.",
  "paragraphs": [
   {
