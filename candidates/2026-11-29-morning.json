@@ -1,0 +1,51 @@
+{
+ "date": "2026-11-29",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "SAP SuccessFactors Skills Rollout: Five Lessons from Atlas Copco",
+ "description": "Skills-enabled HR with SAP SuccessFactors: five lessons from Atlas Copco Group's rollout, from AI-suggested profiles to a pilot with 1,500 staff.",
+ "paragraphs": [
+  {
+   "heading": "What does a skills-enabled rollout in SAP SuccessFactors involve?",
+   "text": "According to SAP's news article of 24 November 2026, Atlas Copco Group built its skills approach on SAP SuccessFactors and TechWolf. AI suggests an initial skills profile, and employees review and adjust it themselves. The group calls the model \"skills-enabled\" rather than \"skills-based\". Business leaders and subject matter experts help validate job skill profiles.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/how-atlas-copco-group-makes-skills-visible-throughout-organization/"
+   ]
+  },
+  {
+   "heading": "Decide first whether you are skills-enabled or skills-based",
+   "text": "SAP reports that the Atlas Copco Group deliberately describes its approach as \"skills-enabled\" rather than \"skills-based\". The distinction is best read as a scoping decision, not a label: the group chose a stated position rather than leaving the term undefined. For SuccessFactors teams, the practical step is to write down which processes will use skills data first, and which will stay unchanged for now. The article does not prescribe a template for this decision, so treat it as an internal design question to settle before configuration starts.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/how-atlas-copco-group-makes-skills-visible-throughout-organization/"
+   ]
+  },
+  {
+   "heading": "Name the trigger that makes the business case",
+   "text": "According to the article, one of the triggers for Atlas Copco Group was the European directive on pay transparency. SAP also states that the group has used SAP SuccessFactors as the basis of its global HR ecosystem since 2013, and that it began working with TechWolf in 2024. The implication for practitioners is that a skills programme gains traction when it is tied to a concrete external or business driver. Before proposing a skills initiative, identify the regulatory, talent or mobility pressure it answers, and record it in the project charter so that sponsors can see why the work is needed now.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/how-atlas-copco-group-makes-skills-visible-throughout-organization/"
+   ]
+  },
+  {
+   "heading": "Let employees review AI-suggested skills instead of typing them in",
+   "text": "SAP's article says employees do not need to build their skills profile from scratch. AI suggests an initial version, which they can review and adjust themselves. This lowers the effort of the first data load and keeps the employee involved in the result. Check three things in your own landscape. First, who owns the final say on a profile: the employee, the manager or both. Second, how corrections are captured. Third, how often profiles are refreshed. The article does not describe these controls in detail, so define them yourself and test them before opening the feature to a larger audience.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/how-atlas-copco-group-makes-skills-visible-throughout-organization/"
+   ]
+  },
+  {
+   "heading": "Pilot with a defined group and measure early usage",
+   "text": "SAP reports that around 1,500 staff members are currently taking part in the employee experience pilot at Atlas Copco Group. According to the article, more than 70% were using the new features within a few weeks. For a SuccessFactors project team, the lesson is to run a bounded pilot and agree in advance how adoption will be measured, for example the share of invited participants who use the new features within the first weeks. A pilot of a defined size gives you a baseline to compare against when you widen the audience, and it shows early whether communication is reaching people.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/how-atlas-copco-group-makes-skills-visible-throughout-organization/"
+   ]
+  },
+  {
+   "heading": "Keep the business involved and plan change management per workforce",
+   "text": "The article states that one of the lessons is that the business must be involved in keeping skills information up to date. It adds that business leaders and subject matter experts help to validate job skill profiles. SAP also reports that Atlas Copco Group, which has 56,000 employees in more than 70 countries, intends to expand the application further, including to blue-collar staff, and that communication and change management will be tailored to different working environments. Practical takeaway: assign named validators for each job family, schedule regular reviews of skill profiles, and plan separate communication for office and non-office employees before each expansion wave. Start with the decision on scope, then name the driver, set up the review process and run a measured pilot. Each step can be documented in a single page, which keeps sponsors, HR and IT aligned.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/how-atlas-copco-group-makes-skills-visible-throughout-organization/"
+   ]
+  }
+ ]
+}
