@@ -1,0 +1,58 @@
+{
+ "date": "2026-11-29",
+ "slot": "evening",
+ "kind": "howto",
+ "title": "Claude Fable 5.2: Pricing, Benchmarks and How to Test It",
+ "description": "Claude Fable 5.2 costs $8 per million input tokens and $40 per million output; Anthropic reports 45.3% on FrontierCode 2.0 at High effort. How to test it.",
+ "paragraphs": [
+  {
+   "heading": "When should you choose Claude Fable 5.2 over Opus 5.5?",
+   "text": "Choose Claude Fable 5.2 for agentic coding, business workflows and long-running research when cost per task matters. According to Anthropic's 9 November 2026 announcement, at High effort Fable 5.2 scores 45.3% on FrontierCode 2.0 against 45.5% for Opus 5.5, at about half the cost per task. At Xhigh effort it reaches 49.1%. Pricing is $8 per million input tokens and $40 per million output tokens.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+   ]
+  },
+  {
+   "heading": "How much faster and cheaper is Fable 5.2 in practice?",
+   "text": "Anthropic states that Fable 5.2 and Mythos 5.2 produce outputs up to 30% faster than Fable 5.1 and Mythos 5.1. Standard pricing is $8 per million input tokens and $40 per million output tokens. An optional fast mode is up to 2.5x faster and costs $16 per million input tokens and $80 per million output tokens. For a pipeline that sends mostly input, such as long documents, the input price drives the bill. For agents that write a lot of code, the output price does. Estimate both before switching a production workload to fast mode, because fast mode doubles each rate.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+   ]
+  },
+  {
+   "heading": "Which coding benchmarks should guide your model choice?",
+   "text": "Anthropic reports two agentic coding benchmarks in its table. On FrontierCode 2.0 at Xhigh effort, Fable 5.2 scores 49.1% against 32.4% for Fable 5.1, 45.5% for Opus 5.5 and 42.8% for GPT-6 Astra. On FrontierSWE v2, Fable 5.2 scores 69.9% against 56.3% for Fable 5.1, 62.3% for Opus 5.5 and 65.5% for GPT-6 Astra. Anthropic notes that scores use each model's highest available effort unless stated otherwise. Re-run your own repository tasks before relying on these numbers, since a public benchmark is not your codebase.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+   ]
+  },
+  {
+   "heading": "How does Fable 5.2 perform on business workflows and computer use?",
+   "text": "On AutomationBench, which Anthropic labels business workflows, Fable 5.2 scores 51.4% against 31.4% for Fable 5.1 and 42.5% for Opus 5.5. In the same table Gemini 4 Carbon scores 53.9%, so Fable 5.2 does not lead every row. On the offline partial set of OSWorld 2.1, a computer-use benchmark, Fable 5.2 scores 89.3% against 83.5% for Fable 5.1 and 87.2% for Opus 5.5. On Remote Labor Index at High effort, a knowledge-work benchmark, it scores 41.3% against 17.9% for Fable 5.1 and 21.3% for Opus 5.5.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+   ]
+  },
+  {
+   "heading": "What do the research and vision results suggest?",
+   "text": "On Humanity's Last Exam with tools, Anthropic reports 74.2% for Fable 5.2 against 65.6% for Fable 5.1 and 67.7% for Opus 5.5. On BenchCAD 2.1, a hardware engineering benchmark at Max effort, Fable 5.2 scores 83.5 against 65.3 for Opus 5.5 and 44.4 for Fable 5.1. On Chartography with no tools, which tests visual chart recognition, Fable 5.2 scores 73.4% against 44.8% for Fable 5.1 and 64.4% for Opus 5.5. Anthropic adds that at Medium effort Fable 5.2 reaches 66.4% on Chartography, above Opus 5.5 at Max effort. Lower effort can therefore match a higher-effort older model on some tasks.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+   ]
+  },
+  {
+   "heading": "How do you test Fable 5.2 safely before migrating?",
+   "text": "Start with a small evaluation set drawn from your own tickets, documents or pull requests. Run the same set on your current model and on Fable 5.2 at Medium and High effort, then record accuracy, latency and cost per completed task. Anthropic's own FrontierCode 2.0 result shows why this matters: the High effort score of 45.3% is within 0.2 points of Opus 5.5 at roughly half the cost per task, so the effort setting changes the economics as much as the model does. Keep fast mode for interactive features where users wait on the response, and use standard mode for batch jobs.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+   ]
+  },
+  {
+   "heading": "What is the practical takeaway?",
+   "text": "Treat Fable 5.2 as a candidate to replace a more expensive model on agentic coding and workflow automation, not as an automatic upgrade for every task. Anthropic's published figures show large gains over Fable 5.1 on FrontierCode 2.0, FrontierSWE v2, AutomationBench and Remote Labor Index, and parity with Opus 5.5 on FrontierCode 2.0 at High effort for about half the cost per task. Validate on your own evaluation set, compare effort levels, price input and output separately, and enable fast mode only where latency justifies a doubled rate.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+   ]
+  }
+ ]
+}
