@@ -14,7 +14,7 @@
   },
   {
    "heading": "Which apps can AI Mode use, and when do they arrive?",
-   "text": "Google's post lists Gmail, Calendar and Photos as sources that AI Mode can already draw on. The 23 November 2026 announcement adds Google Wallet and Google Drive. Google says Wallet is rolling out first, while Drive and the Gemini app connection follow in the coming weeks. If your account does not show a new source yet, that matches the staged rollout Google describes, so check again later rather than assuming a setting is broken.",
+   "text": "Google's post lists Gmail, Calendar and Photos as sources that AI Mode can already draw on. The 23 November 2026 announcement adds Google Wallet and Google Drive. Google says Wallet is rolling out first, while Drive and the Gemini app connection follow in the coming weeks. If your account does not show a new source yet, that matches the staged rollout Google describes, so check again later rather than assuming a setting is broken. Practically, plan for a gradual change: connect one source, test a few real questions, and compare the answers with and without it before you add another.",
    "source_urls": [
     "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
    ]
@@ -28,7 +28,7 @@
   },
   {
    "heading": "How does Drive help, for example before tax season?",
-   "text": "Google's example for Drive is a personalized plan ahead of tax season built from files you already keep there. In practice, that means AI Mode can reason over your own documents instead of only public web pages, which makes answers more specific to your situation. Because Drive often holds sensitive files, decide deliberately whether the convenience is worth connecting it, and remember Google says you can turn any connection off whenever you like.",
+   "text": "Google's example for Drive is a personalized plan ahead of tax season built from files you already keep there. In practice, that means AI Mode can reason over your own documents instead of only public web pages, which makes answers more specific to your situation. Because Drive often holds sensitive files, decide deliberately whether the convenience is worth connecting it, and remember Google says you can turn any connection off whenever you like. A sensible approach is to test with a harmless folder first, then widen access only if the answers prove useful and you are comfortable with what the Personalization icon reports.",
    "source_urls": [
     "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
    ]
@@ -49,7 +49,7 @@
   },
   {
    "heading": "What should practitioners and teams do now?",
-   "text": "First, open Search Personalization and review Connected Apps before enabling anything new. Second, start with Wallet only if you want spending-aware answers, since it is read-only and rolls out first. Third, hold off on Drive if it contains client or regulated material, and confirm your organization's data policy. Fourth, use the Personalization icon on answers you plan to rely on, to confirm which sources were used. Finally, revisit settings when Drive and the Gemini connection arrive, because defaults and scope can change as features expand.",
+   "text": "First, open Search Personalization and review Connected Apps before enabling anything new. Second, start with Wallet only if you want spending-aware answers, since it is read-only and rolls out first. Third, hold off on Drive if it contains client or regulated material, and confirm your organization's data policy. Fourth, use the Personalization icon on answers you plan to rely on, to confirm which sources were used. Finally, revisit settings when Drive and the Gemini connection arrive, because defaults and scope can change as features expand. Keep a short note of which apps you connected and why, so a later review of your privacy settings takes minutes instead of guesswork.",
    "source_urls": [
     "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
    ]
