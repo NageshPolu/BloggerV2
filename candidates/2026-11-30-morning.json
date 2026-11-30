@@ -1,0 +1,51 @@
+{
+ "date": "2026-11-30",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "SuccessFactors 2H 2026 Release: What's New in Joule Assistants",
+ "description": "SAP SuccessFactors 2H 2026 release: Joule Assistants for hiring, payroll, HR operations, learning and careers, and what HR teams should check first.",
+ "paragraphs": [
+  {
+   "heading": "What's new in the SAP SuccessFactors 2H 2026 release?",
+   "text": "According to SAP's news article of October 12, 2026, the SAP SuccessFactors 2H 2026 release brings Autonomous HCM to life through Joule Assistants that work together across SAP applications. The assistants cover hiring, payroll, HR operations, learning and career development, and they run inside a single workspace called Joule Work. SAP structures the release around three pillars: automate, redesign and reinvent.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  },
+  {
+   "heading": "What are the three pillars of Autonomous HCM?",
+   "text": "SAP's October 12, 2026 article describes the first pillar as automating the HR function to release capacity from administrative work. The second pillar, redesign, rethinks how tasks, workflows, roles and teams are structured across people and AI. The third pillar, reinvent, changes how organizations recruit, develop, move and reward their people. SAP states that the organizations that lead will not be the ones with the most AI. For practitioners, the implication is to judge each assistant by the work it removes or reshapes, not by the fact that it uses AI.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  },
+  {
+   "heading": "What is new for planning and hiring?",
+   "text": "SAP's article lists Winston Screen, which gives repeatable, configurable screening to narrow large applicant pools to a shortlist, and Winston Match, whose results are now fully reportable in Report Builder. For SmartRecruiters for SAP SuccessFactors, SAP names Winston Companion for pipeline monitoring and agentic interview scheduling, Winston Interview for conversational AI-led screening, and an Interview Summary Agent that posts a structured summary to the candidate profile. The Onboarding Assistant supports personalized, timely onboarding at scale, with intelligent prioritization, simplified onboarding task creation and automated custom form conversion. A practical implication: because Winston Match results are reportable in Report Builder, recruiting teams can review matching outcomes with the reporting tools they already use.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  },
+  {
+   "heading": "How do the Payroll, HR Operations and HR System Assistants help?",
+   "text": "According to SAP, the Payroll Assistant identifies anomalies, helps resolve issues, supports compliance and answers employee questions about pay without raising a support ticket. The HR Operations Assistant proactively resolves workforce and payroll data issues, automates employee and job changes and position management, detects approval bottlenecks and nudges approvers. The HR System Assistant supports audit readiness and compliance tracking, including time and benefits configurations. SAP's article does not map these assistants to specific SuccessFactors modules, so confirm module coverage and availability with SAP before planning a rollout.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  },
+  {
+   "heading": "What does the release add for learning and career development?",
+   "text": "SAP describes the Learning Assistant as enabling proactive workforce readiness by connecting compliance monitoring, upskilling and development. It flags compliance deadlines, identifies skill gaps and recommends learning. The Career and Talent Development Assistant helps employees close skill gaps, build development plans and set goals. Through conversational talent discovery in Joule, it surfaces internal candidates, successors and experts, and it explains the results. The explanation matters for practitioners: HR teams should be able to see why a person was suggested before acting on a succession or mobility recommendation.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  },
+  {
+   "heading": "How should HR teams approach the 2H 2026 release?",
+   "text": "SAP's article is an overview and contains no prices, adoption figures or availability dates, so treat it as a feature map rather than a rollout plan. Start by listing which of the named assistants match your biggest administrative bottlenecks, such as screening, payroll queries or approval delays. Then ask SAP or your implementation partner which modules, licences and regions each assistant requires. SAP points readers to the release brochure and an overview video for further detail. Finally, keep people in the approval loop, since SAP frames Autonomous HCM as AI working alongside people across HR processes.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  }
+ ]
+}
