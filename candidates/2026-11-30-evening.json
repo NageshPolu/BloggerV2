@@ -1,0 +1,58 @@
+{
+ "date": "2026-11-30",
+ "slot": "evening",
+ "kind": "howto",
+ "title": "Google AI Mode Personal Intelligence: Wallet and Drive Setup",
+ "description": "Google added Wallet and Drive to Personal Intelligence in AI Mode on 23 November 2026. Here is what it reads, what it cannot do, and how to switch it off.",
+ "paragraphs": [
+  {
+   "heading": "What is Personal Intelligence in Google AI Mode, and what changed?",
+   "text": "According to Google's 23 November 2026 post by Robby Stein, VP of Product for Google Search, Google is adding Google Wallet and Google Drive as sources for Personal Intelligence in AI Mode. Gmail, Calendar and Photos are already sources. With a source connected, Search can use your spending, documents and chats to tailor answers. Wallet rolls out first, and Drive and the Gemini app follow in the coming weeks. Every connection is optional and can be switched off at any time.",
+   "source_urls": [
+    "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
+   ]
+  },
+  {
+   "heading": "Which apps can AI Mode use, and when do they arrive?",
+   "text": "Google's post lists Gmail, Calendar and Photos as sources that AI Mode can already draw on. The 23 November 2026 announcement adds Google Wallet and Google Drive. Google says Wallet is rolling out first, while Drive and the Gemini app connection follow in the coming weeks. If your account does not show a new source yet, that matches the staged rollout Google describes, so check again later rather than assuming a setting is broken.",
+   "source_urls": [
+    "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
+   ]
+  },
+  {
+   "heading": "Can AI Mode move or manage my money through Wallet?",
+   "text": "No. Google states that AI Mode can only read information from linked accounts, and that it cannot move, manage or invest money. Wallet access is therefore read-only. Google gives examples of what reading your spending and cards can support: mapping financial milestones and optimizing credit card rewards. Treat these as read-and-advise features. Any payment or transfer still happens in the apps and services you already use, under your own control.",
+   "source_urls": [
+    "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
+   ]
+  },
+  {
+   "heading": "How does Drive help, for example before tax season?",
+   "text": "Google's example for Drive is a personalized plan ahead of tax season built from files you already keep there. In practice, that means AI Mode can reason over your own documents instead of only public web pages, which makes answers more specific to your situation. Because Drive often holds sensitive files, decide deliberately whether the convenience is worth connecting it, and remember Google says you can turn any connection off whenever you like.",
+   "source_urls": [
+    "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
+   ]
+  },
+  {
+   "heading": "How do I turn connections on or off and see what AI Mode used?",
+   "text": "Google says you manage connections in Search Personalization under Connected Apps. Each app can be turned on or off at any time. A Personalization icon shows the context AI Mode used for an answer, so you can check which of your data shaped it. Google also says Gemini app and AI Mode history will be shareable across both, with the Gemini connection arriving in the coming weeks. Personal relevance is also extended to AI Overviews and AI Mode, based on recent search context.",
+   "source_urls": [
+    "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
+   ]
+  },
+  {
+   "heading": "Why does Personal Intelligence matter beyond convenience?",
+   "text": "Google says personal relevance now extends to AI Overviews and AI Mode, based on recent search context. That means two people asking the same question can see different answers, shaped by the apps they connected and what they searched recently. For site owners, this makes ranking positions less uniform. For users, it raises the value of understanding exactly which data feeds each response, which is why the Personalization icon and the per-app switches deserve attention.",
+   "source_urls": [
+    "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
+   ]
+  },
+  {
+   "heading": "What should practitioners and teams do now?",
+   "text": "First, open Search Personalization and review Connected Apps before enabling anything new. Second, start with Wallet only if you want spending-aware answers, since it is read-only and rolls out first. Third, hold off on Drive if it contains client or regulated material, and confirm your organization's data policy. Fourth, use the Personalization icon on answers you plan to rely on, to confirm which sources were used. Finally, revisit settings when Drive and the Gemini connection arrive, because defaults and scope can change as features expand.",
+   "source_urls": [
+    "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
+   ]
+  }
+ ]
+}
