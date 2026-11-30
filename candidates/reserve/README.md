@@ -3,4 +3,4 @@ To use one: copy it to candidates/<today>-<slot>.json, set "date" to today (YYYY
 then push with the exact message `Publish reviewed candidate <today> <slot>`. All live gates still apply
 (fresh sources, figures present, duplicates, independent review); if one fails closed, try the next reserve.
 Sources must be within 60 days of publication: replace a reserve whose source is older. Delete a reserve after it is published.
-Reserves: morning-1 (SF 2H 2026 release), morning-2 (Atlas Copco skills), evening-1 (Anthropic Siren), evening-2 (Gemini API token savings).
+Reserves: morning-1 (SF 2H 2026 release), morning-2 (Atlas Copco skills), evening-2 (Gemini API token savings).
