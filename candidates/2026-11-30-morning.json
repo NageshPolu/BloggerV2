@@ -15,21 +15,21 @@
   },
   {
    "heading": "Why does SAP say redesigning work matters more than automating it?",
-   "text": "SAP cites its SAP SuccessFactors Future of Work Research Lab. The research states that 72% of executives believe organizations claiming to transform work with AI are primarily automating existing processes rather than redesigning how work gets done. It also states that 88% say redesigning work and roles creates significant enterprise value, and it ranks HR as the No. 1 owner of that work. SAP opens the article by saying AI is reshaping jobs, skills and ways of working at an unprecedented pace. Implication for HR leaders: judge an AI project by whether it changes how work is done, not only by the effort it removes. Put simply, SAP's own research separates two things: automating existing processes, which most executives in the study associate with AI claims, and redesigning work and roles, which a larger share link to significant enterprise value.",
+   "text": "SAP cites its SAP SuccessFactors Future of Work Research Lab. The research states that 72% of executives believe organizations claiming to transform work with AI are primarily automating existing processes rather than redesigning how work gets done. It also states that 88% say redesigning work and roles creates significant enterprise value, and it ranks HR as the No. 1 owner of that work. According to SAP, AI is reshaping jobs, skills and ways of working at an unprecedented pace.",
    "source_urls": [
     "https://news.sap.com/2026/10/sap-accelerates-autonomous-hcm/"
    ]
   },
   {
    "heading": "What are the three pillars of Autonomous HCM?",
-   "text": "SAP's October 7, 2026 article names three pillars: automate, redesign and reinvent. Automate starts from the point that HR teams spend a significant share of their time on payroll, service delivery, recruiting administration and workforce management; SAP writes that automation is not the destination but the foundation. Redesign covers how tasks, workflows, roles and teams are structured across both people and AI, and SAP states that this is not just a technology initiative. Reinvent covers how organizations recruit, develop, move and reward their people. SAP says organizations that succeed will create talent ecosystems that can adapt as quickly as the business itself.",
+   "text": "SAP's October 7, 2026 article names three pillars: automate, redesign and reinvent. Automate starts from the point that HR teams spend a significant share of their time on payroll, service delivery, recruiting administration and workforce management; SAP writes that automation is not the destination but the foundation. Redesign covers how tasks, workflows, roles and teams are structured across both people and AI, and SAP states that this is not just a technology initiative. Reinvent covers how organizations recruit, develop, move and reward their people.",
    "source_urls": [
     "https://news.sap.com/2026/10/sap-accelerates-autonomous-hcm/"
    ]
   },
   {
    "heading": "How do the three pillars work together?",
-   "text": "SAP's article describes the pillars as all interconnected. Automation releases capacity, redesign determines value creation and reinvention makes the model sustainable. The October 12, 2026 release article uses the same three pillars and describes the first as automating the HR function to release capacity from administrative work. Implication for practitioners: treat the pillars as a sequence of decisions, in which capacity freed by automation is deliberately directed into redesigned work, rather than three unrelated projects. SAP also writes that this is not just a technology initiative, so HR, IT and business leaders will each need a role in deciding how freed capacity is used.",
+   "text": "SAP's article describes the pillars as all interconnected. Automation releases capacity, redesign determines value creation and reinvention makes the model sustainable. The October 12, 2026 release article uses the same three pillars and describes the first as automating the HR function to release capacity from administrative work.",
    "source_urls": [
     "https://news.sap.com/2026/10/sap-accelerates-autonomous-hcm/",
     "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
@@ -43,10 +43,26 @@
    ]
   },
   {
-   "heading": "What should HR teams do first?",
-   "text": "Start with the first pillar. List the administrative work, such as payroll, service delivery, recruiting administration and workforce management, that takes the most HR time, because SAP identifies these as the areas where HR teams spend a significant share of their time. Then ask which tasks, workflows, roles and teams should be redesigned across people and AI once that work is automated. Finally, treat reinvention as a longer-term question about how your organization recruits, develops, moves and rewards its people. SAP's own message is that the journey starts today, so a small pilot on one process, with clear owners reviewing results, is a sensible first step. Record a baseline for the chosen process before the pilot, such as time spent and number of manual steps, so that the result is measured against your own data and not against assumptions.",
+   "heading": "What does SAP's release article say about the pillars?",
+   "text": "SAP's October 12, 2026 release article describes the three pillars as automate, redesign and reinvent. It defines automate as automating the HR function to release capacity from administrative work. It defines redesign as how tasks, workflows, roles and teams are structured across people and AI, and reinvent as how organizations recruit, develop, move and reward their people. SAP states that the organizations that lead will not be the ones with the most AI. According to SAP, the 2H 2026 release delivers this through Joule Assistants working together across SAP applications, all within a single workspace called Joule Work.",
    "source_urls": [
-    "https://news.sap.com/2026/10/sap-accelerates-autonomous-hcm/"
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  },
+  {
+   "heading": "What are the key facts about Autonomous HCM at a glance?",
+   "text": "According to SAP, Autonomous HCM is the future of human capital management, where AI automates end-to-end processes, drives context-aware decisions and optimizes workforce operations at scale. SAP's research reports that 72% of executives see mostly automation of existing processes and that 88% say redesigning work and roles creates significant enterprise value. SAP's three pillars are automate, redesign and reinvent, and SAP says they are all interconnected. The 2H 2026 release uses Joule Assistants and Joule Work to deliver the vision, according to SAP's October 12, 2026 article.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-accelerates-autonomous-hcm/",
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  },
+  {
+   "heading": "Where can HR teams confirm availability and scope?",
+   "text": "SAP's October 7, 2026 article states that the journey toward Autonomous HCM starts today. Neither SAP article gives prices or licence terms in its opening, so HR teams should confirm scope, licensing and regions directly with SAP or their implementation partner. SAP's articles are the primary source for the definitions, research figures and release description summarised here, and readers should consult them for the full product detail.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-accelerates-autonomous-hcm/",
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
    ]
   }
  ]
