@@ -7,7 +7,7 @@
  "paragraphs": [
   {
    "heading": "What is Personal Intelligence in Google AI Mode, and what changed?",
-   "text": "According to Google's 23 November 2026 post by Robby Stein, VP of Product for Google Search, Google is adding Google Wallet and Google Drive as sources for Personal Intelligence in AI Mode. Gmail, Calendar and Photos are already sources. With a source connected, Search can use your spending, documents and chats to tailor answers. Wallet rolls out first, and Drive and the Gemini app follow in the coming weeks. Every connection is optional and can be switched off at any time.",
+   "text": "According to Google's 23 November 2026 post by Robby Stein, VP of Product for Google Search, Google is adding Google Wallet and Google Drive as sources for Personal Intelligence in AI Mode. Gmail, Calendar and Photos are already sources. Wallet rolls out first, and Drive and the Gemini app follow in the coming weeks. Every connection is optional and can be switched off at any time.",
    "source_urls": [
     "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
    ]
