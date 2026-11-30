@@ -14,7 +14,7 @@
   },
   {
    "heading": "What are the three pillars of Autonomous HCM?",
-   "text": "SAP's October 12, 2026 article describes the first pillar as automating the HR function to release capacity from administrative work. The second pillar, redesign, rethinks how tasks, workflows, roles and teams are structured across people and AI. The third pillar, reinvent, changes how organizations recruit, develop, move and reward their people. SAP states that the organizations that lead will not be the ones with the most AI. For practitioners, the implication is to judge each assistant by the work it removes or reshapes, not by the fact that it uses AI.",
+   "text": "SAP's October 12, 2026 article describes the first pillar as automating the HR function to release capacity from administrative work. The second pillar, redesign, rethinks how tasks, workflows, roles and teams are structured across people and AI. The third pillar, reinvent, changes how organizations recruit, develop, move and reward their people. SAP states that the organizations that lead will not be the ones with the most AI. For practitioners, the implication is to judge each assistant by the work it removes or reshapes, not by the fact that it uses AI. SAP's article adds that the vision is delivered through Joule Assistants working together across SAP applications, so the three pillars are meant to be read as one connected approach rather than three separate projects.",
    "source_urls": [
     "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
    ]
@@ -28,7 +28,7 @@
   },
   {
    "heading": "How do the Payroll, HR Operations and HR System Assistants help?",
-   "text": "According to SAP, the Payroll Assistant identifies anomalies, helps resolve issues, supports compliance and answers employee questions about pay without raising a support ticket. The HR Operations Assistant proactively resolves workforce and payroll data issues, automates employee and job changes and position management, detects approval bottlenecks and nudges approvers. The HR System Assistant supports audit readiness and compliance tracking, including time and benefits configurations. SAP's article does not map these assistants to specific SuccessFactors modules, so confirm module coverage and availability with SAP before planning a rollout.",
+   "text": "According to SAP, the Payroll Assistant identifies anomalies, helps resolve issues, supports compliance and answers employee questions about pay without raising a support ticket. The HR Operations Assistant proactively resolves workforce and payroll data issues, automates employee and job changes and position management, detects approval bottlenecks and nudges approvers. The HR System Assistant supports audit readiness and compliance tracking, including time and benefits configurations. SAP's article does not map these assistants to specific SuccessFactors modules, so confirm module coverage and availability with SAP before planning a rollout. In SAP's description, the common thread is proactive work: the assistants look for problems, such as data issues or stalled approvals, and act on them without waiting for someone to raise a ticket.",
    "source_urls": [
     "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
    ]
@@ -42,7 +42,7 @@
   },
   {
    "heading": "How should HR teams approach the 2H 2026 release?",
-   "text": "SAP's article is an overview and contains no prices, adoption figures or availability dates, so treat it as a feature map rather than a rollout plan. Start by listing which of the named assistants match your biggest administrative bottlenecks, such as screening, payroll queries or approval delays. Then ask SAP or your implementation partner which modules, licences and regions each assistant requires. SAP points readers to the release brochure and an overview video for further detail. Finally, keep people in the approval loop, since SAP frames Autonomous HCM as AI working alongside people across HR processes.",
+   "text": "SAP's article is an overview and contains no prices, adoption figures or availability dates, so treat it as a feature map rather than a rollout plan. Start by listing which of the named assistants match your biggest administrative bottlenecks, such as screening, payroll queries or approval delays. Then ask SAP or your implementation partner which modules, licences and regions each assistant requires. SAP points readers to the release brochure and an overview video for further detail. Finally, keep people in the approval loop, since SAP frames Autonomous HCM as AI working alongside people across HR processes. A sensible first step is a short internal pilot on one process, with clear owners for reviewing what each assistant does, before widening the scope across the HR organization.",
    "source_urls": [
     "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
    ]
