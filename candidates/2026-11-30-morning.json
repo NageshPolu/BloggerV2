@@ -37,7 +37,7 @@
   },
   {
    "heading": "How does the 2H 2026 release deliver Autonomous HCM?",
-   "text": "According to SAP's release article, the vision is delivered through Joule Assistants working together across SAP applications, all within a single workspace called Joule Work. SAP states that the organizations that lead will not be the ones with the most AI. The article is an overview: it lists assistants and gives no prices or availability dates in its opening, so HR teams should confirm scope, licensing and regions with SAP or their implementation partner before planning a rollout.",
+   "text": "According to SAP's release article, the vision is delivered through Joule Assistants working together across SAP applications, all within a single workspace called Joule Work. SAP states that the organizations that lead will not be the ones with the most AI.",
    "source_urls": [
     "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
    ]
@@ -58,8 +58,8 @@
    ]
   },
   {
-   "heading": "Where can HR teams confirm availability and scope?",
-   "text": "SAP's October 7, 2026 article states that Autonomous HCM is the future of HCM, that it does not start tomorrow, and that the journey starts today. HR teams that want to act on it should confirm scope, licensing and regions directly with SAP or their implementation partner. SAP's two October 2026 articles are the primary sources for the definitions, research figures and release description summarised here, and readers should consult them for the full product detail.",
+   "heading": "Where does SAP say the Autonomous HCM journey starts?",
+   "text": "SAP's October 7, 2026 article states that Autonomous HCM is the future of HCM, that it does not start tomorrow, and that the journey starts today. In the same article SAP writes that automation is not the destination but the foundation, and that redesign is not just a technology initiative. SAP's two October 2026 articles are the primary sources for the definitions, research figures and release description summarised here, and readers should consult them for the full product detail. SAP's research, as the October 7, 2026 article reports, ranks HR as the No. 1 owner of the work of redesigning work and roles.",
    "source_urls": [
     "https://news.sap.com/2026/10/sap-accelerates-autonomous-hcm/",
     "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
