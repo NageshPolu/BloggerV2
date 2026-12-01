@@ -1,0 +1,58 @@
+{
+ "date": "YYYY-MM-DD",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "SuccessFactors 2H 2026 Joule Assistants: How to Pick Your First",
+ "description": "SAP's 2H 2026 SuccessFactors release names assistants for hiring, payroll, HR operations and learning. What each does and how to choose your first pilot.",
+ "paragraphs": [
+  {
+   "heading": "Which Joule Assistants does the SuccessFactors 2H 2026 release feature?",
+   "text": "According to SAP's October 12, 2026 article on the SAP SuccessFactors 2H 2026 release, Joule Assistants work together across SAP applications, including in Joule Work. The article names the Payroll Assistant, HR Operations Assistant, HR System Assistant, Learning Assistant, Onboarding Assistant and Career and Talent Development Assistant. SAP calls it a step toward Autonomous HCM.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  },
+  {
+   "heading": "What does SAP say about planning and hiring?",
+   "text": "In the Plan and hire section, SAP describes Winston Screen narrowing applicant pools to a shortlist and Winston Match results being fully reportable in Report Builder, which gives recruiters visibility into AI-assisted decisions. The article also names SmartRecruiters for SAP SuccessFactors, Winston Companion, Winston Interview and the Interview Summary Agent as agentic capabilities in the recruiter workflow, including scheduling and AI-led screening. It names the Onboarding Assistant for personalized onboarding at scale with intelligent prioritization and automated custom form conversion. The article does not publish performance figures for any of these features, so measure them in your own tenant before relying on them.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  },
+  {
+   "heading": "What does SAP say about managing and paying people?",
+   "text": "In the Manage and pay section, the Payroll Assistant lets administrators spot payroll anomalies and resolve issues, while employees can get answers about their pay without filing a ticket. The image caption on the page calls the feature a payroll readiness check. The HR Operations Assistant reduces manual work, automates employee and job changes and flags approval bottlenecks. The HR System Assistant helps administrators with audit readiness, compliance tracking, and time and benefits configuration. Each description comes from SAP's own article and reflects SAP's stated intent rather than customer results.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  },
+  {
+   "heading": "What does SAP say about developing and growing employees?",
+   "text": "In the Develop and grow section, SAP says the Learning Assistant connects compliance deadlines, upskilling and skill-gap recommendations. The Career and Talent Development Assistant helps employees close skill gaps and build development plans, and leaders can use conversational talent discovery through Joule. One image caption shows finding internal candidates with this assistant. For HR teams, these features depend on how complete and current your skills and role data are, which is an implication for practitioners rather than a statement from SAP.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  },
+  {
+   "heading": "How does the release fit the Autonomous HCM direction?",
+   "text": "Rebecca Carr, president of HCM Products for SAP SuccessFactors, writes that the release and the rest of the year take the next step toward Autonomous HCM by combining agentic AI, trusted workforce data and HR applications. She names three pillars, automate, redesign and reinvent, and says the innovations build on the SAP investments organizations have already made. The article closes by pointing readers to a release brochure and an overview video.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  },
+  {
+   "heading": "How should HR teams prepare?",
+   "text": "Start with the assistants that match your largest manual workloads, such as payroll checks, employee and job changes, onboarding or learning compliance, and read the release brochure SAP links from the article. Check which capabilities your edition and contracts include, because the article does not describe licensing. Pilot one assistant, record what it changes, and compare that with SAP's descriptions. These are suggestions for practitioners; SAP's article is the only source for the feature descriptions above, and the release brochure is the next place to confirm details.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  },
+  {
+   "heading": "What is the practical takeaway?",
+   "text": "The SuccessFactors 2H 2026 release, described by SAP on October 12, 2026, centres on Joule Assistants for hiring, onboarding, payroll, HR operations, system administration, learning and career development. Treat the article as SAP's own summary of intent, verify each feature in your tenant, and prioritise the assistant that removes the manual work your team repeats most often.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
+   ]
+  }
+ ]
+}
