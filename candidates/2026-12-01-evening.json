@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-01",
+ "slot": "evening",
+ "kind": "howto",
+ "title": "OpenAI Superintelligence Limits: What the Capability Caps Say",
+ "description": "OpenAI's November 30, 2026 post proposes evolving limits on superintelligence and safeguards before each capability threshold. Here is what it says.",
+ "paragraphs": [
+  {
+   "heading": "What does OpenAI's superintelligence limits proposal actually say?",
+   "text": "According to OpenAI's post of November 30, 2026, written by Sam Altman, Greg Brockman, and OpenAI, the company proposes two principles for common superintelligence standards. First, there should be evolving limits on how smart superintelligence becomes relative to people. Second, progress beyond successive capability thresholds should require demonstrating that sufficient safeguards are in place.",
+   "source_urls": [
+    "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+   ]
+  },
+  {
+   "heading": "Why does OpenAI want limits on how capable superintelligence becomes?",
+   "text": "OpenAI states that its core belief is that AI should maximize human empowerment and ensure that people remain in control of the future. The post calls this both the reason to keep building AI and the reason to place limits on how capable superintelligence becomes relative to people. OpenAI also writes that it is imperative to continue building smarter AI, so the proposal is framed as limits on a path that continues, not a halt. The company argues that even if developers succeed in building perfectly aligned AI, something vastly beyond our understanding may also be beyond our control. It adds that the limits can evolve as confidence in safety, security, and alignment techniques increases and as human capabilities grow. For practitioners, the implication is that OpenAI presents capability limits as adjustable over time and tied to evidence, rather than as a fixed ceiling.",
+   "source_urls": [
+    "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+   ]
+  },
+  {
+   "heading": "How would capability thresholds and safeguards work under the proposal?",
+   "text": "The second principle ties progress to evidence. OpenAI says progress beyond successive capability thresholds should require demonstrating that sufficient safeguards are in place. The post states that shared safety standards are essential to ensuring that progress can continue without putting those who exercise greater caution at a competitive disadvantage. According to OpenAI, these standards must be designed to accommodate different technical approaches, minimize opportunities for misuse by third parties, and promote consistent application. The company also acknowledges that their interpretation will inevitably require some degree of judgment. In other words, OpenAI does not claim the standards would be mechanical. A reasonable reading for teams that build on frontier models is that future releases could be gated by demonstrated safeguards, which makes safety documentation a more central part of vendor evaluation.",
+   "source_urls": [
+    "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+   ]
+  },
+  {
+   "heading": "Which measure does OpenAI suggest for setting the thresholds?",
+   "text": "OpenAI states that it currently believes perplexity, which it calls its closest approximation of model IQ, used alongside other evaluations offers the most promising basis for establishing shared standards based on capability thresholds. The post adds that models have become increasingly difficult to monitor as they have grown more capable. For that reason, OpenAI believes the criteria for proceeding beyond the first threshold should focus on monitorability. The company also says it decided to publish its perplexity progress over time, despite its competitive sensitivity, as a concrete step to help establish a shared measure of AI progress. Readers should treat perplexity as OpenAI's current proposal and not as an agreed industry benchmark, because the post itself describes the question of how far superintelligence should exceed human intelligence as one that society must answer.",
+   "source_urls": [
+    "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+   ]
+  },
+  {
+   "heading": "Why does OpenAI say shared standards between labs matter?",
+   "text": "OpenAI describes three overlapping lenses on AI development: commercial, national, and human. It says competition drives progress, gives people choice, and helps prevent a concentration of power, and that countries have a growing stake in developing the most capable systems. The post says AI developers must keep competing while also working together to establish common standards for superintelligence, and that OpenAI believes in a competitive AI ecosystem in which many companies can succeed, rather than a race in which one company should emerge as the sole winner. OpenAI also reports that it increasingly makes consequential safety decisions without knowing whether other labs are operating according to comparable standards. As an example, it states that in September it paused training and evaluation of its most capable models to undertake safety and security work, at a real competitive cost to OpenAI.",
+   "source_urls": [
+    "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+   ]
+  },
+  {
+   "heading": "What should AI teams do with this proposal now?",
+   "text": "The post is a proposal, not a rule, and OpenAI states that determining how far superintelligence should exceed human intelligence is one of the most consequential questions of our time. Three practical steps follow from what OpenAI published. First, read the original post and note the two principles, so that vendor discussions use the same terms. Second, when you assess a frontier model supplier, ask what safeguards and monitorability evidence it can show, since OpenAI links progress beyond thresholds to demonstrated safeguards. Third, track whether OpenAI publishes its perplexity progress over time as it says it will, and whether other labs adopt comparable measures. OpenAI closes with a commitment it says every frontier lab should be willing to make: it would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future.",
+   "source_urls": [
+    "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+   ]
+  }
+ ]
+}
