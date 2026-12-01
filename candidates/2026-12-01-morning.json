@@ -28,7 +28,7 @@
   },
   {
    "heading": "How will TechWolf affect Joule and the cost of AI in HR?",
-   "text": "SAP states that using the context graph as the grounding layer will make token usage more efficient, lowering the cost of deploying workforce agents and supporting Joule intelligence in AI-driven HR scenarios. Joule is SAP's AI assistant, and SAP's October 12, 2026 article on the SuccessFactors 2H 2026 release describes Joule Assistants working together across SAP applications, including in Joule Work. The same article names assistants for specific HR jobs: a Payroll Assistant, an HR Operations Assistant, an HR System Assistant, a Learning Assistant, an Onboarding Assistant and a Career and Talent Development Assistant. SAP has not stated which of these will draw on TechWolf's graph, so link the two announcements only as context, not as a confirmed integration.",
+   "text": "SAP states that using the context graph as the grounding layer will make token usage more efficient, lowering the cost of deploying workforce agents and supporting Joule intelligence in AI-driven HR scenarios. Joule is SAP's AI assistant. SAP's October 12, 2026 article on the SuccessFactors 2H 2026 release describes Joule Assistants working together across SAP applications, including in Joule Work. SAP has not stated which assistants will draw on TechWolf's graph, so the two announcements are related context, not a confirmed integration. The cost claim is SAP's own statement of intent, and the release gives no figure for the savings.",
    "source_urls": [
     "https://news.sap.com/2026/11/sap-completes-acquisition-of-techwolf/",
     "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
@@ -36,15 +36,15 @@
   },
   {
    "heading": "How does this fit SAP's Autonomous HCM direction?",
-   "text": "In the 2H 2026 release article, Rebecca Carr, president of HCM Products for SAP SuccessFactors, writes that the release and the rest of the year take the next step toward Autonomous HCM. The article says the innovations help automate, redesign and reinvent work, combining agentic AI, trusted workforce data and HR applications. The TechWolf release, tagged Autonomous Enterprise, Joule and SAP SuccessFactors, supplies the work and skills data side of that picture. Read together, the two pages show SAP investing in the data foundation under its HR agents as well as in the agents themselves.",
+   "text": "In the 2H 2026 release article, Rebecca Carr, president of HCM Products for SAP SuccessFactors, writes that the release and the rest of the year take the next step toward Autonomous HCM. The article says the innovations help automate, redesign and reinvent work, combining agentic AI, trusted workforce data and HR applications. The TechWolf release, which carries the Joule and SAP SuccessFactors tags, addresses the work and skills data side of that picture. Read together, the two pages show SAP investing in the data foundation under its HR agents as well as in the agents themselves. This is an interpretation of two separate announcements, not a statement SAP makes in either one.",
    "source_urls": [
     "https://news.sap.com/2026/11/sap-completes-acquisition-of-techwolf/",
     "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
    ]
   },
   {
-   "heading": "How should SuccessFactors customers prepare now?",
-   "text": "Because SAP has not published implementation details, preparation should focus on data quality rather than configuration. Start by reviewing how complete and current your skills and job-role data are, since SAP positions skills planning and talent management as the questions agents will answer. Then check which of the assistants named in the 2H 2026 release article match your biggest manual workloads, such as payroll checks, employee and job changes, onboarding or learning compliance. Finally, ask your SAP account team how and when TechWolf capabilities will be offered to existing SuccessFactors customers, and whether commercial terms will change. Record the answers with the date, because the November 16, 2026 release only says what TechWolf is expected to become.",
+   "heading": "How should SuccessFactors customers respond now?",
+   "text": "SAP has not published implementation details, so the confirmed facts are limited to those in the November 16, 2026 release. A reasonable response is to find out how complete and current your skills and job-role data are, since SAP positions skills planning and talent management as the subjects agents will answer questions about. It is also reasonable to ask your SAP account team how and when TechWolf capabilities will be offered to existing SuccessFactors customers. Record the answers with the date, because the release only says what TechWolf is expected to become. These are suggestions for practitioners, not SAP guidance.",
    "source_urls": [
     "https://news.sap.com/2026/11/sap-completes-acquisition-of-techwolf/",
     "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
@@ -52,7 +52,7 @@
   },
   {
    "heading": "What is the practical takeaway?",
-   "text": "SAP has finished buying TechWolf and says it will be an intelligent core of SuccessFactors, with its context graph grounding agent queries about work, skills planning and talent management, and with token savings aimed at lowering the cost of workforce agents. Everything else, including timing, packaging and pricing, is still to be announced. Treat the news as a signal to clean up skills data and to prioritise the Joule assistants that match your HR workload, and watch SAP's news center for the product details that will turn this announcement into something you can configure.",
+   "text": "SAP has finished buying TechWolf and says it is expected to become an intelligent core of SuccessFactors, with its context graph grounding agent queries about work, skills planning and talent management, and with token savings aimed at lowering the cost of workforce agents. Everything else, including timing, packaging and pricing, is still to be announced. Treat the news as a signal that skills data quality will matter for HR agents, and watch SAP's news center for the product details that will turn this announcement into something you can configure.",
    "source_urls": [
     "https://news.sap.com/2026/11/sap-completes-acquisition-of-techwolf/"
    ]
