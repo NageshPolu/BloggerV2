@@ -797,5 +797,15 @@
     "quality_score": 9.1,
     "slot_label": "v2-2026-11-24-morning",
     "category": "SAP SuccessFactors"
+  },
+  "nvidia-geonemo-and-the-shift-toward-edge-based-geospatial-agent-infrastruc-20261201": {
+    "title": "NVIDIA GeoNeMo and the Shift Toward Edge-Based Geospatial Agent Infrastructure",
+    "label": "approved-nvidia-geonemo-and-the-shift-toward-edge-based-geospatial-agent-infrastruc-20261201",
+    "source_hosts": [
+      "blogs.nvidia.com"
+    ],
+    "source_date": "2026-12-01",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
