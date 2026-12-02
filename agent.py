@@ -1024,6 +1024,16 @@ def make_article(slot, now, history):
         date = datetime.fromisoformat(article['event_date']).date()
         if not 0 <= (now.date() - date).days <= freshness_days:
             raise RuntimeError('AI announcement date is stale or in the future.')
+    if slot == 'evening':
+        fresh_rule = ('fresh (boolean; AI event demonstrably within the allowed ' + str(freshness_days)
+                      + '-day source window)')
+    else:
+        # The 2-day window is an evening AI-news policy. Morning SuccessFactors
+        # practitioner articles are evergreen: judge whether the guidance is
+        # accurate for the current release and cites the latest official material.
+        fresh_rule = ('fresh (boolean; SuccessFactors guidance is accurate for the current '
+                      'release and the cited official sources are not superseded; no 2-day '
+                      'window applies to this slot)')
     for revision_round in range(3):
         # Model revisions can add a few excess sentences. Fix length before
         # independent source-grounded review rather than wasting provider quota.
@@ -1038,8 +1048,7 @@ def make_article(slot, now, history):
                 'geo: direct answer 35, explicit trustworthy citations 40, precise standalone explanations 25. '
                 'Also return evidence (HIGH/MEDIUM/LOW), supported (boolean; all facts supported), '
                 'duplicate (boolean; same central event/angle as any recent post), topical (boolean), '
-                'fresh (boolean; AI event demonstrably within the allowed ' + str(freshness_days)
-                + '-day source window; SuccessFactors advice valid currently), '
+                + fresh_rule + ', '
                 'and reasons (array of strings). Do not inflate scores to meet a threshold. '
                 'Subject: ' + subject + '. Current UTC: ' + now.isoformat()
                 + '\\nARTICLE: ' + json.dumps(article) + '\\nRECENT POSTS: ' + json.dumps(review_post_summaries(history, limit=recent_limit))
