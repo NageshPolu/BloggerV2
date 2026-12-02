@@ -1,0 +1,58 @@
+{
+  "date": "DATE",
+  "slot": "evening",
+  "kind": "howto",
+  "title": "Spring AI Agents on Amazon Bedrock: A Java How-To Guide",
+  "description": "How Java teams can build agents with Spring AI and Amazon Bedrock AgentCore: prerequisites, the travel assistant, multi-agent document processing and patterns.",
+  "paragraphs": [
+    {
+      "heading": "How do Java teams build AI agents with Spring AI and Amazon Bedrock?",
+      "text": "According to an AWS Machine Learning Blog post published on 11 November 2026, Java teams can build autonomous AI agents that plan, call tools and APIs, and maintain context across multi-turn conversations by combining Spring AI with Amazon Bedrock and the spring-ai-agentcore library. The walkthrough covers two deployable systems: a single-agent travel assistant and a multi-agent intelligent document processing system.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+      ]
+    },
+    {
+      "heading": "What do you need before starting the Spring AI and AgentCore walkthrough?",
+      "text": "The AWS post lists these prerequisites: JDK 21 (required), Spring Boot 4.1 with Spring AI 2.0 and spring-ai-agentcore 2.0, Maven 3.9+, Node.js 18+ for the React frontend, Terraform 1.5+, Docker with Buildx for multi-architecture builds, AWS Command Line Interface (AWS CLI) v2 configured with credentials, and an AWS account. Check these versions against your build before you clone anything, because the post pins Spring Boot and Spring AI versions together.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+      ]
+    },
+    {
+      "heading": "What makes a system an agent rather than a chat call or a RAG app?",
+      "text": "AWS says a chat completion call can generate text, but it cannot decide what to do next, reach into external systems, or remember what happened yesterday. An agent unites three capabilities: planning, tool use and memory. In the post's words, a Retrieval Augmented Generation (RAG) application has limited tool use (retrieval) but no planning loop, while an agent operates in a goal-directed loop until the task is complete or it determines it cannot proceed. Use this test before you label a feature an agent in design reviews.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+      ]
+    },
+    {
+      "heading": "What is the architecture of the Spring AI travel assistant?",
+      "text": "AWS recommends the travel assistant as the starting point. It is a single autonomous agent with tool calling for weather lookups and itinerary search, streaming responses, conversation memory, and resilience patterns. The post says it runs a single Spring Boot application with two entry points, the /invocations and /ping contract required by AgentCore runtime. Spring AI orchestrates calls to Amazon Bedrock through the Converse API and resolves tool invocations locally inside the same process, and Server-Sent Events stream tokens to the client as they are generated. AgentCore memory supplies short-term context within a session and long-term context across sessions, so the agent retains conversation history without external state management.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+      ]
+    },
+    {
+      "heading": "How does the multi-agent document processing system work?",
+      "text": "The second system routes documents through five specialist agents: Lawyer, Mortgage, Insurance, Tax, and General. A ClassifierAgent reads each document and forwards it to the appropriate specialist, and the specialist extracts structured JSON with confidence scores using the multimodal Converse API of Amazon Bedrock. A rules engine evaluates Spring Expression Language (SpEL) expressions from application.yml against the extraction. ALERT or BLOCK severity rules dispatch through the AlertService, and low-confidence documents go to human review. AWS describes the full pipeline as having 11 stages, from a runtime gateway with authentication and rate limiting through input guardrails to a grounded answer.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+      ]
+    },
+    {
+      "heading": "Which agent collaboration patterns does the post use?",
+      "text": "The post uses router, evaluator and an optional parallel fan-out pattern. The router examines the incoming request and routes it to the appropriate specialist, and AWS says it holds no domain logic and is a dispatch layer only. The evaluator passes specialist findings through a rules engine that applies configurable business rules. Parallel fan-out is an optional extension: the base solution implements the router and evaluator patterns, and the batch endpoint processes documents sequentially. AWS says that with fan-out, wall-clock time for the combined analysis is bounded by the slowest single agent call rather than the sum of all calls.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+      ]
+    },
+    {
+      "heading": "What should Java teams take away from this walkthrough?",
+      "text": "Start with the single-agent travel assistant, as AWS recommends, and confirm your toolchain matches the listed versions. Keep tools as @Tool annotated methods and map structured output to Java records, which the post lists among the shared architecture elements. Put business rules in configuration so that ALERT and BLOCK decisions are reviewable, and route low-confidence results to human review. Finally, deploy through the same Terraform and container workflow you already use, since the post provides modular Terraform and an ARM64 container image optimized for AWS Graviton.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+      ]
+    }
+  ]
+}
