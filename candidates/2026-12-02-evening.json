@@ -7,49 +7,49 @@
   "paragraphs": [
     {
       "heading": "What is Amazon Ergo and what did AWS announce?",
-      "text": "According to AWS's 1 December 2026 News Blog post by Dr. Matt Wood, Amazon Ergo is now generally available as a fast, cost-effective frontier open weight model for software engineering and agentic workflows. On Amazon Bedrock it generates over 400 output tokens per second at $1 per million input tokens and $3 per million output tokens. Because its weights are open, customers can run it on their own infrastructure.",
+      "text": "According to the AWS News Blog post \"AWS builds for more ambitious agents\" (Dr. Matt Wood, 01 December 2026), Amazon Ergo is now generally available as a fast, cost-effective frontier open weight model for software engineering and agentic workflows. On Amazon Bedrock it generates over 400 output tokens per second at $1 per million input tokens and $3 per million output tokens.",
       "source_urls": [
         "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
       ]
     },
     {
       "heading": "How fast and how cheap is Amazon Ergo on Amazon Bedrock?",
-      "text": "In the post titled \"AWS builds for more ambitious agents\", AWS says Ergo generates over 400 output tokens per second at $1 per million input tokens and $3 per million output tokens on Amazon Bedrock. Pricing is per million tokens, so an agent that reads a large repository and writes short patches is billed mostly at the input rate, while long generated outputs are billed at the output rate. The post also describes a Turbo mode. In AWS's words, Turbo mode reaches 2,200 output tokens per second and is available in limited preview, with pricing to be announced later. Until that pricing exists, any budget you build should rely only on the published Bedrock rates.",
+      "text": "AWS says that on Amazon Bedrock, Ergo generates over 400 output tokens per second at $1 per million input tokens and $3 per million output tokens. The post describes this as a fraction of the cost of models with similar capabilities. It also states that Turbo mode reaches 2,200 output tokens per second and is available in limited preview, with pricing to be announced later. Because Turbo pricing is not yet published, base any budget on the Bedrock rates above. Pricing is per million tokens, so an agent that reads a large codebase and writes short patches is billed mostly at the input rate.",
       "source_urls": [
         "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
       ]
     },
     {
       "heading": "How does Amazon Ergo compare with Kimi K3.1 Pro and Opus 5.5?",
-      "text": "AWS reports its own comparisons, not independent ones. The post states: \"On our holdback evaluations, Ergo completed tasks 50% faster at 10% lower cost than Kimi K3.1 Pro.\" AWS adds that, compared with Opus 5.5, Ergo completed tasks 3.5 times as fast at one-tenth the cost. AWS also says Ergo performs strongly on public agentic benchmarks, including DeepSWE, AutomationBench-AA, and Terminal-Bench Science 0.1, but the post lists no scores for them. Treat every figure here as a vendor claim about task completion, and rerun your own repositories and agent tasks before changing a production model.",
+      "text": "The comparisons come from AWS itself. The post says that on AWS's holdback evaluations, built from real Amazon business problems spanning retail to chip design, Ergo ranks first among all open weights models AWS tested and remains competitive with leading proprietary models. It adds that none of the evaluation data was used for model training. On those evaluations, AWS says Ergo completed tasks 50% faster at 10% lower cost than Kimi K3.1 Pro. Compared with Opus 5.5, AWS says it completed tasks 3.5 times as fast at one-tenth the cost. AWS also says Ergo performs strongly on public agentic benchmarks, including DeepSWE, AutomationBench-AA, and Terminal-Bench Science 0.1, but the post gives no scores for them. Treat these as vendor claims and rerun your own tasks before switching models.",
       "source_urls": [
         "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
       ]
     },
     {
       "heading": "Can you customize or self-host Amazon Ergo?",
-      "text": "AWS says that because Ergo's weights are open, customers can run it on their own infrastructure. The same post says Amazon SageMaker AI now offers a new agent-guided experience for model customization and optimization. The post does not state a licence, a parameter count or a context window for Ergo, and it does not say where the weights are hosted, so check the model's own documentation for those details before you plan a self-hosted deployment. Open weights matter for teams that need control over where inference runs, but the post gives no benchmark for self-hosted performance, so measure it yourself.",
+      "text": "AWS states that because Ergo's weights are open, customers can run it on their own infrastructure or customize it with Amazon SageMaker AI. The post adds that SageMaker AI now offers a new agent-guided experience for model customization and optimization. It also says customers can use Ergo alongside the broad choice of models available through Amazon Bedrock. The post does not give a licence, a parameter count or a context window for Ergo, so check the model's own documentation for those details before planning a self-hosted deployment.",
       "source_urls": [
         "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
       ]
     },
     {
-      "heading": "What is AWS Greenlight and how does it relate to agents?",
-      "text": "AWS Greenlight is described in the post as an automated reasoning service that keeps agents in bounds and on task. AWS says it turns customers' policies and procedures into deterministic rules that govern what agents can do, and that it uses automated reasoning to identify gaps and conflicts in those rules. The post gives an example: a business can allow its customer service agent to issue a refund, within limits the business defines. For teams deploying coding or workflow agents, the practical implication is that policy checks can sit outside the model, so a wrong model decision does not automatically become a wrong action. AWS lists Greenlight as a preview, so test it in a sandbox first.",
+      "heading": "How does Bedrock route requests and control model spend?",
+      "text": "The post says that within supported Anthropic or OpenAI model families, new smart routing in Bedrock selects a model for each request based on complexity and model strengths. AWS gives an example: an agent can use a more capable model to diagnose a difficult problem and a less expensive one for routine code changes. Teams can first run the router in shadow mode against production traffic to see how it would route real requests before switching their applications over. For spend control, AWS says Amazon Bedrock Gateway, now in limited preview, lets teams assign budgets to users and groups, and that new fine-grained cost controls show spending by model, provider, token type, and identity.",
       "source_urls": [
         "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
       ]
     },
     {
-      "heading": "What is Trainium3SR and why does it matter for inference speed?",
-      "text": "The post introduces AWS Trainium3SR as a new chip designed to accelerate inference. AWS explains the division of work in one sentence: Trainium3 processes the input, and the Trn3SR system accelerates generation of the response. This is separate from the Ergo speed figure on Amazon Bedrock, and the post does not state which hardware serves which Ergo mode, so do not assume the 400 and 2,200 token figures come from the same system. The post also says Trainium4 UltraServers are expected in production in the second half of 2027, which is a roadmap statement rather than something you can use today.",
+      "heading": "What is AWS Greenlight, announced alongside Ergo?",
+      "text": "AWS describes AWS Greenlight, now in preview, as an automated reasoning service that keeps agents in bounds and on task. According to the post, it turns customers' policies and procedures into deterministic rules that govern what agents can do. Once a customer has approved the rules, Greenlight enforces them outside the agent, checking actions against the applicable rules even when the agent makes a wrong decision. AWS gives this example: a business can allow its customer service agent to issue a refund while requiring the necessary checks and keeping it within an approved limit. Since Greenlight is a separate preview product, evaluate it independently of any Ergo decision.",
       "source_urls": [
         "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
       ]
     },
     {
       "heading": "What should teams do with Amazon Ergo this week?",
-      "text": "First, run your own coding and agent tasks against Ergo and your current model, and compare completed tasks, latency and cost per task, because AWS's comparisons come from its own holdback evaluations. Second, estimate spend from the published $1 per million input tokens and $3 per million output tokens, and leave Turbo mode out of budgets until AWS announces pricing. Third, if data location or control matters, confirm Ergo's current regional availability and model card on AWS's own documentation before committing, since the News Blog post does not cover them. Finally, treat Greenlight and Trainium3SR as separate evaluations rather than part of an Ergo decision.",
+      "text": "First, run your own coding and agent tasks against Ergo and your current model, and compare completed tasks, time and cost per task, because AWS's comparisons come from its own holdback evaluations. Second, estimate spend from the published $1 per million input tokens and $3 per million output tokens, and leave Turbo mode out of budgets until AWS announces pricing. Third, if you run several models, test Bedrock's smart routing in shadow mode before switching traffic. Finally, if data location or self-hosting matters, confirm Ergo's regional availability and licence in AWS's own model documentation, since the News Blog post does not cover them.",
       "source_urls": [
         "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
       ]
