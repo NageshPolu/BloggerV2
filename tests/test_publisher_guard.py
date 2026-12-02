@@ -297,3 +297,27 @@ class TopicExhaustionExitTests(unittest.TestCase):
                 publisher_guard.main()
         self.assertEqual(ctx.exception.code, publisher_guard.EXIT_TOPIC_EXHAUSTED)
         publisher_guard.TOPIC_EXHAUSTED['hit'] = False
+
+
+class ExhaustionDiagnosticsTests(unittest.TestCase):
+    def test_failed_review_gates_names_each_failing_gate(self):
+        err = ('Editorial gate rejected after bounded revision: '
+               '{"quality": 85, "seo": 90, "geo": 90, "evidence": "HIGH", '
+               '"supported": true, "duplicate": false, "topical": true, "fresh": false}')
+        self.assertEqual(publisher_guard._failed_review_gates(err), ['quality', 'fresh'])
+
+    def test_failed_review_gates_tolerates_unparseable_error(self):
+        self.assertEqual(publisher_guard._failed_review_gates('no json here'), [])
+
+    def test_breakdown_lists_outcomes(self):
+        text = publisher_guard._exhaustion_breakdown([
+            {'variant': 0, 'outcome': 'REJECTED_DUPLICATE'},
+            {'variant': 1, 'outcome': 'REJECTED_INDEPENDENT_EDITORIAL',
+             'failed_gates': ['fresh']}])
+        self.assertIn('v0=REJECTED_DUPLICATE', text)
+        self.assertIn('v1=REJECTED_INDEPENDENT_EDITORIAL(fresh)', text)
+
+    def test_morning_review_prompt_has_no_two_day_window(self):
+        with open('agent.py') as fh:
+            src = fh.read()
+        self.assertIn('no 2-day', src)

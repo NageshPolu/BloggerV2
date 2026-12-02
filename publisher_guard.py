@@ -149,6 +149,33 @@ def _sap_hr_ai_topic(article):
     return any(term in text for term in SAP_AI_TERMS)
 
 
+def _failed_review_gates(error):
+    """Names of editorial gates that failed, parsed from the rejection error."""
+    try:
+        review = json.loads(error[error.index('{'):])
+    except (ValueError, TypeError):
+        return []
+    failed = [k for k, minimum in (('quality', 95), ('seo', 90), ('geo', 90))
+              if not isinstance(review.get(k), (int, float)) or review[k] < minimum]
+    if review.get('evidence') != 'HIGH':
+        failed.append('evidence')
+    failed += [k for k in ('supported', 'topical', 'fresh') if review.get(k) is not True]
+    if review.get('duplicate') is not False:
+        failed.append('duplicate')
+    return failed
+
+
+def _exhaustion_breakdown(trace):
+    """One-line summary of why each candidate was rejected (not all are duplicates)."""
+    parts = []
+    for item in trace:
+        outcome = item.get('outcome', '?')
+        gates = item.get('failed_gates')
+        parts.append('v%s=%s%s' % (item.get('variant'), outcome,
+                                    '(' + ','.join(gates) + ')' if gates else ''))
+    return 'Candidate outcomes: ' + '; '.join(parts) + '.'
+
+
 def generate_unique_article(make_article, slot, now, history, max_candidates=5):
     """Diversify verified evidence for retries without bypassing editorial review."""
     excluded = []
@@ -177,6 +204,7 @@ def generate_unique_article(make_article, slot, now, history, max_candidates=5):
                     'variant': attempt,
                     'outcome': ('REJECTED_UNVERIFIABLE_SOURCES' if no_sources
                                 else 'REJECTED_INDEPENDENT_EDITORIAL'),
+                    'failed_gates': _failed_review_gates(error) if quality_rejection else [],
                     'reason': error[:300],
                 })
                 excluded.append('Rejected topic from research variant ' + str(attempt))
@@ -209,7 +237,8 @@ def generate_unique_article(make_article, slot, now, history, max_candidates=5):
             os.environ['BLOGGER_RESEARCH_VARIANT'] = previous_variant
     TOPIC_EXHAUSTED['hit'] = True
     raise RuntimeError('No unique topic passed deterministic duplicate screening '
-                       'after bounded diversification; no article published.')
+                       'after bounded diversification; no article published. '
+                       + _exhaustion_breakdown(selection_trace))
 
 
 # Set when bounded diversification found no unique topic. That outcome is
