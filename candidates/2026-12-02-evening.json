@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-02",
+  "slot": "evening",
+  "kind": "news",
+  "title": "Amazon Ergo Pricing and Speed: What AWS Announced",
+  "description": "Amazon Ergo is now generally available on Bedrock: over 400 output tokens per second at $1 per million input and $3 per million output tokens, per AWS.",
+  "paragraphs": [
+    {
+      "heading": "What is Amazon Ergo and what did AWS announce?",
+      "text": "According to AWS's 1 December 2026 announcement, Amazon Ergo is a frontier open weight model for software engineering and agentic workflows, and it is now generally available on Amazon Bedrock. Amazon says it generates over 400 output tokens per second, priced at $1 per million input tokens and $3 per million output tokens. Because the weights are open, customers can also run it on their own infrastructure.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/"
+      ]
+    },
+    {
+      "heading": "How fast and how cheap is Amazon Ergo on Amazon Bedrock?",
+      "text": "In the AWS News Blog post by Dr. Matt Wood dated 01 December 2026, AWS says Ergo generates over 400 output tokens per second at $1 per million input tokens and $3 per million output tokens on Amazon Bedrock. The post also describes a Turbo mode that reaches 2,200 output tokens per second. AWS lists Turbo mode as a limited preview, and the post does not state its price, so budget only against the published Bedrock rates for now. Pricing is per million tokens, so an agent that reads a large repository and writes short patches is billed mostly on the input rate.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
+      ]
+    },
+    {
+      "heading": "How does Amazon Ergo compare with Kimi K3.1 Pro and Opus 5.5?",
+      "text": "AWS reports its own comparisons rather than independent ones. In the post, AWS says: \"On our holdback evaluations, Ergo completed tasks 50% faster at 10% lower cost than Kimi K3.1 Pro.\" AWS adds that, compared with Opus 5.5, Ergo completed tasks 3.5 times as fast at one-tenth the cost. AWS also states that Ergo performs strongly on public agentic benchmarks, including DeepSWE, AutomationBench-AA, and Terminal-Bench Science 0.1, but the post gives no scores for them. Treat these figures as vendor claims about task completion, and rerun them on your own repositories before changing a production model.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
+      ]
+    },
+    {
+      "heading": "What can developers build with Amazon Ergo?",
+      "text": "The AWS What's New page, posted on Dec 1, 2026, says developers can use Amazon Ergo to build new features, debug and modernize code, and automate multistep workflows. It states that you can fine-tune Amazon Ergo with your data on SageMaker AI, using ready-to-use recipes or your own. The AWS News Blog adds that SageMaker AI now offers a new agent-guided experience for model customization. Access to the weights, AWS says, gives customers the flexibility to customize the model and choose where and how they deploy it.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/"
+      ]
+    },
+    {
+      "heading": "Is Amazon Ergo available in my Region, and how is data handled?",
+      "text": "AWS says Amazon Ergo is available through US and Global cross-Region inference. US cross-Region inference routes requests only among US East (N. Virginia), US West (Oregon), US West (N. California), and US East (Ohio), keeping data in the US. Global cross-Region inference can route requests to any Region where the model is enabled, including Regions in the EU and Asia Pacific. AWS also states that Amazon Ergo is not available in China. For privacy, AWS says inference on Bedrock includes zero data retention and zero operator access, subject to automated abuse detection, that prompts and outputs are not used to train models, and that AWS personnel cannot access customer data. AWS offers intellectual property (IP) indemnity coverage for outputs of generally available Amazon models, including Ergo, on Amazon Bedrock.",
+      "source_urls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/"
+      ]
+    },
+    {
+      "heading": "Which other agent announcements came with Amazon Ergo?",
+      "text": "The same AWS News Blog post covers two related launches. AWS Greenlight is an automated reasoning service that keeps agents in bounds and on task, and AWS lists it as a preview. The post also describes Amazon Trainium3SR, which AWS calls a new chip designed to accelerate inference, and says the Trn3SR system accelerates generation of the response. These are separate products from Ergo, so evaluate them on their own pages before planning around them.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
+      ]
+    },
+    {
+      "heading": "What should teams do with Amazon Ergo this week?",
+      "text": "First, enable the model in a Region that matches your data residency needs, using US or Global cross-Region inference as appropriate. Second, run your own coding and agent tasks against Ergo and your current model, and compare completed tasks, latency and cost per task, because AWS's comparisons come from its own holdback evaluations. Third, estimate spend from the published $1 per million input tokens and $3 per million output tokens, and leave Turbo mode out of budgets until AWS announces its pricing. Finally, if you need control over where the model runs, note AWS's statement that customers can run Ergo on their own infrastructure because its weights are open.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/"
+      ]
+    }
+  ]
+}
