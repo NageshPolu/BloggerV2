@@ -6,8 +6,8 @@
  "description": "Google's Gemini 4 Live cuts time to first audio to 0.39 seconds, over 3x faster than Gemini 3.8 Live, and scores 79.6% on Tau Voice v2, up from 65.1%.",
  "paragraphs": [
   {
-   "heading": "What is Gemini 4 Live and what did Google announce?",
-   "text": "According to Google's blog post of 2 December 2026, Gemini 4 Live is a new real-time audio model that cuts time to first audio by over 3x compared to Gemini 3.8 Live, to 0.39 seconds. Google also announced Gemini 4 Live Translate for live translation across 70+ languages, and more than 2,000 preset voices for developers.",
+   "heading": "Gemini 4 Live vs Gemini 3.8 Live: what changed in speed and benchmarks?",
+   "text": "Gemini 4 Live is over 3x faster than Gemini 3.8 Live, according to Google's 2 December 2026 blog post: time to first audio falls to 0.39 seconds, and its Tau Voice v2 score rises to 79.6% from 65.1%. Google also launched Gemini 4 Live Translate for 70+ languages and more than 2,000 preset voices for developers.",
    "source_urls": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
    ]
