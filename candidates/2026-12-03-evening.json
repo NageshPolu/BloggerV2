@@ -1,26 +1,65 @@
-{"date": "2026-12-03", "slot": "evening", "kind": "news",
+{
+ "date": "2026-12-03",
+ "slot": "evening",
+ "kind": "news",
  "title": "Gemini 4 Live vs 3.8 Live: Speed, Benchmarks and What Changed",
  "description": "Google's Gemini 4 Live cuts time to first audio to 0.39 seconds, over 3x faster than Gemini 3.8 Live, and scores 79.6% on Tau Voice v2, up from 65.1%.",
  "paragraphs": [
-  {"heading": "What is Gemini 4 Live and what did Google announce?",
-   "text": "According to Google's blog post of 2 December 2026, Gemini 4 Live is a new real-time audio model that cuts time to first audio by over 3x compared to Gemini 3.8 Live, down to 0.39 seconds. Google also announced Gemini 4 Live Translate for live speech translation across more than 70 languages, plus more than 2,000 preset voices for developers.",
-   "source_urls": ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"]},
-  {"heading": "How much faster is Gemini 4 Live than Gemini 3.8 Live?",
-   "text": "Google states that Gemini 4 Live is more than 3x faster than Gemini 3.8 Live, cutting initial latency down to 0.39 seconds from over a second in the previous generation. The post, written by Principal Research Scientist Bo Li and Evan Crew on behalf of the Gemini Audio Team, frames this as solving a common voice-agent tradeoff: fast models struggle with complex requests, while smarter models leave callers waiting in silence or listening to repetitive fillers. When a request needs multi-step tool calls, Google says the model acknowledges the user right away and keeps the conversation moving while completing the work in parallel.",
-   "source_urls": ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"]},
-  {"heading": "What does Gemini 4 Live score on the Tau Voice v2 benchmark?",
-   "text": "At its optional high thinking level, Google reports that Gemini 4 Live reaches a 79.6% Tau Voice v2 score, up from 65.1% on Gemini 3.8 Live. Developers can adjust thinking levels per situation, keeping responses fast for simple turns and raising thinking for harder tasks. Google says that at high thinking the model sits on the Pareto frontier of speed and reasoning quality. For proactive video, Google states Gemini 4 Live leads among reported scores of streaming-capable systems on the OmniInteract and ProactiveVideoQA benchmarks; competitor scores are taken as reported by others, so treat these as vendor comparisons and test your own workloads.",
-   "source_urls": ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"]},
-  {"heading": "What changed in Gemini 4 Live Translate?",
-   "text": "Google says Gemini 4 Live Translate, which builds on Gemini 3.5 Live Translate, cuts initial translation latency nearly in half, reducing wait times from over three seconds to under two seconds. It covers more than 70 languages, improves overall translation accuracy, including on pairs with very different sentence structures such as English and Hindi, and adds automatic echo reduction so the model does not re-translate its own speaker audio. Google reports running automated benchmarks across 1,500 speech segments spanning 12 language pairs, and says the model starts fastest among evaluated models while delivering near-top translation quality.",
-   "source_urls": ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"]},
-  {"heading": "What new voice and video features do developers get?",
-   "text": "For developers in Google AI Studio and the Gemini Live API, Google is bringing more than 2,000 production-ready voices to both models, selectable in AI Studio or directly in the API. Custom voice replication is available to Tier 3 projects in the Gemini API, backed by verbal consent verification and safety guardrails. Proactive video lets Gemini 4 Live analyze a live camera or screen feed and speak up when the scene changes; it is available via a toggle in Google AI Studio and in preview in the Gemini Live API. Google states every audio stream from both models carries an imperceptible SynthID watermark.",
-   "source_urls": ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"]},
-  {"heading": "Where can you use Gemini 4 Live and Live Translate today?",
-   "text": "Google says Gemini 4 Live is rolling out in Gemini Live in the Gemini app, Search Live and its intelligent eyewear, available for pre-order now and on shelves on December 10. For developers it is in preview in Antigravity, Google AI Studio and the Gemini Live API, and it is coming soon in Gemini for business via API. Gemini 4 Live Translate is rolling out globally in the Google Translate app on Android and iOS with any headphones, on the eyewear initially in the U.S. and Korea, and in Google Meet for eligible Google AI subscribers. In Search Live, Google says visual responses alongside audio roll out globally over the coming weeks.",
-   "source_urls": ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"]},
-  {"heading": "What should teams building voice agents do next?",
-   "text": "First, rerun your own voice-agent conversations on Gemini 4 Live in Google AI Studio and measure time to first audio and task completion against your current model, since Google's 0.39 seconds and 79.6% figures come from its own testing. Second, try the high thinking level only on turns that need multi-step tool calls. Third, if you translate live speech, compare start time and accuracy on your own language pairs. Finally, note that the announcement post publishes no pricing, so check the Gemini API documentation before budgeting a production rollout.",
-   "source_urls": ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"]}
- ]}
+  {
+   "heading": "What is Gemini 4 Live and what did Google announce?",
+   "text": "According to Google's blog post of 2 December 2026, Gemini 4 Live is a new real-time audio model that cuts time to first audio by over 3x compared to Gemini 3.8 Live, to 0.39 seconds. Google also announced Gemini 4 Live Translate for live translation across 70+ languages, and more than 2,000 preset voices for developers.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+   ]
+  },
+  {
+   "heading": "How much faster is Gemini 4 Live than Gemini 3.8 Live?",
+   "text": "Google states that Gemini 4 Live is more than 3x faster than Gemini 3.8 Live, cutting initial latency down to 0.39 seconds from over a second in the previous generation. The post, by Principal Research Scientist Bo Li and Evan Crew on behalf of the Gemini Audio Team, frames this as fixing a common voice-agent tradeoff: fast models struggle with complex requests, while smarter models leave callers waiting in awkward silence or listening to repetitive fillers while they look up an order, check a policy or coordinate a booking. Google says that when a request needs multi-step tool calls behind the scenes, the model acknowledges the user right away and keeps the conversation moving while completing the work in parallel.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+   ]
+  },
+  {
+   "heading": "What does Gemini 4 Live score on the Tau Voice v2 benchmark?",
+   "text": "Google reports that Gemini 4 Live reaches a 79.6% Tau Voice v2 score, up from 65.1% on Gemini 3.8 Live. That result is at the optional high thinking level, which Google says improves multi-step reasoning for more reliable task completion. Developers can now adjust thinking levels to match the situation, keeping responses faster for simple turns and turning up thinking for harder tasks. Google says that at high thinking, Gemini 4 Live sits on the Pareto frontier of speed and reasoning quality, so agents can finish complex tasks without slowing down the conversation. These are Google's own measurements, not independent results.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+   ]
+  },
+  {
+   "heading": "What changed in Gemini 4 Live Translate versus Gemini 3.5 Live Translate?",
+   "text": "Gemini 4 Live Translate builds on Gemini 3.5 Live Translate. Google says it cuts initial translation latency nearly in half, reducing wait times from over three seconds to under two seconds, so listeners can stay in step with the speaker. To compare streaming models, Google states it ran automated benchmarks across 1,500 speech segments spanning 12 language pairs from FLORAS, ACL 60/60 and MCIF. Across these benchmarks, Google says Gemini 4 Live Translate sits on the Pareto frontier of translation quality and latency among evaluated models, with the fastest start time, natural voice quality, the highest speaker similarity and consistent voice output.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+   ]
+  },
+  {
+   "heading": "How did Google measure translation quality and latency?",
+   "text": "The post explains its metrics. S2S AutoMQM scores translation accuracy and fluency. For voice quality, UTMOSv2 measures naturalness, WavLM Similarity measures how closely the output matches the original speaker's voice, and WavLM Consistency checks for mid-session voice drift. Knowing these names helps teams reproduce a comparable test on their own language pairs instead of relying only on vendor charts.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+   ]
+  },
+  {
+   "heading": "How does Gemini 4 Live handle video and Search Live?",
+   "text": "Google also reports results on proactive video understanding benchmarks, and is transparent about scope: for one benchmark it evaluated the WEB and EGO subsets, which represent 82.7% of turns in the full dataset, with other subsets omitted due to compliance restrictions, and competitor scores are as reported in their respective blog posts. In Search Live, Google says Gemini 4 Live brings multimodal output to voice conversations. Rolling out globally over the coming weeks, the update provides glanceable visual responses generated in real time alongside the audio response.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+   ]
+  },
+  {
+   "heading": "Where can you try Gemini 4 Live today?",
+   "text": "Google states you can try these updates today in the Gemini app, Google Translate and Google AI Studio. The more than 2,000 preset voices are for developers in Google AI Studio and the Gemini Live API.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+   ]
+  },
+  {
+   "heading": "What should teams building voice agents do next?",
+   "text": "First, rerun your own voice-agent conversations on Gemini 4 Live in Google AI Studio and measure time to first audio and task completion against your current model, since the 0.39 seconds and 79.6% figures come from Google's testing. Second, reserve the high thinking level for turns that need multi-step tool calls. Third, if you translate live speech, test start time and accuracy on your own language pairs. Finally, check current pricing in the Gemini API documentation before budgeting a production rollout.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+   ]
+  }
+ ]
+}
