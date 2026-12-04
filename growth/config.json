@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "repository": "NageshPolu/BloggerV2",
+  "spreadsheet_id": "1ZordcncXwrROyLNJhonu1W64EBoukQJDsCWlg9p0roQ",
+  "timezone": "Europe/Amsterdam",
+  "cadence": "Daily morning (flexible schedule, approximately 08:00), starting 2026-11-06",
+  "execution": "Connected ChatGPT task; Google Sheets data collector remains Apps Script",
+  "max_proposals_per_cycle": 3,
+  "min_impressions_heuristic": 200,
+  "cooldown_days": 28,
+  "publication": "review_required",
+  "existing_news_schedule": "unchanged"
+}
