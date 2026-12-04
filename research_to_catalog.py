@@ -163,9 +163,45 @@ def select_candidate(requested, now, catalog, history):
                               json.dumps(failures, ensure_ascii=False))
 
 
+def radar_reporting(status, info):
+    """Observability only. Never authorizes publication or changes review gates."""
+    failures = info.get("priorFailures", [])
+    if not isinstance(failures, list):
+        failures = []
+    counts = {"duplicate": 0, "outdated": 0, "source": 0, "quality": 0, "other": 0}
+    evidence = []
+    for failure in failures:
+        reason = str(failure.get("reason", ""))
+        lower = reason.lower()
+        category = ("duplicate" if "duplicate" in lower or "already covered" in lower
+                    else "outdated" if "stale" in lower or "date outside" in lower
+                    else "source" if "source" in lower or "citation" in lower
+                    else "quality" if "editorial" in lower or "quality" in lower
+                    else "other")
+        counts[category] += 1
+        evidence.append({**failure, "category": category})
+    approved = int(status == "REVIEWED_PR_CANDIDATE")
+    slot = info.get("requestedSlot", "unknown")
+    return {
+        "schemaVersion": 1,
+        "stream": {"morning": "sap-successfactors", "evening": "global-ai",
+                   "auto": "mixed"}.get(slot, "unknown"),
+        "sapWideCoverage": "not_independently_measured",
+        "discoveredNewsCount": None,
+        "approvedForStaging": approved,
+        "rejectedAttempts": len(evidence),
+        "rejectionCategories": counts,
+        "rejectionEvidence": evidence,
+        "verifiedPublications": 0,
+        "publicationState": "intake_does_not_publish",
+        "measurementLimit": "Discovery totals and live publications require separate evidence.",
+    }
+
+
 def write_report(status, **info):
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     payload = {"status": status, "recordedAt": datetime.now(timezone.utc).isoformat(), **info}
+    payload["radarReporting"] = radar_reporting(status, payload)
     REPORT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print("Catalog intake:", json.dumps(payload))
 
@@ -201,7 +237,7 @@ def main():
     catalog[slug] = metadata
     CATALOG.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     write_report("REVIEWED_PR_CANDIDATE", slot=selected_slot, slug=slug,
-                 title=metadata["title"], review=review, priorFailures=prior_failures,
+                 title=metadata["title"], review=review, requestedSlot=args.slot, priorFailures=prior_failures,
                  sourceUrls=sorted(set(
                      url for p in article["paragraphs"] for url in p["source_urls"])),
                  bloggerPostCreated=False)
