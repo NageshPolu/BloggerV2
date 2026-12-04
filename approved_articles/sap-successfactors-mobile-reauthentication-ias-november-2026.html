@@ -1,0 +1,26 @@
+<article>
+<h1>SAP SuccessFactors Mobile Reauthentication Moves to IAS: What Changes on November 13, 2026</h1>
+<p><strong>Updated November 11, 2026.</strong> SAP SuccessFactors administrators preparing for the 2H 2026 production release should check how mobile reauthentication is configured. For customers using <strong>SAP BTP Mobile Services authentication</strong>, the reauthentication period is governed by <strong>SAP Cloud Identity Services – Identity Authentication (IAS)</strong> instead of the previous SAP SuccessFactors mobile configuration. SAP lists November 13, 2026 as the applicable release date.</p>
+<h2>Who is affected?</h2>
+<p>This change applies to customers using BTP Mobile Services authentication for the SAP SuccessFactors Mobile app. It should not be generalized to every SuccessFactors mobile tenant: confirm which authentication method is actually enabled. SAP notes that the presence of an automatically provisioned mobile application in IAS does not by itself mean BTP Mobile Services authentication has been enabled.</p>
+<h2>What changes for administrators?</h2>
+<p>The reauthentication-duration field in SAP SuccessFactors Admin Center becomes read-only for affected configurations. Administrators must review the <strong>Token Policy</strong> of the SAP SuccessFactors Mobile Service application in IAS and configure the intended reauthentication behavior there. Existing assumptions based on the older Admin Center duration should be reassessed before production rollout.</p>
+<h2>Five practical checks before the release</h2>
+<ol>
+<li><strong>Identify the authentication path:</strong> confirm whether BTP Mobile Services authentication is enabled for the relevant tenant and mobile population.</li>
+<li><strong>Record the current policy:</strong> document the existing mobile reauthentication period and any internal security or compliance requirement.</li>
+<li><strong>Inspect IAS:</strong> review the Token Policy for the SAP SuccessFactors Mobile Service application, including whether its configured duration matches the approved policy.</li>
+<li><strong>Test the mobile journey:</strong> with representative iOS and Android devices, test initial sign-in, session continuation, reauthentication and expected behavior after policy expiry. Record the actual result rather than assuming a token change forces immediate logout.</li>
+<li><strong>Prepare support communications:</strong> tell service-desk teams where the policy is now managed and how to distinguish an IAS reauthentication prompt from device-level mobile app password or inactivity timeout behavior.</li>
+</ol>
+<h2>Do not confuse this with the November 13 basic-authentication retirement</h2>
+<p>SAP separately schedules the deletion of <strong>SuccessFactors UI Basic Authentication and direct third-party corporate IdP integration</strong> for November 13, 2026. This requires an IAS migration assessment for affected tenants. <strong>API Basic Authentication has a separate deletion milestone of November 12, 2027</strong>; do not incorrectly apply the UI deadline to all API integrations.</p>
+<h2>What should HR IT teams do now?</h2>
+<p>Assign an IAM owner and a SuccessFactors Mobile owner, compare the intended IAS token policy against the actual configuration, complete a targeted mobile regression test, and document the change for help-desk teams. The purpose is to prevent unexpected reauthentication behavior, not to claim that all users will be logged out on the release date.</p>
+<h2>Official SAP references</h2>
+<ul>
+<li><a href="https://help.sap.com/docs/successfactors-release-information/8e0d540f96474717bbf18df51e54e522/6c6398e13f364921b7999888b3afb44a.html">SAP: Mobile Reauthentication Duration Managed by IAS</a></li>
+<li><a href="https://help.sap.com/docs/successfactors-release-information/8e0d540f96474717bbf18df51e54e522/1083c36fc3c34515a37266ce52811f7e.html">SAP: Deprecation of Basic Authentication and Third-Party IdP Direct Integration</a></li>
+<li><a href="https://userapps.support.sap.com/sap/support/knowledge/en/3286893">SAP KBA 3286893: Mobile App Session Timeout and Reauthentication Duration</a></li>
+</ul>
+</article>
