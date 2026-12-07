@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-07",
+ "slot": "evening",
+ "kind": "news",
+ "title": "Anthropic and OpenAI Cryptography Weaknesses: What Changed",
+ "description": "Anthropic and OpenAI found cryptography weaknesses while testing models and are moving to post-quantum by the first half of 2027. What it means for you.",
+ "paragraphs": [
+  {
+   "heading": "What did Anthropic and OpenAI find in internet cryptography?",
+   "text": "According to Anthropic's joint statement with OpenAI, published Dec 5, 2026, researchers at both companies separately found weaknesses in the underlying mathematics of some cryptography while testing unreleased models. The statement says the weaknesses have always existed. Anthropic and OpenAI say the findings do not affect NIST's post-quantum standards and are not an immediate threat to the public. Both companies plan to bring forward the migration of their own systems to post-quantum cryptography, with a target of the first half of 2027.",
+   "source_urls": [
+    "https://www.anthropic.com/news/joint-statement-cryptography"
+   ]
+  },
+  {
+   "heading": "How did the two AI labs discover the weaknesses?",
+   "text": "The statement describes the discovery as a side effect of pre-release testing. In its words, the companies test their models' cryptographic capabilities to learn what they can do before release. Researchers at Anthropic and OpenAI, working separately, found weaknesses during that testing in recent months. The statement stresses that the weaknesses are in the underlying mathematics and have always existed, which means the models did not create them. The statement also says the weaknesses are unrelated to Anthropic's recent papers on lattice cryptography.",
+   "source_urls": [
+    "https://www.anthropic.com/news/joint-statement-cryptography"
+   ]
+  },
+  {
+   "heading": "Who was told, and what did the government say?",
+   "text": "Anthropic's statement says both companies promptly reported the weaknesses to the US government and have worked closely with it since then. It adds that the government referred to these discoveries in its Dec 2 announcement. The companies say they strongly support the government's call to speed up the move to post-quantum cryptography, and they point to the steps the NSA has laid out as the way for everyone to address these challenges.",
+   "source_urls": [
+    "https://www.anthropic.com/news/joint-statement-cryptography"
+   ]
+  },
+  {
+   "heading": "Does this affect NIST post-quantum cryptography standards?",
+   "text": "No, according to the statement. Anthropic and OpenAI write that the findings do not affect NIST's post-quantum standards. That matters for practitioners because the standards are the destination of the migration both companies are accelerating. A separate Anthropic page, published Dec 2, 2026, records a joint statement on the transition to post-quantum cryptography. Its signatories are Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle. They say they strongly support the guidance issued by the US government, which urges organizations to move to the NIST post-quantum cryptography standards and to accelerate the migration as soon as possible.",
+   "source_urls": [
+    "https://www.anthropic.com/news/joint-statement-cryptography",
+    "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+   ]
+  },
+  {
+   "heading": "What safeguards are the labs adding around their models?",
+   "text": "The Dec 5 statement lists several measures. Both companies have restricted access to the findings and tightened security around their most capable models. They are also increasing safeguards around their commercial and internal models. The statement says the aim is to prevent those models from helping develop new attacks on widely used cryptography. The companies are not publishing their methods or the exact timelines of the discoveries. For readers, the practical meaning is that details of the weaknesses are deliberately withheld, so any claim of specific technical detail should be treated as unverified unless it comes from the government or the two companies.",
+   "source_urls": [
+    "https://www.anthropic.com/news/joint-statement-cryptography"
+   ]
+  },
+  {
+   "heading": "Why does the first half of 2027 target matter?",
+   "text": "The statement says Anthropic and OpenAI are aggressively bringing forward the migration of their own systems to post-quantum cryptography. The target is the first half of 2027. This is a commitment about the companies' own infrastructure, not a deadline for the wider internet. Implication for practitioners, labelled as our reading rather than a claim in the source: when two of the most prominent AI developers publicly move their own timelines forward and the government cites the same discoveries, security teams have a concrete signal to prioritise their own migration planning.",
+   "source_urls": [
+    "https://www.anthropic.com/news/joint-statement-cryptography"
+   ]
+  },
+  {
+   "heading": "What should security teams do now?",
+   "text": "The statement's guidance is short: address these challenges by taking the steps the NSA has laid out, and follow the US government guidance that urges a move to the NIST post-quantum cryptography standards as soon as possible. Practical takeaway, as our reading: inventory where your systems use public-key cryptography, check the NSA announcement of Dec 2 for the steps it sets out, and plan migration to NIST's post-quantum standards in line with that guidance. The statement frames trust the way cryptography has long worked: systems earn trust by surviving repeated attempts to break them.",
+   "source_urls": [
+    "https://www.anthropic.com/news/joint-statement-cryptography",
+    "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+   ]
+  }
+ ]
+}
