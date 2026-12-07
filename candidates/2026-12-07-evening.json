@@ -7,7 +7,7 @@
  "paragraphs": [
   {
    "heading": "What did Anthropic and OpenAI find in internet cryptography?",
-   "text": "According to Anthropic's joint statement with OpenAI, published Dec 5, 2026, researchers at both companies separately found weaknesses in the underlying mathematics of some cryptography while testing unreleased models. The statement says the weaknesses have always existed. Anthropic and OpenAI say the findings do not affect NIST's post-quantum standards and are not an immediate threat to the public. Both companies plan to bring forward the migration of their own systems to post-quantum cryptography, with a target of the first half of 2027.",
+   "text": "According to Anthropic's joint statement with OpenAI, published Dec 5, 2026, researchers at both companies separately found weaknesses in the underlying mathematics of some cryptography while testing unreleased models. The weaknesses have always existed, do not affect NIST's post-quantum standards, and are not an immediate threat to the public. Both companies plan to migrate their own systems to post-quantum cryptography by the first half of 2027.",
    "source_urls": [
     "https://www.anthropic.com/news/joint-statement-cryptography"
    ]
