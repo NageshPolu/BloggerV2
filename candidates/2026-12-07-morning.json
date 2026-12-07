@@ -7,7 +7,7 @@
  "paragraphs": [
   {
    "heading": "What is new in the SAP SuccessFactors 2H 2026 release?",
-   "text": "According to SAP's October 12, 2026 article by Rebecca Carr, the SAP SuccessFactors 2H 2026 release delivers Joule Assistants that work together in Joule Work, the single workspace for them. SAP presents the release as a step toward Autonomous HCM, which combines agentic AI, workforce data and HR applications. New or extended assistants cover hiring, onboarding, payroll, HR operations, system administration, learning and career development. The article groups the innovations by employee lifecycle stage: Plan and hire, Manage and pay, and Develop and grow. SAP says the assistants work across SAP applications rather than inside a single module, which matters for teams that run recruiting, payroll and learning in different areas of the suite.",
+   "text": "According to SAP's October 12, 2026 article by Rebecca Carr, the SAP SuccessFactors 2H 2026 release delivers Joule Assistants that work together in Joule Work, the single workspace for them. SAP presents the release as a step toward Autonomous HCM, which combines agentic AI, workforce data and HR applications. New or extended assistants cover hiring, onboarding, payroll, HR operations, system administration, learning and career development.",
    "source_urls": [
     "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
    ]
@@ -35,7 +35,7 @@
   },
   {
    "heading": "What is SAP's Autonomous HCM direction behind the release?",
-   "text": "Rebecca Carr, president of HCM Products for SAP SuccessFactors and CEO of SmartRecruiters, writes that the release moves toward Autonomous HCM through three goals: automate HR administrative work, redesign how tasks and teams are organized across people and AI, and reinvent how companies recruit, develop, move and reward staff. SAP calls these parts of a single approach rather than standalone tools. The article points readers to a release brochure and an overview video for further detail.",
+   "text": "Rebecca Carr, president of HCM Products for SAP SuccessFactors and CEO of SmartRecruiters, writes that the release moves toward Autonomous HCM through three goals: automate HR administrative work, redesign how tasks and teams are organized across people and AI, and reinvent how companies recruit, develop, move and reward staff. SAP calls these parts of a single approach rather than standalone tools. The article points readers to a release brochure and an overview video for further detail. The article groups the innovations by employee lifecycle stage: Plan and hire, Manage and pay, and Develop and grow. SAP says the assistants work across SAP applications rather than inside a single module, which matters for teams that run recruiting, payroll and learning in different areas of the suite.",
    "source_urls": [
     "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
    ]
