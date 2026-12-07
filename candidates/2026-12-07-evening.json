@@ -28,10 +28,9 @@
   },
   {
    "heading": "Does this affect NIST post-quantum cryptography standards?",
-   "text": "No, according to the statement. Anthropic and OpenAI write that the findings do not affect NIST's post-quantum standards. That matters for practitioners because the standards are the destination of the migration both companies are accelerating. A separate Anthropic page, published Dec 2, 2026, records a joint statement on the transition to post-quantum cryptography. Its signatories are Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle. They say they strongly support the guidance issued by the US government, which urges organizations to move to the NIST post-quantum cryptography standards and to accelerate the migration as soon as possible.",
+   "text": "No, according to the statement. Anthropic and OpenAI write that the findings do not affect NIST's post-quantum standards and are not an immediate threat to the public. That matters for practitioners because those standards are the destination of the migration both companies are accelerating. The statement also says both companies strongly support the US government's call to speed up the move to post-quantum cryptography. It names no new algorithm to adopt and no new deadline for organizations beyond the companies' own target, so the existing NIST standards remain the reference point.",
    "source_urls": [
-    "https://www.anthropic.com/news/joint-statement-cryptography",
-    "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    "https://www.anthropic.com/news/joint-statement-cryptography"
    ]
   },
   {
@@ -52,8 +51,7 @@
    "heading": "What should security teams do now?",
    "text": "The statement's guidance is short: address these challenges by taking the steps the NSA has laid out, and follow the US government guidance that urges a move to the NIST post-quantum cryptography standards as soon as possible. Practical takeaway, as our reading: inventory where your systems use public-key cryptography, check the NSA announcement of Dec 2 for the steps it sets out, and plan migration to NIST's post-quantum standards in line with that guidance. The statement frames trust the way cryptography has long worked: systems earn trust by surviving repeated attempts to break them.",
    "source_urls": [
-    "https://www.anthropic.com/news/joint-statement-cryptography",
-    "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    "https://www.anthropic.com/news/joint-statement-cryptography"
    ]
   }
  ]
