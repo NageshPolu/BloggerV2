@@ -1,0 +1,58 @@
+{
+ "date": "YYYY-MM-DD",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "SuccessFactors Migration: Lessons from Somerset Council's 13 Months",
+ "description": "Somerset Council replaced a 17-year-old customised SAP system with SuccessFactors in 13 months for about 8,500 employees. Lessons for HR and payroll teams.",
+ "paragraphs": [
+  {
+   "heading": "How did Somerset Council move HR and payroll to SuccessFactors in 13 months?",
+   "text": "According to SAP's November 4, 2026 announcement, Somerset Council replaced a highly customised SAP system that had been in place for 17 years with SAP SuccessFactors in 13 months, which the council says was on time and within budget. The programme, called Inspiring Innovation, was delivered with HR and payroll specialist EPI-USE.",
+   "source_urls": [
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+   ]
+  },
+  {
+   "heading": "Which SuccessFactors modules did the council implement?",
+   "text": "SAP states that the council implemented SAP SuccessFactors Employee Central, Employee Central Payroll, Recruiting and Onboarding. Covering core HR, payroll, hiring and onboarding in one programme means the council retired a long-running platform for the whole employee lifecycle rather than replacing one process at a time. The announcement describes the work as part of Inspiring Innovation, a long-term transformation programme at the council.",
+   "source_urls": [
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+   ]
+  },
+  {
+   "heading": "How many employees did the transition affect?",
+   "text": "SAP says the new platform serves approximately 8,500 employees and that the transition was largely seamless and phased. The announcement does not break the figure down by role, site or payroll group, so treat it as the overall scale of the programme rather than a per-module count. For practitioners, a phased approach is a sign that the council did not switch every group on the same day, although the announcement does not give the phase plan.",
+   "source_urls": [
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+   ]
+  },
+  {
+   "heading": "What role did EPI-USE play in the delivery?",
+   "text": "The announcement names EPI-USE as the HR and payroll specialist partner and mentions its PRISM acceleration tools. Krishna Mangipudi, Associate Partner at EPI-USE, said in the announcement: \"Successfully delivering a programme of this scale within 13 months is a significant achievement, particularly in a complex local government environment.\" He highlighted the council's focus on simplification and long-term improvement.",
+   "source_urls": [
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+   ]
+  },
+  {
+   "heading": "Why did the council adopt standard processes instead of its old customisations?",
+   "text": "SAP says standard processes were adopted instead of recreating the old customisations. Andy Kennell, Service Director for ICT at Somerset Council, said: \"Moving from a highly customised SAP system that had been in place for 17 years to a modern platform in just 13 months, on time and within budget, is a significant achievement.\" He added that the council is reducing complexity now and creating opportunities for automation and AI later. This is the lesson most relevant to other organisations: the announcement links the short timeline to simplification, though it does not state that one caused the other.",
+   "source_urls": [
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+   ]
+  },
+  {
+   "heading": "What does SAP say the new platform delivers?",
+   "text": "Leila Romane, Managing Director of SAP UKI, said in the announcement that the new platform improves decision-making, employee experience and operational efficiency, and positions the council to pursue future AI opportunities. These are SAP's and the council's stated outcomes; the announcement publishes no measured results such as cost savings or processing times, so other teams should set their own baselines before comparing.",
+   "source_urls": [
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+   ]
+  },
+  {
+   "heading": "What is the practical takeaway for HR and payroll teams?",
+   "text": "If you run a heavily customised HR or payroll system, the Somerset Council example suggests starting with a decision about which customisations are genuinely required, because SAP reports that the council adopted standard processes. Plan a phased transition, involve an implementation partner with HR and payroll depth, and define your own success measures for timeline and budget. These are suggestions for practitioners, not statements from SAP. The primary source is SAP's November 4, 2026 announcement, and the council's own results should be confirmed with the council before you rely on them in a business case.",
+   "source_urls": [
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+   ]
+  }
+ ]
+}
