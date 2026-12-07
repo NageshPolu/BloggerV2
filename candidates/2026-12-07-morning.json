@@ -7,7 +7,7 @@
  "paragraphs": [
   {
    "heading": "What is new in the SAP SuccessFactors 2H 2026 release?",
-   "text": "According to SAP's October 12, 2026 article by Rebecca Carr, the SAP SuccessFactors 2H 2026 release delivers Joule Assistants that work together in Joule Work, the single workspace for them. SAP presents the release as a step toward Autonomous HCM, which combines agentic AI, workforce data and HR applications. New or extended assistants cover hiring, onboarding, payroll, HR operations, system administration, learning and career development.",
+   "text": "According to SAP's October 12, 2026 article by Rebecca Carr, the SAP SuccessFactors 2H 2026 release delivers Joule Assistants that work together in Joule Work, the single workspace for them. SAP presents the release as a step toward Autonomous HCM, which combines agentic AI, workforce data and HR applications. New or extended assistants cover hiring, onboarding, payroll, HR operations, system administration, learning and career development. The article groups the innovations by employee lifecycle stage: Plan and hire, Manage and pay, and Develop and grow. SAP says the assistants work across SAP applications rather than inside a single module, which matters for teams that run recruiting, payroll and learning in different areas of the suite.",
    "source_urls": [
     "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
    ]
@@ -42,7 +42,7 @@
   },
   {
    "heading": "How should HR teams prepare for the 2H 2026 release?",
-   "text": "Start with the assistant that matches your largest manual workload, such as payroll checks, employee and job changes, onboarding or learning compliance, and read the release brochure SAP links from the article. Check which capabilities your edition and contract include, because the article does not describe licensing. Pilot one assistant, record what changes, and compare the result with SAP's description. These steps are suggestions for practitioners, not SAP guidance.",
+   "text": "Start with the assistant that matches your largest manual workload, such as payroll checks, employee and job changes, onboarding or learning compliance, and read the release brochure SAP links from the article. Check which capabilities your edition and contract include, because the article does not describe licensing. Pilot one assistant, record what changes, and compare the result with SAP's description. These steps are suggestions for practitioners, not SAP guidance. Also decide who owns each pilot. Because SAP says the assistants coordinate inside Joule Work, a recruiter, a payroll administrator and a learning lead may all touch the same workspace, so agree on access, review and escalation rules before switching anything on.",
    "source_urls": [
     "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
    ]
