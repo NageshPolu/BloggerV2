@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-08",
+ "slot": "evening",
+ "kind": "howto",
+ "title": "How to Run Qwen 4 Locally: llama.cpp, MLX and vLLM Setup",
+ "description": "Qwen4-35B-A3B is out with an Apache-2.0 license. See how to run it with llama.cpp, MLX, Transformers or vLLM, plus the speeds Hugging Face reports.",
+ "paragraphs": [
+  {
+   "heading": "How do you run Qwen 4 locally?",
+   "text": "Pick the runtime that matches your hardware: llama.cpp for GGUF quantized files, oMLX or mlx-lm for Apple Silicon, Transformers for Python, or vLLM and SGLang for GPU servers. According to Hugging Face's 4 December 2026 post, the open model, Qwen4-35B-A3B from Alibaba's Qwen Team, shipped with day-0 support across these tools under an Apache-2.0 license.",
+   "source_urls": [
+    "https://huggingface.co/blog/qwen4"
+   ]
+  },
+  {
+   "heading": "What is Qwen4-35B-A3B and what can it handle?",
+   "text": "Hugging Face describes Qwen4-35B-A3B as a natively multimodal mixture-of-experts model. It has about 35B main parameters with about 3.8B active per token, plus about 20.5B Per-Layer N-gram Embedding parameters, for roughly 56B in total. It accepts text, image and video inputs, produces text, and has a 1M token context window. The practical point for local users: the active parameter count is much smaller than the total, so do not read the 35B in the name as the full size of the download. Check the file sizes in the repository before you pull a checkpoint.",
+   "source_urls": [
+    "https://huggingface.co/blog/qwen4"
+   ]
+  },
+  {
+   "heading": "How do you run Qwen 4 with llama.cpp?",
+   "text": "The post says Qwen4-35B-A3B has day-0 llama.cpp support, with GGUF quantized files in the ggml-org/Qwen4-35B-A3B-GGUF repository. To start a server with the Q6_K file, run: llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K. For a command-line chat, run: llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K. Multi-Token Prediction (MTP) speculative decoding is supported out of the box. Enable it with: llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3. Hugging Face reports that three draft tokens raised generation speed by 22% on an Apple Silicon M5 with the Q4 quant. That is one test setup, so measure on your own machine.",
+   "source_urls": [
+    "https://huggingface.co/blog/qwen4"
+   ]
+  },
+  {
+   "heading": "How do you run Qwen 4 on a Mac with MLX?",
+   "text": "Qwen4-35B-A3B runs on Apple Silicon with oMLX and mlx-lm, according to the post. oMLX uses custom Metal kernels and supports image input, MTP and offloading the per-layer embeddings to SSD. Support for the language model in the official mlx-lm repository was still on its way when the post was published. The post's text-only example is: mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit-text --prompt \"Explain sparse attention like I am 5\" --max-tokens 4096. To change reasoning effort there, pass --chat-template-config with a reasoning_effort value such as low.",
+   "source_urls": [
+    "https://huggingface.co/blog/qwen4"
+   ]
+  },
+  {
+   "heading": "How do you use Qwen 4 in Python with Transformers?",
+   "text": "For a short Python script, use the Transformers pipeline. Create it with the image-text-to-text task, model Qwen/Qwen4-35B-A3B, processor huggingface/Qwen4-35B-A3B-processor and device_map set to auto, then pass a list of chat messages; the example sets max_new_tokens to 2048. For more control, load AutoModelForMultimodalLM and AutoProcessor. Reasoning effort takes four values, xhigh, high, low or off, and defaults to high when you provide nothing. Image and video inputs go into the same messages list, so you can test all three input types with one loaded model.",
+   "source_urls": [
+    "https://huggingface.co/blog/qwen4"
+   ]
+  },
+  {
+   "heading": "How fast is Qwen 4 on vLLM and SGLang?",
+   "text": "Both servers have dedicated qwen4 container images: vllm/vllm-openai:qwen4 and lmsysorg/sglang:qwen4. The published recipes serve the BF16 checkpoint on a single NVIDIA H200 with MTP, tool calling and reasoning enabled. In Hugging Face's benchmarks, vLLM generated about 330 tokens per second for a single request, with about 90 ms to first token, and sustained about 2,660 output tokens per second across 64 concurrent requests. SGLang generated about 260 tokens per second, with about 80 ms to first token, and sustained about 2,180. Both expose an OpenAI-compatible API. These are data-center GPU results, not laptop estimates.",
+   "source_urls": [
+    "https://huggingface.co/blog/qwen4"
+   ]
+  },
+  {
+   "heading": "What should you do first with Qwen 4?",
+   "text": "Practitioner implication: treat this as a short evaluation, not an immediate switch. First, choose one runtime from the list above and run a small set of your real prompts. Second, compare reasoning effort at low and high, recording answer quality and response time. Third, test MTP on and off, because the published speed gain comes from a specific machine and quant. Fourth, include at least one image or document screenshot if your work depends on them, since the model takes more than text. Keep the model you use today as the baseline, and switch only if Qwen 4 does better on your own workload at a speed you can accept.",
+   "source_urls": [
+    "https://huggingface.co/blog/qwen4"
+   ]
+  }
+ ]
+}
