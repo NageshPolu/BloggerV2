@@ -2,56 +2,56 @@
  "date": "2026-12-08",
  "slot": "morning",
  "kind": "howto",
- "title": "SuccessFactors People Intelligence: How Bestseller Fixed HR Data",
- "description": "SAP says Bestseller combined SuccessFactors HCM, People Intelligence and role-based views so leaders act on one set of workforce numbers. Here is how.",
+ "title": "AI Skills Gap: How HR Should Respond to SAP's 54% CHRO Finding",
+ "description": "SAP News reports that 54% of CHROs see workforce skills as the area least prepared for AI. Here is what the survey found and what HR teams can do next.",
  "paragraphs": [
   {
-   "heading": "How did Bestseller fix its HR data with SuccessFactors?",
-   "text": "According to SAP News on 18 November 2026, Bestseller built three layers: SAP SuccessFactors HCM as its people system, People Intelligence in SAP Business Data Cloud for governed analytics, and role-based views for leaders. Shared definitions and rules moved meetings from debating which number was correct to deciding what to do.",
+   "heading": "How should HR respond to the AI skills gap?",
+   "text": "Start with skills and tie them to process change. According to SAP News on 6 November 2026, 54% of CHROs identify workforce skills as the area least prepared for AI transformation. The research argues that connecting AI initiatives with workforce transformation matters more than how much is invested. SuccessFactors teams can begin with one function, its roles and their skills.",
    "source_urls": [
-    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+    "https://news.sap.com/2026/11/new-economist-enterprise-research-ai-moving-faster-than-organizations-can-adapt/"
    ]
   },
   {
-   "heading": "What was wrong with Bestseller's headcount data?",
-   "text": "SAP describes Bestseller as a global fashion group with more than 50 brands and about 30,000 colleagues in roughly 45 countries. Its footprint includes about 2,800 branded chain stores plus roughly 16,000 multi-brand and department stores.\n\nThe article reports that when Kristoffer Buur joined the people organization more than ten years ago, the company had no reliable headcount. The team believed it had around 12,000 people, but the real number was higher once the data was brought together.\n\nSAP states that nobody had falsified data and no single system had failed. Headcount lived in several systems that each counted differently, so headcount, termination rate and open positions could produce different answers depending on which system or team was asked. Meetings turned into arguments about the figures, and HR spent its time producing reports instead of supporting decisions.",
+   "heading": "What did SAP's sponsored AI research survey?",
+   "text": "The SAP News article reports on research by Economist Enterprise, sponsored by SAP. It surveyed 2,015 C-suite executives at midsize organizations with revenues of $50 million to $1 billion across the Americas, EMEA and Asia-Pacific.\n\nIts central finding is that AI adoption is consistently outpacing the people, processes and capabilities needed to realize its full value. The article draws on three reports covering finance, supply chain and operations, and HR. Because the sample is midsize organizations, apply the figures to larger enterprises with care.",
    "source_urls": [
-    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+    "https://news.sap.com/2026/11/new-economist-enterprise-research-ai-moving-faster-than-organizations-can-adapt/"
    ]
   },
   {
-   "heading": "What are the three layers of the People Intelligence setup?",
-   "text": "According to the SAP article, Buur chose to fix the foundation before pursuing AI or prediction models. The resulting design has three layers.\n\nThe first is the people system. SAP SuccessFactors HCM is the trusted source of workforce data and holds the employee lifecycle across brands and countries.\n\nThe second is People Intelligence in SAP Business Data Cloud, the analytics layer. Governance definitions, rules and retail-specific logic are defined once and used everywhere. The examples SAP gives include store managers, weekly working hours and location hierarchies.\n\nThe third is the decision layer: role-based views for leaders across countries, brands and functions. The views differ by role, but they rest on the same data foundation and the same governance.",
+   "heading": "What do CHROs report about skills and HR's role?",
+   "text": "According to the article, nearly 74% of CHROs say HR is significantly more involved in workforce transformation than three years ago, the highest rate of change among C-suite functions. As noted above, 54% see workforce skills as the least prepared area. CHROs are also more than four times as likely as other executives to flag skills shortages as needing immediate attention.\n\nThe article adds that many organizations are shifting budgets toward technology, which raises the pressure on HR to show strategic value. It also cites BCG, stating that 70% of the effort required for AI transformation involves people and processes rather than technology.",
    "source_urls": [
-    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+    "https://news.sap.com/2026/11/new-economist-enterprise-research-ai-moving-faster-than-organizations-can-adapt/"
    ]
   },
   {
-   "heading": "Which workforce metrics do Bestseller's leaders see?",
-   "text": "SAP reports that each leader's main view shows headcount, working hours, hires, terminations and open positions, compared with both the previous month and the previous year. Recruiting views make seasonal hiring peaks visible in advance, so leaders can plan for them.\n\nFor turnover, an early-leavers view groups terminations by tenure: under three months, three to six months, and six to nine months. It shows voluntary and involuntary exits separately. A color-coded termination rate for each country helps leaders spot problems quickly.\n\nThe views follow the job. According to the article, retail leaders see store staffing, working hours and chain-wide hiring. Country leaders see growth, vacancies and turnover in their market. Brand leaders see the workforce behind their brand across countries.",
+   "heading": "What do CFOs want from AI?",
+   "text": "SAP reports that CFOs' top AI objectives are improving operational efficiency at 41%, accelerating innovation at 31% and modernizing legacy systems at 30%. Reducing labor costs ranks last, cited by 16% of respondents.\n\nWorkforce change is still lagging: 66% of CFOs say AI adoption is moving ahead of workforce transformation efforts. Separately, 41% of finance leaders name capital availability and financing costs among their top concerns, a higher share than at larger organizations.\n\nFor HR, our reading is that a skills plan framed only around headcount savings would miss what finance leaders in this survey say they want most.",
    "source_urls": [
-    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+    "https://news.sap.com/2026/11/new-economist-enterprise-research-ai-moving-faster-than-organizations-can-adapt/"
    ]
   },
   {
-   "heading": "What changed once leaders trusted the numbers?",
-   "text": "The SAP article states that meetings shifted from asking which number is correct to asking what action to take. Leaders spot patterns earlier, and data quality errors surface faster because people who trust the reports flag mistakes and get them fixed.\n\n\"Instead of debating which number is correct, our leaders focus on what to do,\" Buur says in the article.\n\nThe account is qualitative. It is an SAP customer story, and it does not publish a measured reduction in turnover or a measured gain in decision speed, so do not reuse it as a benchmark in a business case.",
+   "heading": "How far behind is workforce change in operations?",
+   "text": "The article states that only 4% of operations leaders say AI and workforce transformation are advancing as fully integrated initiatives, while 59% say AI adoption is ahead of workforce change. It also reports that 47% of operations leaders at midsize companies see measurable value from AI, compared with 62% at organizations with revenues above US$1 billion.\n\nOperations leaders have other pressures too. According to the research, 43% cite supply chain disruption as a top concern and 38% cite operational resilience. Two in five identify balancing efficiency and resilience as their defining challenge, rising to 48% in manufacturing.",
    "source_urls": [
-    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+    "https://news.sap.com/2026/11/new-economist-enterprise-research-ai-moving-faster-than-organizations-can-adapt/"
    ]
   },
   {
-   "heading": "Who helped, and what is Bestseller building next?",
-   "text": "According to SAP, Bestseller was among the early customers of People Intelligence. SAP Consulting brought product expertise, while Effective People knew the SuccessFactors landscape and Bestseller's data. Buur credits the partners with working as one team that understood business, data and technology together.\n\nThe company is now building an absence report on the same foundation and plans to add more report types.",
+   "heading": "How can SuccessFactors teams act on these findings?",
+   "text": "These are our practical implications, not recommendations or product claims from the SAP article.\n\nFirst, pick one function where AI is already in use and list the tasks it has changed. Operations or finance are natural candidates, given the gaps the survey describes.\n\nSecond, map the affected roles to the skills they need now. Compare that list with what your HR system actually records, and note where the data is missing, outdated or inconsistent between countries.\n\nThird, agree on an owner for each gap. Decide whether the answer is learning, internal movement, hiring or redesigning the process itself, and set a review date.\n\nFourth, report progress to finance and operations in their terms, such as efficiency, service continuity and resilience, rather than course completions alone.",
    "source_urls": [
-    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+    "https://news.sap.com/2026/11/new-economist-enterprise-research-ai-moving-faster-than-organizations-can-adapt/"
    ]
   },
   {
-   "heading": "What should SuccessFactors teams do first?",
-   "text": "These are our practical implications drawn from the Bestseller account, not SAP requirements.\n\nStart with definitions. Write down how headcount, termination rate and open positions are counted today in each system and country, then name an owner who settles the differences.\n\nCheck the source records next. A governed analytics layer still depends on what is entered in your people system, so agree how errors are reported and who corrects them.\n\nDesign views around decisions. Ask each leader group what it must decide every month, and show only the measures that inform that choice, with a comparison period.\n\nThen pick one painful question, such as early attrition, and prove the numbers are consistent before adding prediction or AI use cases. The takeaway from this story is the order of work: trusted data first, then dashboards, then action.",
+   "heading": "What is the practical takeaway?",
+   "text": "Treat AI rollout and workforce planning as one programme. The survey reports that midsize organizations are moving quickly on AI but in fragmented ways. The article describes that gap as both a risk and an opportunity, noting that midsize firms often have flatter structures and more agility.\n\nBefore your next AI investment review, bring three items: the roles affected, the skills evidence you hold today, and the process changes needed so the new tools deliver value.",
    "source_urls": [
-    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+    "https://news.sap.com/2026/11/new-economist-enterprise-research-ai-moving-faster-than-organizations-can-adapt/"
    ]
   }
  ]
