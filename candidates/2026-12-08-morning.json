@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-08",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "SuccessFactors People Intelligence: How Bestseller Fixed HR Data",
+ "description": "SAP says Bestseller combined SuccessFactors HCM, People Intelligence and role-based views so leaders act on one set of workforce numbers. Here is how.",
+ "paragraphs": [
+  {
+   "heading": "How did Bestseller fix its HR data with SuccessFactors?",
+   "text": "According to SAP News on 18 November 2026, Bestseller built three layers: SAP SuccessFactors HCM as its people system, People Intelligence in SAP Business Data Cloud for governed analytics, and role-based views for leaders. Shared definitions and rules moved meetings from debating which number was correct to deciding what to do.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "What was wrong with Bestseller's headcount data?",
+   "text": "SAP describes Bestseller as a global fashion group with more than 50 brands and about 30,000 colleagues in roughly 45 countries. Its footprint includes about 2,800 branded chain stores plus roughly 16,000 multi-brand and department stores.\n\nThe article reports that when Kristoffer Buur joined the people organization more than ten years ago, the company had no reliable headcount. The team believed it had around 12,000 people, but the real number was higher once the data was brought together.\n\nSAP states that nobody had falsified data and no single system had failed. Headcount lived in several systems that each counted differently, so headcount, termination rate and open positions could produce different answers depending on which system or team was asked. Meetings turned into arguments about the figures, and HR spent its time producing reports instead of supporting decisions.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "What are the three layers of the People Intelligence setup?",
+   "text": "According to the SAP article, Buur chose to fix the foundation before pursuing AI or prediction models. The resulting design has three layers.\n\nThe first is the people system. SAP SuccessFactors HCM is the trusted source of workforce data and holds the employee lifecycle across brands and countries.\n\nThe second is People Intelligence in SAP Business Data Cloud, the analytics layer. Governance definitions, rules and retail-specific logic are defined once and used everywhere. The examples SAP gives include store managers, weekly working hours and location hierarchies.\n\nThe third is the decision layer: role-based views for leaders across countries, brands and functions. The views differ by role, but they rest on the same data foundation and the same governance.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "Which workforce metrics do Bestseller's leaders see?",
+   "text": "SAP reports that each leader's main view shows headcount, working hours, hires, terminations and open positions, compared with both the previous month and the previous year. Recruiting views make seasonal hiring peaks visible in advance, so leaders can plan for them.\n\nFor turnover, an early-leavers view groups terminations by tenure: under three months, three to six months, and six to nine months. It shows voluntary and involuntary exits separately. A color-coded termination rate for each country helps leaders spot problems quickly.\n\nThe views follow the job. According to the article, retail leaders see store staffing, working hours and chain-wide hiring. Country leaders see growth, vacancies and turnover in their market. Brand leaders see the workforce behind their brand across countries.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "What changed once leaders trusted the numbers?",
+   "text": "The SAP article states that meetings shifted from asking which number is correct to asking what action to take. Leaders spot patterns earlier, and data quality errors surface faster because people who trust the reports flag mistakes and get them fixed.\n\n\"Instead of debating which number is correct, our leaders focus on what to do,\" Buur says in the article.\n\nThe account is qualitative. It is an SAP customer story, and it does not publish a measured reduction in turnover or a measured gain in decision speed, so do not reuse it as a benchmark in a business case.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "Who helped, and what is Bestseller building next?",
+   "text": "According to SAP, Bestseller was among the early customers of People Intelligence. SAP Consulting brought product expertise, while Effective People knew the SuccessFactors landscape and Bestseller's data. Buur credits the partners with working as one team that understood business, data and technology together.\n\nThe company is now building an absence report on the same foundation and plans to add more report types.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "What should SuccessFactors teams do first?",
+   "text": "These are our practical implications drawn from the Bestseller account, not SAP requirements.\n\nStart with definitions. Write down how headcount, termination rate and open positions are counted today in each system and country, then name an owner who settles the differences.\n\nCheck the source records next. A governed analytics layer still depends on what is entered in your people system, so agree how errors are reported and who corrects them.\n\nDesign views around decisions. Ask each leader group what it must decide every month, and show only the measures that inform that choice, with a comparison period.\n\nThen pick one painful question, such as early attrition, and prove the numbers are consistent before adding prediction or AI use cases. The takeaway from this story is the order of work: trusted data first, then dashboards, then action.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  }
+ ]
+}
