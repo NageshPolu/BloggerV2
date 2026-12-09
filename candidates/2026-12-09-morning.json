@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-09",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "USDA Payroll Modernization With SAP: What HR Teams Can Learn",
+ "description": "SAP News reports USDA selected SAP to modernize payroll covering about 605,000 federal employees. See the funding, projected savings and lessons for HR.",
+ "paragraphs": [
+  {
+   "heading": "What can HR teams learn from USDA's payroll modernization?",
+   "text": "Do not treat a payroll system that still runs as proof that it is still fit for purpose. According to SAP News on 1 December 2026, the USDA National Finance Center is modernizing technology that dates back generations, and SAP was selected as the technology foundation. The lesson: assess ageing payroll risk before a failure forces the decision.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/"
+   ]
+  },
+  {
+   "heading": "What did SAP announce about the USDA National Finance Center?",
+   "text": "The article, written by Jamison Braun, senior vice president and managing director for U.S. Public Services at SAP America, states that USDA received a $52.3 million Technology Modernization Fund award, described as the largest in fiscal year 2026. SAP was selected as the technology foundation for the work, and the modernization is projected to save taxpayers about $22 million a year.\n\nThat savings figure is a projection, not a measured result. The article also does not name a specific SAP product, so it should not be read as confirmation that any particular payroll or SuccessFactors module is being deployed.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/"
+   ]
+  },
+  {
+   "heading": "How large is the federal payroll run being modernized?",
+   "text": "SAP News reports that approximately 605,000 federal employees receive a paycheck every two weeks, and that the National Finance Center processes about $4 billion in federal payroll in each of those cycles.\n\nThe scale explains why the article frames this as a matter of responsibility as much as technology. When a government payroll system fails, the effects reach beyond the agency that runs it. Braun writes that the stakes at the National Finance Center include the livelihoods of hundreds of thousands of public servants and their families.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/"
+   ]
+  },
+  {
+   "heading": "Why replace a payroll system that still works?",
+   "text": "The article's argument is that endurance has a cost. Systems built for an earlier era can keep running long after the world around them changes, while the gap widens between what they were built for and what the mission now requires. Maintenance becomes harder, experienced specialists become scarcer and the room to adapt shrinks.\n\nBraun also warns that a working system creates comfort, even when it is expensive, difficult to maintain and dependent on heroic effort. In his view, leaders should not mistake a system's continued survival for success, and he credits USDA with choosing to act.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/"
+   ]
+  },
+  {
+   "heading": "What outcomes is the modernization expected to deliver?",
+   "text": "According to the article, the goal is a more resilient foundation that improves reliability and meets the changing needs of the agencies that depend on it. It points to cloud computing, connected data and AI as expanding what government can do, but says capturing that potential means addressing foundational systems that carry decades of accumulated complexity.\n\nThe piece is candid that delivery will be demanding. It anticipates unexpected complications and hard decisions, and says progress may look less tidy than the plans. It gives no go-live date, phase plan or list of agencies in scope for a first wave. Braun writes that \"The most important work is still ahead.\"",
+   "source_urls": [
+    "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/"
+   ]
+  },
+  {
+   "heading": "How should payroll leaders assess their own legacy risk?",
+   "text": "The following steps are our practical implications for HR and payroll teams, not recommendations made in the SAP article.\n\nFirst, list the payroll processes that depend on a small number of people, and record what happens if they are unavailable during a pay run. Second, track the effort needed to make routine statutory, policy and pay changes, because rising effort is an early warning that flexibility is shrinking. Third, document the interfaces, custom rules and manual checks that surround the core system, since these often hold the complexity that a replacement has to account for.\n\nFourth, define success in terms of the employee: people paid correctly and on time, with exceptions found before payday rather than after it. Fifth, agree who decides when a customisation is kept, redesigned or retired, and plan parallel testing before any cutover.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/"
+   ]
+  },
+  {
+   "heading": "What is the practical takeaway for SAP and SuccessFactors teams?",
+   "text": "Use the USDA decision as a prompt for a risk review rather than as a product signal. SAP's article describes a selection, a funding award and projected savings; it does not publish an architecture, a module list or results. Teams running SAP payroll or planning a move alongside SuccessFactors should confirm product scope and timelines through official project information.\n\nThe test the article proposes is simple and worth borrowing: the system succeeds when employees are paid on an ordinary payday and do not need to think about the technology behind it. Bring that standard, your dependency list and your change-effort data to the next payroll roadmap discussion.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/"
+   ]
+  }
+ ]
+}
