@@ -41,15 +41,15 @@
    ]
   },
   {
-   "heading": "Who can use custom voice replication?",
-   "text": "According to Google, custom voice replication is available to Tier 3 projects in the Gemini API, backed by verbal consent verification and safety guardrails. Google positions it for teams building with Gemini 4 Live who have a signature brand voice. It also invites developers to browse and audition over 2,000 expressive voices in Google AI Studio. If your project is not yet on Tier 3, the preset voices are the available starting point. The implication is that brand voice work needs access and consent steps planned before launch, and that the verbal consent requirement belongs in your product design from the start.",
+   "heading": "What do the 2,000 preset voices and custom voices add?",
+   "text": "According to Google, developers can access over 2,000 preset voices, custom voice replication, and proactive video in Google AI Studio. Google's announcement describes the pair as delivering proactive video, live translation across 70+ languages and over 2,000 expressive voices. The implication for product teams is that voice choice is now a configuration decision rather than a recording project, so a prototype can try several voices before the brand team settles on one. Google says this is available in Google AI Studio, and that the models are rolling out in the Gemini Live API. Treat the exact scope of each feature as something to confirm in Google's documentation before launch.",
    "source_urls": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
    ]
   },
   {
    "heading": "What should builders do next?",
-   "text": "Start with the preset voices in Google AI Studio and compare thinking levels on your real scripts. Record time to first audio under your own network conditions, because 0.39 seconds is the figure Google reports for the model. If you ship translation, run the Gemini 4 Live Translate model against your own language pairs rather than relying on the headline of more than 70 languages. Plan for Tier 3 access early if a brand voice matters, and treat proactive video as a feature to evaluate in the Gemini Live API rather than assume. Re-read Google's announcement before launch, since rollouts to the Gemini app, Search, Google Translate and Google Meet are described as rolling out and details can change.",
+   "text": "Start with the preset voices in Google AI Studio and compare thinking levels on your real scripts. Record time to first audio under your own network conditions, because 0.39 seconds is the figure Google reports for the model. If you ship translation, run the Gemini 4 Live Translate model against your own language pairs rather than relying on the headline of more than 70 languages. Treat custom voice replication and proactive video as a feature to evaluate in the Gemini Live API rather than assume. Re-read Google's announcement before launch, since rollouts to the Gemini app, Search, Google Translate and Google Meet are described as rolling out and details can change.",
    "source_urls": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
    ]
