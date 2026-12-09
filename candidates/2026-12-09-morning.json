@@ -2,47 +2,47 @@
  "date": "2026-12-09",
  "slot": "morning",
  "kind": "howto",
- "title": "Payroll Modernization: Lessons From USDA and a SuccessFactors Move",
+ "title": "Payroll Modernization Lessons From USDA and a SuccessFactors Rollout",
  "description": "SAP reports USDA picked it to modernize federal payroll, while Somerset Council moved about 8,500 employees to SuccessFactors. Lessons for HR teams.",
  "paragraphs": [
   {
-   "heading": "What do the USDA and Somerset payroll modernizations show?",
-   "text": "According to SAP, two public employers are modernizing payroll in different ways. USDA selected SAP as the technology foundation for a federal payroll transformation that is just under way. Somerset Council has already implemented SAP SuccessFactors, bringing HR, payroll, recruitment and onboarding together on a single platform. Both stories tie technology to reliability, simpler work and the people being paid.",
+   "heading": "What are the payroll modernization lessons? Simplify, phase, prepare",
+   "text": "The lessons: prefer standard processes over rebuilt customisations, phase the rollout, invest in training, and do not wait for an older system to fail. According to SAP, Somerset Council applied the first three in its SuccessFactors implementation, while USDA has selected SAP to modernize federal payroll technology that dates back generations.",
    "source_urls": [
     "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/",
     "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "What did USDA announce for federal payroll?",
+   "heading": "How big is USDA's payroll modernization? A $52.3 million investment",
    "text": "SAP News published the account on December 1, 2026, written by Jamison Braun. It states that the U.S. Department of Agriculture's National Finance Center is responsible for processing approximately $4 billion in federal payroll every two weeks, and that approximately 605,000 federal employees receive a paycheck on that cycle.\n\nUSDA has launched the modernization with a $52.3 million investment from the Technology Modernization Fund, which SAP describes as the largest awarded in fiscal year 2026. SAP says it was selected as the technology foundation, and that the transformation is projected to save taxpayers approximately $22 million annually. That figure is a projection rather than a reported result.",
    "source_urls": [
     "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/"
    ]
   },
   {
-   "heading": "Why is USDA replacing technology that still runs payroll?",
+   "heading": "Why modernize payroll that still runs? Old technology carries risk",
    "text": "The SAP article says the system carries an extraordinary responsibility while its underlying technology dates back generations. It argues that some of the most important government systems are the ones people rarely notice, operating quietly, often for decades, until the day they do not.\n\nBraun adds that the distance between a functioning system and a mission in trouble can be remarkably short. For payroll leaders, our reading is that uninterrupted pay runs alone do not show how much risk an older platform carries.",
    "source_urls": [
     "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/"
    ]
   },
   {
-   "heading": "What has Somerset Council already delivered with SuccessFactors?",
+   "heading": "What did Somerset deliver? HR and payroll on SAP SuccessFactors",
    "text": "SAP and Somerset Council announced on November 4, 2026 that SAP SuccessFactors had been successfully implemented, with HR and payroll specialists EPI-USE as delivery partner. The project is part of Inspiring Innovation, a long-term council programme designed to modernise how the organisation works, make better use of technology and data, and simplify processes.\n\nThe announcement says the council, like many others, faces rising demand for services alongside significant financial challenges. It states that colleagues and managers now have easier access to information, and that the platform supports more consistent processes, better workforce planning and more informed decisions.",
    "source_urls": [
     "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "How did Somerset limit complexity and disruption?",
+   "heading": "How to limit payroll disruption: standard processes, phases, training",
    "text": "According to SAP, the project did not recreate the highly customised environment it replaced. It prioritised standard capabilities wherever possible, with the aim of reducing complexity and risk, improving resilience and making future enhancements easier to deliver.\n\nThe implementation was phased, which SAP says enabled a largely seamless transition for approximately 8,500 employees and minimised disruption to day-to-day operations. The council also invested significantly in organisational readiness, training and employee support, so colleagues could build the skills and confidence to work in a modern digital environment.",
    "source_urls": [
     "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "What should payroll and HR teams do with these examples?",
+   "heading": "How should HR teams apply this? Test risk, customisation and readiness",
    "text": "The points below are our practical implications, not recommendations made by SAP.\n\nStart by writing down why your current payroll platform is still acceptable, and test that reasoning against its age, the effort needed to change it and the consequences of a missed pay run. Next, review customisations one at a time and ask whether each is required or simply familiar. Then plan the move in phases, with named checks before each group goes live.\n\nBudget for readiness as well as software. Payroll users, HR administrators and managers need time to learn new processes before they depend on them. Finally, separate projected benefits from measured ones in any business case, and record a baseline now so that later results can be compared honestly.",
    "source_urls": [
     "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/",
@@ -50,7 +50,7 @@
    ]
   },
   {
-   "heading": "What is the practical takeaway for SuccessFactors teams?",
+   "heading": "What is the takeaway? Borrow Somerset's methods, track USDA's results",
    "text": "Treat these as two different kinds of evidence. The USDA account describes a selection, a funding award and projected savings at the start of a transformation. The Somerset announcement describes a completed SAP SuccessFactors implementation, with standard processes, a phased transition and investment in readiness.\n\nIf you are planning payroll modernization, borrow the second list as discussion points: how much customisation to keep, how to phase the change and how to support people through it. Check product scope, timelines and results for your own organisation rather than assuming either example transfers directly.",
    "source_urls": [
     "https://news.sap.com/2026/12/systems-mission-usda-takes-on-generational-challenge/",
