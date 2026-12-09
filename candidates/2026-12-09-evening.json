@@ -2,56 +2,58 @@
  "date": "2026-12-09",
  "slot": "evening",
  "kind": "howto",
- "title": "Gemini 4 Live Latency Drops to 0.39s: What Changed and How to Try",
- "description": "Gemini 4 Live cuts initial latency to 0.39 seconds and scores 79.6% on Tau Voice v2. See what changed, the 70+ languages and where to try it today.",
+ "title": "Gemini API Token Savings: Tool Retrieval and File Slicing",
+ "description": "How to cut Gemini API input tokens: defer tool schemas with Tool Retrieval and load only needed file parts with slicing, per Google's November 2026 posts.",
  "paragraphs": [
   {
-   "heading": "Is Gemini 4 Live faster than Gemini 3.8 Live?",
-   "text": "Yes. According to Google's 2 December 2026 announcement, Gemini 4 Live is more than 3x faster than Gemini 3.8 Live, cutting initial latency down to 0.39 seconds from over a second. At high thinking it reaches a 79.6% Tau Voice v2 score, up from 65.1% on Gemini 3.8 Live. Companion model Gemini 4 Live Translate covers more than 70 languages.",
+   "heading": "Two Gemini API features cut agent input tokens by loading less up front",
+   "text": "According to Google's 19 November 2026 and 23 November 2026 developer posts, you can reduce Gemini API input tokens in two ways. Tool Retrieval, in preview in the Interactions API, loads a tool's parameter schema only when the model needs it. File slicing lets the model inspect selected parts of an uploaded file, and billing covers only the tokens Gemini inspects.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+    "https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/"
    ]
   },
   {
-   "heading": "What did Google announce with Gemini 4 Live and Live Translate?",
-   "text": "Google announced two real-time audio models together. According to its post, they build on the capabilities of Gemini 3.8 Live and Gemini 3.5 Live Translate and deliver faster and more natural real-time interactions. Google describes the pair as delivering proactive video, live translation across 70+ languages and over 2,000 expressive voices. Gemini 4 Live is the conversational voice model. Gemini 4 Live Translate is the speech translation model. Both are rolling out in Google AI Studio and the Gemini Live API.",
+   "heading": "Tool Retrieval is enabled by adding tool_search and setting defer_loading to true",
+   "text": "Google's 19 November 2026 post says developers add a tool_search tool to the request and set defer_loading: true on each tool to hold back. The model then sees only the name and description of each deferred tool, not its parameter schema. When it needs a tool, it requests it by name, the API loads the schema, and the model makes the function call, all within one request. Google says the search runs on the server, so there is no index to build or host.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
    ]
   },
   {
-   "heading": "How fast is Gemini 4 Live for voice agents?",
-   "text": "Google reports that Gemini 4 Live is more than 3x faster than Gemini 3.8 Live, cutting initial latency down to 0.39 seconds, from over a second in the previous generation. Google also says developers can now adjust thinking levels to match the situation, keeping responses faster for simple turns and turning up thinking levels for harder tasks. At high thinking, Google states that the model sits on the Pareto frontier of speed and reasoning quality, with a 79.6% Tau Voice v2 score versus 65.1% for Gemini 3.8 Live. For builders, the implication is that one model can serve both quick answers and multi-step tasks without a separate slow path. Google presents these as its own results, so measure latency on your own network before committing.",
+   "heading": "The interaction steps show which tools the model searched for and loaded",
+   "text": "In Google's example, interaction.steps contains a tool_search_call with function_names, a tool_search_result, and then a function_call. The post notes this helps you debug tool names and descriptions. After the function_call, normal function calling applies: your code runs the function and returns a function_result. Google also says the feature works with prefix caching, because deferred schemas stay out of the prompt prefix and the cached prefix stays stable across turns. Setting defer_loading: true on an mcp_server tool loads that server's tools on demand.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
    ]
   },
   {
-   "heading": "How accurate and quick is Gemini 4 Live Translate?",
-   "text": "Google ran automated benchmarks across 1,500 speech segments spanning 12 language pairs from FLORAS, ACL 60/60, and MCIF. According to the post, Gemini 4 Live Translate sits on the Pareto frontier of translation quality and latency among evaluated models, with the fastest start time, natural voice quality, the highest speaker similarity, and consistent voice output. Google adds that improved echo handling helps keep the model from picking up and re-translating its own speaker audio. The implication for practitioners is that hands-free use on a phone speaker is a design target, not an afterthought. These are Google's reported benchmark results, so test your own language pairs, especially ones with different word order.",
+   "heading": "Client-side retrieval fits custom registries, but adds one round trip per search",
+   "text": "If you have your own registry, an embedding index or per-user permission filters, Google says to declare tool_search with \"execution\": \"client\" and define its parameters. Your application then returns matching function schemas in a function_result. This adds one round trip per search, and tools do not need to be declared upfront, so new tools can be exposed mid-conversation. Google lists support for Gemini 3.6 and later models in the Interactions API, including all Gemini 4 models.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
    ]
   },
   {
-   "heading": "How do you try Gemini 4 Live and Live Translate today?",
-   "text": "Google says you can try these updates today in the Gemini app, Google Translate, and Google AI Studio, or look for them in its upcoming intelligent eyewear launching on December 10. The models are rolling out to the Gemini app, Search, Google Translate, Google Meet, and intelligent eyewear. For developers, the route is Google AI Studio and the Gemini Live API, where Google says developers can access over 2,000 preset voices, custom voice replication, and proactive video. A practical order of work is to open Google AI Studio, audition voices, switch thinking levels on a real call flow, and then move to the Gemini Live API once the prototype behaves as expected.",
+   "heading": "Tool Retrieval has no separate charge, so measure savings against your own traffic",
+   "text": "According to the same post, input and output tokens are billed at the standard rates for the model called. Enabling tool_search adds a small, fixed block of input tokens, and each loaded schema is billed as input for the rest of the conversation. Savings occur when unloaded schemas outweigh loaded ones, which Google says is the usual case for large libraries. Google advises measuring against your own traffic, and notes that frequently used tools can stay undeferred. Google also says deferral helps tool selection stay accurate as a library grows, whereas sending every full schema on each request raises input token counts and adds latency.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
    ]
   },
   {
-   "heading": "What do the 2,000 preset voices and custom voices add?",
-   "text": "According to Google, developers can access over 2,000 preset voices, custom voice replication, and proactive video in Google AI Studio. Google's announcement describes the pair as delivering proactive video, live translation across 70+ languages and over 2,000 expressive voices. The implication for product teams is that voice choice is now a configuration decision rather than a recording project, so a prototype can try several voices before the brand team settles on one. Google says this is available in Google AI Studio, and that the models are rolling out in the Gemini Live API. Treat the exact scope of each feature as something to confirm in Google's documentation before launch.",
+   "heading": "File slicing lets you skim a file cheaply, then re-read only the relevant pages at high resolution",
+   "text": "Google's 23 November 2026 post describes uploading a file once with the Files API and reusing its URI across turns and tool calls. Slicing is available by range, layer, resolution and frame rate, across all Gemini 4 models, and existing file size and page limits still apply. Documents take start_page, end_page, resolution and a page_text or page_image layer. Spreadsheets take sheet_index and visible_cells. Video and audio take start_offset and end_offset. Google's example skims a Word file with page_text, then re-reads one page at high resolution as page_image. LiteLLM reported that slicing cut prompt tokens by 67% for a PDF and 33% for a workbook, and Vercel said text extraction used 14x fewer tokens than rendering the whole PDF. These are partner-reported figures, not guarantees.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    "https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/"
    ]
   },
   {
-   "heading": "What should builders do next?",
-   "text": "Start with the preset voices in Google AI Studio and compare thinking levels on your real scripts. Record time to first audio under your own network conditions, because 0.39 seconds is the figure Google reports for the model. If you ship translation, run the Gemini 4 Live Translate model against your own language pairs rather than relying on the headline of more than 70 languages. Treat custom voice replication and proactive video as a feature to evaluate in the Gemini Live API rather than assume. Re-read Google's announcement before launch, since rollouts to the Gemini app, Search, Google Translate and Google Meet are described as rolling out and details can change.",
+   "heading": "Practical takeaway: defer rarely used tools and slice files before sending them whole",
+   "text": "For agents with large tool libraries, mark rarely used tools with defer_loading: true, keep frequent tools undeferred, and compare token counts on real traffic. Use client-side search if you need permission filtering. For document-heavy agents, skim with text or transcripts first, then request only the pages, sheets or segments that matter. Google's file slicing post says this avoids running LibreOffice, PDF renderers and ffmpeg in your own harness, because the API slices and renders server-side.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    "https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/",
+    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
    ]
   }
  ]
