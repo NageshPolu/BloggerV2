@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-10",
+ "slot": "evening",
+ "kind": "news",
+ "title": "Gemini Agent Goes Global: Minis, Claude 5.5 and What Changed",
+ "description": "Google's Gemini agent for business is expanding globally, adding minis in preview and optional Claude Opus 5.5 and Sonnet 5.5 models for administrators.",
+ "paragraphs": [
+  {
+   "heading": "What changed with the Gemini agent on 9 December 2026?",
+   "text": "Google CEO Sundar Pichai announced on 9 December 2026 that the Gemini agent for business is expanding globally on web and mobile. According to his post, it now works inside Google Workspace, adds coworker agents called minis in preview, and lets administrators opt to include Anthropic's Claude Opus 5.5 and Claude Sonnet 5.5.",
+   "source_urls": [
+    "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+   ]
+  },
+  {
+   "heading": "What is the Gemini agent for business?",
+   "text": "Google introduced the Gemini agent for business in October. Pichai describes it as a single, universal agent for work that has your business context. According to the post, it answers questions, handles knowledge work, creates images and media, and writes and runs code from a single prompt box. It is connected to personal workflows, systems of record and enterprise controls.\n\nGoogle states that it started with enterprise customers because of the high bar for security, governance, privacy and controls. Pichai also said a new personal agent experience for consumers is coming soon, without giving a date.",
+   "source_urls": [
+    "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+   ]
+  },
+  {
+   "heading": "Where can you use the Gemini agent at work?",
+   "text": "The agent is now inside Google Workspace, including Gmail's AI Inbox. Google states that a single click there can start multi-step work, such as drafting replies, pulling data into Sheets, or coordinating schedules with your permission.\n\nIt is not limited to Google's own apps. The post says the agent connects directly across Jira, Microsoft 365, Salesforce, ServiceNow, Slack and more. Google also announced over 20 open-standard partner integrations, and it is bringing Salesforce Data 360, Slack and Tableau into Gemini for business.",
+   "source_urls": [
+    "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+   ]
+  },
+  {
+   "heading": "What are Gemini minis and what can they do?",
+   "text": "Minis are specialized coworker agents, available in preview. According to Google, they can help with repeatable tasks such as onboarding, weekly pipeline reports or launch readiness, with no custom code required.\n\nThere are two types. Personal minis act as private extensions of your own workflow. Team minis handle continuous coordination work across teammates and systems. Both have their own identity, and team minis have their own Workspace accounts so they can collaborate across teams. You can give a mini access to the knowledge it needs for its task.",
+   "source_urls": [
+    "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+   ]
+  },
+  {
+   "heading": "Can you use Claude or OpenAI models in the Gemini agent?",
+   "text": "Yes for Claude, and soon for OpenAI. Google states that, in addition to the Gemini 4 family, your administrator can opt to include Anthropic's Claude Opus 5.5 and Claude Sonnet 5.5 from the day of the announcement. OpenAI models were due to roll out inside the Gemini agent in preview the following week.\n\nGoogle claims that once the OpenAI models are live, Google Cloud will be the only hyperscaler offering the three leading closed source frontier models in a single, unified enterprise AI platform. That is Google's own positioning, not an independent comparison.",
+   "source_urls": [
+    "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+   ]
+  },
+  {
+   "heading": "How does the Gemini agent use company data?",
+   "text": "According to the post, the agent connects to company data across BigQuery, business apps and other clouds without moving files or paying extra transfer fees. In preview, teams can query Databricks and Snowflake in plain language.\n\nGoogle also reports that Knowledge Catalog is enabled by default in preview, so the agent understands business context and sees only authorized records. The company says this delivers answers nearly 4x more accurate, with up to 33% lower latency and up to 75% less token use. The post does not describe the test setup or baseline behind those figures.",
+   "source_urls": [
+    "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+   ]
+  },
+  {
+   "heading": "Which companies are already using it?",
+   "text": "Google names early users from the period since October. Teams at Deloitte Consulting LLP and Pyl.Tech are turning days-long go-to-market and proposal workflows across Outlook, HubSpot and Drive into automated tasks that finish in minutes or overnight. Logitech is onboarding minis like new teammates, with their own inboxes and seats in team chats. AirAsia Next connected Gemini across BigQuery, its code repositories and Workspace in days, turning live data into engineering fixes and ready-to-share reports.\n\nThese are vendor-selected examples, so treat them as illustrations rather than typical results.",
+   "source_urls": [
+    "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+   ]
+  },
+  {
+   "heading": "What should teams check before turning it on?",
+   "text": "These are practical suggestions based on the announcement, not Google guidance. First, separate what is generally offered from what is in preview: minis, Databricks and Snowflake queries, the default Knowledge Catalog and the upcoming OpenAI models are all described as preview features.\n\nSecond, decide which mini should see which data before creating team minis, because they carry their own Workspace accounts. Third, ask your administrator whether third-party models should be enabled for your organisation. Finally, confirm price and plan eligibility with Google, since Pichai's post does not state them, and measure the accuracy and token claims on your own tasks.",
+   "source_urls": [
+    "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+   ]
+  }
+ ]
+}
