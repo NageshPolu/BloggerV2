@@ -2,47 +2,47 @@
  "date": "2026-12-10",
  "slot": "morning",
  "kind": "howto",
- "title": "SuccessFactors People Intelligence: How to Fix Headcount Reporting",
- "description": "Bestseller believed its headcount was about 12,000. SAP reports how SuccessFactors and People Intelligence revealed a higher figure and one trusted view.",
+ "title": "SuccessFactors Headcount Data: How to Get One Trusted Number",
+ "description": "SAP reports Bestseller believed its headcount was about 12,000 until combined data showed more. Define counts once in SuccessFactors People Intelligence.",
  "paragraphs": [
   {
-   "heading": "How do you fix headcount reporting with SuccessFactors People Intelligence?",
-   "text": "According to SAP News on 18 November 2026, fashion company Bestseller did it in layers: SAP SuccessFactors HCM as the trusted people system, People Intelligence in SAP Business Data Cloud to define rules once and apply them everywhere, and role-based views for leaders. The lesson for HR teams: agree what a number means before adding advanced analytics.",
+   "heading": "How do you get one headcount number? Define it once, apply it everywhere",
+   "text": "According to SAP News, Bestseller made SAP SuccessFactors HCM its trusted source of workforce data, then defined governance rules in People Intelligence in SAP Business Data Cloud once and applied them everywhere. Role-based views then give leaders across countries, brands and functions the same basis for decisions.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "Why did Bestseller's headcount numbers disagree?",
-   "text": "SAP reports that Bestseller has more than 50 fashion brands and about 30,000 colleagues in roughly 45 countries. Its products are sold in about 2,800 branded chain stores and about 16,000 multi-brand and department stores. The company believed its headcount was about 12,000, but the real number was higher once the data was brought together.\n\nThe article states that nothing had been falsified and no system had failed. Each system simply counted differently, so the answer to the same question depended on where you asked it. Kristoffer Buur, who leads Global HR and People Technology Initiatives at Bestseller, describes the risk in practical terms: when two leaders reach two different answers, the meeting becomes a decision about the numbers rather than about what to do.\n\nPractitioner implication: if your leadership reviews often open with a dispute about whose figure is right, treat that as a definitions problem first and a dashboard problem second.",
+   "heading": "Why did headcount differ at Bestseller? Each system counted differently",
+   "text": "SAP reports that Bestseller has more than 50 fashion brands and about 30,000 colleagues in roughly 45 countries. Its products are sold in about 2,800 branded chain stores and about 16,000 multi-brand and department stores.\n\nThe company believed its headcount was about 12,000. When the data was brought together, the real number was higher. According to the SAP article, nothing had been falsified and no system had failed: each system simply counted differently.\n\nThat distinction matters. A reporting gap of this kind can exist even when every individual system is doing what it was set up to do, so checking each system on its own would not necessarily reveal it.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "What architecture does a trusted headcount report need?",
-   "text": "The setup SAP describes has three layers, each with a distinct job.\n\nThe first is the people system. SAP SuccessFactors HCM serves as the trusted source of workforce data, covering the employee lifecycle across brands and countries.\n\nThe second is the analytics layer. People Intelligence in SAP Business Data Cloud carries the governance definitions and business context. For Bestseller, that includes retail-specific logic such as store managers, weekly working hours and location hierarchies. These are defined once and then applied everywhere.\n\nThe third is the decision layer: role-based views for leaders across countries, brands and functions.\n\nSAP Consulting contributed product expertise, while the partner Effective People brought knowledge of the SuccessFactors landscape and of Bestseller's data.\n\nPractitioner implication: staff the work with people who understand the business, the data and the technology together, not with a reporting team working alone.",
+   "heading": "What are the layers of a trusted people report? System, rules and views",
+   "text": "The first layer is the people system. In Bestseller's case, SAP SuccessFactors HCM is the trusted source of workforce data.\n\nThe second layer is analytics. People Intelligence in SAP Business Data Cloud holds the governance definitions and business context. SAP names retail-specific logic such as store managers, weekly working hours and location hierarchies. Each is defined once and applied everywhere.\n\nThe third layer is decisions, delivered as role-based views for leaders in different countries, brands and functions.\n\nThe order is useful for any HR team: first settle where the data comes from, then what it means, and only then how each audience sees it.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "What should a leader's workforce dashboard show?",
-   "text": "According to SAP, Bestseller's leaders get a single page showing headcount, working hours, hires, terminations and open positions. Each measure is compared with the previous month and the previous year.\n\nAn early-leavers view tracks terminations by tenure: under 3 months, 3 to 6 months, and 6 to 9 months. Voluntary and involuntary terminations appear separately, and each country has a color-coded termination rate.\n\nThe views also match the role. Retail leaders look at store staffing and hiring, country leaders at growth and turnover in their market, and brand leaders at the workforce behind their brand across countries.\n\nPractitioner implication: start with a short list of measures that leaders can act on, show the trend next to each value, and split early attrition by tenure so that hiring and onboarding problems are easier to locate.",
+   "heading": "How should HR teams write headcount definitions? Start with disputed cases",
+   "text": "This section is our practical advice, not SAP guidance.\n\nList every report that currently produces a headcount figure and note which system feeds it. Then compare how each one treats the cases people argue about, such as leavers in the current month, employees on long leave, rehires, contingent workers and people with more than one assignment.\n\nWrite one definition for each measure, name an owner who can approve changes, and record the date from which the definition applies. Add the rules that are specific to your industry, as Bestseller did for retail.\n\nBefore releasing a new view, reconcile it against the old reports and explain every difference. A leader who understands why a number changed is more likely to rely on it than one who simply sees a new figure.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "What changed once leaders trusted the data?",
-   "text": "SAP reports that conversations moved from debating which number was correct to deciding what to do. Leaders can see seasonal recruiting peaks coming and plan for them. Data quality also improved in a practical way: errors surface faster because leaders flag and fix them instead of presenting figures they know are wrong.\n\nBestseller is building an absence report on the same foundation and plans to add more report types. Buur also says the work is not really about dashboards.\n\nPractitioner implication: visibility is itself a data quality control, so give leaders a clear route to report an error and name an owner who fixes it at the source.",
+   "heading": "Why does this matter before AI? SAP ties HCM to trusted workforce data",
+   "text": "In its announcement of the SAP SuccessFactors 2H 2026 release, SAP states that the organizations that lead will not be the ones with the most AI, but the ones that understand their people, their skills and how work really gets done.\n\nSAP describes the release as a next step toward Autonomous HCM, bringing together agentic AI, trusted workforce data and HR applications. It names three pillars: automating the HR function to release capacity from administrative work, redesigning how tasks, workflows, roles and teams are structured across people and AI, and reinventing how organizations recruit, develop, move and reward people. SAP says the vision comes to life through Joule Assistants working together across SAP applications in a single workspace, Joule Work.\n\nOur reading: if two reports disagree on how many people you employ, resolve that before relying on any assistant that draws on the same workforce data.",
    "source_urls": [
-    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+    "https://news.sap.com/2026/10/sap-successfactors-2h-2026-release/"
    ]
   },
   {
-   "heading": "What should HR teams do first?",
-   "text": "Buur's choice, as SAP tells it, was to start with the foundation rather than with AI or prediction models. The following checklist is our practical reading of the story, not SAP guidance.\n\nFirst, list every system and report that produces a headcount figure. Second, write one definition for headcount, hires, terminations and open positions, including how you treat the cases your industry argues about. Third, confirm which system is the source of record. Fourth, encode the definitions once in the analytics layer. Fifth, release role-based views to a small group of leaders and collect the errors they find.\n\nThis is one customer's account published by SAP, so check product scope, licensing and effort against your own landscape before you plan a rollout.",
+   "heading": "What should you do this week? Run a headcount comparison",
+   "text": "As a practical takeaway, pull the headcount for the same date from your HR system, payroll and your management report. If the figures differ, document the rule behind each one before changing any dashboard. This gives you a concrete list of definitions to agree and a clear starting point for People Intelligence or any other analytics layer. Bestseller's story is a single customer account published by SAP, so confirm product scope and licensing for your own landscape.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
