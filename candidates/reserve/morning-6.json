@@ -1,0 +1,51 @@
+{
+ "date": "YYYY-MM-DD",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "SAP Success Plans: How HR Teams Can Plan Joule AI Adoption",
+ "description": "SAP's December 2026 services update sets six AI adoption stages and adds skills-based organization services for HR teams. Here is how to plan around them.",
+ "paragraphs": [
+  {
+   "heading": "How can HR teams use SAP success plans to adopt Joule AI?",
+   "text": "According to a 9 December 2026 SAP News Center article by Uwe Grigoleit, success plans can guide AI adoption in six stages, from getting started to operating AI reliably. For HR, SAP names new skills-based organization services and the talent intelligence hub. The practical approach is to choose one HR use case, then work through the stages with governance in place first.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  },
+  {
+   "heading": "What changes in SAP Services and Support?",
+   "text": "SAP states that Services and Support is becoming simpler and more integrated into its cloud solutions, with success plans acting as the outcome-based adoption layer. The Foundational Success Plan is included with the product and is meant to give every customer a backbone for value realization. The Advanced Success Plan and Max Success Plan add outcome-based services that can guide customers from a first use case to measurable business value, with governance to sustain it at scale.\n\nSAP also reports that customers with an Advanced or Max Success Plan can adopt AI at a significantly higher rate than cloud customers without a success plan. The article gives no percentage for that difference, so treat it as a direction rather than a benchmark for a business case.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  },
+  {
+   "heading": "What are the six stages of SAP's AI adoption path?",
+   "text": "SAP's path starts with Get started, which covers finding where AI creates value through orientation, use case navigation and an architecture point of view. Build your plan puts strategy and governance in place before scaling, including trust and compliance, an AI center of excellence and change management. Activate brings Joule, embedded AI and AI agents live with readiness checks and guided activation. Extend and innovate fits agents to your own processes, from process fit analysis to agent design. Transform aligns AI with a clean core and the target architecture. Operate runs AI reliably and keeps consumption under control, including AI unit consumption planning.\n\nAccording to SAP, the path covers all 129 standard AI agents and 72 Joule Assistants it has released. New AI agent governance services are intended to build visibility and controls in from the start.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  },
+  {
+   "heading": "What does the update offer HR teams moving to skills?",
+   "text": "SAP states that HR teams navigating the shift to skills-based talent models can get new skills-based organization services and the talent intelligence hub. The article does not describe the scope of those services or say which success plan each one requires, so confirm both with your SAP contact before planning around them.\n\nAs a practical implication, an HR team can prepare by listing the roles where skills information matters most, naming an owner for skills data, and deciding which decisions, such as internal moves or development planning, the first phase should support. Agreeing that scope early makes a services conversation more specific.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  },
+  {
+   "heading": "Which service and licensing details should HR check first?",
+   "text": "SAP's article lists several entry points, and each applies to a defined group. Foundational Success Plan customers can book a continuous quality check through a self-service experience in SAP for Me. SAP Cloud ERP Private customers can activate up to three Joule Assistants at no charge. Organizations migrating from SAP ECC or SAP S/4HANA on-premise can have Joule activated at no additional cost during the migration. These offers are described for those groups, so do not assume they apply to an SAP SuccessFactors subscription on its own.\n\nOn professional services, SAP says the portfolio is being reorganized around six transformation journeys: New Implementation, Conversion, Migration, Upgrade, Optimization, and Data Management & Transformation. Twenty-eight new engagements are available, and more than 50 existing offerings will be retired in January 2027. If you have a services engagement planned, check whether it is affected.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  },
+  {
+   "heading": "What should HR teams do next with this update?",
+   "text": "The following steps are practical implications for practitioners rather than SAP instructions. First, confirm which success plan your organization holds. Second, pick one HR process with a measurable problem and record its current baseline. Third, agree governance, including who reviews AI outputs that affect people, before activation. Fourth, ask how AI unit consumption will be planned and monitored for the use case. Fifth, review any services engagement scheduled for 2027 against the new portfolio. Finally, set a review point after activation so the team can decide whether to extend, adjust or stop based on its own results.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  }
+ ]
+}
