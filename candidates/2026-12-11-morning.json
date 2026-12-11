@@ -2,12 +2,12 @@
  "date": "2026-12-11",
  "slot": "morning",
  "kind": "howto",
- "title": "SuccessFactors Joule Agents: What's New for Payroll and HR in Q3",
+ "title": "SuccessFactors AI for Payslips, Calibration and Audit Logs: How-To",
  "description": "SAP's Q3 2026 AI highlights list new HR agents for payroll, pay, performance and audits, with four HR assistants reaching general availability in phases.",
  "paragraphs": [
   {
-   "heading": "What is new for HR in SAP's Q3 2026 Joule release?",
-   "text": "According to SAP's AI release highlights published on 26 October 2026, Q3 added agents across four HR assistants: HR Service, HR Operations, Performance and Goals, and HR System. They cover tasks such as explaining pay statements, recommending salary increases, checking rating consistency and querying audit logs. SAP states that general availability for all four assistants is underway in a phased approach.",
+   "heading": "What can SuccessFactors AI do for payslips, calibration and audits?",
+   "text": "According to SAP's 26 October 2026 AI release highlights, new Q3 agents explain pay statements, flag potential rating inconsistencies around calibration and query SAP SuccessFactors audit logs in natural language. They sit in four HR assistants (HR Service, HR Operations, Performance and Goals, HR System), whose general availability SAP states is underway in a phased approach.",
    "source_urls": [
     "https://news.sap.com/2026/10/ai-release-highlights-q3-2026/"
    ]
