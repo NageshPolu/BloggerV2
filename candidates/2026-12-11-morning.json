@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-11",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "SuccessFactors Joule Agents: What's New for Payroll and HR in Q3",
+ "description": "SAP's Q3 2026 AI highlights list new HR agents for payroll, pay, performance and audits, with four HR assistants reaching general availability in phases.",
+ "paragraphs": [
+  {
+   "heading": "What is new for HR in SAP's Q3 2026 Joule release?",
+   "text": "According to SAP's AI release highlights published on 26 October 2026, Q3 added agents across four HR assistants: HR Service, HR Operations, Performance and Goals, and HR System. They cover tasks such as explaining pay statements, recommending salary increases, checking rating consistency and querying audit logs. SAP states that general availability for all four assistants is underway in a phased approach.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/ai-release-highlights-q3-2026/"
+   ]
+  },
+  {
+   "heading": "How do Joule assistants and Joule agents work together?",
+   "text": "SAP describes Joule as its portfolio-wide AI engagement layer. In the model the article sets out, Joule Work is the user interface: people say what they want to achieve, and Joule Work selects the Joule Assistant suited to the job. The assistant acts as a domain expert and orchestrates specialised Joule Agents that execute the tasks.\n\nSAP says those agents use business context and data, respect established authorizations and maintain audit trails. People set the direction, assistants coordinate agents, and agents carry out the work with oversight and governance. For an HR team, the practical reading is that an assistant is the unit to plan around, while each agent is a task to test.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/ai-release-highlights-q3-2026/"
+   ]
+  },
+  {
+   "heading": "Which Joule agent explains payslips and handles leave requests?",
+   "text": "The HR Service Assistant is aimed at resolving routine employee requests conversationally, without creating a case each time. SAP reports that it draws on six agents released in Q3. The Payroll Explanation Agent clarifies pay statements. The Time Sheet Service Agent and Time Off Service Agent guide employees through submitting timesheets and creating compliant leave requests. The HR Knowledge Agent gives cited, policy-grounded answers, the HR Service Orchestration Agent resolves requests through self-service or routes them to a specialist agent, and the HR Workflow Accelerator Agent identifies and resolves delays in stalled processes.\n\nSAP's estimated benefits are a 24% increase in case deflection to self-service, a 26% reduction in time to resolution and a 40% reduction in queries needing Tier 2 or higher intervention.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/ai-release-highlights-q3-2026/"
+   ]
+  },
+  {
+   "heading": "What does the Compensation Guidance Agent do in HR Operations?",
+   "text": "SAP states that the Compensation Guidance Agent recommends policy-aligned salary increases based on performance, compensation and skills data. It sits in the HR Operations Assistant alongside five other agents released in Q3. The Position Optimization Agent helps managers find, edit and create positions, and the Job Change Request Agent translates their intent into job changes. The Employee Data Integration Agent resolves data inconsistencies, while the Job Architecture Maintenance Agent and Skills Governance Agent help keep role–skill mappings current and skills data clean.\n\nSAP estimates a 39% reduction in data errors, a 20% reduction in HR transactional work and a 25% reduction in manager time on core HR workflows.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/ai-release-highlights-q3-2026/"
+   ]
+  },
+  {
+   "heading": "How can Joule agents support performance reviews and calibration?",
+   "text": "The Performance and Goals Assistant gained three agents in Q3, according to SAP. The Goal Creation Agent generates SMART performance goals grounded in strategy and role context. The Goal Progress Agent tracks completion in real time and flags risks before deadlines are missed. The Calibration Equity Agent identifies potential inconsistencies in performance ratings before or during calibration.\n\nSAP's estimates for this assistant are a 21.4% reduction in review completion time and a 30% reduction in manual decision-making effort for managers.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/ai-release-highlights-q3-2026/"
+   ]
+  },
+  {
+   "heading": "Can Joule query SuccessFactors audit logs and fix permissions?",
+   "text": "Yes, as SAP describes it. The HCM Audit Agent enables natural language queries of SAP SuccessFactors audit logs. The Role-Based Permissions Agent queries user access, helps fix permission issues and automates secure access resolution. The Configuration Transport Agent discovers, bundles and securely migrates configuration changes across tenants. All three belong to the HR System Assistant, which SAP says automates low-risk tasks and guides higher-risk changes.\n\nThe published estimates are a 70% reduction in configuration transport effort, a 90% reduction in time spent generating audit reports and a 90% reduction in permission incident resolution costs.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/ai-release-highlights-q3-2026/"
+   ]
+  },
+  {
+   "heading": "How should HR teams prepare for these Joule agents?",
+   "text": "The following steps are practical implications for practitioners, not SAP instructions. First, confirm availability for your own tenant, because SAP describes a phased rollout and its HR summaries give no phase dates. Second, pick one assistant tied to a measurable pain point, such as pay statement queries or calibration preparation. Third, record your current baseline before any pilot, since the percentages above are SAP's estimates rather than results for your organisation. Fourth, check the policies, role–skill mappings and permissions the agents would rely on. Finally, decide who reviews recommendations that affect pay, ratings or access before anyone acts on them.",
+   "source_urls": [
+    "https://news.sap.com/2026/10/ai-release-highlights-q3-2026/"
+   ]
+  }
+ ]
+}
