@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-14",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "How to Activate Joule AI Agents: SAP's Six Stages for HR Teams",
+ "description": "SAP sets out six stages to activate and run Joule AI agents through its success plans, covering 129 standard agents. What HR teams should check first.",
+ "paragraphs": [
+  {
+   "heading": "How do you activate Joule AI agents? Follow six stages",
+   "text": "SAP's answer is a guided path: find value, plan, activate, extend, transform and operate. According to SAP's 9 December 2026 article, success plans can provide this path from first use case to reliable daily operations.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  },
+  {
+   "heading": "What did SAP announce about Joule AI adoption?",
+   "text": "In a SAP News Center article dated 9 December 2026, Dr. Uwe Grigoleit, senior vice president for Customer Evolution & Portfolio at SAP, states that SAP Services and Support is becoming simpler and more integrated into cloud solutions. Success plans take the role of an outcome-based adoption layer across SAP solutions.\n\nThree levels matter here. The Foundational Success Plan is included with the product and gives every customer a backbone for value realisation. The Advanced Success Plan and Max Success Plan add outcome-based services, with governance and structure to guide customers from a first use case to measurable business value. SAP also states that customers with an Advanced or Max plan can adopt AI at a significantly higher rate than cloud customers without a success plan. The article gives no figure for that difference.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  },
+  {
+   "heading": "Which steps come before you switch on an AI agent?",
+   "text": "The first two stages happen before anything goes live. Get started means finding where AI creates value, with orientation, use case navigation and an architecture point of view. Build your plan means putting strategy and governance in place before scaling, covering AI strategy, trust and compliance, an AI center of excellence and change management.\n\nFor an HR team, the practical implication is to name the process you want to improve before naming the agent. Pick one use case with an owner, agree how you will judge the result, and involve the people responsible for data protection and change management early. These suggestions are our reading for practitioners, not SAP instructions.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  },
+  {
+   "heading": "How are Joule agents activated and extended?",
+   "text": "The third stage, Activate, brings Joule, embedded AI and AI agents live with readiness checks and guided activation. SAP says this includes SAP-managed Joule migration and hybrid AI agent activation.\n\nThe fourth stage, Extend and innovate, fits agents to an organisation's own processes, from process fit analysis to agent design, with guidance and technical assistance for extending AI agents. The fifth, Transform, aligns AI with a clean core and the target architecture.\n\nSAP states that the path covers all 129 standard AI agents and 72 Joule Assistants it has released. Those totals span SAP's portfolio, so they are not a count of HR agents.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  },
+  {
+   "heading": "How do you govern agents and control AI unit consumption?",
+   "text": "The sixth stage, Operate, is about running AI reliably and keeping consumption under control, including AI unit consumption planning. SAP also reports new AI agent governance services that help build visibility and controls in from the start, so AI can scale without creating unnecessary operational, security or compliance risk.\n\nA practical step for HR is to ask who reviews agent activity, who can pause an agent, and which budget carries AI unit use. Settle those answers before a pilot expands to more countries or employee groups.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  },
+  {
+   "heading": "What does the update mean for SuccessFactors HR teams?",
+   "text": "SAP says HR teams navigating the shift to skills-based talent models can get new skills-based organization services and the talent intelligence hub. The article does not set out what those services include or how they are priced, so SuccessFactors customers should ask their SAP contact which of them apply to their contract and plan level.\n\nSAP also notes that many organisations run hybrid environments for extended periods while they modernise ERP, integration, HR or spend management. Its latest additions aim to help customers use AI-powered capabilities while the landscape is still in transition.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  },
+  {
+   "heading": "What else changes, including professional services?",
+   "text": "SAP has reorganised professional services around six transformation journeys: New Implementation, Conversion, Migration, Upgrade, Optimization, and Data Management and Transformation. It reports twenty-eight new, clearly scoped engagements, and states that more than 50 existing offerings will be retired in January 2027.\n\nCustomers on the Foundational Success Plan can now book a continuous quality check through a self-service experience in SAP for Me. Success plan customers using SAP Cloud ALM can have Joule embedded in that solution at no additional cost.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  },
+  {
+   "heading": "What should HR and HRIS teams do next?",
+   "text": "Treat this as a checklist, clearly labelled as practitioner advice. Confirm which success plan your organisation holds. Map one HR use case to the six stages and note where you are stuck. Ask whether any professional service engagement you rely on is among those being retired. Agree governance and AI unit planning before activation, not after. Finally, request written confirmation of what your plan includes, because the announcement is a portfolio overview rather than a contract description.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
+   ]
+  }
+ ]
+}
