@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-14",
+ "slot": "evening",
+ "kind": "howto",
+ "title": "Gemini Transcribe 1: Benchmarks, Languages and How to Use It",
+ "description": "Google's Gemini Transcribe 1 handles recordings up to eight hours long and supports 93 languages. See benchmarks, the Live model and how to start.",
+ "paragraphs": [
+  {
+   "heading": "What is Gemini Transcribe 1 and how do you use it?",
+   "text": "Gemini Transcribe 1 is Google's new speech-to-text model for recorded audio up to eight hours long. Its sibling, Gemini Transcribe Live 1, handles real-time streaming. According to Google's announcement of 10 December 2026, developers can start using both today through Google AI Studio and the Gemini API.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+   ]
+  },
+  {
+   "heading": "What is the difference between Transcribe 1 and Transcribe Live 1?",
+   "text": "The two models target two different jobs. Google describes Gemini Transcribe Live 1 as built for real-time streaming, cascaded voice agents and live phone calls on 8kHz telephony, with stronger recognition of short, noisy spoken replies and alphanumerics. Gemini Transcribe 1 is built for batch transcription of pre-recorded audio, with word-level timestamps and multi-speaker separation.\n\nBoth accept up to 1,000 custom terms to improve recognition of specialised vocabulary. Google says these are its first Gemini Audio models to use a new naming system.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+   ]
+  },
+  {
+   "heading": "How accurate is Gemini Transcribe 1 on benchmarks?",
+   "text": "Google reports results from external benchmarks. On Artificial Analysis, Gemini Transcribe 1 achieves a 2.2% word error rate (WER) on non-streaming audio, down from 2.6%. Gemini Transcribe Live 1 reaches a 2.6% streaming WER, which Google lists as third overall. Lower is better for this measure.\n\nOn Voice Arena, Google says Transcribe Live 1 ranks first for streaming on both WER and entity accuracy, and third for pre-recorded audio. It also states that both models improve on Gemini 3.5 Transcribe Live and Gemini 3.5 Transcribe on Artificial Analysis. These figures come from the vendor's post, so test them on your own audio.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+   ]
+  },
+  {
+   "heading": "How many languages does Gemini Transcribe support?",
+   "text": "Gemini Transcribe Live 1 supports 88 languages and Gemini Transcribe 1 supports 93 languages. On the FLEURS benchmark, Google reports consistently low word error rates across 25 major languages, with 19 of them below 5% WER or character error rate.\n\nThe models also identify and return language tags for the spoken audio. According to Google, this lets downstream applications skip manual language selection, route calls, pick regional formatting and trigger regional compliance workflows. On Voice Arena, Transcribe Live 1 also leads across all seven evaluated accents for WER and entity accuracy, the post states.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+   ]
+  },
+  {
+   "heading": "Can it handle noisy phone calls and voice agents?",
+   "text": "That is the main target of the Live model. Google describes contact and support centres as the hard case: compressed 8kHz phone audio, background chatter and callers who answer with a quick yes or a few words. It says Gemini Transcribe Live 1 keeps up with rapid voice-agent turn-taking without cutting speakers off early, and captures alphanumeric account codes as they are spoken.\n\nOn the Simple Voice Queries streaming benchmark across 12 locales, the company reports that it leads competitors and outperforms Gemini 3.5 Transcribe Live in real-world audio conditions, staying close to its clean-speech accuracy.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+   ]
+  },
+  {
+   "heading": "How long can a recording be, and how fast is it?",
+   "text": "Gemini Transcribe 1 can process continuous audio up to 8 hours long. Google says it handles pre-recorded audio about 30% faster than Gemini 3.5 Transcribe. Its demonstration transcribes a recording of 6 hours and 37 minutes in one request, with word-level timestamps.\n\nGoogle names meetings, earnings calls and podcasts as typical long recordings. Word-level timestamps let teams build synced captions, subtitle alignment and compliance review tools out of the box.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+   ]
+  },
+  {
+   "heading": "How do you get started and what should you test?",
+   "text": "Developers can start in Google AI Studio or call the Gemini API, and Google says business customers can access the models through Gemini. The company also says the updates are rolling out in the Gemini app and on YouTube. The announcement does not state pricing, so check Google's current price list before budgeting.\n\nThese are practical suggestions, not Google guidance. Choose the Live model for conversations happening now and the batch model for files. Build a small test set from your own calls or meetings, including accents, background noise and product names. Add your hardest terms to the custom vocabulary, then compare the output with and without it. Finally, check account numbers and medication names by hand, because a single wrong character can change the meaning of a record.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+   ]
+  }
+ ]
+}
