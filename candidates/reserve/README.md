@@ -4,3 +4,4 @@ then push with the exact message `Publish reviewed candidate <today> <slot>`. Al
 (fresh sources, figures present, duplicates, independent review); if one fails closed, try the next reserve.
 Sources must be within 60 days of publication: replace a reserve whose source is older. Delete a reserve after it is published.
 Reserves: morning-1 (SF 2H 2026 release), morning-2 (Atlas Copco skills), morning-3 (2H 2026 Joule Assistants; source 2026-10-12, stale after 2026-12-11), morning-4 (Gartner Peer Insights recruiting Customers' Choice; source 2026-11-18, stale after 2027-01-17), evening-2 (Gemini API token savings), evening-3 (Spring AI agents on Bedrock; source 2026-11-11, stale after 2027-01-10). morning-6 (SAP success plans AI adoption; source 2026-12-09, stale after 2027-02-07).
+morning-7 (SAP entry-level judgment skills; source 2026-11-05, stale after 2027-01-04). morning-6 shares its source with the 2026-12-14 morning post.

@@ -1,0 +1,58 @@
+{
+ "date": "PLACEHOLDER",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "New-Hire Judgment Skills: How HR Can Coach Them as AI Spreads",
+ "description": "SAP News reports nearly 69% of organizations say AI is widening employee duties. How HR can coach new hires in judgment, trust and rapid learning.",
+ "paragraphs": [
+  {
+   "heading": "How can HR build early-career judgment in the AI era?",
+   "text": "Train for three things: judgment, trustworthy work and rapid learning. According to a SAP News article of 5 November 2026 by Lara Albert, CMO for SAP SuccessFactors, these matter more than simply knowing how to use AI.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+   ]
+  },
+  {
+   "heading": "Why has the entry-level job changed?",
+   "text": "According to the SAP News article, early-career roles long relied on gradual, hands-on learning: sitting in meetings, preparing briefing materials, compiling inputs for reports and shadowing customer conversations. Those moments helped young professionals build judgment through repetition.\n\nMany such tasks can now be completed in minutes with AI, so work that once filled weeks of onboarding is compressed into hours. Albert reports that recent SAP research found nearly 69% of organizations saying AI is expanding employees' day-to-day responsibilities, while more than half say workforce upskilling and reskilling is not keeping pace with AI adoption. The result is higher expectations and less time to build confidence.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+   ]
+  },
+  {
+   "heading": "Why is AI fluency not enough for new hires?",
+   "text": "Albert states that knowing how to use AI is quickly becoming table stakes. The article notes that 86% of students report using AI in their studies, so AI use alone will not differentiate candidates. Judgment will: how someone frames a problem, tests assumptions and turns a draft into something others can use.\n\nBefore sharing AI-assisted work, the article suggests asking four questions. What problem am I solving? What might be missing or incorrect? What feels unclear or risky? What should happen next? HR teams can place these four questions into onboarding checklists and manager one-to-ones, then ask new hires to answer them in writing for one real assignment each week during their first months.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+   ]
+  },
+  {
+   "heading": "How can new employees make AI-assisted work trustworthy?",
+   "text": "The article argues that as AI speeds up production, trust becomes a constraint, and trust determines how much responsibility someone is given early in a career. A new employee's role is to validate AI output rather than accept it: check that numbers are accurate, sources credible, nothing is missing and the result fits how the company operates.\n\nTransparency counts too. Albert recommends saying that AI was used for a draft, what was verified and what remains uncertain. In practice, that means checking a metric before it reaches a dashboard, confirming details before sending a customer email and testing assumptions before sharing a recommendation. Managers can ask for that short verification note with any important deliverable.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+   ]
+  },
+  {
+   "heading": "How does rapid learning become a competitive advantage?",
+   "text": "The article describes every task as a chance to refine how you think, whether it is a follow-up email, a slide, a support ticket or a report. People who progress fastest seek input early, reflect on outcomes and apply lessons immediately.\n\nIt proposes a simple loop: what decision did I make, why, what worked or did not, and what will I do differently next time? Albert states that this converts experience into judgment faster and prevents AI from becoming a crutch.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+   ]
+  },
+  {
+   "heading": "What should HR teams do to support entry-level hires?",
+   "text": "The following steps are practical implications for practitioners, not SAP instructions. First, rewrite entry-level role profiles to name judgment, verification and learning habits, not only tool use. Second, replace some of the routine practice that AI removed with reviewed case exercises, where a new hire explains a recommendation and its risks. Third, give managers a regular slot to discuss decisions, not just deliverables. Fourth, agree when employees should pause and ask, such as when a figure looks wrong or a customer message feels off.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+   ]
+  },
+  {
+   "heading": "Has the entry-level job disappeared?",
+   "text": "No, according to Albert, though roles may be fewer and harder to secure. Those that exist are shifting toward earlier responsibility as AI compresses execution time. The practical takeaway for HR is to measure early-career progress by the quality of judgment people show, the trust their work earns and how quickly they learn from each assignment.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+   ]
+  }
+ ]
+}
