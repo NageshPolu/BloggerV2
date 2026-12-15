@@ -2,56 +2,56 @@
  "date": "2026-12-15",
  "slot": "evening",
  "kind": "howto",
- "title": "Spring AI Agents on Amazon Bedrock: A Java How-To Guide",
- "description": "How Java teams can build agents with Spring AI and Amazon Bedrock AgentCore: prerequisites, the travel assistant, multi-agent document processing and patterns.",
+ "title": "Gemini 4 Live Voice Model: 0.39s Latency and How to Try It",
+ "description": "Gemini 4 Live cuts initial latency to 0.39 seconds and scores 79.6% on Tau Voice v2. See what changed, the 70+ languages and where to try it today.",
  "paragraphs": [
   {
-   "heading": "How do Java teams build AI agents with Spring AI and Amazon Bedrock?",
-   "text": "According to an AWS Machine Learning Blog post published on 11 November 2026, Java teams can build autonomous AI agents that plan, call tools and APIs, and maintain context across multi-turn conversations by combining Spring AI with Amazon Bedrock and the spring-ai-agentcore library. The walkthrough covers two deployable systems: a single-agent travel assistant and a multi-agent intelligent document processing system.",
+   "heading": "Is Gemini 4 Live faster than Gemini 3.8 Live?",
+   "text": "Yes. According to Google's 2 December 2026 announcement, Gemini 4 Live is more than 3x faster than Gemini 3.8 Live, cutting initial latency down to 0.39 seconds from over a second. At high thinking it reaches a 79.6% Tau Voice v2 score, up from 65.1% on Gemini 3.8 Live. Companion model Gemini 4 Live Translate covers more than 70 languages.",
    "source_urls": [
-    "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
    ]
   },
   {
-   "heading": "What do you need before starting the Spring AI and AgentCore walkthrough?",
-   "text": "The AWS post lists these prerequisites: JDK 21 (required), Spring Boot 4.1 with Spring AI 2.0 and spring-ai-agentcore 2.0, Maven 3.9+, Node.js 18+ for the React frontend, Terraform 1.5+, Docker with Buildx for multi-architecture builds, AWS Command Line Interface (AWS CLI) v2 configured with credentials, and an AWS account. Check these versions against your build before you clone anything, because the post pins Spring Boot and Spring AI versions together.",
+   "heading": "What did Google announce with Gemini 4 Live and Live Translate?",
+   "text": "Google announced two real-time audio models together. According to its post, they build on the capabilities of Gemini 3.8 Live and Gemini 3.5 Live Translate and deliver faster and more natural real-time interactions. Google describes the pair as delivering proactive video, live translation across 70+ languages and over 2,000 expressive voices. Gemini 4 Live is the conversational voice model. Gemini 4 Live Translate is the speech translation model. Both are rolling out in Google AI Studio and the Gemini Live API.",
    "source_urls": [
-    "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
    ]
   },
   {
-   "heading": "What makes a system an agent rather than a chat call or a RAG app?",
-   "text": "AWS says a chat completion call can generate text, but it cannot decide what to do next, reach into external systems, or remember what happened yesterday. An agent unites three capabilities: planning, tool use and memory. In the post's words, a Retrieval Augmented Generation (RAG) application has limited tool use (retrieval) but no planning loop, while an agent operates in a goal-directed loop until the task is complete or it determines it cannot proceed. Use this test before you label a feature an agent in design reviews.",
+   "heading": "How fast is Gemini 4 Live for voice agents?",
+   "text": "Google reports that Gemini 4 Live is more than 3x faster than Gemini 3.8 Live, cutting initial latency down to 0.39 seconds, from over a second in the previous generation. Google also says developers can now adjust thinking levels to match the situation, keeping responses faster for simple turns and turning up thinking levels for harder tasks. At high thinking, Google states that the model sits on the Pareto frontier of speed and reasoning quality, with a 79.6% Tau Voice v2 score versus 65.1% for Gemini 3.8 Live. For builders, the implication is that one model can serve both quick answers and multi-step tasks without a separate slow path. Google presents these as its own results, so measure latency on your own network before committing.",
    "source_urls": [
-    "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
    ]
   },
   {
-   "heading": "What is the architecture of the Spring AI travel assistant?",
-   "text": "AWS recommends the travel assistant as the starting point. It is a single autonomous agent with tool calling for weather lookups and itinerary search, streaming responses, conversation memory, and resilience patterns. The post says it runs a single Spring Boot application with two entry points, the /invocations and /ping contract required by AgentCore runtime. Spring AI orchestrates calls to Amazon Bedrock through the Converse API and resolves tool invocations locally inside the same process, and Server-Sent Events stream tokens to the client as they are generated. AgentCore memory supplies short-term context within a session and long-term context across sessions, so the agent retains conversation history without external state management.",
+   "heading": "How accurate and quick is Gemini 4 Live Translate?",
+   "text": "Google ran automated benchmarks across 1,500 speech segments spanning 12 language pairs from FLORAS, ACL 60/60, and MCIF. According to the post, Gemini 4 Live Translate sits on the Pareto frontier of translation quality and latency among evaluated models, with the fastest start time, natural voice quality, the highest speaker similarity, and consistent voice output. Google adds that improved echo handling helps keep the model from picking up and re-translating its own speaker audio. The implication for practitioners is that hands-free use on a phone speaker is a design target, not an afterthought. These are Google's reported benchmark results, so test your own language pairs, especially ones with different word order.",
    "source_urls": [
-    "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
    ]
   },
   {
-   "heading": "How does the multi-agent document processing system work?",
-   "text": "The second system routes documents through five specialist agents: Lawyer, Mortgage, Insurance, Tax, and General. A ClassifierAgent reads each document and forwards it to the appropriate specialist, and the specialist extracts structured JSON with confidence scores using the multimodal Converse API of Amazon Bedrock. A rules engine evaluates Spring Expression Language (SpEL) expressions from application.yml against the extraction. ALERT or BLOCK severity rules dispatch through the AlertService, and low-confidence documents go to human review. AWS describes the full pipeline as having 11 stages, from a runtime gateway with authentication and rate limiting through input guardrails to a grounded answer.",
+   "heading": "How do you try Gemini 4 Live and Live Translate today?",
+   "text": "Google says you can try these updates today in the Gemini app, Google Translate, and Google AI Studio, or look for them in its upcoming intelligent eyewear launching on December 10. The models are rolling out to the Gemini app, Search, Google Translate, Google Meet, and intelligent eyewear. For developers, the route is Google AI Studio and the Gemini Live API, where Google says developers can access over 2,000 preset voices, custom voice replication, and proactive video. A practical order of work is to open Google AI Studio, audition voices, switch thinking levels on a real call flow, and then move to the Gemini Live API once the prototype behaves as expected.",
    "source_urls": [
-    "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
    ]
   },
   {
-   "heading": "Which agent collaboration patterns does the post use?",
-   "text": "The post uses router, evaluator and an optional parallel fan-out pattern. The router examines the incoming request and routes it to the appropriate specialist, and AWS says it holds no domain logic and is a dispatch layer only. The evaluator passes specialist findings through a rules engine that applies configurable business rules. Parallel fan-out is an optional extension: the base solution implements the router and evaluator patterns, and the batch endpoint processes documents sequentially. AWS says that with fan-out, wall-clock time for the combined analysis is bounded by the slowest single agent call rather than the sum of all calls.",
+   "heading": "Who can use custom voice replication?",
+   "text": "According to Google, custom voice replication is available to Tier 3 projects in the Gemini API, backed by verbal consent verification and safety guardrails. Google positions it for teams building with Gemini 4 Live who have a signature brand voice. It also invites developers to browse and audition over 2,000 expressive voices in Google AI Studio. If your project is not yet on Tier 3, the preset voices are the available starting point. The implication is that brand voice work needs access and consent steps planned before launch, and that the verbal consent requirement belongs in your product design from the start.",
    "source_urls": [
-    "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
    ]
   },
   {
-   "heading": "What should Java teams take away from this walkthrough?",
-   "text": "Start with the single-agent travel assistant, as AWS recommends, and confirm your toolchain matches the listed versions. Keep tools as @Tool annotated methods and map structured output to Java records, which the post lists among the shared architecture elements. Put business rules in configuration so that ALERT and BLOCK decisions are reviewable, and route low-confidence results to human review. Finally, deploy through the same Terraform and container workflow you already use, since the post provides modular Terraform and an ARM64 container image optimized for AWS Graviton.",
+   "heading": "What should builders do next?",
+   "text": "Start with the preset voices in Google AI Studio and compare thinking levels on your real scripts. Record time to first audio under your own network conditions, because 0.39 seconds is the figure Google reports for the model. If you ship translation, run the Gemini 4 Live Translate model against your own language pairs rather than relying on the headline of more than 70 languages. Plan for Tier 3 access early if a brand voice matters, and treat proactive video as a feature to evaluate in the Gemini Live API rather than assume. Re-read Google's announcement before launch, since rollouts to the Gemini app, Search, Google Translate and Google Meet are described as rolling out and details can change.",
    "source_urls": [
-    "https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
    ]
   }
  ]
