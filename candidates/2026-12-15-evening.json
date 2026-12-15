@@ -7,7 +7,7 @@
  "paragraphs": [
   {
    "heading": "How can Amazon Bedrock cut your AI costs after re:Invent 2026?",
-   "text": "AWS says two gated-preview features target runaway AI spend: Amazon Bedrock Gateway, which sets dollar budgets per user and group, and smart routing, which sends each request to the model with the right price and performance balance. According to AWS's 14 December 2026 re:Invent recap, early results show comparable quality at 40 to 50% lower inference cost than always using the most capable model.",
+   "text": "AWS says two gated-preview features target runaway AI spend: Amazon Bedrock Gateway, which sets dollar budgets per user and group, and smart routing, which sends each request to the model with the right price and performance balance. According to AWS's re:Invent 2026 recap, early results show comparable quality at 40 to 50% lower inference cost than always using the most capable model.",
    "source_urls": [
     "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/"
    ]
