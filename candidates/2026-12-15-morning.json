@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-15",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "Employee Central Payroll Rollout: How CDG Unified 16 Entities",
+ "description": "SAP reports ComfortDelGro moved more than 13,400 employees in 16 entities onto SuccessFactors and Employee Central Payroll. What HR teams can learn.",
+ "paragraphs": [
+  {
+   "heading": "How did ComfortDelGro unify HR and payroll on SuccessFactors?",
+   "text": "According to SAP's 5 November 2026 announcement, ComfortDelGro (CDG), a multi-modal transport operator, brought more than 13,400 corporate employees across 16 entities onto a common people platform in an 18-month program. It spans more than 10 modules across SAP SuccessFactors, SAP Concur and SAP Employee Central Payroll.",
+   "source_urls": [
+    "https://news.sap.com/sea/2026/11/comfortdelgro-drives-onecdg-vision-forward-with-integrated-sap-core/"
+   ]
+  },
+  {
+   "heading": "Why did ComfortDelGro need a shared HR and finance foundation?",
+   "text": "SAP reports that CDG's systems had evolved over many years to support different businesses, entities and markets. As the group expanded, including through acquisitions, its operating requirements, processes and technology environment gradually became more complex. The company saw a shared technology and data foundation as the natural next step.\n\nThe programme advances what CDG calls its OneCDG vision: shared technology and data foundations designed to support its current scale, future growth and a consistent employee experience. CDG used RISE with SAP, which SAP describes as a guided transformation journey combining a standardized framework, an integrated toolchain, and expert guidance.",
+   "source_urls": [
+    "https://news.sap.com/sea/2026/11/comfortdelgro-drives-onecdg-vision-forward-with-integrated-sap-core/"
+   ]
+  },
+  {
+   "heading": "Which SAP solutions did ComfortDelGro deploy?",
+   "text": "CDG deployed SAP S/4HANA, SAP SuccessFactors, SAP Concur and SAP SuccessFactors Employee Central Payroll. SAP says the platforms together support finance, procurement, operations, plant maintenance and payments, as well as HR, payroll, time, learning, talent, travel and expense management.\n\nFor HR readers, the notable point is scope. Payroll, time, learning and talent sit in the same announcement as finance and procurement, so this was presented as a connection of finance, operations and workforce processes rather than a standalone HR project. SAP adds that the implementation provides a scalable foundation while retaining the flexibility that CDG's different businesses and markets require.",
+   "source_urls": [
+    "https://news.sap.com/sea/2026/11/comfortdelgro-drives-onecdg-vision-forward-with-integrated-sap-core/"
+   ]
+  },
+  {
+   "heading": "How does the platform serve frontline workers without desk access?",
+   "text": "SAP states that the mobile-first environment gives employees a consistent way to access services such as leave and personal-data management, including frontline employees who may not have a desk-based role or corporate email address. SAP Singapore Managing Director Eileen Chua refers to bus and train captains having direct access to digital services.\n\nMichael Goh, CDG's Group Chief Human Resource Officer, states in the announcement that a successful HR transformation must be designed for all employees, including desk-based and frontline workers. He says bringing corporate employees onto a single platform has made leave, personal-data management and approvals easier to access and more consistent.",
+   "source_urls": [
+    "https://news.sap.com/sea/2026/11/comfortdelgro-drives-onecdg-vision-forward-with-integrated-sap-core/"
+   ]
+  },
+  {
+   "heading": "What results has SAP reported so far?",
+   "text": "SAP reports more than 360,000 HR workflows triggered through the platform. Employees can complete more activities through consistent digital processes, while managers and HR teams have more timely access to workforce information.\n\nOn the finance side, SAP says S/4HANA has handled 1.3 million financial postings in real time since go-live. More than 31,000 invoices have been processed digitally from end to end, and more than 5,000 finance workflow approvals have been completed in the system.\n\nThese figures are activity volumes. The announcement gives no before-and-after comparison for HR processing time, payroll accuracy or cost, so they should not be read as measured savings.",
+   "source_urls": [
+    "https://news.sap.com/sea/2026/11/comfortdelgro-drives-onecdg-vision-forward-with-integrated-sap-core/"
+   ]
+  },
+  {
+   "heading": "What can HR teams copy from this rollout?",
+   "text": "The points in this section are practitioner advice, not SAP or CDG guidance. First, design access for employees who have no corporate email before you configure self-service, including how they sign in and on which device. Second, list every legal entity and decide which leave, approval and personal-data processes should be common and which must stay local. Third, plan HR, payroll and finance data ownership together. Fourth, record baseline volumes and processing times before go-live, so later workflow counts can be turned into evidence of improvement. Fifth, test the mobile journey with frontline staff in real working conditions, not only with head office users.",
+   "source_urls": [
+    "https://news.sap.com/sea/2026/11/comfortdelgro-drives-onecdg-vision-forward-with-integrated-sap-core/"
+   ]
+  },
+  {
+   "heading": "Does the announcement say anything about AI?",
+   "text": "It does, in forward-looking terms. SAP says consistent data and clearly governed processes provide the foundations from which CDG can assess and deploy artificial intelligence responsibly, in areas where it can deliver a clear operational, employee or customer benefit. The announcement does not name any AI agent or assistant that CDG has put into use.\n\nThe practical takeaway: settle entities, processes, access and data ownership first. If you are planning an Employee Central Payroll programme, ask your implementation partner how each of those is covered, and ask what evidence you will have after go-live. This is one customer account published by SAP, so check scope and fit against your own landscape.",
+   "source_urls": [
+    "https://news.sap.com/sea/2026/11/comfortdelgro-drives-onecdg-vision-forward-with-integrated-sap-core/"
+   ]
+  }
+ ]
+}
