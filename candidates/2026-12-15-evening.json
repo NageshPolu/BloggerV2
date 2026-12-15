@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-15",
+ "slot": "evening",
+ "kind": "news",
+ "title": "New Gemini Agent: Free Rollout, Countries and What Changed",
+ "description": "Google's new Gemini agent handles email, calendar and errands for free in four countries, while Gemini Live gets Gemini 4 Live worldwide. See what changed.",
+ "paragraphs": [
+  {
+   "heading": "What is the new Gemini agent and is it free?",
+   "text": "The new Gemini agent is Google's proactive assistant that handles errands across Gmail, Calendar and the web in one continuous conversation. According to Google's announcement of 14 December 2026, it is rolling out at no cost to eligible users in the U.S., Canada, Australia and South Korea. Gemini Live also gains agentic abilities globally, powered by the new Gemini 4 Live model.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+   ]
+  },
+  {
+   "heading": "Where and when can you use the new Gemini agent?",
+   "text": "Google states that the new Gemini agent is rolling out today and ramping up over the coming days at no cost to eligible users in the U.S., Canada, Australia and South Korea. It works across Android, iOS, web, macOS and Windows, and Google says it will expand to more countries early next year.\n\nTo start, open the Gemini app and select the new Agent tab from the left menu, or tap the prompt on the home screen. Google positions the agent as a step toward making Gemini a universal AI assistant, building on everyday tasks Gemini already completes for free in 190+ countries.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+   ]
+  },
+  {
+   "heading": "What can the Gemini agent do for you?",
+   "text": "Google describes the agent as personal, proactive and powerful. Quick questions, ongoing plans and background errands live together in one continuous conversation that remembers where you left off, so you do not start from scratch as your day changes.\n\nAccording to Google, the agent can pull deadlines or household emails onto Google Calendar, stage draft replies in Gmail, and research products and prices across the web. It can also sign in through Google Password Manager when an errand hits a login screen, with your permission, without exposing your passwords. Google adds that Gemini can monitor for deals and securely check out with Google Pay when a promotion appears, and that it can call businesses under your direction to compare quotes or check store availability, then drop a summary in chat.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+   ]
+  },
+  {
+   "heading": "How does the agent decide when to notify you?",
+   "text": "Google says each morning the agent delivers a tailored rundown in your conversation, pulling together top priorities, schedule clashes and key updates from your inbox and calendar. During the day, Gemini stays quiet unless something is worth a nudge. Google's examples include flagging an unpaid invoice before a late fee hits, catching a double-booking, surfacing an urgent email that needs a reply, and spotting an unfinished to-do such as a rental car you still need for an upcoming hotel stay.\n\nYou can tell Gemini in plain language to focus on different updates, and it adjusts.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+   ]
+  },
+  {
+   "heading": "What is new in Gemini Live with Gemini 4 Live?",
+   "text": "Google announced new agentic capabilities in Gemini Live on Android and iOS, powered by its new Gemini 4 Live model. Gemini Live is rolling out globally today at no cost across 70+ languages and dialects where it is available. Google lists three upgrades: you can point your camera or share your screen and turn what you see into organised action, such as scanning a shelf of storage bins into a Google Sheet inventory; you can steer mid-sentence while Gemini works in parallel across Gmail, Calendar, Drive, Docs, Sheets and the web; and tasks keep running after you hang up, with a notification when your Doc, Sheet, draft email or research is ready to review.\n\nTo try it, tap the Live icon in the Gemini app.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+   ]
+  },
+  {
+   "heading": "Is the Gemini agent safe and how much control do you keep?",
+   "text": "Google states that you can check live progress at any time in Activity, jump in to take over the screen yourself, and confirm important actions such as sending messages or completing purchases with a quick voice or tap approval. Background web work runs inside dedicated, hardware-isolated virtual machines powered by Google Cloud's Agent Compute Engine, and updated privacy controls give independent control over your history and connected apps.\n\nGoogle also notes regional limits. Calling businesses is available only in the U.S., Canada, Australia and New Zealand, Google Pay capabilities are available only in the U.S., and the Google Messages connection is rolling out in beta on Android, only on mobile in the U.S. for Google AI subscribers. Agentic Gemini Live excludes the U.K. and EEA at this time.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+   ]
+  },
+  {
+   "heading": "What should you do next?",
+   "text": "If you are in one of the four launch countries, open the Gemini app, choose the Agent tab and start with a low-risk errand, such as organising a calendar clash or drafting an email reply, before delegating purchases or calls. Review the Activity view to see what the agent did, and confirm any payment or message yourself.\n\nOutside those countries, try the upgraded Gemini Live on Android or iOS, which Google says is rolling out globally. Check Google's post for regional footnotes before relying on calling, payments or messaging features, since availability differs by country and subscription.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+   ]
+  }
+ ]
+}
