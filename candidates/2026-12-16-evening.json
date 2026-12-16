@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-16",
+ "slot": "evening",
+ "kind": "news",
+ "title": "Gemini Decision 2: Pricing, Benchmarks and How to Use It",
+ "description": "Gemini Decision 2 costs $0.10 per 1M input tokens with $0 output tokens. See Google's benchmark results, latency figures and how to start testing it.",
+ "paragraphs": [
+  {
+   "heading": "What is Gemini Decision 2 and what does it cost?",
+   "text": "Gemini Decision 2 is Google's latest decision model, published on 15 December 2026. It scores text, images, audio and video to answer questions without output-token fees. Google lists the price as $0.10 per 1M input tokens, the same as Gemini Decision 1, with availability in Google AI Studio and Gemini for business.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+   ]
+  },
+  {
+   "heading": "What changed from Gemini Decision 1?",
+   "text": "According to Google's announcement, Gemini Decision 2 is faster than Gemini Decision 1 and is up 13 points on the Artificial Analysis Decision Index. It has native support for text, image, audio, video and PDF inputs, and Google describes higher accuracy across native multimodal and long-context tasks. The headline input price did not change.\n\nFor teams already running Decision 1, the practical implication is that the case for an upgrade rests on accuracy and speed rather than price. Run both versions on the same sample of real inputs, compare where their answers differ, and check any score cut-offs you rely on before switching production traffic.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+   ]
+  },
+  {
+   "heading": "How does Gemini Decision 2 perform on benchmarks and latency?",
+   "text": "Google reports that Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79. It also lowers end-to-end API latency to 120-170 ms. Across Google's evaluations, the largest gains are in multi-step reasoning, 256K long-context evaluation, rubric scoring, multilingual understanding and native multimodal tasks.\n\nA tie for the top spot is not a sole lead, and an index score does not show how the model behaves on your own data. Treat the figure as a reason to run a trial, then compare the results with answers your own reviewers have already checked.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+   ]
+  },
+  {
+   "heading": "Which jobs improve most with Gemini Decision 2?",
+   "text": "Google says five areas see the biggest practical jump. The first is long documents and transcripts: you can run dozens of compliance and rubric checks over contracts, PDFs and multi-turn agent histories with up to 256K tokens in a single request. The second is image and video judgment, where stronger visual grounding and video understanding let agents verify screen state before clicking and score video frames directly.\n\nThe announcement also points to complex, knowledge-intensive tasks. A practical reading is that the strongest first candidates are checks that are repetitive, have a clear set of possible answers and currently wait on a person to open a file, listen to a call or watch a clip.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+   ]
+  },
+  {
+   "heading": "How fast is it in Google's demonstrations?",
+   "text": "Google's announcement shows the model scanning 100 PDF agreements in under 1 second to flag 97 signed and 3 unsigned contracts, drilling into each flagged file and highlighting missing vendor signatures. In a video demonstration, it runs 10 parallel yes/no checks looking for red cars, scoring 2,330 decisions in 9.7 seconds. A third demonstration runs yes/no, 4-option choice and rubric checks in parallel across multimodal scenarios to trigger downstream tool calls.\n\nThese are Google's own demos, so expect your timings to depend on file sizes, media length, network location and the number of questions you ask.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+   ]
+  },
+  {
+   "heading": "Can Gemini Decision 2 route customer support calls?",
+   "text": "Google shows a Call Router demonstration that classifies incoming customer support audio across Billing, IT, Shipping and Sales in a single forward pass. According to the announcement, Gemini Decision 2 routes these handoffs without a separate speech-to-text step.\n\nThe implication for support teams is a shorter pipeline to test: audio goes in and a queue choice comes out. Before relying on it, try recordings with background noise, mixed languages and callers who raise more than one issue, and keep a fallback to a human agent for unclear cases.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+   ]
+  },
+  {
+   "heading": "Who is already using it?",
+   "text": "Google says teams across Google are adopting Gemini Decision 2 to replace custom classifiers and slower generative checks across large-scale production systems. One named example is YouTube, which uses the Decisions API to evaluate content quality signals for its recommendation system. Google also reports that teams across Google and external developers have scored more than 30 billion decisions through the Decisions API since it launched last month.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+   ]
+  },
+  {
+   "heading": "How should you try Gemini Decision 2?",
+   "text": "Start in Google AI Studio, or ask about Gemini for business if you work in an enterprise setting. Pick one narrow decision, such as whether a contract is signed or which queue should take a call. Write down the allowed answers, collect examples your team has already labelled and measure how often the model agrees before you automate any action. These steps are a suggested evaluation plan, not Google's guidance.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+   ]
+  }
+ ]
+}
