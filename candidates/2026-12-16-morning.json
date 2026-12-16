@@ -13,43 +13,36 @@
    ]
   },
   {
-   "heading": "What HR problem did Sigma Healthcare need to solve after the merger?",
-   "text": "SAP describes the starting point as HR processes that were fragmented, decentralised and paper-heavy. They had to serve a newly combined workforce spanning retail and healthcare.\n\nThat combination is a familiar one after a merger. Two organisations bring their own forms, approval routes and habits, and new hires feel the difference first. In a paper-heavy process, the same details can be typed more than once, and a contract can wait on someone's desk before anyone knows it is there. These last two points are our reading of why such processes slow hiring, not findings from the SAP article. The article itself states the problem and the outcomes, and does not describe Sigma's earlier workflow step by step.",
+   "heading": "What HR problem did Sigma Healthcare face after the merger?",
+   "text": "SAP states that, following the merger between Sigma Healthcare and Chemist Warehouse, Sigma unified HR processes that had been fragmented, decentralised and paper-heavy. The work covered a newly combined retail and healthcare workforce.\n\nPractitioner implication: if your organisation is merging, list which HR processes differ between the legacy businesses before you configure anything. Note who owns each one, which forms are still on paper, and where an approval can stall. That inventory gives you a shared starting point for design decisions, and it shows which differences are required and which are only habit.",
    "source_urls": [
     "https://news.sap.com/australia/2026/11/19/7990/"
    ]
   },
   {
    "heading": "Which results does SAP report for Sigma Healthcare?",
-   "text": "SAP reports four outcomes since Sigma implemented SAP SuccessFactors and SAP BTP:\n\nContract turnaround fell from 30 days to three.\nManual data entry was cut by 70%.\nOnboarding became 80% faster.\nMandatory compliance training reached 100% completion.\n\nRead the figures with care. The article does not say how long onboarding took before, over what period the results were measured, how many employees are covered, or which SuccessFactors modules Sigma uses. It also does not separate what came from software and what came from redesigned processes. Treat the numbers as a published customer outcome, not a benchmark that any rollout will reproduce.",
+   "text": "SAP reports four outcomes since Sigma implemented SAP SuccessFactors and SAP BTP:\n\nContract turnaround fell from 30 days to three.\nManual data entry was cut by 70%.\nOnboarding became 80% faster.\nMandatory compliance training reached 100% completion.\n\nSigma's results appear under Human Capital Management, in an article about organisations recognised in the SAP Best Tech Awards 2026.\n\nRead the figures with care. SAP's summary of Sigma's results gives no onboarding duration before the change, no measurement period and no employee count. It names SAP SuccessFactors and SAP BTP rather than individual SuccessFactors modules. Treat the numbers as a published customer outcome, not as a benchmark that another rollout will reproduce.",
    "source_urls": [
     "https://news.sap.com/australia/2026/11/19/7990/"
    ]
   },
   {
-   "heading": "Why did the project win a SAP Best Tech Award?",
-   "text": "Sigma won the Human Capital Management category of the SAP Best Tech Awards 2026. SAP says that category covers organisations using SAP SuccessFactors HCM solutions to drive employee engagement, productivity and retention. Bendigo Bank and the Department of Government Services (Victoria) were named as finalists.\n\nSAP states that winning entries were chosen for projects that demonstrated measurable business impact, innovation and leadership in their fields. Recipients were announced in Sydney on 13 October 2026.\n\nAngela Colantuono, President and Managing Director of SAP ANZ, said the recognised organisations started with a problem worth solving, not with a technology decision. That is a useful test for any HR team writing a business case: name the delay or error you want to remove before you name the product.",
-   "source_urls": [
-    "https://news.sap.com/australia/2026/11/19/7990/"
-   ]
-  },
-  {
-   "heading": "How can HR teams get a faster SuccessFactors onboarding process?",
-   "text": "The steps below are practitioner suggestions, not guidance from SAP or Sigma.\n\nFirst, measure today's process: days from accepted offer to signed contract, and from signed contract to a ready first day. Second, map every point where someone retypes employee data, and decide which system owns each field. Third, agree one contract approval route per employee group, and remove signatures that add no control. Fourth, decide which steps must differ between retail, clinical, warehouse and office roles, and keep everything else common. Fifth, assign mandatory training as part of onboarding and name who chases overdue items. Sixth, test the whole journey with a real hiring manager and a new starter before rollout.",
+   "heading": "How can HR teams speed up SuccessFactors onboarding?",
+   "text": "The steps in this section are practitioner suggestions, not guidance from SAP or Sigma.\n\nFirst, measure the current process: days from accepted offer to signed contract, and from signed contract to a ready first day. Second, map every point where someone retypes employee data, and decide which system owns each field. Third, agree one contract approval route for each employee group, and remove signatures that add no control. Fourth, decide which steps must differ between retail, healthcare, warehouse and office roles, and keep everything else common. Fifth, assign mandatory training as part of onboarding and name who follows up overdue items. Sixth, test the whole journey with a real hiring manager and a new starter before rollout.",
    "source_urls": [
     "https://news.sap.com/australia/2026/11/19/7990/"
    ]
   },
   {
    "heading": "Which measures should prove the onboarding change worked?",
-   "text": "Use the same four areas SAP reports for Sigma, with your own baseline for each. Track contract turnaround in days, the number of manual entries per new hire, total onboarding time, and the completion rate for mandatory training.\n\nWrite down the start and end point of every measure before go-live, because two teams can define onboarding time very differently. Compare the same employee groups over comparable hiring periods, and keep seasonal recruitment separate if it distorts the average.",
+   "text": "Practitioner suggestion: use the same four areas SAP reports for Sigma, each with your own baseline. Track contract turnaround in days, the number of manual entries per new hire, total onboarding time and the completion rate for mandatory training.\n\nWrite down the start and end point of every measure before go-live, because two teams can define onboarding time very differently. Compare the same employee groups over comparable hiring periods, and report seasonal recruitment separately if it distorts the average. Agree who reviews the figures and how often, so that a slow step is noticed and fixed rather than averaged away.",
    "source_urls": [
     "https://news.sap.com/australia/2026/11/19/7990/"
    ]
   },
   {
    "heading": "What is the practical takeaway for HR leaders?",
-   "text": "Sigma's case, as SAP tells it, links a post-merger clean-up of HR processes with faster contracts, less manual entry, quicker onboarding and full mandatory training completion. If you are merging organisations or replacing paper forms, start with a baseline and a single design for the common steps. Then ask your implementation partner which modules, integrations and process changes would be needed to move each measure, and confirm how you will evidence the result afterwards.",
+   "text": "SAP's account of Sigma links a post-merger clean-up of HR processes with faster contracts, less manual entry, quicker onboarding and full completion of mandatory compliance training.\n\nPractitioner suggestion: if you are merging organisations or replacing paper forms, start with a baseline and a single design for the common steps. Then ask your implementation partner which modules, integrations and process changes would be needed to move each measure, and confirm how you will show the result afterwards.",
    "source_urls": [
     "https://news.sap.com/australia/2026/11/19/7990/"
    ]
