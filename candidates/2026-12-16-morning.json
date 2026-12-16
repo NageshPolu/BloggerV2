@@ -27,6 +27,13 @@
    ]
   },
   {
+   "heading": "What wider context does SAP give for these results?",
+   "source_urls": [
+    "https://news.sap.com/australia/2026/11/19/7990/"
+   ],
+   "text": "SAP's article says organisations recognised in the SAP Best Tech Awards 2026 are reporting measurable operational and business outcomes. It groups the key results into time returned to employees, lower operating costs, faster delivery, greater resilience, and better customer and workforce experiences.\n\nSAP also reports that artificial intelligence appeared as a practical productivity tool rather than a standalone programme, and that many entries shared foundations of clean-core architecture, integrated data and connected platforms. These are observations about the recognised projects as a group, not specific claims about Sigma."
+  },
+  {
    "heading": "How can HR teams speed up SuccessFactors onboarding?",
    "text": "The steps in this section are practitioner suggestions, not guidance from SAP or Sigma.\n\nFirst, measure the current process: days from accepted offer to signed contract, and from signed contract to a ready first day. Second, map every point where someone retypes employee data, and decide which system owns each field. Third, agree one contract approval route for each employee group, and remove signatures that add no control. Fourth, decide which steps must differ between retail, healthcare, warehouse and office roles, and keep everything else common. Fifth, assign mandatory training as part of onboarding and name who follows up overdue items. Sixth, test the whole journey with a real hiring manager and a new starter before rollout.",
    "source_urls": [
