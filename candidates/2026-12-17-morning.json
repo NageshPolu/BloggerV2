@@ -6,8 +6,8 @@
  "description": "SAP News shows two SuccessFactors go-lives: Enercon across 35 countries and Somerset Council for about 8,500 employees. Practical lessons for HR teams.",
  "paragraphs": [
   {
-   "heading": "What can HR learn from two SuccessFactors go-lives?",
-   "text": "Fix the starting problem first. SAP News Center reports that Enercon launched Employee Central and Enterprise Service Management together across 35 countries in 2025, while Somerset Council used a phased implementation covering approximately 8,500 employees. The first targeted fragmented HR service; the second, a highly customised SAP system.",
+   "heading": "What SuccessFactors go-live lessons do Enercon and Somerset offer?",
+   "text": "Two lessons stand out: define the problem first, then simplify. SAP News Center reports that Enercon replaced disconnected HR systems with one service model across 35 countries, while Somerset Council prioritised standard capabilities over its highly customised SAP setup in a phased implementation for approximately 8,500 employees.",
    "source_urls": [
     "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/",
     "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
@@ -35,8 +35,8 @@
    ]
   },
   {
-   "heading": "How did Somerset Council finish in 13 months?",
-   "text": "Andy Kennell, Service Director for ICT, says the council moved from a highly customised SAP system that had been in place for 17 years to a modern platform in 13 months, on time and within budget.\n\nRather than recreating the old environment, the project prioritised standard capabilities wherever possible. SAP states that this reduced complexity and risk, improved resilience and makes future enhancements easier to deliver. Kennell adds that adopting standard processes creates greater opportunities for automation and AI in the future. The announcement presents these as the council's and SAP's assessment, without a comparison against a customised alternative.",
+   "heading": "How did Somerset Council reduce complexity?",
+   "text": "According to SAP's announcement, the implementation replaced a highly customised environment. Rather than recreating it, the project prioritised adopting standard capabilities wherever possible. SAP states that this reduced complexity and risk, improved resilience and makes future enhancements easier to deliver.\n\nKrishna Mangipudi, Associate Partner at EPI-USE, says delivering a programme of this scale within 13 months is a significant achievement, particularly in a complex local government environment. The announcement does not compare this approach with a rebuild that keeps the customisations, so treat the benefits as the assessment of those involved.\n\nPractitioner implication: challenge each customisation early, and keep only those with a documented legal or business reason.",
    "source_urls": [
     "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
