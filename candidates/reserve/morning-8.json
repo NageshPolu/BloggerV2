@@ -1,0 +1,60 @@
+{
+ "date": "PLACEHOLDER",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "SuccessFactors Rollouts: One HR Help Desk or Standard Processes?",
+ "description": "SAP News shows two SuccessFactors go-lives: Enercon across 35 countries and Somerset Council for about 8,500 employees. Practical lessons for HR teams.",
+ "paragraphs": [
+  {
+   "heading": "What SuccessFactors go-live lessons do Enercon and Somerset offer?",
+   "text": "Two lessons stand out: define the problem first, then simplify. SAP News Center reports that Enercon replaced disconnected HR systems with one service model across 35 countries, while Somerset Council prioritised standard capabilities over its highly customised SAP setup in a phased implementation for approximately 8,500 employees.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/",
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+   ]
+  },
+  {
+   "heading": "What problem was Enercon trying to solve?",
+   "text": "SAP News Center's 16 December 2026 feature describes Enercon as a wind energy pioneer operating across 37 countries. Until recently, its HR function ran on a fragmented mix of tools, processes and communication channels that varied from country to country.\n\nIn an interview with Anita Lettink, João Gaifém, HR Global Digital Transformation Lead, says the company began its SuccessFactors journey in 2022 with Recruiting and Performance and Goals. Before the initiative, Enercon faced heavy administrative workloads, slow processes, inconsistent data quality and a complex HR IT landscape. Its four goals included establishing HR as a strategic business partner, building solid governance and simplifying the HR and IT landscape.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+   ]
+  },
+  {
+   "heading": "How did Enercon handle HR requests before Enterprise Service Management?",
+   "text": "Anke Kloepper, HR IT Team Lead, says only three countries, Germany, Portugal and Canada, had any form of ticketing system, covering roughly 12% of Enercon's country footprint. The remaining countries relied on email, Teams messages, phone calls and, in some cases, pen and paper. Employees often struggled to remember which email address to use for a given topic.\n\nAccording to Kloepper, that drove the decision to implement one unified ticketing solution globally, covering all HR teams from day one. The company implemented it at the same time as Employee Central, replacing disconnected systems with a single, connected HR service model.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+   ]
+  },
+  {
+   "heading": "Why did Somerset Council replace its SAP system?",
+   "text": "SAP's 4 November 2026 announcement states that Somerset Council faces increasing demand for services alongside significant financial challenges. It launched Inspiring Innovation, a long-term transformation programme to modernise how the organisation works, make better use of technology and data, and simplify processes.\n\nThe SuccessFactors implementation is a milestone in that programme. Delivered with HR and payroll specialists EPI-USE, it brought HR, payroll, recruitment and onboarding processes together on a single platform. SAP says this gives colleagues and managers easier access to information and supports more consistent processes.",
+   "source_urls": [
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+   ]
+  },
+  {
+   "heading": "How did Somerset Council reduce complexity?",
+   "text": "According to SAP's announcement, the implementation replaced a highly customised environment. Rather than recreating it, the project prioritised adopting standard capabilities wherever possible. SAP states that this reduced complexity and risk, improved resilience and makes future enhancements easier to deliver.\n\nKrishna Mangipudi, Associate Partner at EPI-USE, says delivering a programme of this scale within 13 months is a significant achievement, particularly in a complex local government environment. The announcement does not compare this approach with a rebuild that keeps the customisations, so treat the benefits as the assessment of those involved.\n\nPractitioner implication: challenge each customisation early, and keep only those with a documented legal or business reason.",
+   "source_urls": [
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+   ]
+  },
+  {
+   "heading": "How did Somerset Council support employees through the change?",
+   "text": "SAP reports that the phased implementation enabled a largely seamless transition for approximately 8,500 employees, minimising disruption to day-to-day operations. Alongside the technology work, the council invested significantly in organisational readiness, training and employee support, helping colleagues develop the skills and confidence to work in a modern digital environment.\n\nPractitioner implication: put readiness and training into the project plan and budget from the start, with a named owner, instead of treating them as a final step.",
+   "source_urls": [
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+   ]
+  },
+  {
+   "heading": "What should HR teams do before their own go-live?",
+   "text": "The following are practitioner suggestions, not guidance from SAP, Enercon or Somerset Council. Write down how employees reach HR today, including informal channels, and measure how many countries or teams already use ticketing. List each customisation in your current system and ask what would break if you adopted the standard process. Choose between a simultaneous and a phased launch based on your own support capacity and payroll risk. Finally, record response times, error rates and training completion before launch, so you can show afterwards what changed. Neither source publishes such results, so do not treat either project as a benchmark.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/",
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+   ]
+  }
+ ]
+}
