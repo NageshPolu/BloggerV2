@@ -41,6 +41,13 @@
    ]
   },
   {
+   "heading": "What sampling settings does Mistral 5 Flash Preview recommend?",
+   "text": "The model card recommends sampling with temperature 1.0, top_p 1.0 and min_p 0.005. These are the vendor's starting values for the Preview checkpoint, so use them as a baseline before tuning. Keeping sampling fixed while you compare the Low, High and Max reasoning effort settings makes the comparison clean, because only one variable changes between runs. Record the exact settings with every evaluation result so that a later change to the model card, which is a preview release and may be updated, can be traced back to a specific configuration.",
+   "source_urls": [
+    "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+   ]
+  },
+  {
    "heading": "What are the safety limits of Mistral 5 Flash Preview?",
    "text": "The card reports preliminary refusal rates of 97.7% to 100% on malicious cyber request benchmarks. It also notes that the model is not best in class on offensive cyber capabilities. The intended-use section says the model is not intended for medical diagnosis or legal advice without human review. For production use, add your own guardrails and human review for regulated or high-stakes workflows.",
    "source_urls": [
