@@ -1,52 +1,57 @@
 {
  "date": "2026-12-18",
  "slot": "morning",
- "kind": "news",
- "title": "Olymel and Enercon SuccessFactors Rollouts: Lessons for HR Teams",
- "description": "SAP's December 2026 features on Olymel (12,000 employees, 99% adoption headline) and Enercon (35 countries live) show how SuccessFactors rollouts are scoped.",
+ "kind": "howto",
+ "title": "SuccessFactors Migration: Lessons from Somerset Council's 13 Months",
+ "description": "Somerset Council replaced a 17-year-old customised SAP system with SuccessFactors in 13 months for about 8,500 employees. Lessons for HR and payroll teams.",
  "paragraphs": [
   {
-   "heading": "What do the Olymel and Enercon SuccessFactors rollouts teach HR teams?",
-   "text": "According to two SAP News Center features published on 16 and 17 December 2026, large SuccessFactors programmes begin with an operational problem and replace fragmented HR processes. Olymel, with 12,000 employees, moved off legacy systems in place for nearly 30 years. Enercon, operating across 37 countries, went live in 35 countries with Employee Central and Enterprise Service Management together.",
+   "heading": "How did Somerset Council move HR and payroll to SuccessFactors in 13 months?",
+   "text": "According to SAP's November 4, 2026 announcement, Somerset Council replaced a highly customised SAP system that had been in place for 17 years with SAP SuccessFactors in 13 months, which the council says was on time and within budget. The programme, called Inspiring Innovation, was delivered with HR and payroll specialist EPI-USE.",
    "source_urls": [
-    "https://news.sap.com/canada/2026/12/from-carbon-copies-to-the-cloud-how-olymels-people-first-hr-transformation-achieved-99-digital-adoption/",
-    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "Why did Olymel replace systems used for nearly 30 years?",
-   "text": "SAP's Canada News Center feature, dated 17 December 2026, describes Olymel as a leading Canadian pork and poultry processor with a workforce of 12,000 employees spread across a decentralized network of facilities. Olymel's growth came through acquisition, which SAP says created a complex patchwork of operations, each with its own processes and supported by legacy systems in place for nearly 30 years. Philippe De Villers, Olymel's Senior Director HR Business Practices, says the company struggled more each year to find good talent to manage those systems. He adds that at first the project was very much about changing the payroll system so Olymel could continue paying its people. Practitioner implication: a concrete operational risk, such as a shrinking pool of people who can run old payroll systems, can justify a programme that later grows in scope.",
+   "heading": "Which SuccessFactors modules did the council implement?",
+   "text": "SAP states that the council implemented SAP SuccessFactors Employee Central, Employee Central Payroll, Recruiting and Onboarding. Covering core HR, payroll, hiring and onboarding in one programme means the council retired a long-running platform for the whole employee lifecycle rather than replacing one process at a time. The announcement describes the work as part of Inspiring Innovation, a long-term transformation programme at the council. For HR leaders, the useful question is which of those four areas carry the most customisation in your own landscape, because that is where a standard-process decision will matter most. Payroll is usually the area with the least tolerance for delay, so sequencing it carefully is a sensible planning step.",
    "source_urls": [
-    "https://news.sap.com/canada/2026/12/from-carbon-copies-to-the-cloud-how-olymels-people-first-hr-transformation-achieved-99-digital-adoption/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "What result does SAP report for Olymel's SuccessFactors programme?",
-   "text": "SAP's headline for the feature states that Olymel's people-first HR transformation achieved 99% digital adoption. The article describes Olymel's aging, fragmented systems as inefficient and a threat to the long-term sustainability of the business. It says Olymel embarked on what was described as one of the most ambitious SAP SuccessFactors programs in the industry, and presents a people-first focus as the way the company drove successful digital adoption. Practitioner implication: the 99% figure appears in a vendor-published customer story, so treat it as a reported headline result and ask for the measurement definition before using it as a benchmark in your own business case.",
+   "heading": "How many employees did the transition affect?",
+   "text": "SAP says the new platform serves approximately 8,500 employees and that the transition was largely seamless and phased. The announcement does not break the figure down by role, site or payroll group, so treat it as the overall scale of the programme rather than a per-module count. For practitioners, a phased approach is a sign that the council did not switch every group on the same day, although the announcement does not give the phase plan.",
    "source_urls": [
-    "https://news.sap.com/canada/2026/12/from-carbon-copies-to-the-cloud-how-olymels-people-first-hr-transformation-achieved-99-digital-adoption/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "How did Enercon structure its SuccessFactors programme?",
-   "text": "According to SAP's 16 December 2026 feature, Enercon operates across 37 countries and began its SAP SuccessFactors journey in 2022 with Recruiting and Performance and Goals across 35 countries, alongside a broader HR organizational transformation. Jo\u00e3o Gaif\u00e9m, HR Global Digital Transformation Lead, lists the starting problems as heavy administrative workloads, slow processes, inconsistent data quality and a complex HR IT landscape. He says decision-making was slow and processes varied significantly from country to country. The transformation was driven by four goals: becoming a people- and culture-centered HR function, establishing HR as a strategic business partner, building solid governance, and simplifying the HR and IT landscape. SAP states that Enercon then implemented Employee Central and Enterprise Service Management simultaneously, going live across 35 countries and replacing disconnected systems with a single, connected HR service model.",
+   "heading": "What role did EPI-USE play in the delivery?",
+   "text": "The announcement names EPI-USE as the HR and payroll specialist partner and mentions its PRISM acceleration tools. Krishna Mangipudi, Associate Partner at EPI-USE, said in the announcement: \"Successfully delivering a programme of this scale within 13 months is a significant achievement, particularly in a complex local government environment.\" He highlighted the council's focus on simplification and long-term improvement.",
    "source_urls": [
-    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "Why did Enercon unify HR ticketing in one global solution?",
-   "text": "Anke Kloepper, HR IT Team Lead at Enercon, says that before the project only three countries, Germany, Portugal and Canada, had any form of ticketing system, covering roughly 12% of the country footprint. The remaining countries relied on email, Teams messages, phone calls and, in some cases, pen and paper. Kloepper says employees often struggled to remember which email address to use for a given topic. That is what drove the decision to implement one unified ticketing solution globally, covering all HR teams from day one. Practitioner implication: counting the countries and channels that already have a ticketing process gives HR teams a simple baseline for an HR service delivery business case.",
+   "heading": "Why did the council adopt standard processes instead of its old customisations?",
+   "text": "SAP says standard processes were adopted instead of recreating the old customisations. Andy Kennell, Service Director for ICT at Somerset Council, said: \"Moving from a highly customised SAP system that had been in place for 17 years to a modern platform in just 13 months, on time and within budget, is a significant achievement.\" He added that the council is reducing complexity now and creating opportunities for automation and AI later. This is the lesson most relevant to other organisations: the announcement links the short timeline to simplification, though it does not state that one caused the other.",
    "source_urls": [
-    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "What should SuccessFactors teams do with these two stories?",
-   "text": "Both features, published by SAP in December 2026, point to the same practical sequence. First, name the operational driver, as Olymel did with payroll continuity, and let scope grow from there. Second, write down explicit goals, as Enercon did with four stated goals, so that design decisions have a test. Third, baseline your current service channels before choosing tooling; Enercon's 12% ticketing coverage is a model of the kind of figure worth capturing. Fourth, plan for a single entry point for employees instead of several contact routes. Finally, remember that both articles are customer stories published by the vendor: use them to shape questions for your own implementation partner, and verify any adoption figure against your own definitions before committing to a target.",
+   "heading": "What does SAP say the new platform delivers?",
+   "text": "Leila Romane, Managing Director of SAP UKI, said in the announcement that the new platform improves decision-making, employee experience and operational efficiency, and positions the council to pursue future AI opportunities. These are SAP's and the council's stated outcomes; the announcement publishes no measured results such as cost savings or processing times, so other teams should set their own baselines before comparing.",
    "source_urls": [
-    "https://news.sap.com/canada/2026/12/from-carbon-copies-to-the-cloud-how-olymels-people-first-hr-transformation-achieved-99-digital-adoption/",
-    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+   ]
+  },
+  {
+   "heading": "What is the practical takeaway for HR and payroll teams?",
+   "text": "If you run a heavily customised HR or payroll system, the Somerset Council example suggests starting with a decision about which customisations are genuinely required, because SAP reports that the council adopted standard processes. Plan a phased transition, involve an implementation partner with HR and payroll depth, and define your own success measures for timeline and budget. These are suggestions for practitioners, not statements from SAP. The primary source is SAP's November 4, 2026 announcement, and the council's own results should be confirmed with the council before you rely on them in a business case.",
+   "source_urls": [
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   }
  ]
