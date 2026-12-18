@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-18",
+ "slot": "evening",
+ "kind": "news",
+ "title": "Mistral 5 Flash Preview: Specs, Benchmarks and Hardware Needed",
+ "description": "Mistral 5 Flash Preview is an open-weight MoE model with 422.1B parameters, 24.1B active and a 1M tokens context window. Here are its specs, scores and licence.",
+ "paragraphs": [
+  {
+   "heading": "What is Mistral 5 Flash Preview?",
+   "text": "Mistral 5 Flash Preview is an open-weight mixture-of-experts model with 422.1B total parameters and 24.1B active parameters. According to its Hugging Face model card, the changelog lists an initial release on December 17, 2026. It offers a 1M tokens context window, accepts text and image input, and supports 49 languages. Weights are published under the Mistral 5 Ecosystem Open-Weight License.",
+   "source_urls": [
+    "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+   ]
+  },
+  {
+   "heading": "What are the Mistral 5 Flash Preview specifications?",
+   "text": "The model card lists a total of 422.1B parameters, of which 24.1B are active per token, and a context window of 1M tokens. Input is text and image, and output is text. Reasoning effort has three settings, Low / High / Max, with High as the default. The card names Coding copilots, agentic workflows and multi-step tasks as the intended uses. It also states that the model may underperform on languages beyond its supported set, so teams working outside the 49 languages should test before relying on it.",
+   "source_urls": [
+    "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+   ]
+  },
+  {
+   "heading": "How does Mistral 5 Flash Preview score on benchmarks?",
+   "text": "The model card reports Intelligence Index total of 40.4 at Max reasoning. The same comparison table lists 40.6 for DeepSeek V4.1 Flash 1214, so the two are close on that index. On Terminal-Bench 4.1 the card shows 44.4 for Mistral 5 Flash Preview, and 53.0 appears in the neighbouring column. The Cyber Index total is 65.0, and the card labels that result Preliminary. Treat all of these as vendor-reported figures on a preview release; independent evaluations may differ.",
+   "source_urls": [
+    "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+   ]
+  },
+  {
+   "heading": "What hardware does Mistral 5 Flash Preview need?",
+   "text": "The model card gives the required hardware as 8xH100, 4xH200, 2xB200 or 2xB300. That is data-centre class equipment, so the model is open-weight but not a laptop model. Mistral recommends a Mistral-maintained vLLM fork. The card's example command begins with vllm serve mistralai/NemoChonk-Flash-422B-A24B-Preview and sets --tensor-parallel-size 4 and --max-model-len 1048576. The model is served through an OpenAI-compatible API on port 8000. The card adds that both checkpoints include 3-token MTP speculative decoding, configured with num_speculative_tokens set to 3.",
+   "source_urls": [
+    "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+   ]
+  },
+  {
+   "heading": "Can you use Mistral 5 Flash Preview commercially?",
+   "text": "Mostly yes, with limits. The license is the Mistral 5 Ecosystem Open-Weight License. According to the model card, operating a Model-as-a-Service business, or use by organizations with annual revenue above $1B, requires a separate agreement with Mistral. Read the full license text on the page before deploying, because legal review is your responsibility, and record which clause applies to your organization before you build on the model.",
+   "source_urls": [
+    "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+   ]
+  },
+  {
+   "heading": "What are the safety limits of Mistral 5 Flash Preview?",
+   "text": "The card reports preliminary refusal rates of 97.7% to 100% on malicious cyber request benchmarks. It also notes that the model is not best in class on offensive cyber capabilities. The intended-use section says the model is not intended for medical diagnosis or legal advice without human review. For production use, add your own guardrails and human review for regulated or high-stakes workflows.",
+   "source_urls": [
+    "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+   ]
+  },
+  {
+   "heading": "What should you do with Mistral 5 Flash Preview now?",
+   "text": "First, confirm that your hardware matches one of the four configurations the model card lists. Second, start from the Mistral-maintained vLLM fork and the documented serve command rather than a generic setup. Third, keep the default High reasoning effort for a baseline, then compare Low and Max on your own tasks, since the published scores are for Max. Fourth, check the license against your revenue and hosting model. Because this is a Preview release published on December 17, 2026, re-read the model card for changes before each upgrade, and run your own evaluation on representative coding and agent tasks before switching production traffic.",
+   "source_urls": [
+    "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+   ]
+  }
+ ]
+}
