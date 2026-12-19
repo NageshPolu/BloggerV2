@@ -2,61 +2,47 @@
  "date": "2026-12-19",
  "slot": "morning",
  "kind": "news",
- "title": "SuccessFactors Rollout: How Olymel Hit 99% Adoption in 24 Hours",
- "description": "Olymel put 12,000 employees on one SuccessFactors instance. SAP News Center reports 99% accessed their profile within 24 hours of first payroll deposit.",
+ "title": "SuccessFactors at Olymel: How 12,000 Employees Left Carbon Copies",
+ "description": "Olymel replaced aging HR systems for 12,000 employees with SAP SuccessFactors. SAP News Center's 17 December 2026 feature reports 99% digital adoption.",
  "paragraphs": [
   {
-   "heading": "How did Olymel reach 99% SuccessFactors adoption within 24 hours?",
-   "text": "Olymel paired a phased, high-touch rollout with a single employee app. According to SAP News Center's 17 December 2026 feature, Philippe De Villers, Senior Director HR Business Practices, says that within 24 hours of a location's first payroll deposit, 99% of employees have accessed their profile online in SuccessFactors at least once. The company avoided a \"big bang\" go-live and put on-site support in front of employees.",
+   "heading": "What did Olymel's SuccessFactors programme achieve?",
+   "text": "According to SAP Canada News Center's 17 December 2026 feature, Olymel's people-first HR transformation achieved 99% digital adoption. Olymel is a leading Canadian pork and poultry processor with a workforce of 12,000 employees. It replaced aging, fragmented systems, including carbon-copy pay slips printed on a matrix printer, in what the article describes as one of the most ambitious SAP SuccessFactors programs in the industry.",
    "source_urls": [
     "https://news.sap.com/canada/2026/12/from-carbon-copies-to-the-cloud-how-olymels-people-first-hr-transformation-achieved-99-digital-adoption/"
    ]
   },
   {
-   "heading": "What problem did Olymel need to solve?",
-   "text": "Olymel is a leading Canadian pork and poultry processor with a workforce of 12,000 employees spread across a decentralized network of facilities. SAP News Center reports that growth through acquisition created a patchwork of operations, each with its own processes and supported by legacy systems that had been in place for nearly 30 years. Pay slips were still printed as carbon copies on a matrix printer.\n\nDe Villers says the company was struggling more each year to find good talent to manage those systems. The first driver was practical: in his words, the initial aim was \"changing our payroll system so that we could continue paying our people.\" As the team began its SAP journey five years ago, the project shifted from a simple payroll replacement to an HR transformation.",
+   "heading": "What legacy HR setup did Olymel start from?",
+   "text": "The feature, written by Natalie Sauve, describes a company with roots stretching back over a century. A matrix printer creating carbon copies of pay slips was, in the article's words, a tangible symbol of a deeper challenge. Olymel's 12,000 employees are spread across a decentralized network of facilities, and the company had reached what the article calls a critical inflection point.\n\nSAP News Center reports that Olymel's aging, fragmented systems were inefficient and a threat to the long-term sustainability of the business. That framing matters: the case for change was operational continuity, not only user convenience.",
    "source_urls": [
     "https://news.sap.com/canada/2026/12/from-carbon-copies-to-the-cloud-how-olymels-people-first-hr-transformation-achieved-99-digital-adoption/"
    ]
   },
   {
-   "heading": "What was the scope of the SuccessFactors programme?",
-   "text": "SAP News Center describes the programme as one of the most ambitious SAP SuccessFactors programs in the industry. Olymel wanted to unite 12,000 employees across multiple sites on one SAP SuccessFactors instance. The scope included SAP Work Zone, an employee service center and a custom mobile app.\n\nThe plan met internal skepticism and change management concerns, because the workforce spans multiple generations and not everyone was equally comfortable with smartphones. The project team set one guiding principle for every decision: put the employee at the center of the solution. De Villers frames this as \"empowerment and not patronizing your people.\"",
+   "heading": "Why did acquisitions make Olymel's HR landscape so complex?",
+   "text": "SAP News Center reports that Olymel's growth, like that of many industry leaders, came through acquisition. This created a complex patchwork of operations, each with its own processes and supported by legacy systems that had been in place for nearly 30 years.\n\nFor HR leaders at acquisitive companies, the pattern is familiar: every acquired site brings its own payroll rules, tools and habits, and each one adds to the integration burden. The article presents a single SuccessFactors programme as the response to that fragmentation.",
    "source_urls": [
     "https://news.sap.com/canada/2026/12/from-carbon-copies-to-the-cloud-how-olymels-people-first-hr-transformation-achieved-99-digital-adoption/"
    ]
   },
   {
-   "heading": "How does one app simplify pay slips and time off?",
-   "text": "Instead of asking employees to navigate three separate SAP apps, Olymel built a custom Olymel Employees app. According to SAP News Center, it uses SAP's authentication services to give single-click access to pay slips in SuccessFactors or to time-off requests in Workforce Software.\n\nFor HR teams, the pattern is worth noting: a single entry point hides the underlying systems from employees, so staff do not need to know which application holds which task.",
+   "heading": "What did Olymel's HR leader say about the talent problem and payroll?",
+   "text": "The article quotes Philippe De Villers CPHR, Olymel's Senior Director HR Business Practices. He explains: \"We came to a point where we were struggling more and more each year to find good talent to manage those systems.\"\n\nDe Villers adds that the initial driver for change was born from a fundamental need: \"We needed to ensure we could continue effectively operating our business. At first, it was very much about changing our payroll system so that we could continue paying our people.\" In other words, the programme began as a risk-reduction project around paying employees reliably.",
    "source_urls": [
     "https://news.sap.com/canada/2026/12/from-carbon-copies-to-the-cloud-how-olymels-people-first-hr-transformation-achieved-99-digital-adoption/"
    ]
   },
   {
-   "heading": "Why did the phased rollout work?",
-   "text": "De Villers calls the approach \"heavy, heavy, heavy, boots on the ground, change management.\" Olymel rejected a \"big bang\" go-live in favour of a high-touch, phased rollout, with a dedicated team providing on-site support for each new location.\n\nThe team went into the cafeterias at lunch and break times. Staff wore coveralls printed with \"Help to Connect\" so employees could ask for help connecting to the systems. De Villers says employees loved that approach. He also says that if someone had predicted a 99% result at the start, he would have called them crazy.",
+   "heading": "What does SAP say a people-first focus delivers?",
+   "text": "SAP News Center states that Olymel accepted the challenge and, in the process, proved that a people-first focus can drive successful digital adoption. The headline figure is 99% digital adoption. This is SAP's own account of a customer, so readers should treat it as a vendor-published case study and read the full feature for the methods behind the figure.",
    "source_urls": [
     "https://news.sap.com/canada/2026/12/from-carbon-copies-to-the-cloud-how-olymels-people-first-hr-transformation-achieved-99-digital-adoption/"
    ]
   },
   {
-   "heading": "What role did the implementation partner play?",
-   "text": "Olymel chose Wipro-Rizing, a global technology services and consulting company, as its system integrator. De Villers says he valued its innovative approach and its willingness to challenge the Olymel team. Elisa Piserchia, Head of HCM Strategic Operations at Wipro-Rizing, describes a one-team culture built on transparency and a shared goal, with no finger-pointing when challenges arose.",
-   "source_urls": [
-    "https://news.sap.com/canada/2026/12/from-carbon-copies-to-the-cloud-how-olymels-people-first-hr-transformation-achieved-99-digital-adoption/"
-   ]
-  },
-  {
-   "heading": "What is next, and what advice does Olymel give?",
-   "text": "SAP News Center reports that the core system is live and rollouts are continuing across Olymel's sites. The company is already deploying new modules for recruitment, compensation and performance management.\n\nDe Villers' advice is blunt: \"prepare your users for pain.\" In his words, day one is always clunky, and the system you deploy is not the system you will be using one year later. Assuming it will work perfectly the first time, he says, is foolish.",
-   "source_urls": [
-    "https://news.sap.com/canada/2026/12/from-carbon-copies-to-the-cloud-how-olymels-people-first-hr-transformation-achieved-99-digital-adoption/"
-   ]
-  },
-  {
-   "heading": "What should HR teams take from Olymel's rollout?",
-   "text": "Three practical takeaways follow from the SAP News Center account. These are implications for practitioners, not claims made by Olymel.\n\nFirst, start from the employee: pay slips and time off are the tasks most workers care about, so design the mobile experience around them. Second, roll out location by location and put support where employees already are, such as break rooms. Third, plan for iteration: treat go-live as the first version, and expect modules such as recruitment, compensation and performance management to follow.\n\nRead the full feature on SAP News Center before applying these lessons to your own landscape.",
+   "heading": "What should HR teams take from the Olymel story?",
+   "text": "The following are implications for practitioners, not claims made by Olymel or SAP.\n\nFirst, date your systems. Olymel's legacy platforms were in place for nearly 30 years, and the difficulty of finding people to run them became a business risk. Ask how many people in your organisation can still maintain your oldest HR and payroll tools.\n\nSecond, anchor the business case in continuity. Olymel's project began with the need to keep paying people, which is a stronger argument than convenience alone.\n\nThird, make adoption a stated target. A figure such as 99% digital adoption gives sponsors something concrete to track against, so define what adoption means for your own employees before go-live.\n\nFinally, read the primary source before copying any tactic. The feature on SAP Canada News Center is the place to check the details.",
    "source_urls": [
     "https://news.sap.com/canada/2026/12/from-carbon-copies-to-the-cloud-how-olymels-people-first-hr-transformation-achieved-99-digital-adoption/"
    ]
