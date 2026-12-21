@@ -1,0 +1,58 @@
+{
+ "date": "2026-01-01",
+ "slot": "evening",
+ "kind": "howto",
+ "title": "AWS IAM Agent Identity Preview: How to Give Each AI Agent Its Own ID",
+ "description": "AWS IAM agent and workload identity (preview) gives each AI agent a unique identity and short-lived credentials. See supported services and how to set it up.",
+ "paragraphs": [
+  {
+   "heading": "What is AWS IAM agent and workload identity?",
+   "text": "According to AWS's security blog post published in December 2026, IAM agent and workload identity gives each workload, including each AI agent, a unique identity in AWS Identity and Access Management (IAM). You manage these identities centrally across your organization, and AWS Security Token Service (AWS STS) checks facts about each workload before it issues short-lived credentials. The capability is in preview.",
+   "source_urls": [
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
+   ]
+  },
+  {
+   "heading": "Which services does the preview support?",
+   "text": "AWS states that the preview supports workloads and agents on Amazon Elastic Kubernetes Service (Amazon EKS), Amazon Bedrock AgentCore Runtime, and Amazon Bedrock AgentCore Gateway. For AWS services, IAM adds the identity to the workload's IAM role session. For non-AWS services, the workload presents short-lived credentials as a JSON Web Token (JWT) or an X.509 certificate.",
+   "source_urls": [
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
+   ]
+  },
+  {
+   "heading": "What can you do with agent and workload identity?",
+   "text": "AWS lists four benefits. First, replace long-lived secrets with an identity based on what the workload is rather than one that was created, assigned and delivered to it. Second, manage workload identities across your organization: one provider gives your organization a single naming root, such as spiffe://corp.example.com, and templates decide which accounts can create identities under each part of it. Third, control access based on identity, because resource-based policies, resource control policies (RCPs) and other IAM policy types can restrict access by workload identifier. Fourth, trace activity to a workload, because AWS CloudTrail records the workload's unique identifier alongside the role.",
+   "source_urls": [
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
+   ]
+  },
+  {
+   "heading": "How do the provider, templates and credentials fit together?",
+   "text": "AWS describes three parts: a provider that acts as the root of trust, workload identity templates that define how each workload's identifier is built and which workloads qualify, and the credentials that each workload receives. You create the provider in IAM and configure a trust domain such as corp.example.com that begins every identity name, a scheme that sets the identity format, path prefixes that assign accounts or teams to their own part of the identity namespace, and JWT signing keys created by IAM. The preview supports the Secure Production Identity Framework for Everyone (SPIFFE), so AWS issues JWTs and X.509 certificates as SPIFFE Verifiable Identity Documents (SVIDs). To issue X.509-SVIDs, you attach your own AWS Private CA.",
+   "source_urls": [
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
+   ]
+  },
+  {
+   "heading": "How does a workload receive its identity?",
+   "text": "A workload or agent starts on Amazon EKS, Amazon Bedrock AgentCore Runtime or AgentCore Gateway, and the service sends its attestation facts to AWS STS. AWS STS verifies the facts against the workload identity template in your provider. The template builds the workload identifier, and AWS STS returns a role session for calling AWS services. CloudTrail records the workload identifier in onBehalfOf.subject. For SaaS applications and peer services, the workload presents a JWT-SVID signed by AWS STS, or an X.509-SVID signed by your AWS Private CA. IAM places the workload identifier in the IAM role session, in the URI subject alternative name (SAN) of the X.509 certificate, and in the sub claim of the JWT.",
+   "source_urls": [
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
+   ]
+  },
+  {
+   "heading": "How do you write a workload identity template?",
+   "text": "AWS says a template is where you decide how workload identifiers are built and which workloads get an identity. You write a path pattern that builds each identifier from values such as the account, AWS Region, cluster, namespace and service account, and you set the facts a workload must match to qualify, such as the cluster or namespace it runs in. You can start with the template definition for your service, which fills in a recommended path pattern. AWS fills in each value in curly braces from the account or the running workload.",
+   "source_urls": [
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
+   ]
+  },
+  {
+   "heading": "What should security teams do first?",
+   "text": "Because this is a preview, teams should test it on a non-production Amazon EKS or AgentCore workload first. Define a trust domain and path prefixes that mirror how your accounts and teams are organized, write a template that requires a specific cluster or namespace, and confirm that CloudTrail records the workload identifier in onBehalfOf.subject. Then identify long-lived secrets that agents currently use and evaluate replacing them with identity-based, short-lived credentials, as AWS recommends.",
+   "source_urls": [
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
+   ]
+  }
+ ]
+}
