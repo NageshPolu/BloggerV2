@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-21",
+ "slot": "evening",
+ "kind": "news",
+ "title": "OpenAI Voyager and GPT-Ada: What It Is and Who Gets Access",
+ "description": "OpenAI Voyager gives select companies early access to GPT-Ada, which scores 37.1 in persistent mode against Claude Fable 5.2's 15.6. See who can request access.",
+ "paragraphs": [
+  {
+   "heading": "What is OpenAI Voyager and GPT-Ada?",
+   "text": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities, according to OpenAI's announcement. GPT-Ada, one of the models behind the results OpenAI shared, is the first model it is making available through Voyager. Access is not open to the public: OpenAI's help centre describes Voyager as invitation-only and aimed at select companies and research organizations working on a specific challenge.",
+   "source_urls": [
+    "https://openai.com/index/voyager/",
+    "https://help.openai.com/en/articles/20001760-requesting-access-to-voyager-for-your-organization"
+   ]
+  },
+  {
+   "heading": "How well does GPT-Ada perform against other models?",
+   "text": "On the benchmark OpenAI highlights, GPT-Ada scores 37.1 in persistent mode, more than twice Claude Fable 5.2's score of 15.6, according to OpenAI's Voyager page. In its chip design test, OpenAI reports that at maximum reasoning effort, 90% of designs from its model met all three criteria. Passing designs achieved an average estimated throughput of 5.0× that of the reference core. By comparison, GPT-6.3 Astra's passing designs averaged 2.1×, while GPT-6.2 Astra's averaged 1.6×. These are OpenAI's own results, not independent measurements.",
+   "source_urls": [
+    "https://openai.com/index/voyager/"
+   ]
+  },
+  {
+   "heading": "What else did OpenAI test with Voyager partners?",
+   "text": "The announcement lists early-testing areas including chip design, kernel optimization, software engineering, robotics, physical engineering, forecasting, cosmology and particle physics, per OpenAI's community post. On kernel optimization, OpenAI says results validated by SemiAnalysis suggest GPT-Ada's software could cut a $100 million hardware bill to as little as $28 million for the same traffic. In forecasting, a backtest using 824 questions from ForecastBench showed a candidate model for Voyager reduced forecast error by 14.5%. In robotics, the robot went from missing 12 of 59 notes to playing all 59 correctly in less than 20 minutes. In software, OpenAI says its engineer used only 2,130 words across 88 messages to get a JavaScript engine to a >98% conformance pass rate.",
+   "source_urls": [
+    "https://openai.com/index/voyager/",
+    "https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596"
+   ]
+  },
+  {
+   "heading": "What safety classification does GPT-Ada carry?",
+   "text": "OpenAI states that GPT-Ada meets the Critical threshold for cybersecurity and the High thresholds for biological and chemical capabilities. These classifications come from OpenAI's own framework as described on the Voyager page. For organisations, this means access is tied to a managed programme rather than a general release, and the page frames Voyager as OpenAI working alongside partners to build new capabilities.",
+   "source_urls": [
+    "https://openai.com/index/voyager/"
+   ]
+  },
+  {
+   "heading": "Who can get access to Voyager, and how do you request it?",
+   "text": "OpenAI's help article says organizations, not individuals, can request access. The steps are: work with your workspace or API organization admin to contact your OpenAI account team; if you have no account team, submit the Voyager interest form with your work email, your organization's details and a description of the problem you want to solve. Submitting the form only registers interest. It does not enroll your organization or guarantee an invitation, and you do not need to resubmit. Support cannot issue invitations, enroll organizations or make exceptions. ChatGPT and Codex access is limited to approved Enterprise workspaces, and upgrading to Plus, Pro or Business, or buying credits, does not grant access.",
+   "source_urls": [
+    "https://help.openai.com/en/articles/20001760-requesting-access-to-voyager-for-your-organization"
+   ]
+  },
+  {
+   "heading": "What should teams do now?",
+   "text": "Practitioners should treat the figures as vendor-reported and test against their own workloads before drawing conclusions. If your team works on a concrete problem in a listed area such as chip design, forecasting or kernel optimization, ask your admin to contact your OpenAI account team or submit the interest form with a precise problem description. Everyone else should expect GPT-Ada to stay unavailable for now: OpenAI's help article says that buying credits or a higher plan does not grant access.",
+   "source_urls": [
+    "https://help.openai.com/en/articles/20001760-requesting-access-to-voyager-for-your-organization",
+    "https://openai.com/index/voyager/"
+   ]
+  }
+ ]
+}
