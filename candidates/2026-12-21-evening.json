@@ -7,7 +7,7 @@
  "paragraphs": [
   {
    "heading": "What is Anthropic's new block on AI pretraining research?",
-   "text": "According to Anthropic's 18 December 2026 post, starting with its next Opus model it will block research on pretraining, the first stage of building large language models (LLMs). Anthropic has also made targeted changes to how it trains publicly released models, since launching Claude Fable 5.2, to slow how quickly each new model improves at LLM research and development. Both measures are designed to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 in this area. Blocked work falls back to an earlier Claude model.",
+   "text": "According to Anthropic's 18 December 2026 post, starting with its next Opus model it will block research on pretraining, the first stage of building large language models (LLMs). It has also made targeted changes to how it trains publicly released models to slow how quickly each new model improves at LLM research and development. Blocked work falls back to an earlier Claude model.",
    "source_urls": [
     "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    ]
