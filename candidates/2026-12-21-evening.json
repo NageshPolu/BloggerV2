@@ -2,52 +2,56 @@
  "date": "2026-12-21",
  "slot": "evening",
  "kind": "news",
- "title": "OpenAI Voyager and GPT-Ada: What It Is and Who Gets Access",
- "description": "OpenAI Voyager gives select companies early access to GPT-Ada, which scores 37.1 in persistent mode against Claude Fable 5.2's 15.6. See who can request access.",
+ "title": "Anthropic Claude Pretraining Block: What Changes With Next Opus",
+ "description": "Anthropic will block pretraining research in its next Opus model and limit new models' LLM R&D gains. See what is blocked, what is not, and how fallback works.",
  "paragraphs": [
   {
-   "heading": "What is OpenAI Voyager and GPT-Ada?",
-   "text": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities, according to OpenAI's announcement. GPT-Ada, one of the models behind the results OpenAI shared, is the first model it is making available through Voyager. Access is not open to the public: OpenAI's help centre describes Voyager as invitation-only and aimed at select companies and research organizations working on a specific challenge.",
+   "heading": "What is Anthropic's new block on AI pretraining research?",
+   "text": "According to Anthropic's 18 December 2026 post, starting with its next Opus model it will block research on pretraining, the first stage of building large language models (LLMs). Anthropic has also made targeted changes to how it trains publicly released models, since launching Claude Fable 5.2, to slow how quickly each new model improves at LLM research and development. Both measures are designed to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 in this area. Blocked work falls back to an earlier Claude model.",
    "source_urls": [
-    "https://openai.com/index/voyager/",
-    "https://help.openai.com/en/articles/20001760-requesting-access-to-voyager-for-your-organization"
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    ]
   },
   {
-   "heading": "How well does GPT-Ada perform against other models?",
-   "text": "On the benchmark OpenAI highlights, GPT-Ada scores 37.1 in persistent mode, more than twice Claude Fable 5.2's score of 15.6, according to OpenAI's Voyager page. In its chip design test, OpenAI reports that at maximum reasoning effort, 90% of designs from its model met all three criteria. Passing designs achieved an average estimated throughput of 5.0× that of the reference core. By comparison, GPT-6.3 Astra's passing designs averaged 2.1×, while GPT-6.2 Astra's averaged 1.6×. These are OpenAI's own results, not independent measurements.",
+   "heading": "Which work will Claude block, and which is unaffected?",
+   "text": "Anthropic says it will block work on LLM pretraining data, tokenizers, model architectures, optimizers and scaling, at all model sizes, starting with the next Opus model. Anthropic is not blocking all AI research: coding and machine-learning work on models other than LLMs, such as financial models, recommendation systems or fraud prevention tools, is not targeted. Most reinforcement learning (RL) and kernel work will not be blocked on the next Opus model, but Anthropic expects to add more blocks to future models, possibly including RL work. The company warns the blocks will not be perfect and may flag work it did not mean to block, especially work related to LLM training.",
    "source_urls": [
-    "https://openai.com/index/voyager/"
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    ]
   },
   {
-   "heading": "What else did OpenAI test with Voyager partners?",
-   "text": "The announcement lists early-testing areas including chip design, kernel optimization, software engineering, robotics, physical engineering, forecasting, cosmology and particle physics, per OpenAI's community post. On kernel optimization, OpenAI says results validated by SemiAnalysis suggest GPT-Ada's software could cut a $100 million hardware bill to as little as $28 million for the same traffic. In forecasting, a backtest using 824 questions from ForecastBench showed a candidate model for Voyager reduced forecast error by 14.5%. In robotics, the robot went from missing 12 of 59 notes to playing all 59 correctly in less than 20 minutes. In software, OpenAI says its engineer used only 2,130 words across 88 messages to get a JavaScript engine to a >98% conformance pass rate.",
+   "heading": "How will users see the blocks and keep working?",
+   "text": "Anthropic says any blocks will be visible to the user. Blocked work will fall back to an earlier Claude model automatically in its apps, and API developers can opt in. The blocks apply to all users by default, partly because Anthropic often cannot tell who is behind a request. The post also admits a past mistake: in June, Anthropic launched a safeguard that weakened Claude's responses without telling users, and it later updated that safeguard to fall back visibly to an earlier model. Anthropic calls triggering it invisibly the wrong choice.",
    "source_urls": [
-    "https://openai.com/index/voyager/",
-    "https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596"
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    ]
   },
   {
-   "heading": "What safety classification does GPT-Ada carry?",
-   "text": "OpenAI states that GPT-Ada meets the Critical threshold for cybersecurity and the High thresholds for biological and chemical capabilities. These classifications come from OpenAI's own framework as described on the Voyager page. For organisations, this means access is tied to a managed programme rather than a general release, and the page frames Voyager as OpenAI working alongside partners to build new capabilities.",
+   "heading": "Why does Anthropic limit AI research capabilities?",
+   "text": "The post, written by co-founder and Responsible Scaling Officer Sam McCandlish, centres on compute multipliers: algorithm improvements that let a model do the same work with fewer chips. A medium-size compute multiplier might halve the number of chips needed to train a model to a given level of capability, and three multipliers that each halve compute demand would together divide it by eight. Anthropic names three risks if they become readily discoverable: dangerous models could spread, progress could outpace human control, and China could catch up. It says US labs are rarely more than six to 12 months ahead of the best Chinese models.",
    "source_urls": [
-    "https://openai.com/index/voyager/"
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    ]
   },
   {
-   "heading": "Who can get access to Voyager, and how do you request it?",
-   "text": "OpenAI's help article says organizations, not individuals, can request access. The steps are: work with your workspace or API organization admin to contact your OpenAI account team; if you have no account team, submit the Voyager interest form with your work email, your organization's details and a description of the problem you want to solve. Submitting the form only registers interest. It does not enroll your organization or guarantee an invitation, and you do not need to resubmit. Support cannot issue invitations, enroll organizations or make exceptions. ChatGPT and Codex access is limited to approved Enterprise workspaces, and upgrading to Plus, Pro or Business, or buying credits, does not grant access.",
+   "heading": "How do the training changes differ from the blocks?",
+   "text": "Anthropic says its training changes are not triggered by particular requests. They are part of the model itself, and they affect capability by limiting what Claude knows rather than targeting how it acts. The company says it also limits how much each new model improves at developing pretraining methods, AI architectures and kernels. For the highest-risk work, Anthropic says training changes alone are not enough, so it also uses blocks as defense in depth. It reports that Fable 5.2 was at least as honest as a version trained without the changes in an internal evaluation, and within noise of it on hallucination, general coding and traditional machine-learning work.",
    "source_urls": [
-    "https://help.openai.com/en/articles/20001760-requesting-access-to-voyager-for-your-organization"
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    ]
   },
   {
-   "heading": "What should teams do now?",
-   "text": "Practitioners should treat the figures as vendor-reported and test against their own workloads before drawing conclusions. If your team works on a concrete problem in a listed area such as chip design, forecasting or kernel optimization, ask your admin to contact your OpenAI account team or submit the interest form with a precise problem description. Everyone else should expect GPT-Ada to stay unavailable for now: OpenAI's help article says that buying credits or a higher plan does not grant access.",
+   "heading": "What commitments does Anthropic make about its own research?",
+   "text": "Anthropic acknowledges that its internal research models do not have these limits, and argues that the difference between released and internal models is what it can do about the risks. It says it delayed its next major pretraining run by at least six weeks, primarily to improve model-weight security and alignment, and that it is testing a 14-day waiting period before using new frontier models on capabilities research. It also gives external evaluators employee-like access to its systems. Anthropic describes these steps as voluntary and says it supports laws with waiting periods of perhaps 60–90 days and government power to block training runs or model releases.",
    "source_urls": [
-    "https://help.openai.com/en/articles/20001760-requesting-access-to-voyager-for-your-organization",
-    "https://openai.com/index/voyager/"
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+   ]
+  },
+  {
+   "heading": "What should developers and teams do now?",
+   "text": "Teams building products on Claude should check whether their workloads touch LLM pretraining data, tokenizers, architectures, optimizers or scaling, because those are the areas Anthropic says will be blocked first. Non-LLM machine-learning projects are not targeted, though Anthropic warns some adjacent work may be flagged. API developers who want fallback behaviour must opt in, so plan for blocked requests to route to an earlier Claude model. Anthropic says it is working on making the blocks more accurate.",
+   "source_urls": [
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    ]
   }
  ]
