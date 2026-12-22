@@ -2,56 +2,49 @@
  "date": "2026-12-22",
  "slot": "morning",
  "kind": "howto",
- "title": "SuccessFactors Migration: Lessons from Somerset Council's 13 Months",
- "description": "Somerset Council replaced a 17-year-old customised SAP system with SuccessFactors in 13 months for about 8,500 employees. Lessons for HR and payroll teams.",
+ "title": "SAP Success Plans: How HR Teams Can Plan Joule AI Adoption",
+ "description": "SAP's December 2026 services update sets six AI adoption stages and adds skills-based organization services for HR teams. Here is how to plan around them.",
  "paragraphs": [
   {
-   "heading": "How did Somerset Council move HR and payroll to SuccessFactors in 13 months?",
-   "text": "According to SAP's November 4, 2026 announcement, Somerset Council replaced a highly customised SAP system that had been in place for 17 years with SAP SuccessFactors in 13 months, which the council says was on time and within budget. The programme, called Inspiring Innovation, was delivered with HR and payroll specialist EPI-USE.",
+   "heading": "How can HR teams use SAP success plans to adopt Joule AI?",
+   "text": "According to a 9 December 2026 SAP News Center article by Uwe Grigoleit, success plans can guide AI adoption in six stages, from getting started to operating AI reliably. For HR, SAP names new skills-based organization services and the talent intelligence hub. The practical approach is to choose one HR use case, then work through the stages with governance in place first.",
    "source_urls": [
-    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
    ]
   },
   {
-   "heading": "Which SuccessFactors modules did the council implement?",
-   "text": "SAP states that the council implemented SAP SuccessFactors Employee Central, Employee Central Payroll, Recruiting and Onboarding. Covering core HR, payroll, hiring and onboarding in one programme means the council retired a long-running platform for the whole employee lifecycle rather than replacing one process at a time. The announcement describes the work as part of Inspiring Innovation, a long-term transformation programme at the council. For HR leaders, the useful question is which of those four areas carry the most customisation in your own landscape, because that is where a standard-process decision will matter most. Payroll is usually the area with the least tolerance for delay, so sequencing it carefully is a sensible planning step.",
+   "heading": "What changes in SAP Services and Support?",
+   "text": "SAP states that Services and Support is becoming simpler and more integrated into its cloud solutions, with success plans acting as the outcome-based adoption layer. The Foundational Success Plan is included with the product and is meant to give every customer a backbone for value realization. The Advanced Success Plan and Max Success Plan add outcome-based services that can guide customers from a first use case to measurable business value, with governance to sustain it at scale.\n\nSAP also reports that customers with an Advanced or Max Success Plan can adopt AI at a significantly higher rate than cloud customers without a success plan. The article gives no percentage for that difference, so treat it as a direction rather than a benchmark for a business case.",
    "source_urls": [
-    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
    ]
   },
   {
-   "heading": "How many employees did the transition affect?",
-   "text": "SAP says the new platform serves approximately 8,500 employees and that the transition was largely seamless and phased. The announcement does not break the figure down by role, site or payroll group, so treat it as the overall scale of the programme rather than a per-module count. For practitioners, a phased approach is a sign that the council did not switch every group on the same day, although the announcement does not give the phase plan.",
+   "heading": "What are the six stages of SAP's AI adoption path?",
+   "text": "SAP's path starts with Get started, which covers finding where AI creates value through orientation, use case navigation and an architecture point of view. Build your plan puts strategy and governance in place before scaling, including trust and compliance, an AI center of excellence and change management. Activate brings Joule, embedded AI and AI agents live with readiness checks and guided activation. Extend and innovate fits agents to your own processes, from process fit analysis to agent design. Transform aligns AI with a clean core and the target architecture. Operate runs AI reliably and keeps consumption under control, including AI unit consumption planning.\n\nAccording to SAP, the path covers all 129 standard AI agents and 72 Joule Assistants it has released. New AI agent governance services are intended to build visibility and controls in from the start.",
    "source_urls": [
-    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
    ]
   },
   {
-   "heading": "What role did EPI-USE play in the delivery?",
-   "text": "The announcement names EPI-USE as the HR and payroll specialist partner and mentions its PRISM acceleration tools. Krishna Mangipudi, Associate Partner at EPI-USE, said in the announcement: \"Successfully delivering a programme of this scale within 13 months is a significant achievement, particularly in a complex local government environment.\" He highlighted the council's focus on simplification and long-term improvement.",
+   "heading": "What does the update offer HR teams moving to skills?",
+   "text": "SAP states that HR teams navigating the shift to skills-based talent models can get new skills-based organization services and the talent intelligence hub. The article does not describe the scope of those services or say which success plan each one requires, so confirm both with your SAP contact before planning around them.\n\nAs a practical implication, an HR team can prepare by listing the roles where skills information matters most, naming an owner for skills data, and deciding which decisions, such as internal moves or development planning, the first phase should support. Agreeing that scope early makes a services conversation more specific.",
    "source_urls": [
-    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
    ]
   },
   {
-   "heading": "Why did the council adopt standard processes instead of its old customisations?",
-   "text": "SAP says standard processes were adopted instead of recreating the old customisations. Andy Kennell, Service Director for ICT at Somerset Council, said: \"Moving from a highly customised SAP system that had been in place for 17 years to a modern platform in just 13 months, on time and within budget, is a significant achievement.\" He added that the council is reducing complexity now and creating opportunities for automation and AI later. This is the lesson most relevant to other organisations: the announcement links the short timeline to simplification, though it does not state that one caused the other.",
+   "heading": "Which service and licensing details should HR check first?",
+   "text": "SAP's article lists several entry points, and each applies to a defined group. Foundational Success Plan customers can book a continuous quality check through a self-service experience in SAP for Me. SAP Cloud ERP Private customers can activate up to three Joule Assistants at no charge. Organizations migrating from SAP ECC or SAP S/4HANA on-premise can have Joule activated at no additional cost during the migration. These offers are described for those groups, so do not assume they apply to an SAP SuccessFactors subscription on its own.\n\nOn professional services, SAP says the portfolio is being reorganized around six transformation journeys: New Implementation, Conversion, Migration, Upgrade, Optimization, and Data Management & Transformation. Twenty-eight new engagements are available, and more than 50 existing offerings will be retired in January 2027. If you have a services engagement planned, check whether it is affected.",
    "source_urls": [
-    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
    ]
   },
   {
-   "heading": "What does SAP say the new platform delivers?",
-   "text": "Leila Romane, Managing Director of SAP UKI, said in the announcement that the new platform improves decision-making, employee experience and operational efficiency, and positions the council to pursue future AI opportunities. These are SAP's and the council's stated outcomes; the announcement publishes no measured results such as cost savings or processing times, so other teams should set their own baselines before comparing.",
+   "heading": "What should HR teams do next with this update?",
+   "text": "The following steps are practical implications for practitioners rather than SAP instructions. First, confirm which success plan your organization holds. Second, pick one HR process with a measurable problem and record its current baseline. Third, agree governance, including who reviews AI outputs that affect people, before activation. Fourth, ask how AI unit consumption will be planned and monitored for the use case. Fifth, review any services engagement scheduled for 2027 against the new portfolio. Finally, set a review point after activation so the team can decide whether to extend, adjust or stop based on its own results.",
    "source_urls": [
-    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
-   ]
-  },
-  {
-   "heading": "What is the practical takeaway for HR and payroll teams?",
-   "text": "If you run a heavily customised HR or payroll system, the Somerset Council example suggests starting with a decision about which customisations are genuinely required, because SAP reports that the council adopted standard processes. Plan a phased transition, involve an implementation partner with HR and payroll depth, and define your own success measures for timeline and budget. These are suggestions for practitioners, not statements from SAP. The primary source is SAP's November 4, 2026 announcement, and the council's own results should be confirmed with the council before you rely on them in a business case.",
-   "source_urls": [
-    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
    ]
   }
  ]
