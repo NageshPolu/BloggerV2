@@ -2,56 +2,56 @@
  "date": "2026-12-22",
  "slot": "morning",
  "kind": "howto",
- "title": "New-Hire Judgment Skills: How HR Can Coach Them as AI Spreads",
- "description": "SAP News reports nearly 69% of organizations say AI is widening employee duties. How HR can coach new hires in judgment, trust and rapid learning.",
+ "title": "SuccessFactors Migration: Lessons from Somerset Council's 13 Months",
+ "description": "Somerset Council replaced a 17-year-old customised SAP system with SuccessFactors in 13 months for about 8,500 employees. Lessons for HR and payroll teams.",
  "paragraphs": [
   {
-   "heading": "How can HR build early-career judgment in the AI era?",
-   "text": "Train for three things: judgment, trustworthy work and rapid learning. According to a SAP News article of 5 November 2026 by Lara Albert, CMO for SAP SuccessFactors, these matter more than simply knowing how to use AI.",
+   "heading": "How did Somerset Council move HR and payroll to SuccessFactors in 13 months?",
+   "text": "According to SAP's November 4, 2026 announcement, Somerset Council replaced a highly customised SAP system that had been in place for 17 years with SAP SuccessFactors in 13 months, which the council says was on time and within budget. The programme, called Inspiring Innovation, was delivered with HR and payroll specialist EPI-USE.",
    "source_urls": [
-    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "Why has the entry-level job changed?",
-   "text": "According to the SAP News article, early-career roles long relied on gradual, hands-on learning: sitting in meetings, preparing briefing materials, compiling inputs for reports and shadowing customer conversations. Those moments helped young professionals build judgment through repetition.\n\nMany such tasks can now be completed in minutes with AI, so work that once filled weeks of onboarding is compressed into hours. Albert reports that recent SAP research found nearly 69% of organizations saying AI is expanding employees' day-to-day responsibilities, while more than half say workforce upskilling and reskilling is not keeping pace with AI adoption. The result is higher expectations and less time to build confidence.",
+   "heading": "Which SuccessFactors modules did the council implement?",
+   "text": "SAP states that the council implemented SAP SuccessFactors Employee Central, Employee Central Payroll, Recruiting and Onboarding. Covering core HR, payroll, hiring and onboarding in one programme means the council retired a long-running platform for the whole employee lifecycle rather than replacing one process at a time. The announcement describes the work as part of Inspiring Innovation, a long-term transformation programme at the council. For HR leaders, the useful question is which of those four areas carry the most customisation in your own landscape, because that is where a standard-process decision will matter most. Payroll is usually the area with the least tolerance for delay, so sequencing it carefully is a sensible planning step.",
    "source_urls": [
-    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "Why is AI fluency not enough for new hires?",
-   "text": "Albert states that knowing how to use AI is quickly becoming table stakes. The article notes that 86% of students report using AI in their studies, so AI use alone will not differentiate candidates. Judgment will: how someone frames a problem, tests assumptions and turns a draft into something others can use.\n\nBefore sharing AI-assisted work, the article suggests asking four questions. What problem am I solving? What might be missing or incorrect? What feels unclear or risky? What should happen next? HR teams can place these four questions into onboarding checklists and manager one-to-ones, then ask new hires to answer them in writing for one real assignment each week during their first months.",
+   "heading": "How many employees did the transition affect?",
+   "text": "SAP says the new platform serves approximately 8,500 employees and that the transition was largely seamless and phased. The announcement does not break the figure down by role, site or payroll group, so treat it as the overall scale of the programme rather than a per-module count. For practitioners, a phased approach is a sign that the council did not switch every group on the same day, although the announcement does not give the phase plan.",
    "source_urls": [
-    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "How can new employees make AI-assisted work trustworthy?",
-   "text": "The article argues that as AI speeds up production, trust becomes a constraint, and trust determines how much responsibility someone is given early in a career. A new employee's role is to validate AI output rather than accept it: check that numbers are accurate, sources credible, nothing is missing and the result fits how the company operates.\n\nTransparency counts too. Albert recommends saying that AI was used for a draft, what was verified and what remains uncertain. In practice, that means checking a metric before it reaches a dashboard, confirming details before sending a customer email and testing assumptions before sharing a recommendation. Managers can ask for that short verification note with any important deliverable.",
+   "heading": "What role did EPI-USE play in the delivery?",
+   "text": "The announcement names EPI-USE as the HR and payroll specialist partner and mentions its PRISM acceleration tools. Krishna Mangipudi, Associate Partner at EPI-USE, said in the announcement: \"Successfully delivering a programme of this scale within 13 months is a significant achievement, particularly in a complex local government environment.\" He highlighted the council's focus on simplification and long-term improvement.",
    "source_urls": [
-    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "How does rapid learning become a competitive advantage?",
-   "text": "The article describes every task as a chance to refine how you think, whether it is a follow-up email, a slide, a support ticket or a report. People who progress fastest seek input early, reflect on outcomes and apply lessons immediately.\n\nIt proposes a simple loop: what decision did I make, why, what worked or did not, and what will I do differently next time? Albert states that this converts experience into judgment faster and prevents AI from becoming a crutch.",
+   "heading": "Why did the council adopt standard processes instead of its old customisations?",
+   "text": "SAP says standard processes were adopted instead of recreating the old customisations. Andy Kennell, Service Director for ICT at Somerset Council, said: \"Moving from a highly customised SAP system that had been in place for 17 years to a modern platform in just 13 months, on time and within budget, is a significant achievement.\" He added that the council is reducing complexity now and creating opportunities for automation and AI later. This is the lesson most relevant to other organisations: the announcement links the short timeline to simplification, though it does not state that one caused the other.",
    "source_urls": [
-    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "What should HR teams do to support entry-level hires?",
-   "text": "The following steps are practical implications for practitioners, not SAP instructions. First, rewrite entry-level role profiles to name judgment, verification and learning habits, not only tool use. Second, replace some of the routine practice that AI removed with reviewed case exercises, where a new hire explains a recommendation and its risks. Third, give managers a regular slot to discuss decisions, not just deliverables. Fourth, agree when employees should pause and ask, such as when a figure looks wrong or a customer message feels off.",
+   "heading": "What does SAP say the new platform delivers?",
+   "text": "Leila Romane, Managing Director of SAP UKI, said in the announcement that the new platform improves decision-making, employee experience and operational efficiency, and positions the council to pursue future AI opportunities. These are SAP's and the council's stated outcomes; the announcement publishes no measured results such as cost savings or processing times, so other teams should set their own baselines before comparing.",
    "source_urls": [
-    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "Has the entry-level job disappeared?",
-   "text": "No, according to Albert, though roles may be fewer and harder to secure. Those that exist are shifting toward earlier responsibility as AI compresses execution time. The practical takeaway for HR is to measure early-career progress by the quality of judgment people show, the trust their work earns and how quickly they learn from each assignment.",
+   "heading": "What is the practical takeaway for HR and payroll teams?",
+   "text": "If you run a heavily customised HR or payroll system, the Somerset Council example suggests starting with a decision about which customisations are genuinely required, because SAP reports that the council adopted standard processes. Plan a phased transition, involve an implementation partner with HR and payroll depth, and define your own success measures for timeline and budget. These are suggestions for practitioners, not statements from SAP. The primary source is SAP's November 4, 2026 announcement, and the council's own results should be confirmed with the council before you rely on them in a business case.",
    "source_urls": [
-    "https://news.sap.com/2026/11/three-skills-define-entry-level-job-ai-era/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   }
  ]
