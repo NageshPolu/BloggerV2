@@ -797,5 +797,15 @@
     "quality_score": 9.1,
     "slot_label": "v2-2026-11-24-morning",
     "category": "SAP SuccessFactors"
+  },
+  "contextualizing-traffic-anomalies-how-google-trends-integration-in-ask-adv-20261221": {
+    "title": "Contextualizing Traffic Anomalies: How Google Trends Integration in Ask Advisor Improves Analytics Intelligence",
+    "label": "approved-contextualizing-traffic-anomalies-how-google-trends-integration-in-ask-adv-20261221",
+    "source_hosts": [
+      "blog.google"
+    ],
+    "source_date": "2026-12-21",
+    "review_status": "approved_source_checked",
+    "quality_score": 9.5
   }
 }
