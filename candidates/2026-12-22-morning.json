@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-22",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "SAP-Managed Joule Migration: How HR Teams Should Plan Agents",
+ "description": "SAP's Release 2611 adds five AI services, including SAP-managed Joule migration. Here is a checklist for HR teams planning agents, guardrails and usage.",
+ "paragraphs": [
+  {
+   "heading": "What does SAP-managed Joule migration mean for HR teams?",
+   "text": "According to a 17 December 2026 SAP News Center feature by chief AI architect Sathish Radhakrishnan, Release 2611 of the success plan service catalog adds five new AI services. One of them guides customers through migrating from customer-managed Joule to SAP-managed Joule. SAP states that the new assistants and agents run on SAP-managed Joule. For HR teams, the practical step is to confirm which Joule deployment model your tenant uses before choosing any agent.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
+   ]
+  },
+  {
+   "heading": "What did Release 2611 add to the Advanced Success Plan?",
+   "text": "SAP reports that Release 2611 was published in November 2026 and brings the Advanced Success Plan portfolio to 17 AI services across the AI life cycle, made up of five new services and 12 existing ones. The five new services cover migrating to SAP-managed Joule, activating the standard newly released assistants and agents, extending standard agents, activating generally available AI agents for SAP ERP Central Component (SAP ECC) on premise, and planning AI unit consumption.\n\nThe article does not name SAP SuccessFactors. HR teams that use Joule assistants should read it as a description of the services SAP offers around the shared Joule platform, and confirm scope with their SAP contact.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
+   ]
+  },
+  {
+   "heading": "How does the SAP-managed Joule migration service work?",
+   "text": "According to the feature, an SAP consultant guides the customer's team through the prerequisites and each step in SAP for Me. This applies to an initial set-up or to a migration from customer-managed Joule, and it includes verification of the result. SAP states that the customer's team carries out the steps. The stated customer value is a guided path to the platform required for the new assistants and agents.\n\nImplication for practitioners: assign your own administrators to the work in advance, because the service guides the steps but does not perform them.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
+   ]
+  },
+  {
+   "heading": "What can you change in a standard agent, and what is out of scope?",
+   "text": "SAP describes two services for extension. The AI agent extension guidance is an advisory session that identifies the gap where a standard agent meets most, but not all, requirements, and clarifies what current extension options can and cannot do. The AI agent extension technical assistance has SAP experts work with the customer's team to apply standard extensions, such as additional prompt instructions or standard tool settings.\n\nSAP states that fully custom agent development is not in scope. Where standard fit is low, AI agent design build provides guidance for custom builds. SAP also states that all services cover generally available capabilities only, so early adopter, beta and road map features are out of scope.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
+   ]
+  },
+  {
+   "heading": "How should you govern AI agents and plan their usage?",
+   "text": "The feature names two governance principles. First, no capability is activated until a readiness check confirms it is ready. Second, agents go live one at a time, each with defined limits on what it may do without human approval.\n\nAfter go live, SAP says customers need visibility of both AI usage and business value. The AI unit consumption plan addresses usage: SAP experts help estimate AI unit consumption, explain the main drivers, and advise on usage alerts and monitoring. SAP notes that estimates are indicative and depend on actual usage. AI operational excellence addresses value by comparing adoption and outcomes against the original targets approximately 90 days after go live and every three to six months thereafter.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
+   ]
+  },
+  {
+   "heading": "What is the practical checklist for HR leaders?",
+   "text": "SAP's recommended approach can be applied to an HR rollout in six steps. Prioritize one or two use cases, using the AI use case navigator. Confirm the Joule deployment model, and where Joule is customer-managed, plan the migration to SAP-managed Joule first. Define guardrails early by agreeing with legal and security teams which steps require human approval. Validate readiness before go live, since SAP says gaps identified early are less costly to resolve. Plan AI usage before scaling, including monitoring and alerts. Schedule the first value review for approximately 90 days after go live.\n\nSAP Preferred Success is offered in two editions. The standard edition provides expert guidance, while the expanded edition adds hands-on support within eligible scope for selected activation services. Customers can confirm which services their plan and edition include with their SAP customer success contact.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
+   ]
+  }
+ ]
+}
