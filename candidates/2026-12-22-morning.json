@@ -7,7 +7,7 @@
  "paragraphs": [
   {
    "heading": "What does SAP-managed Joule migration mean for HR teams?",
-   "text": "According to a 17 December 2026 SAP News Center feature by chief AI architect Sathish Radhakrishnan, Release 2611 of the success plan service catalog adds five new AI services. One of them guides customers through migrating from customer-managed Joule to SAP-managed Joule. SAP states that the new assistants and agents run on SAP-managed Joule. For HR teams, the practical step is to confirm which Joule deployment model your tenant uses before choosing any agent.",
+   "text": "According to a 17 December 2026 SAP News Center feature, Release 2611 of the success plan service catalog adds five AI services, including guided migration from customer-managed Joule to SAP-managed Joule. SAP states the new assistants and agents run on SAP-managed Joule. HR teams should confirm their Joule deployment model before choosing any agent.",
    "source_urls": [
     "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
    ]
