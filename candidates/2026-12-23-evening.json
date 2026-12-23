@@ -2,63 +2,56 @@
  "date": "2026-12-23",
  "slot": "evening",
  "kind": "howto",
- "title": "Gemini Titanium: 100+ Zero-Days, Price and Who Gets Access",
- "description": "Gemini Titanium costs $6 per 1M input and $30 per 1M output tokens. See Google's security benchmarks, who gets access through Fairwind Beacon.",
+ "title": "AWS IAM Agent Identity Preview: How to Give Each AI Agent Its Own ID",
+ "description": "AWS IAM agent and workload identity (preview) gives each AI agent a unique identity and short-lived credentials. See supported services and how to set it up.",
  "paragraphs": [
   {
-   "heading": "What is Gemini Titanium and what does it cost?",
-   "text": "Gemini Titanium is Google's frontier cybersecurity model. Google lists the price as $6 per million input tokens and $30 per million output tokens. It is not an open public release: partners get it through a new, more tightly governed tier called Fairwind Beacon.",
+   "heading": "What is AWS IAM agent and workload identity?",
+   "text": "According to AWS's security blog post published in December 2026, IAM agent and workload identity gives each workload, including each AI agent, a unique identity in AWS Identity and Access Management (IAM). You manage these identities centrally across your organization, and AWS Security Token Service (AWS STS) checks facts about each workload before it issues short-lived credentials. The capability is in preview.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
    ]
   },
   {
-   "heading": "Who can access Gemini Titanium now?",
-   "text": "According to Google's announcement, select cybersecurity partners and critical infrastructure customers have access now through Fairwind Beacon, using the API and CodeMender, Google's vulnerability discovery and patching agent. Additional select partners, government agencies and critical infrastructure providers will be able to use it in Gemini for business via API as the rollout progresses.",
+   "heading": "Which services does the preview support?",
+   "text": "AWS states that the preview supports workloads and agents on Amazon Elastic Kubernetes Service (Amazon EKS), Amazon Bedrock AgentCore Runtime, and Amazon Bedrock AgentCore Gateway. For AWS services, IAM adds the identity to the workload's IAM role session. For non-AWS services, the workload presents short-lived credentials as a JSON Web Token (JWT) or an X.509 certificate.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
    ]
   },
   {
-   "heading": "What is Fairwind Beacon?",
-   "text": "Google states that Fairwind Beacon is a new tier of the Fairwind Program, its trusted cyber defenders program, built for critical infrastructure defence and specialised security testing. It pairs Google's frontier cybersecurity capabilities with heightened governance, stricter eligibility criteria and tailored safeguards. The stated aim is to match strong dual-use capabilities with proportional vetting, so interest alone does not guarantee entry.\n\nGoogle also reported an early testing result: after sharing Titanium for 48 hours with five leading cyber researchers and research groups, they discovered and reported more than 100 zero-days on critical systems across the internet. Google says all findings are going through responsible disclosure.",
+   "heading": "What can you do with agent and workload identity?",
+   "text": "AWS lists four benefits. First, replace long-lived secrets with an identity based on what the workload is rather than one that was created, assigned and delivered to it. Second, manage workload identities across your organization: one provider gives your organization a single naming root, such as spiffe://corp.example.com, and templates decide which accounts can create identities under each part of it. Third, control access based on identity, because resource-based policies, resource control policies (RCPs) and other IAM policy types can restrict access by workload identifier. Fourth, trace activity to a workload, because AWS CloudTrail records the workload's unique identifier alongside the role.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
    ]
   },
   {
-   "heading": "How does Gemini Titanium score on security benchmarks?",
-   "text": "Google reports a 92.2% pass@1 score on SEC-bench Pro, which it uses for finding complex vulnerabilities. On ExploitBench PLUS, which tests whether AI agents can exploit known bugs in Chrome's JavaScript engine, Titanium achieves 63.5% successful arbitrary code executions. On SRE-Bench, used for reverse engineering, Google reports a 99.2% success rate.\n\nThese are Google's own published results. A benchmark score shows performance on that test set, not on your codebase, so treat the figures as a reason to evaluate the model rather than as a guarantee.",
+   "heading": "How do the provider, templates and credentials fit together?",
+   "text": "AWS describes three parts: a provider that acts as the root of trust, workload identity templates that define how each workload's identifier is built and which workloads qualify, and the credentials that each workload receives. You create the provider in IAM and configure a trust domain such as corp.example.com that begins every identity name, a scheme that sets the identity format, path prefixes that assign accounts or teams to their own part of the identity namespace, and JWT signing keys created by IAM. The preview supports the Secure Production Identity Framework for Everyone (SPIFFE), so AWS issues JWTs and X.509 certificates as SPIFFE Verifiable Identity Documents (SVIDs). To issue X.509-SVIDs, you attach your own AWS Private CA.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
    ]
   },
   {
-   "heading": "What did Chrome and Wiz find with Gemini Titanium?",
-   "text": "Google says Chrome's security team tested Titanium through CodeMender on Chromium's C++ codebase. The model discovered 5x more verified vulnerabilities than competing models in its class, including 140 previously unknown vulnerabilities. Google also says it generated higher-quality patches than other leading models tested in the large majority of cases.\n\nWiz evaluated it inside Red Agent, its AI-powered penetration tester. In one authorised run, Titanium went from an initial clue to a full bypass enabling unauthenticated cloud access in 15 minutes, where 370+ prior agent-hours had found no critical findings.",
+   "heading": "How does a workload receive its identity?",
+   "text": "A workload or agent starts on Amazon EKS, Amazon Bedrock AgentCore Runtime or AgentCore Gateway, and the service sends its attestation facts to AWS STS. AWS STS verifies the facts against the workload identity template in your provider. The template builds the workload identifier, and AWS STS returns a role session for calling AWS services. CloudTrail records the workload identifier in onBehalfOf.subject. For SaaS applications and peer services, the workload presents a JWT-SVID signed by AWS STS, or an X.509-SVID signed by your AWS Private CA. IAM places the workload identifier in the IAM role session, in the URI subject alternative name (SAN) of the X.509 certificate, and in the sub claim of the JWT.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
    ]
   },
   {
-   "heading": "How well does it handle security operations work?",
-   "text": "According to Google, its Security Operations product team tested Titanium across seven benchmarks grounded in real customer alerts and simulated incidents. It reached 85.2% accuracy on real customer alert benchmarks and also achieved state-of-the-art accuracy on simulated root-cause analysis, while running faster than the prior top-scoring model.\n\nFor security operations leads, the practical implication is that alert triage and incident investigation are candidates for a controlled trial alongside existing analyst review.",
+   "heading": "How do you write a workload identity template?",
+   "text": "AWS says a template is where you decide how workload identifiers are built and which workloads get an identity. You write a path pattern that builds each identifier from values such as the account, AWS Region, cluster, namespace and service account, and you set the facts a workload must match to qualify, such as the cluster or namespace it runs in. You can start with the template definition for your service, which fills in a recommended path pattern. AWS fills in each value in curly braces from the account or the running workload.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
    ]
   },
   {
-   "heading": "How resistant is Gemini Titanium to prompt injection?",
-   "text": "Google reports a 0.3% attack success rate at 15 attempts on Gray Swan's newer, harder Indirect Prompt Injection Benchmark, compared with 2.3% for the earlier Gemini model Neon, where lower is better. On the first version of the benchmark, Google reports 0.0%. Google also says cyber-misuse controls are configurable for authorised security testing in Fairwind Beacon.\n\nA low rate is not zero, so agents that read untrusted content still need limited permissions and human approval for risky actions. That advice is ours, not Google's.",
+   "heading": "What should security teams do first?",
+   "text": "Because this is a preview, teams should test it on a non-production Amazon EKS or AgentCore workload first. Define a trust domain and path prefixes that mirror how your accounts and teams are organized, write a template that requires a specific cluster or namespace, and confirm that CloudTrail records the workload identifier in onBehalfOf.subject. Then identify long-lived secrets that agents currently use and evaluate replacing them with identity-based, short-lived credentials, as AWS recommends.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
-   ]
-  },
-  {
-   "heading": "What should security teams do next?",
-   "text": "Start by checking whether your work fits what Google says the tier is built for: critical infrastructure defence or specialised security testing. If it does, ask your Google contact about Fairwind Beacon eligibility. Before testing, agree a narrow authorised scope, choose a codebase or alert queue with known answers, and budget using both the input and output token prices. Compare findings with what your existing tools and analysts produce, and count false positives as well as real issues. If your work does not fit, do not plan a project around access you do not have; keep improving patching, triage and review processes that will matter with any model. These steps are our suggested plan, not Google guidance.",
-   "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"
    ]
   }
  ]
