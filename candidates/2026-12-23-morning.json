@@ -9,42 +9,42 @@
    "heading": "What is Kanadevia doing with SAP SuccessFactors skills data?",
    "text": "According to SAP Japan's 23 December 2026 event report, Kanadevia uses SAP SuccessFactors as its company-wide talent data base and Skillnote for detailed, department-specific skills. SuccessFactors holds coarse data for executives and HR; Skillnote holds fine-grained data for plants and offices. Trial operation began at some plants in November 2026, and full operation at a pilot plant is targeted for April 2027.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
    ]
   },
   {
    "heading": "Why did Kanadevia start with skill visibility?",
    "text": "The report says the problem was common to the shop floor and to management: nobody could see which people and skills existed where. At plants, staffing relied on personal memory and intuition, and skills transfer stalled as veterans retired. Skills and qualifications were kept in Excel, and ISO audit work took effort. Executives could not see the quality and quantity of talent the strategy requires, or the gap to today, which made it hard to prioritise hiring, development and placement.\n\nThe work began in October 2023 with a Skillnote trial at some plants. A plant-wide needs survey showed that a company-wide, cross-department skills framework was needed, including EPC and after-sales service. In April 2025 the effort became a company-wide project led by HR and IT. The report adds that the team cycles through four steps: try on the floor, identify issues, redesign from the company view, and verify on the floor again.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
    ]
   },
   {
    "heading": "How do SuccessFactors and Skillnote split the work?",
    "text": "Kanadevia separated the two systems by data granularity. SAP SuccessFactors, the company-wide talent management base, holds basic employee information, evaluations, company-wide qualifications and training history, and career history. Executives and HR use it for talent search, succession management and talent portfolio analysis. Skillnote holds department-specific professional skills for office and technical staff at the level of detail that matches each workplace.\n\nAccording to the report, SuccessFactors is currently live for employee profiles, goal management, evaluation, reporting and part of training management. Succession is configured but not yet in operation. Kanadevia plans four use cases: talent search and placement, succession planning and development, career development, and talent portfolio analysis plus workforce planning. It is also considering the Talent Intelligence Hub. For now, skill evaluations are not linked to compensation; they start with career conversations and development interviews.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
    ]
   },
   {
    "heading": "Which HR changes surround the project?",
    "text": "The report places the project inside a wider HR overhaul. Kanadevia was founded in 1881 as Osaka Iron Works and changed its company name in October 2024. Group Chief People Officer Taro Doi described HR reform as inseparable from business transformation. The first step was reorganising HR itself: after hiring specialists as mid-career recruits, the share of mid-career staff rose by 16 percentage points, and the department was renamed People and Culture.\n\nHR roles are defined as strategic partner, administration expert, employee champion and change agent. The next HR mid-term plan is designed backwards from the 2030 management strategy, linking required talent, gaps, measures and KPIs, with talent KPIs reviewed on a rolling annual basis. The report states the talent and data-visibility themes feed directly into the SuccessFactors and Skillnote work. Akiko Kawabata, head of HR strategy planning, presented the skills approach at the SAP SuccessFactors Customer Success Day in Kansai on 4 December 2026, which about 52 customers attended.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
    ]
   },
   {
    "heading": "What five lessons does Kanadevia offer SuccessFactors teams?",
    "text": "Kawabata closed with five points, summarised in the report:\n\n1. Start from the purpose. Define what the skills data will be used for, not only what to make visible.\n2. Build with the workplace. Make a skills framework that is neither too fine nor too coarse for people on the floor.\n3. Start small and improve. Do not wait for a finished design; use a trial to find issues.\n4. Reduce the burden. Keep data entry light, explain the benefit and involve key people on site.\n5. Balance local and company-wide optimisation. Share classification methods and level criteria so talent can be used across the company.\n\nHer summary is a shift from making skills visible to using them in decisions about people.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
    ]
   },
   {
    "heading": "What should HR teams take from this?",
    "text": "These are implications for practitioners, not claims from the source. First, decide which decisions the skills data must support before configuring anything. Second, consider splitting data by granularity: keep company-wide profile, qualification and career data in SuccessFactors and let specialist skills live where the workplace can maintain them. Third, do not wait for every module: Kanadevia is productive with profiles, goals, evaluation and reporting while Succession is configured but not yet running. Fourth, decide early whether skills influence pay; Kanadevia keeps them out of compensation for now and starts with career conversations.\n\nFor the full account, read SAP Japan's original report, which is written in Japanese.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
    ]
   }
  ]
