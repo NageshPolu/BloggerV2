@@ -2,54 +2,54 @@
  "date": "2026-12-23",
  "slot": "evening",
  "kind": "news",
- "title": "Claude Opus 5.6 vs Sonnet 5.6: Pricing, Benchmarks, What Changed",
- "description": "Claude Opus 5.6 costs $4 per million input tokens, Sonnet 5.6 $2. Anthropic's Dec 21 release adds new benchmarks, safeguards and a holiday usage boost.",
+ "title": "Claude Opus 5.6 vs Sonnet 5.6: Benchmarks, Cost, What Changed",
+ "description": "Anthropic's Dec 21 launch keeps Opus 5.6 and Sonnet 5.6 at predecessor prices, with FrontierCode 2.0 scores, effort-level costs and a holiday usage boost.",
  "paragraphs": [
   {
-   "heading": "What do Claude Opus 5.6 and Sonnet 5.6 cost, and what is new?",
-   "text": "According to Anthropic's December 21 announcement, Claude Opus 5.6 costs $4 per million input tokens and $20 per million output tokens. Claude Sonnet 5.6 costs $2 per million input tokens and $10 per million output tokens. Anthropic states that both models are priced the same as their predecessors. Both are available today on all platforms, and free Claude users get Sonnet 5.6 by default.",
+   "heading": "Is Claude Opus 5.6 or Sonnet 5.6 more expensive than before?",
+   "text": "According to Anthropic's December 21 announcement, Claude Opus 5.6 is available at the same price as Claude Opus 5.5, and Claude Sonnet 5.6 is priced the same per token as Claude Sonnet 5.5. Opus 5.6 scores 57.6% on FrontierCode 2.0 Main and Sonnet 5.6 scores 52.1%. Anthropic has also made Sonnet 5.6 the new default model on its Free plan on claude.ai.",
    "source_urls": [
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
   },
   {
-   "heading": "How do Opus 5.6 and Sonnet 5.6 score on benchmarks?",
-   "text": "Anthropic's announcement table reports that Opus 5.6 scores 57.6% on FrontierCode 2.0 Main at Xhigh effort and 73.0% on Terminal-Bench 4.1. Sonnet 5.6 scores 52.1% and 67.9% on the same two tests. On the AA Intelligence Index v5.1, Anthropic lists Opus 5.6 at 65 and Sonnet 5.6 at 59. Anthropic states that, unless otherwise noted, scores are at each model's highest effort setting where reported. The table also compares both models with GPT-6.3 Astra, Gemini 4 Neon and Gemini Helium, so the same page shows how Anthropic positions the new models against rivals. These are Anthropic's own published figures, so check them against your own workload before switching.",
+   "heading": "How do Opus 5.6 and Sonnet 5.6 score on coding benchmarks?",
+   "text": "Anthropic's announcement table reports that Opus 5.6 scores 57.6% on FrontierCode 2.0 Main at Xhigh effort and 73.0% on Terminal-Bench 4.1. Sonnet 5.6 scores 52.1% on FrontierCode 2.0 Main at Xhigh effort and 67.9% on Terminal-Bench 4.1. Anthropic states that, unless otherwise noted, scores are at each model's highest effort setting where reported. The same table also compares the two models with their predecessors and with models from other labs. These are Anthropic's own published results, so the practical question is how they hold up on your codebase.",
    "source_urls": [
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
   },
   {
-   "heading": "How does effort level change the results?",
-   "text": "Anthropic's score-versus-cost charts compare models at matching effort levels. The announcement states that at Medium effort, Opus 5.6 scores 56% on FrontierCode 2.0 against Opus 5.5's 31%, at a lower cost per rollout. It also states that Opus 5.6 outperforms Opus 5.5 at a similar or lower cost per task at default effort. For Sonnet 5.6, Anthropic says that for cost-sensitive use cases, setting the effort level to Low reduces costs while still producing stronger results than Sonnet 5.5. Anthropic also notes that Sonnet 5.6 pulls more tools into its context to be more thorough in its coding work.",
+   "heading": "How much does effort level change cost and quality?",
+   "text": "Anthropic's score-versus-cost charts show how effort settings trade quality for spend. At Medium effort, Anthropic reports that Opus 5.6 scores 56% on FrontierCode 2.0 to Opus 5.5's 31%, at a lower cost per rollout. For Sonnet 5.6, Anthropic reports a higher cost than Sonnet 5.5 at Medium effort ($0.59 vs. $0.37), and says that at Low effort it scores 42% for $0.48. Anthropic adds that Sonnet 5.6 pulls more tools into its context and costs around 10% more at default levels in Claude Code. For cost-sensitive use cases, Anthropic says that setting Sonnet 5.6's effort level to Low reduces costs while still producing stronger results than Sonnet 5.5.",
    "source_urls": [
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
   },
   {
-   "heading": "What changed for developers using the Claude API?",
-   "text": "According to Anthropic, developers can get started with claude-opus-5-6 and claude-sonnet-5-6 on the Claude Platform. Both models use preserved thinking and support summarized thinking. Anthropic states that for both models, thinking is always on, and requests that turn it off will return an error. If you use Sonnet 5.5 without thinking today, Anthropic advises setting effort to Low and raising max_tokens. Anthropic also states that fast mode is available for Opus 5.6 on Google Cloud and is coming soon to the native Claude Platform, running at up to 2.5x the speed.",
+   "heading": "What does Sonnet 5.6 do better on everyday work?",
+   "text": "Anthropic says Sonnet 5.6 costs half as much per token on its API as Opus 5.6 and is aimed at everyday work that does not require Opus 5.6's level of intelligence. In one evaluation described by Anthropic, an external tester had Sonnet 5.6 audit 540 pages of company documents, where it found 94% of planted errors, compared with just 65% for Sonnet 5.5. In a test Anthropic ran itself, Sonnet 5.6 got all 1,048 edits correct on a mock slide deck marked up with red-pen corrections, while Sonnet 5.5 missed 44 of them. Anthropic also reports that Sonnet 5.6 fixed 34% more design bugs than Sonnet 5.5.",
    "source_urls": [
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
   },
   {
-   "heading": "Which requests do the new safeguards redirect?",
-   "text": "Anthropic says the safeguards cover biology, cybersecurity, a narrow slice of AI research (LLM pretraining, not everyday coding or machine learning), and cryptography. In most cases, a classifier automatically redirects a potentially harmful query to a less capable model and notifies the user. Anthropic states that biology requests blocked on Opus 5.6 will be redirected to Opus 5, and those blocked on Sonnet 5.6 to Sonnet 5.5. Anthropic also acknowledges that the safeguards are conservative and might prevent some users from doing valuable work, and says it expects to reduce false positives over time. Researchers who need broader biology access can ask their organizations to apply to Anthropic's Life Sciences Verification Program.",
+   "heading": "What is new in vision, 3D and agents?",
+   "text": "Anthropic states that Opus 5.6 shows particular improvements in vision and spatial awareness. According to the announcement, that makes it much better than Opus 5.5 at building simulations and visualizations, assisting in front-end web work, reading dense charts and documents, producing 3D models, and creating its own images and videos. Anthropic says both models are rolling out in Claude Duet, its proactive agent for everyday work, and that the improved spatial skills contribute to Claude 3D Builds, a new type of artifact where Claude can create and refine 3D models from user instructions. Anthropic also states that both models ship with strong safeguards in high-risk areas.",
    "source_urls": [
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
   },
   {
-   "heading": "What do Anthropic's own tests show about real work?",
-   "text": "Anthropic reports that, given a time limit, Opus 5.6 managed to build a working virtual computer that runs a Linux desktop operating system inside a browser tab, while Opus 5.5 did not complete the task. Anthropic also reports an external tester had Sonnet 5.6 audit company documents, where it found 94% of planted errors, compared with 65% for Sonnet 5.5. Anthropic adds that Opus 5.6 shows particular improvements in vision and spatial awareness, and that its spatial skills contribute to Claude 3D Builds, a new artifact type for designing 3D objects. Both models are also rolling out in Claude Duet, Anthropic's proactive agent for everyday work.",
+   "heading": "What are fast mode and the holiday usage boost?",
+   "text": "Anthropic states that fast mode is available for Opus 5.6 on Google Cloud and is coming soon to the native Claude Platform. It runs at up to 2.5x the speed and costs $8 per million input tokens and $40 per million output tokens. Separately, Anthropic says it is increasing usage limits up to 2x for customers on eligible paid plans from December 21 to January 3.",
    "source_urls": [
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
   },
   {
-   "heading": "Who gets the holiday usage boost, and how should you test the models?",
-   "text": "Anthropic states it is offering up to twice the usage on eligible Pro, Max, Ultra, Team and seat-based Enterprise plans from December 21 until January 3. Practical takeaway: pick one real task from your own work and run it on Sonnet 5.6 at Low effort first, then on Opus 5.6 only if quality falls short. Check whether your requests touch the redirected topics, and confirm that your code does not turn thinking off, since Anthropic says such requests return an error.",
+   "heading": "What should you test first?",
+   "text": "Practical takeaway: pick one real task from your own work and run it on Sonnet 5.6 at Low effort first, since Anthropic reports it scores 42% on FrontierCode 2.0 at that setting for $0.48. Move to Opus 5.6 only if quality falls short. Compare cost per finished task rather than price per token, because Anthropic's own charts show that effort level changes both score and cost. Record the results so you can decide which model to use as your default.",
    "source_urls": [
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
