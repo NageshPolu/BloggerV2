@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-24",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "SuccessFactors Enterprise Service Management: How Enercon Did It",
+ "description": "Enercon launched SAP SuccessFactors Employee Central and Enterprise Service Management together across 35 countries. SAP's 16 December 2026 story shares how.",
+ "paragraphs": [
+  {
+   "heading": "What is SAP SuccessFactors Enterprise Service Management at Enercon?",
+   "text": "According to SAP News Center's 16 December 2026 feature, Enercon implemented SAP SuccessFactors Employee Central and SAP SuccessFactors Enterprise Service Management at the same time, going live across 35 countries. The wind energy company operates across 37 countries. Enterprise Service Management, branded internally as \"AskHR\", replaced disconnected tools with one connected HR service model and a single HR portal integrated with SAP SuccessFactors.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+   ]
+  },
+  {
+   "heading": "What did Enercon's HR service landscape look like before the project?",
+   "text": "Enercon's HR Global Digital Transformation Lead, João Gaifém, said the company began its SAP SuccessFactors journey in 2022 with SAP SuccessFactors Recruiting and SAP SuccessFactors Performance and Goals across 35 countries. Before the new initiative, the company faced heavy administrative workloads, slow processes, inconsistent data quality and a complex HR IT landscape. Anke Kloepper, HR IT Team Lead, said only three countries, Germany, Portugal and Canada, had any form of ticketing system, covering roughly 12% of the country footprint. The remaining countries relied on email, Teams messages, phone calls and, in some cases, pen and paper. Employees often struggled to remember which email address to use for a given topic.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+   ]
+  },
+  {
+   "heading": "Why did Enercon launch Employee Central and Enterprise Service Management together?",
+   "text": "Gaifém explained that Enercon's HR model is built around centers of expertise, HR business partners, regional HR teams and a newly established Service Excellence Hub, and that each relies on the other. Employee Central serves as the single source of truth for master data. Enterprise Service Management had to be ready from day one to handle the request volume of a 35-country go-live. A big bang go-live meant both systems had to be operational simultaneously, and in his words, no sequencing would have worked. For practitioners, the implication is that a service layer and a data layer should be planned as one dependency chain when go-live is global.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+   ]
+  },
+  {
+   "heading": "How should HR IT and the business share ownership of an ESM project?",
+   "text": "Kloepper said both functions were critical drivers but from different angles. HR IT led from the technical side, drew on direct experience from the previous ticketing system and took the product owner role for enterprise service management. Because the tool was new at the time of implementation, there was a significant element of learning by doing, in close collaboration with the implementation partner. The Service Excellence Hub, a new team, drove the project from the functional and business side and represented the voice of the business process. A change management team then bridged to managers and employees across all countries, equipping them to adopt the new tools and processes.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+   ]
+  },
+  {
+   "heading": "Why is ticket routing a people question as much as a technical one?",
+   "text": "Gaifém said some processes, such as transfers, terminations and job changes, are managed globally by the Service Excellence Hub, while others, such as time management, payroll and country-specific documentation, are handled locally. Enterprise Service Management assigns tickets automatically to the correct team based on the nature of the request, which removes manual triage and reduces the risk of a ticket landing in the wrong queue. He added that the routing logic must reflect the actual organizational design: if the governance model is unclear, the routing will be unclear, and the technical configuration only enforces decisions the organization has already made about who owns what.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+   ]
+  },
+  {
+   "heading": "What changed for employees after go-live?",
+   "text": "Nearly five months after go-live, Gaifém said the most visible improvement is the HR portal, a single entry point for all HR-related topics, integrated with SAP SuccessFactors. Employees no longer need to remember a different contact for each request type. Employees who submit requests get full transparency: they can see ticket status, track communication and know when to expect a resolution. HR service representatives get a clear view of their queue and the full communication history with each employee, all tracked in one place.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+   ]
+  },
+  {
+   "heading": "Where does Joule fit, and where must humans decide?",
+   "text": "Gaifém named two areas for AI in Enterprise Service Management through Joule. The first is helping employees select the correct ticket category, since accurate categorization speeds up routing and resolution. The second is keeping people central to decision-making: AI can assess a situation, surface relevant information and make a recommendation, but the judgment call that affects an employee's experience or career should remain with a person. He called this a deliberate design principle rather than a limitation.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+   ]
+  },
+  {
+   "heading": "What is the practical takeaway for your own rollout?",
+   "text": "Three actions follow from Enercon's account. First, write down which processes are owned globally and which locally before configuring routing, because the tool only enforces that decision. Second, name both an HR IT product owner and a business owner for the service model from the start. Third, define in advance which decisions stay with people when you add Joule. Read SAP's full 16 December 2026 feature before scoping your own project; this article summarizes only the points stated there.",
+   "source_urls": [
+    "https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/"
+   ]
+  }
+ ]
+}
