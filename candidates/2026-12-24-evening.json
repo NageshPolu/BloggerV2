@@ -14,7 +14,7 @@
   },
   {
    "heading": "How do Opus 5.6 and Sonnet 5.6 score against their predecessors?",
-   "text": "Anthropic's benchmark table compares each model with its predecessor. On FrontierCode 2.0 Main, Opus 5.6 scores 57.6% against 47.3% for Opus 5.5. On Terminal-Bench 4.1, Opus 5.6 reaches 73.0% against 69.2% for Opus 5.5, while Sonnet 5.6 reaches 67.9% against 68.8% for Sonnet 5.5. Anthropic notes that, unless otherwise noted, scores are at each model's highest effort setting where reported, and that its own system card holds the methodology.",
+   "text": "Anthropic says Opus 5.6 is more conscientious than Opus 5.5, reading sources deeply and doing more to check its work, with particular improvements in vision and spatial awareness. Anthropic's benchmark table compares each model with its predecessor. On FrontierCode 2.0 Main, Opus 5.6 scores 57.6% against 47.3% for Opus 5.5. On Terminal-Bench 4.1, Opus 5.6 reaches 73.0% against 69.2% for Opus 5.5, while Sonnet 5.6 reaches 67.9% against 68.8% for Sonnet 5.5. Anthropic notes that, unless otherwise noted, scores are at each model's highest effort setting where reported, and that its own system card holds the methodology.",
    "source_urls": [
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
@@ -28,7 +28,7 @@
   },
   {
    "heading": "How does Sonnet 5.6 perform on everyday work?",
-   "text": "Anthropic describes Sonnet 5.6 as more dependable on high-volume work, and says early testers found its responses clearer and easier to read than those of Sonnet 5.5. In one external evaluation, Sonnet 5.6 audited 540 pages of company documents and found 94% of planted errors, compared with just 65% for Sonnet 5.5. Both models are rolling out in Claude Duet, Anthropic's proactive agent for everyday work, and Claude 3D Builds is a new artifact type for creating and refining 3D models.",
+   "text": "Anthropic describes Sonnet 5.6 as more dependable on high-volume work, and says early testers found its responses clearer and easier to read than those of Sonnet 5.5. In one external evaluation, Sonnet 5.6 audited 540 pages of company documents and found 94% of planted errors, compared with just 65% for Sonnet 5.5. Anthropic says both models are rolling out in Claude Duet, Anthropic's proactive agent for everyday work, and Claude 3D Builds is a new artifact type for creating and refining 3D models. For the holidays, Anthropic is increasing usage limits up to 2x for customers on eligible paid plans from December 21 to January 3.",
    "source_urls": [
     "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
