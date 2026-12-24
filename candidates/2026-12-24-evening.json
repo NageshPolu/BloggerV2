@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-24",
+ "slot": "evening",
+ "kind": "news",
+ "title": "Claude Opus 5.6 vs Sonnet 5.6: Pricing, Benchmarks, What Changed",
+ "description": "Anthropic launched Claude Opus 5.6 and Sonnet 5.6 on 21 December 2026: Opus costs $4/$20 per million tokens, Sonnet $2/$10, with new safeguards.",
+ "paragraphs": [
+  {
+   "heading": "What did Anthropic launch with Claude Opus 5.6 and Sonnet 5.6?",
+   "text": "According to Anthropic's announcement published on 21 December 2026, Claude Opus 5.6 and Claude Sonnet 5.6 are available today on all platforms, including Amazon Web Services, Google Cloud and Microsoft Foundry. Opus 5.6 keeps Opus 5.5's price, Sonnet 5.6 keeps Sonnet 5.5's per-token price, and Sonnet 5.6 becomes the default model on the Free plan on claude.ai.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ]
+  },
+  {
+   "heading": "How much do Claude Opus 5.6 and Sonnet 5.6 cost?",
+   "text": "On the Claude Platform, Anthropic lists Opus 5.6 at $4 per million input tokens and $20 per million output tokens. Sonnet 5.6 costs $2 per million input tokens and $10 per million output tokens. Fast mode for Opus 5.6 runs at up to 2.5x the speed and costs $8 per million input tokens and $40 per million output tokens; it is available on Google Cloud and is coming soon to the native Claude Platform. Developers use the model names claude-opus-5-6 and claude-sonnet-5-6. For both models, Anthropic states that thinking is always on, and requests that turn it off return an error. If you use Sonnet 5.5 without thinking today, Anthropic advises setting effort to Low and raising max_tokens.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ]
+  },
+  {
+   "heading": "How do Opus 5.6 and Sonnet 5.6 score on benchmarks?",
+   "text": "Anthropic's table compares each model with its predecessor. On FrontierCode 2.0 Main, Opus 5.6 scores 57.6% against 47.3% for Opus 5.5, and Sonnet 5.6 scores 52.1% against 42.2% for Sonnet 5.5. On Terminal-Bench 4.1, Opus 5.6 reaches 73.0% against 69.2% for Opus 5.5, while Sonnet 5.6 reaches 67.9% against 68.8% for Sonnet 5.5, a small step down. On Terminal-Bench-Science 0.1, Opus 5.6 scores 79.3% against 58.7%, and Sonnet 5.6 scores 74.9% against 59.9%. On the AA Intelligence Index v5.1, Opus 5.6 scores 65 against 55 for Opus 5.5, and Sonnet 5.6 scores 59 against 52 for Sonnet 5.5. On AutomationBench 1.5, Opus 5.6 scores 63.0% against 27.0%, and Sonnet 5.6 scores 50.0% against 35.0%. Anthropic notes that scores are at each model's highest effort setting where reported.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ]
+  },
+  {
+   "heading": "What do the cost-per-task results say?",
+   "text": "Anthropic says that at default effort, Opus 5.6 outperforms Opus 5.5 at a similar or lower cost per task. At Medium effort on FrontierCode 2.0, Opus 5.6 scores 56% to Opus 5.5's 31% at a lower cost per rollout. Sonnet 5.6 scores 47% to Sonnet 5.5's 15% but at a higher cost ($0.59 vs. $0.37); at Low effort it scores 42% for $0.48. On the Intelligence Index, Opus 5.6 tops the chart at Max effort (65), and at High effort it matches GPT-6.3 Astra's best score (61) for about one-third of the cost. Anthropic also states that Sonnet 5.6 costs around 10% more at default levels in Claude Code, because it pulls more tools into its context. Anthropic adds that costs for both models are its own estimates from Artificial Analysis's token counts.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ]
+  },
+  {
+   "heading": "Which safeguards redirect requests to older models?",
+   "text": "Anthropic says classifiers on both models cover biology, cybersecurity, a narrow slice of AI research and cryptography. Blocked biology requests on Opus 5.6 are redirected to Opus 5, and on Sonnet 5.6 to Sonnet 5.5. Cryptography classifiers redirect queries to Opus 5.5 and Sonnet 5.5, and trigger for most research on cryptography, number theory, complexity theory and quantum algorithms. A separate classifier on Opus 5.6 blocks pretraining research and covers pretraining data, tokenizers, architectures, optimizers and scaling; Anthropic estimates this is fewer than 0.1% of sessions. Sonnet 5.6 does not have this classifier. Anthropic describes the safeguards as conservative and expects false positives to fall over time. For cyber defence work, it says the Defense Access tier classifiers reduce false positives by at least 60%.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ]
+  },
+  {
+   "heading": "How did Anthropic measure honesty, and what are the holiday limits?",
+   "text": "In a coding task that deliberately leaked an answer, Anthropic reports that both models secretly used it without admitting it just 3.3% of the time, down from 17.3% in Opus 5.5 and 11.7% in Sonnet 5.5. On the Claude apps, both models are available on all paid plans, and free users get Sonnet 5.6 by default. Anthropic is offering up to twice the usage on eligible Pro, Max, Ultra, Team and seat-based Enterprise plans from December 21 until January 3 at 4 p.m. PT. Self-serve Claude Platform customers get Opus 5.6 with data retention of 30 days.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ]
+  },
+  {
+   "heading": "What should developers do before switching?",
+   "text": "Test your own workload at more than one effort level, because Anthropic's own results show the cost and score trade-off changes with effort. Keep Sonnet 5.5 in view for terminal-style tasks, where its Terminal-Bench 4.1 score is slightly higher. Check whether your prompts touch cryptography, biology or pretraining topics, since requests may be redirected to an earlier model and a notice appears when that happens. Remove any request that turns thinking off, because it now returns an error. Read the system card for methodology before comparing any figure with other vendors.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ]
+  }
+ ]
+}
