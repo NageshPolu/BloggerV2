@@ -2,8 +2,8 @@
  "date": "2026-12-25",
  "slot": "morning",
  "kind": "howto",
- "title": "SuccessFactors People Intelligence: Lessons from Bestseller",
- "description": "Bestseller used SAP SuccessFactors HCM and People Intelligence to replace conflicting headcounts, per SAP's November 18, 2026 article. Key lessons for HR teams.",
+ "title": "SuccessFactors People Intelligence: Bestseller Lessons",
+ "description": "SuccessFactors People Intelligence helped Bestseller replace conflicting headcounts with one trusted number, per SAP's November 18, 2026 article. Lessons.",
  "paragraphs": [
   {
    "heading": "What did Bestseller learn from SAP SuccessFactors People Intelligence?",
@@ -27,8 +27,8 @@
    ]
   },
   {
-   "heading": "What do Bestseller leaders actually see in the dashboards?",
-   "text": "According to SAP, leaders get a single page showing headcount, working hours, hires, terminations and open positions, each compared with the prior month and the prior year. Seasonal recruiting peaks are visible before they arrive, so leaders can plan rather than explain afterward.\n\nThe article also describes an early-leavers view. It tracks terminations for employees with under 3, 3 to 6, and 6 to 9 months of tenure, shows voluntary and involuntary exits separately, and gives each country a color-coded termination rate. SAP reports that some markets grew headcount by a third or more in one year while open positions fell sharply, so a large hiring push can be checked immediately against early departures.",
+   "heading": "What do role-based views change for Bestseller leaders?",
+   "text": "According to SAP, the decision layer gives leaders views built for their role, whether they work across countries, brands or functions. The article says leaders see headcount, working hours, hires, terminations and open positions on a single page. The practical point for HR teams is that every leader reads the same governed numbers, so a conversation can start from the figure instead of from its origin.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
@@ -49,7 +49,7 @@
   },
   {
    "heading": "What should SuccessFactors teams do next?",
-   "text": "Based on the Bestseller case as SAP describes it, practitioners can apply a short sequence. First, agree one system of record for the employee lifecycle, as Bestseller did with SuccessFactors HCM. Second, write down metric definitions and business rules once, including retail-specific logic such as weekly working hours and location hierarchies, and apply them centrally. Third, build role-based views so each leader sees the same numbers at the level they decide on. Fourth, add early-leaver and prior-period comparisons so hiring pushes are checked against departures. Fifth, let leaders flag data errors, since SAP reports that this is how quality problems surfaced faster.\n\nThe takeaway: fix the definitions before adding AI agents on top, because the same governance that ended Bestseller's headcount debate is what any agent will rely on.",
+   "text": "Based on the Bestseller case as SAP describes it, practitioners can apply a short sequence. First, agree one system of record for the employee lifecycle, as Bestseller did with SuccessFactors HCM. Second, write down metric definitions and business rules once, including retail-specific logic such as weekly working hours and location hierarchies, and apply them centrally. Third, build role-based views so each leader sees the same numbers at the level they decide on. Fourth, let leaders flag data errors, since SAP reports that this is how quality problems surfaced faster. Fifth, extend the same foundation to new reports, as Bestseller is doing with absence.\n\nThe takeaway: fix the definitions before adding AI agents on top, because the same governance that ended Bestseller's headcount debate is what any agent will rely on.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
