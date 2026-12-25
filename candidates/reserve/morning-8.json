@@ -1,0 +1,52 @@
+{
+ "date": "YYYY-MM-DD",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "SuccessFactors People Intelligence: Bestseller Lessons",
+ "description": "SuccessFactors People Intelligence: SAP says Bestseller ended headcount disputes with one people system and shared definitions (November 18, 2026).",
+ "paragraphs": [
+  {
+   "heading": "What does Bestseller's case teach about SuccessFactors People Intelligence?",
+   "text": "According to SAP's News Center article of November 18, 2026, Bestseller, a Danish fashion group of about 30,000 colleagues, ended its headcount disputes by making SAP SuccessFactors HCM its people system and adding People Intelligence in SAP Business Data Cloud on top. Meetings now start with \"What actions do we take?\" instead of \"Which number is correct?\"",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "Who is Bestseller and why did its headcount not add up?",
+   "text": "SAP's article describes Bestseller as a Danish global fashion group with more than 50 brands and about 30,000 colleagues in roughly 45 countries. Its products are sold through about 2,800 branded chain stores and about 16,000 multi-brand and department stores. Kristoffer Buur, who leads Global HR and People Technology Initiatives, said the company lacked a reliable headcount. Leaders believed it was about 12,000, but the real figure was higher.\n\nAccording to the article, no data was falsified and no system failed. The data sat in several systems that counted differently. Meetings turned into debates about which number was right, leaders stopped trusting the data, and HR spent its time producing reports instead of supporting decisions. For practitioners, the implication is that a trust problem in people data is often a definition problem, not a technology outage.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "How is the Bestseller people-data architecture built?",
+   "text": "The article describes three layers. First, the foundation: SAP SuccessFactors HCM became the people system, holding the complete and clean employee lifecycle across all brands and countries. Second, governance and context: People Intelligence in SAP Business Data Cloud encodes definitions, rules and retail-specific logic, such as store managers, weekly working hours and location hierarchies, so they apply everywhere. Third, a decision layer: role-based views for leaders across countries, brands and functions.\n\nThe order matters. Per SAP's description, the people system comes first, shared definitions second and leader views last. A labelled implication for HR teams: dashboards built before the definitions are agreed would reproduce the same disagreement at a larger scale.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "What do role-based views change for leaders?",
+   "text": "According to SAP, the decision layer gives leaders views built for their role, whether they work across countries, brands or functions. The practical point is that every leader reads the same governed numbers, so a conversation can start from the figure instead of from its origin. In Bestseller's case, the retail logic, such as weekly working hours and location hierarchies, is encoded once and applied everywhere, rather than rebuilt in each report.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "How does SAP's TechWolf acquisition relate to people-data work?",
+   "text": "SAP announced on November 16, 2026 that it had completed its acquisition of TechWolf, described as a provider of a leading AI work intelligence platform. SAP says TechWolf is expected to become an \"intelligent core\" of the SAP SuccessFactors portfolio, and that TechWolf's proprietary context graph will serve as SAP's grounding layer for agent queries about work and skills planning and talent management.\n\nSAP also says this will make token usage more efficient, which it expects to lower the cost of deploying workforce agents and support Joule intelligence in AI-driven HR scenarios. The Bestseller case shows why the direction matters: agents are only as reliable as the definitions beneath them.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/sap-completes-acquisition-of-techwolf/"
+   ]
+  },
+  {
+   "heading": "What should SuccessFactors teams do next?",
+   "text": "Based on the Bestseller case as SAP describes it, practitioners can apply a short sequence. First, agree one system of record for the employee lifecycle, as Bestseller did with SuccessFactors HCM. Second, write down metric definitions and business rules once, including industry-specific logic such as weekly working hours and location hierarchies, and apply them centrally. Third, build role-based views so each leader sees the same numbers at the level they decide on. Fourth, treat any plan for workforce agents as dependent on those definitions, because SAP's own TechWolf plans describe a grounding layer for agent queries.\n\nThe takeaway: fix the definitions before adding AI agents on top, because the governance that ended Bestseller's headcount debate is what any agent will rely on.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/",
+    "https://news.sap.com/2026/11/sap-completes-acquisition-of-techwolf/"
+   ]
+  }
+ ]
+}
