@@ -7,3 +7,4 @@ Reserves: morning-1 (SF 2H 2026 release), morning-2 (Atlas Copco skills), mornin
 morning-7 (SAP entry-level judgment skills; source 2026-11-05, stale after 2027-01-04). morning-6 shares its source with the 2026-12-14 morning post.
 evening-6 (AWS IAM agent and workload identity; source 2026-12-04, stale after 2027-02-02). evening-2 fails figures 33%, 67%; evening-4 rejected as duplicate headline on 2026-12-21; evening-3 used 2026-12-21.
 morning-8 (Bestseller People Intelligence + TechWolf; sources 2026-11-18 and 2026-11-16, stale after 2027-01-15; only the unsupported TechWolf sentence was removed after reviewer rejection).
+evening-7 (GPT-6.2 Cyber access and benchmarks; source 2026-12-23, stale after 2027-02-21; unsupported cryptography and UK AISI sentences removed after reviewer rejection). evening-2 fails figures; evening-4 and evening-5 rejected as duplicate headlines. evening-6 used 2026-12-25.
