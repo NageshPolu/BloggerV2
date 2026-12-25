@@ -1,50 +1,64 @@
 {
  "date": "2026-12-25",
  "slot": "evening",
- "kind": "news",
- "title": "GPT-6.2 Cyber: Access, Benchmarks and Safeguards Explained",
- "description": "OpenAI's GPT-6.2 Cyber reached 82.7% on ExploitBench Plus and is limited to select Daybreak customers, including via Amazon Bedrock. Here is what changed.",
+ "kind": "howto",
+ "title": "Gemini Titanium: 100+ Zero-Days, Price and Who Gets Access",
+ "description": "Gemini Titanium costs $6 per 1M input and $30 per 1M output tokens. See Google's security benchmarks, who gets access through Fairwind Beacon.",
  "paragraphs": [
   {
-   "heading": "What is GPT-6.2 Cyber and who can use it?",
-   "text": "OpenAI introduced GPT-6.2 Cyber, which it calls \"our strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches.\" OpenAI says: \"We're making GPT-6.2 Cyber available to select customers, including through Amazon Bedrock.\" It is not a general release. Access runs through the Daybreak trusted-access program, and OpenAI says all Daybreak Red customers also get GPT-6.3 Astra with fewer refusals.",
+   "heading": "What is Gemini Titanium and what does it cost?",
+   "text": "Gemini Titanium is Google's frontier cybersecurity model. Google lists the price as $6 per million input tokens and $30 per million output tokens. It is not an open public release: partners get it through a new, more tightly governed tier called Fairwind Beacon.",
    "source_urls": [
-    "https://openai.com/index/introducing-gpt-6-2-cyber"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
    ]
   },
   {
-   "heading": "What do the GPT-6.2 Cyber benchmarks show?",
-   "text": "All figures below are OpenAI's own reporting in its announcement, not independent results. On ExploitBench Plus, OpenAI says \"GPT-6.2 Cyber achieved arbitrary code execution in 82.7% of cases.\" The post gives 63.5% for Gemini Titanium and 36.5% for Mythos 5.2 on the same benchmark. On RemoteExploitBench at maximum reasoning effort, OpenAI says \"GPT-6.2 Cyber completed 100% of tasks, compared with 0% for GPT-6.3 Astra.\" The page also says the model is strong at analyzing and patching compiled binaries, including firmware. Treat these as vendor-reported claims until third parties reproduce them, because benchmark setups and harnesses differ between labs.",
+   "heading": "Who can access Gemini Titanium now?",
+   "text": "According to Google's announcement, select cybersecurity partners and critical infrastructure customers have access now through Fairwind Beacon, using the API and CodeMender, Google's vulnerability discovery and patching agent. Additional select partners, government agencies and critical infrastructure providers will be able to use it in Gemini for business via API as the rollout progresses.",
    "source_urls": [
-    "https://openai.com/index/introducing-gpt-6-2-cyber"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
    ]
   },
   {
-   "heading": "How robust is the model when protections are added?",
-   "text": "OpenAI also tested a hardened configuration. At maximum reasoning effort, GPT-6.2 Cyber succeeded in 78.3% of attempts under the standard configuration and 75.4% with added protections. That is a drop of 2.9 points, versus 13.7 for GPT-6 Cyber, according to the post. In practice this means the safeguards cost less capability than they did on the earlier model, which matters for defenders who want protections switched on. OpenAI describes this as its own measurement, and the post gives no independent replication of the comparison. In short: the model is aimed at vetted defenders, the headline benchmark result is vendor-reported, and the practical route in is an application to Daybreak rather than a public signup.",
+   "heading": "What is Fairwind Beacon?",
+   "text": "Google states that Fairwind Beacon is a new tier of the Fairwind Program, its trusted cyber defenders program, built for critical infrastructure defence and specialised security testing. It pairs Google's frontier cybersecurity capabilities with heightened governance, stricter eligibility criteria and tailored safeguards. The stated aim is to match strong dual-use capabilities with proportional vetting, so interest alone does not guarantee entry.\n\nGoogle also reported an early testing result: after sharing Titanium for 48 hours with five leading cyber researchers and research groups, they discovered and reported more than 100 zero-days on critical systems across the internet. Google says all findings are going through responsible disclosure.",
    "source_urls": [
-    "https://openai.com/index/introducing-gpt-6-2-cyber"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
    ]
   },
   {
-   "heading": "What safeguards does OpenAI use for a model that finds exploits?",
-   "text": "OpenAI says it focused on three risks: compromised accounts, using models to carry out attacks, and copying capabilities into models without comparable safeguards. For approved users, it states: \"We've tightened account security, improved how we monitor for misuse, and added controls to block high-risk activity.\" Additional safeguards limit misuse for breaking cryptography, and a pilot called Daybreak for Cryptography extends trusted access for research. The post also reports that the UK AI Security Institute found that, with safeguards disabled, GPT-6 Astra and GPT-6.2 Astra solved its Zero Energy cyber range in every completed run, which is why OpenAI gates access instead of releasing the model broadly.",
+   "heading": "How does Gemini Titanium score on security benchmarks?",
+   "text": "Google reports a 92.2% pass@1 score on SEC-bench Pro, which it uses for finding complex vulnerabilities. On ExploitBench PLUS, which tests whether AI agents can exploit known bugs in Chrome's JavaScript engine, Titanium achieves 63.5% successful arbitrary code executions. On SRE-Bench, used for reverse engineering, Google reports a 99.2% success rate.\n\nThese are Google's own published results. A benchmark score shows performance on that test set, not on your codebase, so treat the figures as a reason to evaluate the model rather than as a guarantee.",
    "source_urls": [
-    "https://openai.com/index/introducing-gpt-6-2-cyber"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
    ]
   },
   {
-   "heading": "How can security teams get access?",
-   "text": "OpenAI's instruction is direct: \"To get started today, apply for Daybreak.\" The page links a request form for organizations and a separate binary scanning design-partner form, with private preview programs planned for binary scanning. OpenAI is seeking design partners from software companies, device makers and critical infrastructure operators. For Daybreak Blue, a larger set of individuals and companies are invited to test GPT-6 Astra and GPT-6.1 Sol with fewer refusals. OpenAI adds: \"In the new year, we plan to expand access to many more defenders.\" OpenAI also says it plans to bring more models to Daybreak Blue, so the set of models available to approved testers is expected to change.",
+   "heading": "What did Chrome and Wiz find with Gemini Titanium?",
+   "text": "Google says Chrome's security team tested Titanium through CodeMender on Chromium's C++ codebase. The model discovered 5x more verified vulnerabilities than competing models in its class, including 140 previously unknown vulnerabilities. Google also says it generated higher-quality patches than other leading models tested in the large majority of cases.\n\nWiz evaluated it inside Red Agent, its AI-powered penetration tester. In one authorised run, Titanium went from an initial clue to a full bypass enabling unauthenticated cloud access in 15 minutes, where 370+ prior agent-hours had found no critical findings.",
    "source_urls": [
-    "https://openai.com/index/introducing-gpt-6-2-cyber"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
    ]
   },
   {
-   "heading": "What should defenders do now?",
-   "text": "Three practical steps follow from OpenAI's post. First, decide whether your team qualifies for Daybreak Red or Daybreak Blue and submit the organization request form, since access is selective rather than open. Second, benchmark any vendor-reported exploit numbers against your own firmware and binary targets before relying on them. Third, review your account security and misuse monitoring, the same controls OpenAI says it tightened for approved users. These are implications for practitioners drawn from the announcement, not claims made by OpenAI. Check the GPT-6.2 Cyber system card linked from the post for the full safety evaluation.",
+   "heading": "How well does it handle security operations work?",
+   "text": "According to Google, its Security Operations product team tested Titanium across seven benchmarks grounded in real customer alerts and simulated incidents. It reached 85.2% accuracy on real customer alert benchmarks and also achieved state-of-the-art accuracy on simulated root-cause analysis, while running faster than the prior top-scoring model.\n\nFor security operations leads, the practical implication is that alert triage and incident investigation are candidates for a controlled trial alongside existing analyst review.",
    "source_urls": [
-    "https://openai.com/index/introducing-gpt-6-2-cyber"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+   ]
+  },
+  {
+   "heading": "How resistant is Gemini Titanium to prompt injection?",
+   "text": "Google reports a 0.3% attack success rate at 15 attempts on Gray Swan's newer, harder Indirect Prompt Injection Benchmark, compared with 2.3% for the earlier Gemini model Neon, where lower is better. On the first version of the benchmark, Google reports 0.0%. Google also says cyber-misuse controls are configurable for authorised security testing in Fairwind Beacon.\n\nA low rate is not zero, so agents that read untrusted content still need limited permissions and human approval for risky actions. That advice is ours, not Google's.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+   ]
+  },
+  {
+   "heading": "What should security teams do next?",
+   "text": "Start by checking whether your work fits what Google says the tier is built for: critical infrastructure defence or specialised security testing. If it does, ask your Google contact about Fairwind Beacon eligibility. Before testing, agree a narrow authorised scope, choose a codebase or alert queue with known answers, and budget using both the input and output token prices. Compare findings with what your existing tools and analysts produce, and count false positives as well as real issues. If your work does not fit, do not plan a project around access you do not have; keep improving patching, triage and review processes that will matter with any model. These steps are our suggested plan, not Google guidance.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
    ]
   }
  ]
