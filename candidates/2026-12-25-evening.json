@@ -2,12 +2,12 @@
  "date": "2026-12-25",
  "slot": "evening",
  "kind": "howto",
- "title": "Gemini Titanium: 100+ Zero-Days, Price and Who Gets Access",
- "description": "Gemini Titanium costs $6 per 1M input and $30 per 1M output tokens. See Google's security benchmarks, who gets access through Fairwind Beacon.",
+ "title": "Gemini Titanium: 100+ Zero-Days, Benchmarks and Who Gets Access",
+ "description": "Gemini Titanium is Google's frontier cyber-defense model. See its security benchmark scores, the zero-days it found and who gets access through Fairwind Beacon.",
  "paragraphs": [
   {
-   "heading": "What is Gemini Titanium and what does it cost?",
-   "text": "Gemini Titanium is Google's frontier cybersecurity model. Google lists the price as $6 per million input tokens and $30 per million output tokens. It is not an open public release: partners get it through a new, more tightly governed tier called Fairwind Beacon.",
+   "heading": "What is Gemini Titanium and who is it for?",
+   "text": "Gemini Titanium is Google's frontier cybersecurity model. It is not an open public release: partners get it through a new, more tightly governed tier called Fairwind Beacon.",
    "source_urls": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
    ]
@@ -56,7 +56,7 @@
   },
   {
    "heading": "What should security teams do next?",
-   "text": "Start by checking whether your work fits what Google says the tier is built for: critical infrastructure defence or specialised security testing. If it does, ask your Google contact about Fairwind Beacon eligibility. Before testing, agree a narrow authorised scope, choose a codebase or alert queue with known answers, and budget using both the input and output token prices. Compare findings with what your existing tools and analysts produce, and count false positives as well as real issues. If your work does not fit, do not plan a project around access you do not have; keep improving patching, triage and review processes that will matter with any model. These steps are our suggested plan, not Google guidance.",
+   "text": "Start by checking whether your work fits what Google says the tier is built for: critical infrastructure defence or specialised security testing. If it does, ask your Google contact about Fairwind Beacon eligibility. Before testing, agree a narrow authorised scope, choose a codebase or alert queue with known answers, and track token usage during the trial. Compare findings with what your existing tools and analysts produce, and count false positives as well as real issues. If your work does not fit, do not plan a project around access you do not have; keep improving patching, triage and review processes that will matter with any model. These steps are our suggested plan, not Google guidance.",
    "source_urls": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
    ]
