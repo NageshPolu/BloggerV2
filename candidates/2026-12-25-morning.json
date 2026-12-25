@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-25",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "SuccessFactors People Intelligence: Lessons from Bestseller",
+ "description": "Bestseller used SAP SuccessFactors HCM and People Intelligence to replace conflicting headcounts, per SAP's November 18, 2026 article. Key lessons for HR teams.",
+ "paragraphs": [
+  {
+   "heading": "What did Bestseller learn from SAP SuccessFactors People Intelligence?",
+   "text": "According to SAP's News Center article of November 18, 2026, Bestseller ended its headcount disputes by making SAP SuccessFactors HCM its single people system, then layering People Intelligence in SAP Business Data Cloud and role-based leader views on top. The result: meetings now start with \"What actions do we take?\" instead of \"Which number is correct?\"",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "Who is Bestseller and why did its headcount not add up?",
+   "text": "SAP's article describes Bestseller as a Danish global fashion group with more than 50 brands and about 30,000 colleagues in roughly 45 countries. Its products are sold through about 2,800 branded chain stores and about 16,000 multi-brand and department stores. Kristoffer Buur, who leads Global HR and People Technology Initiatives, said the company lacked a reliable headcount. Leaders believed it was about 12,000, but the real figure was higher.\n\nAccording to the article, no data was falsified and no system failed. The data sat in several systems that counted differently. Meetings turned into debates about which number was right, leaders stopped trusting the data, and HR spent its time producing reports instead of supporting decisions.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "How is the Bestseller people-data architecture built?",
+   "text": "The article describes three layers. First, the foundation: SAP SuccessFactors HCM became the people system, holding the complete and clean employee lifecycle across all brands and countries. Second, governance and context: People Intelligence in SAP Business Data Cloud encodes definitions, rules and retail-specific logic, such as store managers, weekly working hours and location hierarchies, so they apply everywhere. Third, a decision layer: role-based views for leaders across countries, brands and functions.\n\nSAP states that People Intelligence connects to SuccessFactors HCM to support Autonomous HCM. For practitioners, the implication is that shared definitions come first and dashboards second.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "What do Bestseller leaders actually see in the dashboards?",
+   "text": "According to SAP, leaders get a single page showing headcount, working hours, hires, terminations and open positions, each compared with the prior month and the prior year. Seasonal recruiting peaks are visible before they arrive, so leaders can plan rather than explain afterward.\n\nThe article also describes an early-leavers view. It tracks terminations for employees with under 3, 3 to 6, and 6 to 9 months of tenure, shows voluntary and involuntary exits separately, and gives each country a color-coded termination rate. SAP reports that some markets grew headcount by a third or more in one year while open positions fell sharply, so a large hiring push can be checked immediately against early departures.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "What changed in how Bestseller runs its people meetings?",
+   "text": "SAP reports that leaders now spot patterns earlier and that data quality errors surface faster, because leaders flag and fix them. The article credits a combined team: SAP Consulting provided product expertise, while Effective People knew the SuccessFactors landscape and Bestseller's data. Buur said the mix of business, data and technology experts made the project work.\n\nBestseller is now building an absence report on the same foundation and plans to expand its report types, according to the article.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  },
+  {
+   "heading": "How does SAP's TechWolf acquisition relate to people-data work?",
+   "text": "SAP announced on November 16, 2026 that it had completed its acquisition of TechWolf, described as a provider of a leading AI work intelligence platform. SAP says TechWolf is expected to become an \"intelligent core\" of the SAP SuccessFactors portfolio, and that TechWolf's proprietary context graph will serve as SAP's grounding layer for agent queries about work and skills planning and talent management.\n\nSAP also says this will make token usage more efficient, which it expects to lower the cost of deploying workforce agents and support Joule intelligence in AI-driven HR scenarios. The release gives no integration dates or product changes, so customers should treat it as direction, not a delivery commitment. The Bestseller case shows why the direction matters: agents are only as reliable as the definitions beneath them.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/sap-completes-acquisition-of-techwolf/"
+   ]
+  },
+  {
+   "heading": "What should SuccessFactors teams do next?",
+   "text": "Based on the Bestseller case as SAP describes it, practitioners can apply a short sequence. First, agree one system of record for the employee lifecycle, as Bestseller did with SuccessFactors HCM. Second, write down metric definitions and business rules once, including retail-specific logic such as weekly working hours and location hierarchies, and apply them centrally. Third, build role-based views so each leader sees the same numbers at the level they decide on. Fourth, add early-leaver and prior-period comparisons so hiring pushes are checked against departures. Fifth, let leaders flag data errors, since SAP reports that this is how quality problems surfaced faster.\n\nThe takeaway: fix the definitions before adding AI agents on top, because the same governance that ended Bestseller's headcount debate is what any agent will rely on.",
+   "source_urls": [
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
+   ]
+  }
+ ]
+}
