@@ -7,7 +7,7 @@
  "paragraphs": [
   {
    "heading": "What is GPT-6.2 Cyber and who can use it?",
-   "text": "OpenAI introduced GPT-6.2 Cyber, which it calls \"our strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches.\" OpenAI says: \"We're making GPT-6.2 Cyber available to select customers, including through Amazon Bedrock.\" It is not a general release. Access runs through the Daybreak trusted-access program, and OpenAI says all Daybreak Red customers also get GPT-6.3 Astra with fewer refusals. In short: the model is aimed at vetted defenders, the headline benchmark result is vendor-reported, and the practical route in is an application to Daybreak rather than a public signup. OpenAI frames the release around defence, with the stated aim of putting strong cyber capability in trusted hands.",
+   "text": "OpenAI introduced GPT-6.2 Cyber, which it calls \"our strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches.\" OpenAI says: \"We're making GPT-6.2 Cyber available to select customers, including through Amazon Bedrock.\" It is not a general release. Access runs through the Daybreak trusted-access program, and OpenAI says all Daybreak Red customers also get GPT-6.3 Astra with fewer refusals.",
    "source_urls": [
     "https://openai.com/index/introducing-gpt-6-2-cyber"
    ]
@@ -21,7 +21,7 @@
   },
   {
    "heading": "How robust is the model when protections are added?",
-   "text": "OpenAI also tested a hardened configuration. At maximum reasoning effort, GPT-6.2 Cyber succeeded in 78.3% of attempts under the standard configuration and 75.4% with added protections. That is a drop of 2.9 points, versus 13.7 for GPT-6 Cyber, according to the post. In practice this means the safeguards cost less capability than they did on the earlier model, which matters for defenders who want protections switched on. OpenAI describes this as its own measurement, and the post gives no independent replication of the comparison.",
+   "text": "OpenAI also tested a hardened configuration. At maximum reasoning effort, GPT-6.2 Cyber succeeded in 78.3% of attempts under the standard configuration and 75.4% with added protections. That is a drop of 2.9 points, versus 13.7 for GPT-6 Cyber, according to the post. In practice this means the safeguards cost less capability than they did on the earlier model, which matters for defenders who want protections switched on. OpenAI describes this as its own measurement, and the post gives no independent replication of the comparison. In short: the model is aimed at vetted defenders, the headline benchmark result is vendor-reported, and the practical route in is an application to Daybreak rather than a public signup.",
    "source_urls": [
     "https://openai.com/index/introducing-gpt-6-2-cyber"
    ]
