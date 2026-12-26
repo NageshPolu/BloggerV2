@@ -14,37 +14,35 @@
   },
   {
    "heading": "Why did Anthropic pause AI research that builds better AI?",
-   "text": "Anthropic's post argues that recursive self-improvement, where AI accelerates the building of better AI, could outpace human verification of safety. A waiting period is meant to create room for oversight before a new model is used to make future models more capable. The company describes the pilot as an experiment, and it frames the results as preliminary. Anthropic also says it is sharing the findings so that other AI labs, evaluators and policymakers can learn from its experience.",
+   "text": "Anthropic's post argues that recursive self-improvement, where AI accelerates the building of better AI, could outpace human verification of safety. A waiting period is meant to create room for oversight before a new model is used to make future models more capable. The company describes the pilot as an experiment and the usage figures as preliminary estimates. Anthropic states that the 14 days were counted from 3 December, the day the model finished training, and that the internal policy took effect on 4 December. Anthropic also says it is sharing its experience so that other AI labs, evaluators and policymakers can learn from it.",
+   "source_urls": [
+    "https://www.anthropic.com/news/piloting-a-speed-limit"
+   ]
+  },
+  {
+   "heading": "How large was the drop in capabilities research on Model 8?",
+   "text": "Anthropic reports that about 0.3% of Model 8's usage went to the paused capabilities research, with a 95% confidence interval of 0.1% to 1.1%. For comparison, the previous model, Model 7, had about 12% of its usage in its first 14 days go to that work, with a 95% confidence interval of 11% to 14%. Anthropic calls the difference roughly a 98% reduction. The post notes that compute used for continued evaluation and training is excluded from the Model 8 estimate. The two intervals do not overlap, which is why Anthropic presents the change as substantial rather than as noise.",
    "source_urls": [
     "https://www.anthropic.com/news/piloting-a-speed-limit"
    ]
   },
   {
    "heading": "What work did the waiting period restrict, and what stayed allowed?",
-   "text": "Anthropic's post says Model 8 could not be used for research on compute multipliers, speeding up training, building environments or datasets meant to advance capabilities, or directing other models to do that work. Math, science, security, product building and evaluating Model 8 itself were allowed by default. Some borderline work, such as fixing reward hacks, code review and interpretability, was permitted in limited forms. The company's policy document states that the restrictions covered Model 8 from 4 December through 16 December.",
+   "text": "Anthropic's post says Model 8 could not be used for research on compute multipliers, speeding up training, building environments or datasets meant to advance capabilities, or directing other models to do that work. Math, science, security, product building and evaluating Model 8 itself were allowed by default. Some borderline work, such as fixing reward hacks, code review and interpretability, was permitted in limited forms. The design choice is narrow: the pause targets one category of work and leaves safety and security work open.",
    "source_urls": [
-    "https://www.anthropic.com/news/piloting-a-speed-limit",
-    "https://assets.claude.com/cc7421e93110db606b0674a071fc50a947456496.pdf"
+    "https://www.anthropic.com/news/piloting-a-speed-limit"
    ]
   },
   {
    "heading": "How did Anthropic enforce the speed limit?",
-   "text": "According to Anthropic, enforcement relied mainly on staff attestation. The policy document says that when a project first switches to Model 8, an automated message asks the person to attest. A small team answered policy questions, and Anthropic reports that it responded to over 95% within 24 hours and ruled on unclear cases. AI agents also checked for violations, and Anthropic describes the violations as generally minor and unintentional. The policy document tells agents to inform their person once if a task is clearly not allowed, and not to police other people or agents.",
+   "text": "According to Anthropic, enforcement relied mainly on staff attestation. A small team answered policy questions, and Anthropic reports that it responded to over 95% of them within 24 hours and ruled on unclear cases. AI agents also checked for violations, and Anthropic describes the violations as generally minor and unintentional. For teams considering a similar policy, the reported design is lightweight: it combines a signed statement from staff, a named group that can give fast answers, and automated checks, rather than a heavy approval process.",
    "source_urls": [
-    "https://www.anthropic.com/news/piloting-a-speed-limit",
-    "https://assets.claude.com/cc7421e93110db606b0674a071fc50a947456496.pdf"
-   ]
-  },
-  {
-   "heading": "Which exceptions does Anthropic's policy document list?",
-   "text": "Anthropic's policy document lists exceptions to the waiting period. A model distilled from Model 8 has no wait once it is confirmed to be no better on LLM R&D than Model 7. The document also says the restriction on training with certain Model 8 results continues after 16 December, and it notes that the dates in different sections differ slightly. Everything not listed as restricted is allowed without needing additional approvals, and the policy includes worked examples of closer calls, where humans make the final decision. For practitioners, the implication is that a clear default of allow, with a short list of named exclusions, keeps a policy simple to apply.",
-   "source_urls": [
-    "https://assets.claude.com/cc7421e93110db606b0674a071fc50a947456496.pdf"
+    "https://www.anthropic.com/news/piloting-a-speed-limit"
    ]
   },
   {
    "heading": "What was hard to enforce, and what questions remain open?",
-   "text": "Anthropic says the main difficulty was separating work on training data from research done for its own sake. It reports that the rule on results held back from training could not be reliably enforced, so that rule was lifted after the waiting period. The post lists open questions: which models should trigger a waiting period, how to measure capability gains, and where to draw the line between allowed and disallowed uses. The company says it will publish a redacted version of its internal policy.",
+   "text": "Anthropic says the main difficulty was separating work on training data from research done for its own sake. It reports that the rule on results held back from training could not be reliably enforced, so that rule was lifted after the waiting period. The post lists open questions: which models should trigger a waiting period, how to measure capability gains, and where to draw the line between allowed and disallowed uses. The company says it will publish a redacted version of its internal policy, which would let outside reviewers compare the wording against these results.",
    "source_urls": [
     "https://www.anthropic.com/news/piloting-a-speed-limit"
    ]
