@@ -2,43 +2,57 @@
   "date": "2026-12-27",
   "slot": "evening",
   "kind": "howto",
-  "title": "OpenAI Voyager GPT-Ada: How to Apply for Access and Benchmarks",
-  "description": "OpenAI Voyager gives selected partners early access to GPT-Ada. Here is how to register interest, where it runs and what OpenAI reports it can do.",
+  "title": "GPT-6.2 Cyber: How to Request Daybreak Access and Benchmarks",
+  "description": "OpenAI's GPT-6.2 Cyber reached arbitrary code execution in 82.7% of ExploitBench Plus cases. Here is who gets access through Daybreak and how to apply.",
   "paragraphs": [
     {
-      "heading": "What is OpenAI Voyager and how do you get access?",
-      "text": "OpenAI Voyager is a partner program that gives companies and research organizations access to emerging AI capabilities, and GPT-Ada is the first model offered through it. OpenAI says it is starting with a small group of partners. Organizations that want in can register their interest through OpenAI's Voyager form, or get in touch through the early-access page linked from the announcement. Regular ChatGPT users are not the target audience.",
-      "source_urls": ["https://openai.com/index/voyager/"]
+      "heading": "What is GPT-6.2 Cyber and who can use it?",
+      "text": "According to OpenAI's December 21, 2026 announcement, GPT-6.2 Cyber is its strongest model for finding exploits, patching associated bugs and red-teaming the robustness of its own patches. OpenAI is making it available to select Daybreak Red customers, including through Amazon Bedrock. It is not a general ChatGPT release. To get started, OpenAI says to apply for Daybreak.",
+      "source_urls": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+      ]
     },
     {
-      "heading": "How does the Voyager application process work?",
-      "text": "OpenAI states that it will grant access to partners on specific use cases based on the problems they want to solve. In practice, that means an application should describe a concrete problem, not a general wish to try the model. OpenAI says customers will be able to use GPT-Ada in Codex, through the OpenAI API and through partner platforms. The announcement does not state a price or a general availability date, so plan around invitation-based access rather than a public launch.",
-      "source_urls": ["https://openai.com/index/voyager/"]
+      "heading": "How do Daybreak Red and Daybreak Blue differ?",
+      "text": "OpenAI describes two tiers. Daybreak Red customers get GPT-6.2 Cyber on a select basis and all of them now get GPT-6.3 Astra with fewer refusals. OpenAI says GPT-6.3 Astra remains its strongest general-purpose model for tasks such as patching zero-day vulnerabilities, but it retains restrictions on certain offensive security tasks. Daybreak Blue is for a larger set of individuals and companies invited to test GPT-6 Astra and GPT-6.1 Sol with fewer cybersecurity refusals. In the new year, OpenAI plans to expand access to many more defenders.",
+      "source_urls": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+      ]
     },
     {
-      "heading": "What benchmarks does OpenAI report for GPT-Ada?",
-      "text": "OpenAI's Voyager page reports several results, all published by OpenAI itself. On the GDPx benchmark, OpenAI says GPT-Ada scores 37.1 in persistent mode, more than twice Claude Fable 5.2's score of 15.6. In chip design at maximum reasoning effort, OpenAI says 90% of designs from its model met all the stated criteria, and passing designs averaged 5.0× the reference core's estimated throughput, against 2.1× for GPT-6.3 Astra. These are vendor-reported figures, so treat them as claims to test on your own workload.",
-      "source_urls": ["https://openai.com/index/voyager/"]
+      "heading": "What benchmarks does OpenAI report for GPT-6.2 Cyber?",
+      "text": "On ExploitBench Plus, OpenAI says GPT-6.2 Cyber achieved arbitrary code execution in 82.7% of cases, compared with 63.5% for Gemini Titanium and 36.5% for Mythos 5.2, while using more than 5x fewer output tokens than the Gemini model. OpenAI also says both GPT-6.2 Cyber and GPT-6.3 Astra developed working exploits in over 75% of attempts on ExploitGym and over 90% on Binary ExploitBench. On RemoteExploitBench at maximum reasoning effort, GPT-6.2 Cyber completed 100% of tasks, compared with 0% for GPT-6.3 Astra. These are vendor-reported results.",
+      "source_urls": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+      ]
     },
     {
-      "heading": "What real-world results does OpenAI describe?",
-      "text": "OpenAI describes results beyond benchmarks. In software, one engineer working with agents built a JavaScript engine in two days, reaching a pass rate above 98% on conformance tests. In forecasting, a candidate model reduced forecast error by 14.5% versus prediction-market and community consensus in a backtest on 824 ForecastBench questions. In physical engineering, a candidate model working with Mazda found a CX-5 design that reduced simulated drag by 9.3%. In robotics, a robot went from missing 12 of 59 notes on one piano passage to playing all 59 correctly in less than 20 minutes. OpenAI also estimates that its kernel-optimization software could cut a $100 million hardware bill to as little as $28 million for the same traffic.",
-      "source_urls": ["https://openai.com/index/voyager/"]
+      "heading": "Does GPT-6.2 Cyber still work against hardened targets?",
+      "text": "OpenAI ran ExploitGym tasks under a standard configuration and a Hardened one that enables protections such as address space layout randomization and stack canaries. At maximum reasoning effort, GPT-6.2 Cyber succeeded in 78.3% of attempts under the standard configuration and 75.4% with the additional protections enabled. Its success rate fell by just 2.9 percentage points, compared with 13.7 percentage points for GPT-6 Cyber. For defenders, the implication is that mitigations alone are a weaker barrier against AI-assisted exploit development than they were for earlier models.",
+      "source_urls": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+      ]
     },
     {
-      "heading": "What did GPT-Ada do in physics research?",
-      "text": "In a separate OpenAI post, the company describes two physics preprints that used GPT-Ada, which it calls the first model available through the OpenAI Voyager program. In the first, researchers describe what they call the simplest model yet of stable, accelerating cosmic expansion in M-theory, and GPT-Ada helped devise stability checks and run numerical calculations. In the second, physicist Nathaniel Craig worked with GPT-Ada and other OpenAI models on the Standard Model on a spatial lattice with continuous time. GPT-Ada produced a proof that unwanted partner particles can be kept out of low-energy calculations in principle. OpenAI calls this a proof of principle, not a finished simulation, and says the cosmology goal is to move closer to a model of our own universe, not that it has been reached.",
-      "source_urls": ["https://openai.com/index/gpt-ada-physics/"]
+      "heading": "How can defenders use it to scan what they ship?",
+      "text": "OpenAI says GPT-6.2 Cyber is particularly strong at analyzing and patching software binaries, including bare-metal firmware, without source code. Before shipping a security update, OpenAI suggests engineers ask three questions: does the patch stop the original attack, can an attacker get around it, and what does the update reveal about systems that remain unpatched. In one case OpenAI describes, the model developed and tested a firmware patch for a router and verified on the device itself that the original exploit no longer worked.",
+      "source_urls": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+      ]
     },
     {
-      "heading": "What are the safety implications of GPT-Ada?",
-      "text": "OpenAI states that under its Preparedness Framework, GPT-Ada meets the Critical threshold for cybersecurity and the High thresholds for biological and chemical capabilities. That classification is a main reason access is limited to selected partners. For security and compliance teams, it signals that approval will likely involve scrutiny of the intended use case, and that access terms may be stricter than for general-purpose models.",
-      "source_urls": ["https://openai.com/index/voyager/"]
+      "heading": "What safeguards apply to approved users?",
+      "text": "OpenAI says it focused on three risks: malicious actors gaining access through compromised accounts, using the models to carry out attacks, and copying their capabilities into models without comparable safeguards. It says it has tightened account security, improved how it monitors for misuse, and added controls to block high-risk activity even for approved users. OpenAI also says it added safeguards to limit misuse against widely used cryptography, and plans a pilot program, Daybreak for Cryptography, to extend trusted access for legitimate research.",
+      "source_urls": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+      ]
     },
     {
-      "heading": "What should your team do now?",
-      "text": "First, decide whether you have a bounded, high-value problem in the areas OpenAI highlights: chip design, kernel optimization, forecasting, software engineering, physical engineering or science. Second, register interest through OpenAI's Voyager form with that problem described in specific terms. Third, prepare your own evaluation set, because the figures above come from OpenAI and not from independent testing. Finally, if you do not qualify, keep tracking OpenAI's announcements, since the page does not promise a wider release.",
-      "source_urls": ["https://openai.com/index/voyager/"]
+      "heading": "What should security teams do now?",
+      "text": "Apply for Daybreak through OpenAI's page if you run vulnerability research, product security or firmware review, and describe your authorized scope. Build an internal evaluation on your own binaries, since the figures above come from OpenAI. Review your patch process against the three questions above, and expect strict account controls even after approval. OpenAI also says it will bring more of its latest models to Daybreak Blue and keep reducing unnecessary refusals, so teams that are not approved today should watch for the next expansion rather than assume the current list is final.",
+      "source_urls": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+      ]
     }
   ]
 }
