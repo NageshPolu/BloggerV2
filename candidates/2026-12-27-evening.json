@@ -42,7 +42,7 @@
     },
     {
       "heading": "What safeguards apply to approved users?",
-      "text": "OpenAI says it focused on three risks: malicious actors gaining access through compromised accounts, using the models to carry out attacks, and copying their capabilities into models without comparable safeguards. It says it has tightened account security, improved how it monitors for misuse, and added controls to block high-risk activity even for approved users. OpenAI also says it added safeguards to limit misuse against widely used cryptography, and plans a pilot program, Daybreak for Cryptography, to extend trusted access for legitimate research.",
+      "text": "OpenAI says it focused on three risks: malicious actors gaining access through compromised accounts, using the models to carry out attacks, and copying their capabilities into models without comparable safeguards. It says it has tightened account security, improved how it monitors for misuse, and added controls to block high-risk activity even for approved users. OpenAI also says it added safeguards to limit misuse against widely used cryptography, and plans a pilot program, Daybreak for Cryptography, to extend trusted access for legitimate research. OpenAI adds that the UK AI Security Institute spent five months building Zero Energy, its hardest cybersecurity evaluation to date, expecting it to stay unsolved until the end of 2027, and that with safeguards disabled GPT-6 Astra and GPT-6.2 Astra solved it in every completed run, which is why OpenAI took extra time to strengthen safeguards before expanding access.",
       "source_urls": [
         "https://openai.com/index/introducing-gpt-6-2-cyber/"
       ]
