@@ -21,7 +21,7 @@
     },
     {
       "heading": "What benchmarks does OpenAI report for GPT-6.2 Cyber?",
-      "text": "On ExploitBench Plus, OpenAI says GPT-6.2 Cyber achieved arbitrary code execution in 82.7% of cases, compared with 63.5% for Gemini Titanium and 36.5% for Mythos 5.2, while using more than 5x fewer output tokens than the Gemini model. OpenAI also says both GPT-6.2 Cyber and GPT-6.3 Astra developed working exploits in over 75% of attempts on ExploitGym and over 90% on Binary ExploitBench. On RemoteExploitBench at maximum reasoning effort, GPT-6.2 Cyber completed 100% of tasks, compared with 0% for GPT-6.3 Astra. These are vendor-reported results.",
+      "text": "On ExploitBench Plus, OpenAI says GPT-6.2 Cyber achieved arbitrary code execution in 82.7% of cases, compared with 63.5% for Gemini Titanium and 36.5% for Mythos 5.2, while using more than 5x fewer output tokens than the Gemini model. OpenAI explains that ExploitBench Plus tests whether models can use a known vulnerability to achieve arbitrary code execution in Chrome's renderer. OpenAI also says both GPT-6.2 Cyber and GPT-6.3 Astra developed working exploits in over 75% of attempts on ExploitGym and over 90% on Binary ExploitBench, and each uncovered Windows kernel vulnerabilities worth more than $1 million in estimated bounties on DeepBinary. These are vendor-reported results, so validate them on your own targets.",
       "source_urls": [
         "https://openai.com/index/introducing-gpt-6-2-cyber/"
       ]
@@ -34,22 +34,22 @@
       ]
     },
     {
-      "heading": "How can defenders use it to scan what they ship?",
-      "text": "OpenAI says GPT-6.2 Cyber is particularly strong at analyzing and patching software binaries, including bare-metal firmware, without source code. Before shipping a security update, OpenAI suggests engineers ask three questions: does the patch stop the original attack, can an attacker get around it, and what does the update reveal about systems that remain unpatched. In one case OpenAI describes, the model developed and tested a firmware patch for a router and verified on the device itself that the original exploit no longer worked.",
+      "heading": "Why is GPT-6.2 Cyber restricted to select customers?",
+      "text": "OpenAI states that it designed GPT-6.2 Cyber to assist with authorized offensive testing that GPT-6.3 Astra would ordinarily refuse. To illustrate the difference, OpenAI evaluated both models on RemoteExploitBench, which tests whether models can exploit known vulnerabilities on realistic remote targets in a controlled environment. At maximum reasoning effort, GPT-6.2 Cyber completed 100% of tasks, compared with 0% for GPT-6.3 Astra. That gap explains the two-tier design: GPT-6.3 Astra, with fewer refusals, reaches all Daybreak Red customers, while the model built for authorized offensive testing goes only to select customers.",
       "source_urls": [
         "https://openai.com/index/introducing-gpt-6-2-cyber/"
       ]
     },
     {
-      "heading": "What safeguards apply to approved users?",
-      "text": "OpenAI says it focused on three risks: malicious actors gaining access through compromised accounts, using the models to carry out attacks, and copying their capabilities into models without comparable safeguards. It says it has tightened account security, improved how it monitors for misuse, and added controls to block high-risk activity even for approved users. OpenAI also says it added safeguards to limit misuse against widely used cryptography, and plans a pilot program, Daybreak for Cryptography, to extend trusted access for legitimate research. OpenAI adds that the UK AI Security Institute spent five months building Zero Energy, its hardest cybersecurity evaluation to date, expecting it to stay unsolved until the end of 2027, and that with safeguards disabled GPT-6 Astra and GPT-6.2 Astra solved it in every completed run, which is why OpenAI took extra time to strengthen safeguards before expanding access.",
+      "heading": "What safeguards and limits should applicants expect?",
+      "text": "OpenAI says GPT-6.3 Astra retains restrictions on certain offensive security tasks, and that GPT-6.2 Cyber is available to select customers, including through Amazon Bedrock. Applicants should therefore expect a review of their use case and scope. Because the 82.7% and 100% figures above describe controlled evaluations, they do not guarantee the same results on production systems, and OpenAI reports them as its own measurements.",
       "source_urls": [
         "https://openai.com/index/introducing-gpt-6-2-cyber/"
       ]
     },
     {
       "heading": "What should security teams do now?",
-      "text": "Apply for Daybreak through OpenAI's page if you run vulnerability research, product security or firmware review, and describe your authorized scope. Build an internal evaluation on your own binaries, since the figures above come from OpenAI. Review your patch process against the three questions above, and expect strict account controls even after approval. OpenAI also says it will bring more of its latest models to Daybreak Blue and keep reducing unnecessary refusals, so teams that are not approved today should watch for the next expansion rather than assume the current list is final.",
+      "text": "Apply for Daybreak through OpenAI's page if you run vulnerability research, product security or firmware review, and describe your authorized scope. Build an internal evaluation on your own binaries, since the figures above come from OpenAI. Compare success with and without mitigations such as address space layout randomization and stack canaries, as OpenAI did, because the 2.9 percentage point drop it reports suggests mitigations alone are a weaker barrier than before. If you are not approved today, treat the Daybreak Blue testing of GPT-6 Astra and GPT-6.1 Sol as a likelier entry point, and watch for the expansion OpenAI plans in the new year.",
       "source_urls": [
         "https://openai.com/index/introducing-gpt-6-2-cyber/"
       ]
