@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-27",
+  "slot": "evening",
+  "kind": "howto",
+  "title": "OpenAI Voyager GPT-Ada: How to Apply for Access and Benchmarks",
+  "description": "OpenAI Voyager gives selected partners early access to GPT-Ada. Here is how to register interest, where it runs and what OpenAI reports it can do.",
+  "paragraphs": [
+    {
+      "heading": "What is OpenAI Voyager and how do you get access?",
+      "text": "OpenAI Voyager is a partner program that gives companies and research organizations access to emerging AI capabilities, and GPT-Ada is the first model offered through it. OpenAI says it is starting with a small group of partners. Organizations that want in can register their interest through OpenAI's Voyager form, or get in touch through the early-access page linked from the announcement. Regular ChatGPT users are not the target audience.",
+      "source_urls": ["https://openai.com/index/voyager/"]
+    },
+    {
+      "heading": "How does the Voyager application process work?",
+      "text": "OpenAI states that it will grant access to partners on specific use cases based on the problems they want to solve. In practice, that means an application should describe a concrete problem, not a general wish to try the model. OpenAI says customers will be able to use GPT-Ada in Codex, through the OpenAI API and through partner platforms. The announcement does not state a price or a general availability date, so plan around invitation-based access rather than a public launch.",
+      "source_urls": ["https://openai.com/index/voyager/"]
+    },
+    {
+      "heading": "What benchmarks does OpenAI report for GPT-Ada?",
+      "text": "OpenAI's Voyager page reports several results, all published by OpenAI itself. On the GDPx benchmark, OpenAI says GPT-Ada scores 37.1 in persistent mode, more than twice Claude Fable 5.2's score of 15.6. In chip design at maximum reasoning effort, OpenAI says 90% of designs from its model met all the stated criteria, and passing designs averaged 5.0× the reference core's estimated throughput, against 2.1× for GPT-6.3 Astra. These are vendor-reported figures, so treat them as claims to test on your own workload.",
+      "source_urls": ["https://openai.com/index/voyager/"]
+    },
+    {
+      "heading": "What real-world results does OpenAI describe?",
+      "text": "OpenAI describes results beyond benchmarks. In software, one engineer working with agents built a JavaScript engine in two days, reaching a pass rate above 98% on conformance tests. In forecasting, a candidate model reduced forecast error by 14.5% versus prediction-market and community consensus in a backtest on 824 ForecastBench questions. In physical engineering, a candidate model working with Mazda found a CX-5 design that reduced simulated drag by 9.3%. In robotics, a robot went from missing 12 of 59 notes on one piano passage to playing all 59 correctly in less than 20 minutes. OpenAI also estimates that its kernel-optimization software could cut a $100 million hardware bill to as little as $28 million for the same traffic.",
+      "source_urls": ["https://openai.com/index/voyager/"]
+    },
+    {
+      "heading": "What did GPT-Ada do in physics research?",
+      "text": "In a separate OpenAI post, the company describes two physics preprints that used GPT-Ada, which it calls the first model available through the OpenAI Voyager program. In the first, researchers describe what they call the simplest model yet of stable, accelerating cosmic expansion in M-theory, and GPT-Ada helped devise stability checks and run numerical calculations. In the second, physicist Nathaniel Craig worked with GPT-Ada and other OpenAI models on the Standard Model on a spatial lattice with continuous time. GPT-Ada produced a proof that unwanted partner particles can be kept out of low-energy calculations in principle. OpenAI calls this a proof of principle, not a finished simulation, and says the cosmology goal is to move closer to a model of our own universe, not that it has been reached.",
+      "source_urls": ["https://openai.com/index/gpt-ada-physics/"]
+    },
+    {
+      "heading": "What are the safety implications of GPT-Ada?",
+      "text": "OpenAI states that under its Preparedness Framework, GPT-Ada meets the Critical threshold for cybersecurity and the High thresholds for biological and chemical capabilities. That classification is a main reason access is limited to selected partners. For security and compliance teams, it signals that approval will likely involve scrutiny of the intended use case, and that access terms may be stricter than for general-purpose models.",
+      "source_urls": ["https://openai.com/index/voyager/"]
+    },
+    {
+      "heading": "What should your team do now?",
+      "text": "First, decide whether you have a bounded, high-value problem in the areas OpenAI highlights: chip design, kernel optimization, forecasting, software engineering, physical engineering or science. Second, register interest through OpenAI's Voyager form with that problem described in specific terms. Third, prepare your own evaluation set, because the figures above come from OpenAI and not from independent testing. Finally, if you do not qualify, keep tracking OpenAI's announcements, since the page does not promise a wider release.",
+      "source_urls": ["https://openai.com/index/voyager/"]
+    }
+  ]
+}
