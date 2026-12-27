@@ -2,56 +2,56 @@
  "date": "2026-12-27",
  "slot": "morning",
  "kind": "howto",
- "title": "SuccessFactors Rollout Lessons: How Kanadevia Phases Talent Tools",
- "description": "Kanadevia runs profiles, goals and evaluation in SAP SuccessFactors but keeps succession dormant. SAP's 23 December 2026 report lists five rollout lessons.",
+ "title": "SuccessFactors Migration: Lessons from Somerset Council's 13 Months",
+ "description": "Somerset Council replaced a 17-year-old customised SAP system with SuccessFactors in 13 months for about 8,500 employees. Lessons for HR and payroll teams.",
  "paragraphs": [
   {
-   "heading": "How is Kanadevia rolling out SAP SuccessFactors?",
-   "text": "According to SAP's 23 December 2026 News Center report, Kanadevia Corporation is phasing SAP SuccessFactors in step by step. Profiles, goal management, evaluation, reporting and some training are already live. Succession management is configured but not yet in use. The company plans four target use cases and is considering the Talent Intelligence Hub.",
+   "heading": "How did Somerset Council move HR and payroll to SuccessFactors in 13 months?",
+   "text": "According to SAP's November 4, 2026 announcement, Somerset Council replaced a highly customised SAP system that had been in place for 17 years with SAP SuccessFactors in 13 months, which the council says was on time and within budget. The programme, called Inspiring Innovation, was delivered with HR and payroll specialist EPI-USE.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "What did Kanadevia present at the SuccessFactors Customer Success Day?",
-   "text": "SAP Japan held the SAP SuccessFactors Customer Success Day in KANSAI 2026 on 4 December 2026 in Osaka, and about 52 customers attended. Kanadevia's People & Culture leaders, including the Group CPO and the General Manager of HR Strategy Planning, described how their HR function supports the group's growth strategy.\n\nAccording to the report, that strategy rests on three pillars: portfolio resilience, accelerated global expansion and stronger group governance. SAP's article notes that eight executives, excluding the CEO, had been in post for just over 12 months.",
+   "heading": "Which SuccessFactors modules did the council implement?",
+   "text": "SAP states that the council implemented SAP SuccessFactors Employee Central, Employee Central Payroll, Recruiting and Onboarding. Covering core HR, payroll, hiring and onboarding in one programme means the council retired a long-running platform for the whole employee lifecycle rather than replacing one process at a time. The announcement describes the work as part of Inspiring Innovation, a long-term transformation programme at the council. For HR leaders, the useful question is which of those four areas carry the most customisation in your own landscape, because that is where a standard-process decision will matter most. Payroll is usually the area with the least tolerance for delay, so sequencing it carefully is a sensible planning step.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "How did Kanadevia reorganise HR before changing its systems?",
-   "text": "The report describes organisational change first. Kanadevia renamed its division to People & Culture and set nine code-of-conduct items. It defined four HR roles: strategic partner, administration expert, employee champion and change agent. SAP also reports that career hires rose 16 percentage points.\n\nFor practitioners, the implication is that the operating model came before the tooling. Defining what HR is accountable for gave the later SuccessFactors scope a clear purpose.\n\nThe report also records a renaming of the department from 業務管理本部 to ピープル＆カルチャー本部, which signals that the change was about purpose and culture, not only administration. Treat that as the organisational frame within which the SuccessFactors modules were then selected.",
+   "heading": "How many employees did the transition affect?",
+   "text": "SAP says the new platform serves approximately 8,500 employees and that the transition was largely seamless and phased. The announcement does not break the figure down by role, site or payroll group, so treat it as the overall scale of the programme rather than a per-module count. For practitioners, a phased approach is a sign that the council did not switch every group on the same day, although the announcement does not give the phase plan.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "How does Kanadevia plan HR goals for its next mid-term plan?",
-   "text": "According to SAP's report, the next HR mid-term plan is built backward from the 2030 strategy and aligned with the company's mid-term plan that starts next fiscal year. Kanadevia reviews its talent KPIs on a rolling annual basis and identified five gap themes between the current state and the target.\n\nThe report also gives background on the company. Kanadevia was founded in 1881, spun off its shipbuilding business in 2002 and took its current name in October 2024. Planning HR backward from a business strategy, rather than forward from system features, is the same sequencing that explains why only some SuccessFactors modules are in use today.\n\nFor teams evaluating SuccessFactors, the implication is practical: set the business target first, derive the talent KPIs from it, and then decide which modules need to be live to measure those KPIs. Modules that do not support a KPI yet, such as succession management in this case, can wait without blocking the rest of the programme.",
+   "heading": "What role did EPI-USE play in the delivery?",
+   "text": "The announcement names EPI-USE as the HR and payroll specialist partner and mentions its PRISM acceleration tools. Krishna Mangipudi, Associate Partner at EPI-USE, said in the announcement: \"Successfully delivering a programme of this scale within 13 months is a significant achievement, particularly in a complex local government environment.\" He highlighted the council's focus on simplification and long-term improvement.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "How does skill visualisation connect to SuccessFactors?",
-   "text": "Kanadevia's skill visualisation work uses Skillnote. According to SAP's report, a trial began in October 2023 at some plants and became a company-wide project in April 2025. Trial operation at some plants started in November 2026, and full operation at pilot plants is targeted for April 2027.\n\nThe report adds that skill ratings are not yet tied to pay. A practical reading for HR teams: validate the skills data in a limited scope before linking it to compensation or succession decisions.",
+   "heading": "Why did the council adopt standard processes instead of its old customisations?",
+   "text": "SAP says standard processes were adopted instead of recreating the old customisations. Andy Kennell, Service Director for ICT at Somerset Council, said: \"Moving from a highly customised SAP system that had been in place for 17 years to a modern platform in just 13 months, on time and within budget, is a significant achievement.\" He added that the council is reducing complexity now and creating opportunities for automation and AI later. This is the lesson most relevant to other organisations: the announcement links the short timeline to simplification, though it does not state that one caused the other.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "What are the five lessons for your SuccessFactors project?",
-   "text": "SAP's report lists five takeaways from Kanadevia's experience:\n\n1. Start from the purpose.\n2. Build with the field.\n3. Start small.\n4. Reduce the burden on the field.\n5. Balance local and global optimisation.\n\nThe pattern matches the live-versus-configured split above: Kanadevia switched on the modules with a clear need first and left succession management configured until the organisation is ready to use it.",
+   "heading": "What does SAP say the new platform delivers?",
+   "text": "Leila Romane, Managing Director of SAP UKI, said in the announcement that the new platform improves decision-making, employee experience and operational efficiency, and positions the council to pursue future AI opportunities. These are SAP's and the council's stated outcomes; the announcement publishes no measured results such as cost savings or processing times, so other teams should set their own baselines before comparing.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   },
   {
-   "heading": "What should HR teams do next?",
-   "text": "Use this case as a checklist rather than a template. First, write down the purpose of each SuccessFactors module before configuring it. Second, pilot with the plants, sites or teams that will use the data. Third, keep modules such as succession management configured but dormant until managers are ready, instead of forcing adoption. Fourth, hold skills ratings out of pay decisions until the data has been validated.\n\nThese are implications drawn from Kanadevia's reported approach, not SAP product requirements. Read the full SAP report, which is in Japanese, for the complete context.",
+   "heading": "What is the practical takeaway for HR and payroll teams?",
+   "text": "If you run a heavily customised HR or payroll system, the Somerset Council example suggests starting with a decision about which customisations are genuinely required, because SAP reports that the council adopted standard processes. Plan a phased transition, involve an implementation partner with HR and payroll depth, and define your own success measures for timeline and budget. These are suggestions for practitioners, not statements from SAP. The primary source is SAP's November 4, 2026 announcement, and the council's own results should be confirmed with the council before you rely on them in a business case.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
+    "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
   }
  ]
