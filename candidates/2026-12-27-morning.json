@@ -21,7 +21,14 @@
   },
   {
    "heading": "How did Kanadevia reorganise HR before changing its systems?",
-   "text": "The report describes organisational change first. Kanadevia renamed its division to People & Culture and set nine code-of-conduct items. It defined four HR roles: strategic partner, administration expert, employee champion and change agent. SAP also reports that career hires rose 16 percentage points.\n\nFor practitioners, the implication is that the operating model came before the tooling. Defining what HR is accountable for gave the later SuccessFactors scope a clear purpose.",
+   "text": "The report describes organisational change first. Kanadevia renamed its division to People & Culture and set nine code-of-conduct items. It defined four HR roles: strategic partner, administration expert, employee champion and change agent. SAP also reports that career hires rose 16 percentage points.\n\nFor practitioners, the implication is that the operating model came before the tooling. Defining what HR is accountable for gave the later SuccessFactors scope a clear purpose.\n\nThe report also records a renaming of the department from 業務管理本部 to ピープル＆カルチャー本部, which signals that the change was about purpose and culture, not only administration. Treat that as the organisational frame within which the SuccessFactors modules were then selected.",
+   "source_urls": [
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+   ]
+  },
+  {
+   "heading": "How does Kanadevia plan HR goals for its next mid-term plan?",
+   "text": "According to SAP's report, the next HR mid-term plan is built backward from the 2030 strategy and aligned with the company's mid-term plan that starts next fiscal year. Kanadevia reviews its talent KPIs on a rolling annual basis and identified five gap themes between the current state and the target.\n\nThe report also gives background on the company. Kanadevia was founded in 1881, spun off its shipbuilding business in 2002 and took its current name in October 2024. Planning HR backward from a business strategy, rather than forward from system features, is the same sequencing that explains why only some SuccessFactors modules are in use today.\n\nFor teams evaluating SuccessFactors, the implication is practical: set the business target first, derive the talent KPIs from it, and then decide which modules need to be live to measure those KPIs. Modules that do not support a KPI yet, such as succession management in this case, can wait without blocking the rest of the programme.",
    "source_urls": [
     "https://news.sap.com/japan/2026/12/kanadevia-hcm"
    ]
