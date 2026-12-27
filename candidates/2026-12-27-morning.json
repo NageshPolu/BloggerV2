@@ -21,7 +21,7 @@
   },
   {
    "heading": "How many employees did the transition affect?",
-   "text": "SAP says the new platform serves approximately 8,500 employees and that the transition was largely seamless and phased. The announcement does not break the figure down by role, site or payroll group, so treat it as the overall scale of the programme rather than a per-module count. For practitioners, a phased approach is a sign that the council did not switch every group on the same day, although the announcement does not give the phase plan.",
+   "text": "SAP says the new platform serves approximately 8,500 employees and that the transition was largely seamless and phased. The announcement does not break the figure down by role, site or payroll group, so treat it as the overall scale of the programme rather than a per-module count. For practitioners, a phased approach is a sign that the council did not switch every group on the same day, although the announcement does not give the phase plan. As an implication for practitioners, a phased and largely seamless transition usually depends on clear ownership for data migration, testing and communication with employees before each group goes live. These points are our reading of good practice, not details SAP has published about this programme, so confirm the council's actual approach directly if you plan to copy it.",
    "source_urls": [
     "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
@@ -42,7 +42,7 @@
   },
   {
    "heading": "What does SAP say the new platform delivers?",
-   "text": "Leila Romane, Managing Director of SAP UKI, said in the announcement that the new platform improves decision-making, employee experience and operational efficiency, and positions the council to pursue future AI opportunities. These are SAP's and the council's stated outcomes; the announcement publishes no measured results such as cost savings or processing times, so other teams should set their own baselines before comparing.",
+   "text": "Leila Romane, Managing Director of SAP UKI, said in the announcement that the new platform improves decision-making, employee experience and operational efficiency, and positions the council to pursue future AI opportunities. These are SAP's and the council's stated outcomes; the announcement publishes no measured results such as cost savings or processing times, so other teams should set their own baselines before comparing. A sensible reading for HR teams is that simplification and automation are linked: fewer bespoke processes mean fewer exceptions that an automated workflow or an AI assistant has to handle, which is why the council frames reduced complexity as the groundwork for later AI opportunities.",
    "source_urls": [
     "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
