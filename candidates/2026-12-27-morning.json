@@ -9,49 +9,49 @@
    "heading": "How is Kanadevia rolling out SAP SuccessFactors?",
    "text": "According to SAP's 23 December 2026 News Center report, Kanadevia Corporation is phasing SAP SuccessFactors in step by step. Profiles, goal management, evaluation, reporting and some training are already live. Succession management is configured but not yet in use. The company plans four target use cases and is considering the Talent Intelligence Hub.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
    ]
   },
   {
    "heading": "What did Kanadevia present at the SuccessFactors Customer Success Day?",
    "text": "SAP Japan held the SAP SuccessFactors Customer Success Day in KANSAI 2026 on 4 December 2026 in Osaka, and about 52 customers attended. Kanadevia's People & Culture leaders, including the Group CPO and the General Manager of HR Strategy Planning, described how their HR function supports the group's growth strategy.\n\nAccording to the report, that strategy rests on three pillars: portfolio resilience, accelerated global expansion and stronger group governance. SAP's article notes that eight executives, excluding the CEO, had been in post for just over 12 months.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
    ]
   },
   {
    "heading": "How did Kanadevia reorganise HR before changing its systems?",
    "text": "The report describes organisational change first. Kanadevia renamed its division to People & Culture and set nine code-of-conduct items. It defined four HR roles: strategic partner, administration expert, employee champion and change agent. SAP also reports that career hires rose 16 percentage points.\n\nFor practitioners, the implication is that the operating model came before the tooling. Defining what HR is accountable for gave the later SuccessFactors scope a clear purpose.\n\nThe report also records a renaming of the department from 業務管理本部 to ピープル＆カルチャー本部, which signals that the change was about purpose and culture, not only administration. Treat that as the organisational frame within which the SuccessFactors modules were then selected.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
    ]
   },
   {
    "heading": "How does Kanadevia plan HR goals for its next mid-term plan?",
    "text": "According to SAP's report, the next HR mid-term plan is built backward from the 2030 strategy and aligned with the company's mid-term plan that starts next fiscal year. Kanadevia reviews its talent KPIs on a rolling annual basis and identified five gap themes between the current state and the target.\n\nThe report also gives background on the company. Kanadevia was founded in 1881, spun off its shipbuilding business in 2002 and took its current name in October 2024. Planning HR backward from a business strategy, rather than forward from system features, is the same sequencing that explains why only some SuccessFactors modules are in use today.\n\nFor teams evaluating SuccessFactors, the implication is practical: set the business target first, derive the talent KPIs from it, and then decide which modules need to be live to measure those KPIs. Modules that do not support a KPI yet, such as succession management in this case, can wait without blocking the rest of the programme.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
    ]
   },
   {
    "heading": "How does skill visualisation connect to SuccessFactors?",
    "text": "Kanadevia's skill visualisation work uses Skillnote. According to SAP's report, a trial began in October 2023 at some plants and became a company-wide project in April 2025. Trial operation at some plants started in November 2026, and full operation at pilot plants is targeted for April 2027.\n\nThe report adds that skill ratings are not yet tied to pay. A practical reading for HR teams: validate the skills data in a limited scope before linking it to compensation or succession decisions.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
    ]
   },
   {
    "heading": "What are the five lessons for your SuccessFactors project?",
    "text": "SAP's report lists five takeaways from Kanadevia's experience:\n\n1. Start from the purpose.\n2. Build with the field.\n3. Start small.\n4. Reduce the burden on the field.\n5. Balance local and global optimisation.\n\nThe pattern matches the live-versus-configured split above: Kanadevia switched on the modules with a clear need first and left succession management configured until the organisation is ready to use it.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
    ]
   },
   {
    "heading": "What should HR teams do next?",
    "text": "Use this case as a checklist rather than a template. First, write down the purpose of each SuccessFactors module before configuring it. Second, pilot with the plants, sites or teams that will use the data. Third, keep modules such as succession management configured but dormant until managers are ready, instead of forcing adoption. Fourth, hold skills ratings out of pay decisions until the data has been validated.\n\nThese are implications drawn from Kanadevia's reported approach, not SAP product requirements. Read the full SAP report, which is in Japanese, for the complete context.",
    "source_urls": [
-    "https://news.sap.com/japan/2026/12/kanadevia-hcm"
+    "https://news.sap.com/japan/2026/12/kanadevia-hcm/"
    ]
   }
  ]
