@@ -1,0 +1,51 @@
+{
+  "date": "YYYY-MM-DD",
+  "slot": "evening",
+  "kind": "howto",
+  "title": "Claude AI Research Blocks: What Falls Back to an Earlier Model",
+  "description": "Anthropic will block LLM pretraining research starting with its next Opus model. Here is what is blocked, what is not, and how fallback works for users.",
+  "paragraphs": [
+    {
+      "heading": "What will Claude block in AI research and when?",
+      "text": "According to Anthropic's December 18, 2026 post, starting with its next Opus model, Anthropic will block research on pretraining, the first stage of building large language models. It is not blocking all AI research: coding and machine-learning work on models other than LLMs, such as financial models or fraud prevention tools, is not targeted. Blocks are visible, and users can continue blocked work on an earlier Claude model.",
+      "source_urls": [
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      ]
+    },
+    {
+      "heading": "Which topics are blocked on the next Opus model?",
+      "text": "Anthropic states that it will block work on LLM pretraining data, tokenizers, model architectures, optimizers and scaling, at all model sizes. It says it starts there because these are the areas of greatest risk. Most reinforcement learning and kernel work will not be blocked on the next Opus model, but Anthropic expects to add more blocks to future models, possibly including RL work. Anthropic also warns that the blocks will not be perfect and may flag work it did not mean to block, especially work related to LLM training.",
+      "source_urls": [
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      ]
+    },
+    {
+      "heading": "How does fallback to an earlier model work?",
+      "text": "Anthropic says blocked work will fall back to an earlier Claude model automatically in its apps, and that API developers can opt in. The blocks apply to all users by default, partly because Anthropic often cannot tell who is behind a request. Anthropic describes this as a change from a June safeguard that weakened responses without telling users, which it calls the wrong choice and quickly updated to visibly fall back to an earlier model. Anthropic says the fallback is meant to keep the block transparent, so that a blocked request is not silently answered worse.",
+      "source_urls": [
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      ]
+    },
+    {
+      "heading": "What are the training changes that slow research capability?",
+      "text": "Separately, since launching Claude Fable 5.2, Anthropic says it has made targeted changes to how it trains publicly released models to slow how quickly each new model improves at LLM research and development. Both measures are designed to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 in this area. Anthropic adds that these changes are part of the model itself and limit what Claude knows, not how it acts. It says its internal research models do not have these limits.",
+      "source_urls": [
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      ]
+    },
+    {
+      "heading": "Why does Anthropic call compute multipliers a risk?",
+      "text": "Anthropic defines compute multipliers as algorithm improvements that let a model do the same work with fewer chips. It says a medium-size multiplier might halve the number of chips needed to train a model to a given level of capability, and that three multipliers that each halve compute demand would together divide it by eight. Anthropic argues models are getting better at finding them, and that a multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours. It lists three risks: dangerous models could spread, progress could outpace human control, and China could catch up. Anthropic says US labs are rarely more than six to 12 months ahead of the best Chinese models.",
+      "source_urls": [
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      ]
+    },
+    {
+      "heading": "What should developers and researchers do now?",
+      "text": "Check whether your work touches pretraining data, tokenizers, architectures, optimizers or scaling, because those are the areas Anthropic says it will block first. Plan for fallback to an earlier model such as Claude Opus 5.5 for that work, and if you use the API, review the opt-in option Anthropic describes. Keep unrelated machine-learning work, such as fraud or recommendation models, on current models, since Anthropic says it is not targeting it. Expect more blocks on future models, and treat the current list as a starting point, not a final one. Anthropic also says it is working on making the blocks more accurate, so reviewing the post again after the next Opus release is worthwhile. Anthropic's own caution applies: legitimate research may be blocked, and that is not a judgment on anyone's work.",
+      "source_urls": [
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      ]
+    }
+  ]
+}
