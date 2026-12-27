@@ -2,56 +2,49 @@
   "date": "2026-12-27",
   "slot": "evening",
   "kind": "howto",
-  "title": "GPT-6.2 Cyber: How to Request Daybreak Access and Benchmarks",
-  "description": "OpenAI's GPT-6.2 Cyber reached arbitrary code execution in 82.7% of ExploitBench Plus cases. Here is who gets access through Daybreak and how to apply.",
+  "title": "GPT-6.2 Cyber: Access, Benchmarks and Safeguards Explained",
+  "description": "OpenAI's GPT-6.2 Cyber reached 82.7% on ExploitBench Plus and is limited to select Daybreak customers, including via Amazon Bedrock. Here is what changed.",
   "paragraphs": [
     {
       "heading": "What is GPT-6.2 Cyber and who can use it?",
-      "text": "According to OpenAI's December 21, 2026 announcement, GPT-6.2 Cyber is its strongest model for finding exploits, patching associated bugs and red-teaming the robustness of its own patches. OpenAI is making it available to select Daybreak Red customers, including through Amazon Bedrock. It is not a general ChatGPT release. To get started, OpenAI says to apply for Daybreak.",
+      "text": "OpenAI introduced GPT-6.2 Cyber, which it calls \"our strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches.\" OpenAI says: \"We're making GPT-6.2 Cyber available to select customers, including through Amazon Bedrock.\" It is not a general release. Access runs through the Daybreak trusted-access program, and OpenAI says all Daybreak Red customers also get GPT-6.3 Astra with fewer refusals.",
       "source_urls": [
-        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+        "https://openai.com/index/introducing-gpt-6-2-cyber"
       ]
     },
     {
-      "heading": "How do Daybreak Red and Daybreak Blue differ?",
-      "text": "OpenAI describes two tiers. Daybreak Red customers get GPT-6.2 Cyber on a select basis and all of them now get GPT-6.3 Astra with fewer refusals. OpenAI says GPT-6.3 Astra remains its strongest general-purpose model for tasks such as patching zero-day vulnerabilities, but it retains restrictions on certain offensive security tasks. Daybreak Blue is for a larger set of individuals and companies invited to test GPT-6 Astra and GPT-6.1 Sol with fewer cybersecurity refusals. In the new year, OpenAI plans to expand access to many more defenders.",
+      "heading": "What do the GPT-6.2 Cyber benchmarks show?",
+      "text": "All figures below are OpenAI's own reporting in its announcement, not independent results. On ExploitBench Plus, OpenAI says \"GPT-6.2 Cyber achieved arbitrary code execution in 82.7% of cases.\" The post gives 63.5% for Gemini Titanium and 36.5% for Mythos 5.2 on the same benchmark. On RemoteExploitBench at maximum reasoning effort, OpenAI says \"GPT-6.2 Cyber completed 100% of tasks, compared with 0% for GPT-6.3 Astra.\" The page also says the model is strong at analyzing and patching compiled binaries, including firmware. Treat these as vendor-reported claims until third parties reproduce them, because benchmark setups and harnesses differ between labs. The benchmark gap between OpenAI's model and the other two models listed is large, but it is a comparison chosen and reported by the vendor.",
       "source_urls": [
-        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+        "https://openai.com/index/introducing-gpt-6-2-cyber"
       ]
     },
     {
-      "heading": "What benchmarks does OpenAI report for GPT-6.2 Cyber?",
-      "text": "On ExploitBench Plus, OpenAI says GPT-6.2 Cyber achieved arbitrary code execution in 82.7% of cases, compared with 63.5% for Gemini Titanium and 36.5% for Mythos 5.2, while using more than 5x fewer output tokens than the Gemini model. OpenAI explains that ExploitBench Plus tests whether models can use a known vulnerability to achieve arbitrary code execution in Chrome's renderer. OpenAI also says both GPT-6.2 Cyber and GPT-6.3 Astra developed working exploits in over 75% of attempts on ExploitGym and over 90% on Binary ExploitBench, and each uncovered Windows kernel vulnerabilities worth more than $1 million in estimated bounties on DeepBinary. These are vendor-reported results, so validate them on your own targets.",
+      "heading": "How robust is the model when protections are added?",
+      "text": "OpenAI also tested a hardened configuration. At maximum reasoning effort, GPT-6.2 Cyber succeeded in 78.3% of attempts under the standard configuration and 75.4% with added protections. That is a drop of 2.9 points, versus 13.7 for GPT-6 Cyber, according to the post. In practice this means the safeguards cost less capability than they did on the earlier model, which matters for defenders who want protections switched on. OpenAI describes this as its own measurement, and the post gives no independent replication of the comparison. In short: the model is aimed at vetted defenders, the headline benchmark result is vendor-reported, and the practical route in is an application to Daybreak rather than a public signup.",
       "source_urls": [
-        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+        "https://openai.com/index/introducing-gpt-6-2-cyber"
       ]
     },
     {
-      "heading": "Does GPT-6.2 Cyber still work against hardened targets?",
-      "text": "OpenAI ran ExploitGym tasks under a standard configuration and a Hardened one that enables protections such as address space layout randomization and stack canaries. At maximum reasoning effort, GPT-6.2 Cyber succeeded in 78.3% of attempts under the standard configuration and 75.4% with the additional protections enabled. Its success rate fell by just 2.9 percentage points, compared with 13.7 percentage points for GPT-6 Cyber. For defenders, the implication is that mitigations alone are a weaker barrier against AI-assisted exploit development than they were for earlier models.",
+      "heading": "What safeguards does OpenAI use for a model that finds exploits?",
+      "text": "OpenAI says it focused on three risks: compromised accounts, using models to carry out attacks, and copying capabilities into models without comparable safeguards. For approved users, it states: \"We've tightened account security, improved how we monitor for misuse, and added controls to block high-risk activity.\" These three risks explain the access model. A model that finds exploits and patches the bugs behind them is useful to defenders, but the same capability could help an attacker, so OpenAI pairs account security, misuse monitoring and activity controls with a selective rollout. The announcement presents these controls as OpenAI's own measures; the post does not describe an independent audit of them.",
       "source_urls": [
-        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+        "https://openai.com/index/introducing-gpt-6-2-cyber"
       ]
     },
     {
-      "heading": "Why is GPT-6.2 Cyber restricted to select customers?",
-      "text": "OpenAI states that it designed GPT-6.2 Cyber to assist with authorized offensive testing that GPT-6.3 Astra would ordinarily refuse. To illustrate the difference, OpenAI evaluated both models on RemoteExploitBench, which tests whether models can exploit known vulnerabilities on realistic remote targets in a controlled environment. At maximum reasoning effort, GPT-6.2 Cyber completed 100% of tasks, compared with 0% for GPT-6.3 Astra. That gap explains the two-tier design: GPT-6.3 Astra, with fewer refusals, reaches all Daybreak Red customers, while the model built for authorized offensive testing goes only to select customers.",
+      "heading": "How can security teams get access?",
+      "text": "OpenAI's instruction is direct: \"To get started today, apply for Daybreak.\" The page links a request form for organizations and a separate binary scanning design-partner form, with private preview programs planned for binary scanning. OpenAI is seeking design partners from software companies, device makers and critical infrastructure operators. For Daybreak Blue, a larger set of individuals and companies are invited to test GPT-6 Astra and GPT-6.1 Sol with fewer refusals. OpenAI adds: \"In the new year, we plan to expand access to many more defenders.\" OpenAI also says it plans to bring more models to Daybreak Blue, so the set of models available to approved testers is expected to change.",
       "source_urls": [
-        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+        "https://openai.com/index/introducing-gpt-6-2-cyber"
       ]
     },
     {
-      "heading": "What safeguards and limits should applicants expect?",
-      "text": "OpenAI says GPT-6.3 Astra retains restrictions on certain offensive security tasks, and that GPT-6.2 Cyber is available to select customers, including through Amazon Bedrock. Applicants should therefore expect a review of their use case and scope. Because the 82.7% and 100% figures above describe controlled evaluations, they do not guarantee the same results on production systems, and OpenAI reports them as its own measurements.",
+      "heading": "What should defenders do now?",
+      "text": "Three practical steps follow from OpenAI's post. First, decide whether your team qualifies for Daybreak Red or Daybreak Blue and submit the organization request form, since access is selective rather than open. Second, benchmark any vendor-reported exploit numbers against your own firmware and binary targets before relying on them. Third, review your account security and misuse monitoring, the same controls OpenAI says it tightened for approved users. These are implications for practitioners drawn from the announcement, not claims made by OpenAI. Check the GPT-6.2 Cyber system card linked from the post for the full safety evaluation.",
       "source_urls": [
-        "https://openai.com/index/introducing-gpt-6-2-cyber/"
-      ]
-    },
-    {
-      "heading": "What should security teams do now?",
-      "text": "Apply for Daybreak through OpenAI's page if you run vulnerability research, product security or firmware review, and describe your authorized scope. Build an internal evaluation on your own binaries, since the figures above come from OpenAI. Compare success with and without mitigations such as address space layout randomization and stack canaries, as OpenAI did, because the 2.9 percentage point drop it reports suggests mitigations alone are a weaker barrier than before. If you are not approved today, treat the Daybreak Blue testing of GPT-6 Astra and GPT-6.1 Sol as a likelier entry point, and watch for the expansion OpenAI plans in the new year.",
-      "source_urls": [
-        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+        "https://openai.com/index/introducing-gpt-6-2-cyber"
       ]
     }
   ]
