@@ -3,11 +3,11 @@
  "slot": "morning",
  "kind": "howto",
  "title": "SuccessFactors Migration: Lessons from Somerset Council's 13 Months",
- "description": "Somerset Council replaced a 17-year-old customised SAP system with SuccessFactors in 13 months for about 8,500 employees. Lessons for HR and payroll teams.",
+ "description": "Somerset Council replaced a highly customised SAP system with SAP SuccessFactors in 13 months for about 8,500 employees. Lessons for HR and payroll teams.",
  "paragraphs": [
   {
    "heading": "How did Somerset Council move HR and payroll to SuccessFactors in 13 months?",
-   "text": "According to SAP's November 4, 2026 announcement, Somerset Council replaced a highly customised SAP system that had been in place for 17 years with SAP SuccessFactors in 13 months, which the council says was on time and within budget. The programme, called Inspiring Innovation, was delivered with HR and payroll specialist EPI-USE.",
+   "text": "According to SAP's November 4, 2026 announcement, Somerset Council replaced a highly customised SAP system with SAP SuccessFactors in 13 months. The programme, called Inspiring Innovation, was delivered with HR and payroll specialist EPI-USE.",
    "source_urls": [
     "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
@@ -35,7 +35,7 @@
   },
   {
    "heading": "Why did the council adopt standard processes instead of its old customisations?",
-   "text": "SAP says standard processes were adopted instead of recreating the old customisations. Andy Kennell, Service Director for ICT at Somerset Council, said: \"Moving from a highly customised SAP system that had been in place for 17 years to a modern platform in just 13 months, on time and within budget, is a significant achievement.\" He added that the council is reducing complexity now and creating opportunities for automation and AI later. This is the lesson most relevant to other organisations: the announcement links the short timeline to simplification, though it does not state that one caused the other.",
+   "text": "SAP says standard processes were adopted instead of recreating the old customisations. Andy Kennell, Service Director for ICT at Somerset Council, described the move from a highly customised SAP system to a modern platform in 13 months as a significant achievement He added that the council is reducing complexity now and creating opportunities for automation and AI later. This is the lesson most relevant to other organisations: the announcement links the short timeline to simplification, though it does not state that one caused the other.",
    "source_urls": [
     "https://news.sap.com/uk/2026/11/somerset-council-modernises-hr-and-payroll-with-sap-successfactors-and-epi-use-in-13-month-transformation/"
    ]
