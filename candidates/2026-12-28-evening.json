@@ -2,63 +2,56 @@
   "date": "2026-12-28",
   "slot": "evening",
   "kind": "howto",
-  "title": "Gemini Titanium: 100+ Zero-Days, Price and Who Gets Access",
-  "description": "Gemini Titanium costs $6 per 1M input and $30 per 1M output tokens. See Google's security benchmarks, who gets access through Fairwind Beacon.",
+  "title": "Gemini 4 Live Voice Model: 0.39s Latency and How to Try It",
+  "description": "Gemini 4 Live cuts initial latency to 0.39 seconds and scores 79.6% on Tau Voice v2. See what changed, the 70+ languages and where to try it today.",
   "paragraphs": [
     {
-      "heading": "What is Gemini Titanium and what does it cost?",
-      "text": "Gemini Titanium is Google's frontier cybersecurity model. Google lists the price as $6 per million input tokens and $30 per million output tokens. It is not an open public release: partners get it through a new, more tightly governed tier called Fairwind Beacon.",
+      "heading": "Is Gemini 4 Live faster than Gemini 3.8 Live?",
+      "text": "Yes. According to Google's 2 December 2026 announcement, Gemini 4 Live is more than 3x faster than Gemini 3.8 Live, cutting initial latency down to 0.39 seconds from over a second. At high thinking it reaches a 79.6% Tau Voice v2 score, up from 65.1% on Gemini 3.8 Live. Companion model Gemini 4 Live Translate covers more than 70 languages.",
       "source_urls": [
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
       ]
     },
     {
-      "heading": "Who can access Gemini Titanium now?",
-      "text": "According to Google's announcement, select cybersecurity partners and critical infrastructure customers have access now through Fairwind Beacon, using the API and CodeMender, Google's vulnerability discovery and patching agent. Additional select partners, government agencies and critical infrastructure providers will be able to use it in Gemini for business via API as the rollout progresses.",
+      "heading": "What did Google announce with Gemini 4 Live and Live Translate?",
+      "text": "Google announced two real-time audio models together. According to its post, they build on the capabilities of Gemini 3.8 Live and Gemini 3.5 Live Translate and deliver faster and more natural real-time interactions. Google describes the pair as delivering proactive video, live translation across 70+ languages and over 2,000 expressive voices. Gemini 4 Live is the conversational voice model. Gemini 4 Live Translate is the speech translation model. Both are rolling out in Google AI Studio and the Gemini Live API.",
       "source_urls": [
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
       ]
     },
     {
-      "heading": "What is Fairwind Beacon?",
-      "text": "Google states that Fairwind Beacon is a new tier of the Fairwind Program, its trusted cyber defenders program, built for critical infrastructure defence and specialised security testing. It pairs Google's frontier cybersecurity capabilities with heightened governance, stricter eligibility criteria and tailored safeguards. The stated aim is to match strong dual-use capabilities with proportional vetting, so interest alone does not guarantee entry.\n\nGoogle also reported an early testing result: after sharing Titanium for 48 hours with five leading cyber researchers and research groups, they discovered and reported more than 100 zero-days on critical systems across the internet. Google says all findings are going through responsible disclosure.",
+      "heading": "How fast is Gemini 4 Live for voice agents?",
+      "text": "Google reports that Gemini 4 Live is more than 3x faster than Gemini 3.8 Live, cutting initial latency down to 0.39 seconds, from over a second in the previous generation. Google also says developers can now adjust thinking levels to match the situation, keeping responses faster for simple turns and turning up thinking levels for harder tasks. At high thinking, Google states that the model sits on the Pareto frontier of speed and reasoning quality, with a 79.6% Tau Voice v2 score versus 65.1% for Gemini 3.8 Live. For builders, the implication is that one model can serve both quick answers and multi-step tasks without a separate slow path. Google presents these as its own results, so measure latency on your own network before committing.",
       "source_urls": [
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
       ]
     },
     {
-      "heading": "How does Gemini Titanium score on security benchmarks?",
-      "text": "Google reports a 92.2% pass@1 score on SEC-bench Pro, which it uses for finding complex vulnerabilities. On ExploitBench PLUS, which tests whether AI agents can exploit known bugs in Chrome's JavaScript engine, Titanium achieves 63.5% successful arbitrary code executions. On SRE-Bench, used for reverse engineering, Google reports a 99.2% success rate.\n\nThese are Google's own published results. A benchmark score shows performance on that test set, not on your codebase, so treat the figures as a reason to evaluate the model rather than as a guarantee.",
+      "heading": "How accurate and quick is Gemini 4 Live Translate?",
+      "text": "Google ran automated benchmarks across 1,500 speech segments spanning 12 language pairs from FLORAS, ACL 60/60, and MCIF. According to the post, Gemini 4 Live Translate sits on the Pareto frontier of translation quality and latency among evaluated models, with the fastest start time, natural voice quality, the highest speaker similarity, and consistent voice output. Google adds that improved echo handling helps keep the model from picking up and re-translating its own speaker audio. The implication for practitioners is that hands-free use on a phone speaker is a design target, not an afterthought. These are Google's reported benchmark results, so test your own language pairs, especially ones with different word order.",
       "source_urls": [
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
       ]
     },
     {
-      "heading": "What did Chrome and Wiz find with Gemini Titanium?",
-      "text": "Google says Chrome's security team tested Titanium through CodeMender on Chromium's C++ codebase. The model discovered 5x more verified vulnerabilities than competing models in its class, including 140 previously unknown vulnerabilities. Google also says it generated higher-quality patches than other leading models tested in the large majority of cases.\n\nWiz evaluated it inside Red Agent, its AI-powered penetration tester. In one authorised run, Titanium went from an initial clue to a full bypass enabling unauthenticated cloud access in 15 minutes, where 370+ prior agent-hours had found no critical findings.",
+      "heading": "How do you try Gemini 4 Live and Live Translate today?",
+      "text": "Google says you can try these updates today in the Gemini app, Google Translate, and Google AI Studio, or look for them in its upcoming intelligent eyewear launching on December 10. The models are rolling out to the Gemini app, Search, Google Translate, Google Meet, and intelligent eyewear. For developers, the route is Google AI Studio and the Gemini Live API, where Google says developers can access over 2,000 preset voices, custom voice replication, and proactive video. A practical order of work is to open Google AI Studio, audition voices, switch thinking levels on a real call flow, and then move to the Gemini Live API once the prototype behaves as expected.",
       "source_urls": [
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
       ]
     },
     {
-      "heading": "How well does it handle security operations work?",
-      "text": "According to Google, its Security Operations product team tested Titanium across seven benchmarks grounded in real customer alerts and simulated incidents. It reached 85.2% accuracy on real customer alert benchmarks and also achieved state-of-the-art accuracy on simulated root-cause analysis, while running faster than the prior top-scoring model.\n\nFor security operations leads, the practical implication is that alert triage and incident investigation are candidates for a controlled trial alongside existing analyst review.",
+      "heading": "Who can use custom voice replication?",
+      "text": "According to Google, custom voice replication is available to Tier 3 projects in the Gemini API, backed by verbal consent verification and safety guardrails. Google positions it for teams building with Gemini 4 Live who have a signature brand voice. It also invites developers to browse and audition over 2,000 expressive voices in Google AI Studio. If your project is not yet on Tier 3, the preset voices are the available starting point. The implication is that brand voice work needs access and consent steps planned before launch, and that the verbal consent requirement belongs in your product design from the start.",
       "source_urls": [
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
       ]
     },
     {
-      "heading": "How resistant is Gemini Titanium to prompt injection?",
-      "text": "Google reports a 0.3% attack success rate at 15 attempts on Gray Swan's newer, harder Indirect Prompt Injection Benchmark, compared with 2.3% for the earlier Gemini model Neon, where lower is better. On the first version of the benchmark, Google reports 0.0%. Google also says cyber-misuse controls are configurable for authorised security testing in Fairwind Beacon.\n\nA low rate is not zero, so agents that read untrusted content still need limited permissions and human approval for risky actions. That advice is ours, not Google's.",
+      "heading": "What should builders do next?",
+      "text": "Start with the preset voices in Google AI Studio and compare thinking levels on your real scripts. Record time to first audio under your own network conditions, because 0.39 seconds is the figure Google reports for the model. If you ship translation, run the Gemini 4 Live Translate model against your own language pairs rather than relying on the headline of more than 70 languages. Plan for Tier 3 access early if a brand voice matters, and treat proactive video as a feature to evaluate in the Gemini Live API rather than assume. Re-read Google's announcement before launch, since rollouts to the Gemini app, Search, Google Translate and Google Meet are described as rolling out and details can change.",
       "source_urls": [
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
-      ]
-    },
-    {
-      "heading": "What should security teams do next?",
-      "text": "Start by checking whether your work fits what Google says the tier is built for: critical infrastructure defence or specialised security testing. If it does, ask your Google contact about Fairwind Beacon eligibility. Before testing, agree a narrow authorised scope, choose a codebase or alert queue with known answers, and budget using both the input and output token prices. Compare findings with what your existing tools and analysts produce, and count false positives as well as real issues. If your work does not fit, do not plan a project around access you do not have; keep improving patching, triage and review processes that will matter with any model. These steps are our suggested plan, not Google guidance.",
-      "source_urls": [
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
       ]
     }
   ]
