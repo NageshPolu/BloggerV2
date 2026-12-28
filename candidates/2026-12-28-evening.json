@@ -2,49 +2,49 @@
   "date": "2026-12-28",
   "slot": "evening",
   "kind": "howto",
-  "title": "GPT-6.3 Astra vs Claude Fable 5.2: OpenAI's Finance Benchmark",
-  "description": "OpenAI says GPT-6.3 Astra scored 50.9% vs 46.8% for Claude Fable 5.2 on 56 internal banking tasks at about 70% lower cost. Here is what the update adds.",
+  "title": "Claude AI Research Blocks: What Falls Back to an Earlier Model",
+  "description": "Anthropic will block LLM pretraining research starting with its next Opus model. Here is what is blocked, what is not, and how fallback works for users.",
   "paragraphs": [
     {
-      "heading": "Did GPT-6.3 Astra beat Claude Fable 5.2 on investment banking tasks?",
-      "text": "According to OpenAI’s 22 December 2026 announcement, yes, on OpenAI’s own test. OpenAI says: “GPT‑6.3 Astra scored 50.9% on average, compared with 46.8% for Claude Fable 5.2, at approximately 70% lower cost per task.” The tasks were internal to OpenAI, so the result is vendor-reported and not independently verified. ChatGPT for Financial Services now runs on GPT-6.3 Astra.",
+      "heading": "What will Claude block in AI research and when?",
+      "text": "According to Anthropic's December 18, 2026 post, starting with its next Opus model, Anthropic will block research on pretraining, the first stage of building large language models. It is not blocking all AI research: coding and machine-learning work on models other than LLMs, such as financial models or fraud prevention tools, is not targeted. Blocks are visible, and users can continue blocked work on an earlier Claude model.",
       "source_urls": [
-        "https://openai.com/index/chatgpt-financial-services-updates/"
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
       ]
     },
     {
-      "heading": "How was the investment banking comparison run, and what are its limits?",
-      "text": "OpenAI states: “We evaluated GPT‑6.3 Astra on 56 internal investment banking tasks.” Three caveats matter for practitioners. The tasks are OpenAI’s own internal set, so outsiders cannot rerun them. The sample is small, and the gap between 50.9% and 46.8% on a small sample is indicative rather than decisive. The cost comparison is also OpenAI’s own figure. A firm weighing a switch should rerun a representative sample of its own work before drawing conclusions, and should score the outputs against the answers its analysts would give.",
+      "heading": "Which topics are blocked on the next Opus model?",
+      "text": "Anthropic states that it will block work on LLM pretraining data, tokenizers, model architectures, optimizers and scaling, at all model sizes. It says it starts there because these are the areas of greatest risk. Most reinforcement learning and kernel work will not be blocked on the next Opus model, but Anthropic expects to add more blocks to future models, possibly including RL work. Anthropic also warns that the blocks will not be perfect and may flag work it did not mean to block, especially work related to LLM training.",
       "source_urls": [
-        "https://openai.com/index/chatgpt-financial-services-updates/"
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
       ]
     },
     {
-      "heading": "What changed in ChatGPT’s financial search?",
-      "text": "OpenAI says a new financial search index runs on the infrastructure behind ChatGPT’s web search. It tested the model on two external benchmarks, FrontierFinance and Vals AI’s Finance Agent v2.1. According to the post: “On both benchmarks, GPT‑6.3 Astra scored higher with the new index at all five reasoning effort levels we tested.” That is a directional result: the index helped at every effort level OpenAI tested. The passage does not state the size of the improvement, so any claim about how large the gain is would go beyond the source. Treat it as a reason to test the feature, not as proof of a specific improvement in your own workflows.",
+      "heading": "How does fallback to an earlier model work?",
+      "text": "Anthropic says blocked work will fall back to an earlier Claude model automatically in its apps, and that API developers can opt in. The blocks apply to all users by default, partly because Anthropic often cannot tell who is behind a request. Anthropic describes this as a change from a June safeguard that weakened responses without telling users, which it calls the wrong choice and quickly updated to visibly fall back to an earlier model. Anthropic says the fallback is meant to keep the block transparent, so that a blocked request is not silently answered worse.",
       "source_urls": [
-        "https://openai.com/index/chatgpt-financial-services-updates/"
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
       ]
     },
     {
-      "heading": "Which new tools does ChatGPT for Financial Services add?",
-      "text": "OpenAI describes four additions. First, “With Company Screeners, investors can quickly build a shortlist of companies that match their investment criteria.” Second, “Email with ChatGPT lets investment bankers forward a lender’s original and revised term sheets,” and bankers receive a side-by-side comparison in their inbox. Third, “We’re updating our Excel, Word, and PowerPoint add-ins with shared ChatGPT history, skills, plugins,” among other features. Fourth, Earnings Calls & Live Events lets equity researchers jump from a line in an earnings transcript to the matching moment in the recording. On data, OpenAI says: “We’re also adding consensus estimates from LSEG and private company data from Grata Intelligence.”",
+      "heading": "What are the training changes that slow research capability?",
+      "text": "Separately, since launching Claude Fable 5.2, Anthropic says it has made targeted changes to how it trains publicly released models to slow how quickly each new model improves at LLM research and development. Both measures are designed to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 in this area. Anthropic adds that these changes are part of the model itself and limit what Claude knows, not how it acts. It says its internal research models do not have these limits.",
       "source_urls": [
-        "https://openai.com/index/chatgpt-financial-services-updates/"
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
       ]
     },
     {
-      "heading": "Who can get access, and how is firm data handled?",
-      "text": "OpenAI says ChatGPT for Financial Services is available today to financial institutions, and “Existing ChatGPT Enterprise customers can request access through their account team.” On controls, OpenAI says: “Firms can also use separate workspaces to maintain information barriers between teams.” It also says eligible firms can choose where ChatGPT stores their content, and states: “We encrypt your firm’s business data in transit and at rest and don’t use it to train our models by default.” The post names BBVA and Evercore among its customers, and S&P Global, MSCI and Moody’s among partners. A named customer is not evidence of how deeply it uses the product, so ask any vendor for references from firms of your size and regulatory profile.",
+      "heading": "Why does Anthropic call compute multipliers a risk?",
+      "text": "Anthropic defines compute multipliers as algorithm improvements that let a model do the same work with fewer chips. It says a medium-size multiplier might halve the number of chips needed to train a model to a given level of capability, and that three multipliers that each halve compute demand would together divide it by eight. Anthropic argues models are getting better at finding them, and that a multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours. It lists three risks: dangerous models could spread, progress could outpace human control, and China could catch up. Anthropic says US labs are rarely more than six to 12 months ahead of the best Chinese models.",
       "source_urls": [
-        "https://openai.com/index/chatgpt-financial-services-updates/"
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
       ]
     },
     {
-      "heading": "How should a finance team evaluate this before adopting it?",
-      "text": "Start from what OpenAI actually demonstrated: a small internal benchmark, two external search benchmarks with directional gains, and a feature list. Build a test set from your own recurring work, such as shortlists, term sheet comparisons and earnings call preparation. Compare cost per completed task on your own volumes rather than relying on the approximately 70% figure. Check that the Excel, Word and PowerPoint add-ins fit your document controls, and ask for the data-use terms in writing. Record which tasks the model handles without review and which still need a human check, because a headline average hides the failures that matter most in regulated work. Decide by your results, not by the launch benchmark.",
+      "heading": "What should developers and researchers do now?",
+      "text": "Check whether your work touches pretraining data, tokenizers, architectures, optimizers or scaling, because those are the areas Anthropic says it will block first. Plan for fallback to an earlier model such as Claude Opus 5.5 for that work, and if you use the API, review the opt-in option Anthropic describes. Keep unrelated machine-learning work, such as fraud or recommendation models, on current models, since Anthropic says it is not targeting it. Expect more blocks on future models, and treat the current list as a starting point, not a final one. Anthropic also says it is working on making the blocks more accurate, so reviewing the post again after the next Opus release is worthwhile. Anthropic's own caution applies: legitimate research may be blocked, and that is not a judgment on anyone's work.",
       "source_urls": [
-        "https://openai.com/index/chatgpt-financial-services-updates/"
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
       ]
     }
   ]
