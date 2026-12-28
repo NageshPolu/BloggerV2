@@ -21,7 +21,7 @@
     },
     {
       "heading": "What changed in financial search?",
-      "text": "OpenAI says a new financial search index runs on the infrastructure behind ChatGPT’s web search. It tested the index on two external benchmarks, FrontierFinance and Vals AI’s Finance Agent v2.1. According to the post: \"On both benchmarks, GPT-6.3 Astra scored higher with the new index at all five reasoning effort levels we tested.\" That is a directional result: the index helped at every effort level OpenAI tested. The announcement text does not give a size for the improvement in the passage cited here, so any claim about how large the gain is would go beyond the source.",
+      "text": "OpenAI says a new financial search index runs on the infrastructure behind ChatGPT’s web search. It tested the index on two external benchmarks, FrontierFinance and Vals AI’s Finance Agent v2.1. According to the post: \"On both benchmarks, GPT-6.3 Astra scored higher with the new index at all five reasoning effort levels we tested.\" That is a directional result: the index helped at every effort level OpenAI tested. The announcement text does not give a size for the improvement in the passage cited here, so any claim about how large the gain is would go beyond the source. Readers should therefore treat the search result as a reason to test the feature, not as proof of a specific improvement in their own workflows.",
       "source_urls": [
         "https://openai.com/index/chatgpt-financial-services-updates/"
       ]
@@ -42,7 +42,7 @@
     },
     {
       "heading": "How should a finance team evaluate this before adopting it?",
-      "text": "Start from what OpenAI actually demonstrated: a small internal benchmark, two external search benchmarks with directional gains, and a product feature list. Build a test set from your own recurring work, such as screening lists, term sheet comparisons and earnings call preparation, and score outputs against your analysts' answers. Compare cost per completed task on your own volumes rather than relying on the approximately 70% figure. Check that the Excel, Word and PowerPoint add-ins fit your document controls, and ask for the data-use terms in the contract. Decide by your results, not by the launch benchmark.",
+      "text": "Start from what OpenAI actually demonstrated: a small internal benchmark, two external search benchmarks with directional gains, and a product feature list. Build a test set from your own recurring work, such as screening lists, term sheet comparisons and earnings call preparation, and score outputs against your analysts' answers. Compare cost per completed task on your own volumes rather than relying on the approximately 70% figure. Check that the Excel, Word and PowerPoint add-ins fit your document controls, and ask for the data-use terms in the contract. Decide by your results, not by the launch benchmark. Also record which tasks the model handles without review and which still need a human check, because a headline average hides the failures that matter most in regulated work. Revisit the evaluation whenever OpenAI changes the model or the data sources behind the product.",
       "source_urls": [
         "https://openai.com/index/chatgpt-financial-services-updates/"
       ]
