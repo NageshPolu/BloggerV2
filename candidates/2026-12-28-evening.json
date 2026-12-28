@@ -7,7 +7,7 @@
   "paragraphs": [
     {
       "heading": "What is ChatGPT for Financial Services with GPT-6.3 Astra?",
-      "text": "According to OpenAI's 22 December 2026 announcement, ChatGPT for Financial Services now runs on GPT-6.3 Astra and adds stronger financial reasoning, improved financial search, company screening tools and expanded financial data. OpenAI says it is available today to financial institutions. Its headline claim is a benchmark result: GPT-6.3 Astra scored 50.9% on average, compared with 46.8% for Claude Fable 5.2, at approximately 70% lower cost per task. This is vendor-reported, not independent.",
+      "text": "OpenAI’s 22 December 2026 announcement says ChatGPT for Financial Services now runs on GPT-6.3 Astra and is available today to financial institutions. GPT-6.3 Astra scored 50.9% on average, compared with 46.8% for Claude Fable 5.2, at approximately 70% lower cost per task. The result is vendor-reported, not independent.",
       "source_urls": [
         "https://openai.com/index/chatgpt-financial-services-updates/"
       ]
