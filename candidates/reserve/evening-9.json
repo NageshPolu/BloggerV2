@@ -1,0 +1,51 @@
+{
+  "date": "YYYY-MM-DD",
+  "slot": "evening",
+  "kind": "howto",
+  "title": "GPT-6.3 Astra vs Claude Fable 5.2: OpenAI's Finance Benchmark",
+  "description": "OpenAI says GPT-6.3 Astra scored 50.9% vs 46.8% for Claude Fable 5.2 on 56 internal banking tasks at about 70% lower cost. Here is what the update adds.",
+  "paragraphs": [
+    {
+      "heading": "Did GPT-6.3 Astra beat Claude Fable 5.2 on investment banking tasks?",
+      "text": "According to OpenAI’s 22 December 2026 announcement, yes, on OpenAI’s own test. OpenAI says: “GPT‑6.3 Astra scored 50.9% on average, compared with 46.8% for Claude Fable 5.2, at approximately 70% lower cost per task.” The tasks were internal to OpenAI, so the result is vendor-reported and not independently verified. ChatGPT for Financial Services now runs on GPT-6.3 Astra.",
+      "source_urls": [
+        "https://openai.com/index/chatgpt-financial-services-updates/"
+      ]
+    },
+    {
+      "heading": "How was the investment banking comparison run, and what are its limits?",
+      "text": "OpenAI states: “We evaluated GPT‑6.3 Astra on 56 internal investment banking tasks.” Three caveats matter for practitioners. The tasks are OpenAI’s own internal set, so outsiders cannot rerun them. The sample is small, and the gap between 50.9% and 46.8% on a small sample is indicative rather than decisive. The cost comparison is also OpenAI’s own figure. A firm weighing a switch should rerun a representative sample of its own work before drawing conclusions, and should score the outputs against the answers its analysts would give.",
+      "source_urls": [
+        "https://openai.com/index/chatgpt-financial-services-updates/"
+      ]
+    },
+    {
+      "heading": "What changed in ChatGPT’s financial search?",
+      "text": "OpenAI says a new financial search index runs on the infrastructure behind ChatGPT’s web search. It tested the model on two external benchmarks, FrontierFinance and Vals AI’s Finance Agent v2.1. According to the post: “On both benchmarks, GPT‑6.3 Astra scored higher with the new index at all five reasoning effort levels we tested.” That is a directional result: the index helped at every effort level OpenAI tested. The passage does not state the size of the improvement, so any claim about how large the gain is would go beyond the source. Treat it as a reason to test the feature, not as proof of a specific improvement in your own workflows.",
+      "source_urls": [
+        "https://openai.com/index/chatgpt-financial-services-updates/"
+      ]
+    },
+    {
+      "heading": "Which new tools does ChatGPT for Financial Services add?",
+      "text": "OpenAI describes four additions. First, “With Company Screeners, investors can quickly build a shortlist of companies that match their investment criteria.” Second, “Email with ChatGPT lets investment bankers forward a lender’s original and revised term sheets,” and bankers receive a side-by-side comparison in their inbox. Third, “We’re updating our Excel, Word, and PowerPoint add-ins with shared ChatGPT history, skills, plugins,” among other features. Fourth, Earnings Calls & Live Events lets equity researchers jump from a line in an earnings transcript to the matching moment in the recording. On data, OpenAI says: “We’re also adding consensus estimates from LSEG and private company data from Grata Intelligence.”",
+      "source_urls": [
+        "https://openai.com/index/chatgpt-financial-services-updates/"
+      ]
+    },
+    {
+      "heading": "Who can get access, and how is firm data handled?",
+      "text": "OpenAI says ChatGPT for Financial Services is available today to financial institutions, and “Existing ChatGPT Enterprise customers can request access through their account team.” On controls, OpenAI says: “Firms can also use separate workspaces to maintain information barriers between teams.” It also says eligible firms can choose where ChatGPT stores their content, and states: “We encrypt your firm’s business data in transit and at rest and don’t use it to train our models by default.” Ask any vendor for references from firms of your size and regulatory profile.",
+      "source_urls": [
+        "https://openai.com/index/chatgpt-financial-services-updates/"
+      ]
+    },
+    {
+      "heading": "How should a finance team evaluate this before adopting it?",
+      "text": "Start from what OpenAI actually demonstrated: a small internal benchmark, two external search benchmarks with directional gains, and a feature list. Build a test set from your own recurring work, such as shortlists, term sheet comparisons and earnings call preparation. Compare cost per completed task on your own volumes rather than relying on the approximately 70% figure. Check that the Excel, Word and PowerPoint add-ins fit your document controls, and ask for the data-use terms in writing. Record which tasks the model handles without review and which still need a human check, because a headline average hides the failures that matter most in regulated work. Decide by your results, not by the launch benchmark.",
+      "source_urls": [
+        "https://openai.com/index/chatgpt-financial-services-updates/"
+      ]
+    }
+  ]
+}
