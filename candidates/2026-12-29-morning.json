@@ -2,56 +2,51 @@
  "date": "2026-12-29",
  "slot": "morning",
  "kind": "howto",
- "title": "Joule Success Plan Services: 5 New AI Options in Release 2611",
- "description": "SAP's release 2611 adds five AI services, taking Advanced Success Plan to 17. See what each covers, the governance rules and a first-steps checklist for Joule.",
+ "title": "SAP Success Plan AI Services: What Release 2611 Adds for Joule",
+ "description": "SAP's release 2611 adds five AI services, taking Advanced Success Plan to 17. See what each covers and how Foundational, Advanced and Max plans differ.",
  "paragraphs": [
   {
-   "heading": "What did SAP add to its success plan AI services in release 2611?",
-   "text": "According to SAP News Center on December 17, 2026, release 2611 of the success plan service catalog adds five new AI services. They bring the Advanced Success Plan portfolio to 17 services across the AI life cycle. The new services cover migrating to SAP-managed Joule, activating standard assistants and agents, extending standard agents, activating AI agents for SAP ECC on premise, and planning AI unit consumption.",
+   "heading": "What did release 2611 add to SAP's success plan AI services?",
+   "text": "According to SAP News Center on December 17, 2026, release 2611 of the success plan service catalog adds five new AI services. They bring the Advanced Success Plan portfolio to 17 services across the AI life cycle. Together with 12 existing services, customers get coverage from use case selection to value realization.",
    "source_urls": [
     "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
    ]
   },
   {
-   "heading": "Which five new services does release 2611 include?",
-   "text": "Sathish Radhakrishnan, chief AI architect at SAP, wrote that release 2611 was published in November 2026 and addresses how customers deploy AI agents in core business processes with the right platform, clear governance and visibility of AI usage. Each of the five services has a defined scope. SAP-managed Joule migration: the new assistants and agents run on SAP-managed Joule, and an SAP consultant guides the customer's team through the prerequisites and each step in SAP for Me, for an initial set-up or a migration from customer-managed Joule, including verification of the result. The customer's team carries out the steps. Hybrid AI agent activation: for RISE with SAP customers with an eligible success plan contract, SAP experts support activation of generally available AI agents for SAP ECC on premise, available from December 2026. AI agent extension guidance: an advisory session identifies the gap where a standard agent meets most, but not all, requirements, and clarifies what current extension options can and cannot do. AI agent extension technical assistance: SAP experts work with the customer's team to apply standard extensions, such as additional prompt instructions or standard tool settings. AI unit consumption plan: for customers that have activated the new assistants and agents, SAP experts help estimate AI unit consumption, explain the main drivers, and advise on usage alerts and monitoring.",
+   "heading": "Which five new services does release 2611 contain?",
+   "text": "Sathish Radhakrishnan, chief AI architect at SAP, wrote that release 2611 was published in November 2026 and addresses how to deploy AI agents in core business processes with the right platform, clear governance and visibility of AI usage, and how to measure the return. The five new services support customers in five ways. First, migrating to SAP-managed Joule. Second, activating the standard newly released assistants and agents. Third, extending standard agents. Fourth, activating generally available AI agents for SAP ERP Central Component (SAP ECC) on premise. Fifth, planning AI unit consumption.",
    "source_urls": [
     "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
    ]
   },
   {
-   "heading": "How does SAP structure the AI journey behind these services?",
-   "text": "SAP describes the Autonomous Enterprise as its model for running a business with AI: people set the direction, and AI carries out the work within the company's own rules, approvals and audit trails. Joule Assistants coordinate the appropriate Joule Agents, which execute tasks using the company's business data. According to the article, each element requires foundational work: the platform must be activated, agents configured and tested, guardrails agreed, and usage and outcomes tracked. The success plan AI services are structured around four phases: discover, plan/explore, realize, and run/operate. SAP success experts support customers throughout with service planning and adoption and innovation checkpoints.",
+   "heading": "How does SAP's Autonomous Enterprise model fit these services?",
+   "text": "The article describes the Autonomous Enterprise as SAP's model for running a business with AI. People set the direction, and AI carries out the work within the company's own rules, approvals and audit trails. Users state what they need in natural language through Joule, SAP's AI assistant. Joule Assistants coordinate the appropriate Joule Agents, which execute tasks using the company's business data.",
    "source_urls": [
     "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
    ]
   },
   {
-   "heading": "What governance rules apply before and after an AI agent goes live?",
-   "text": "The article names two principles. First, no capability is activated until a readiness check confirms it is ready. Second, agents then go live one at a time, each with defined limits on what it may do without human approval. After go live, the AI unit consumption plan addresses usage, while AI operational excellence addresses value. It compares adoption and outcomes against the original targets approximately 90 days after go live and every three to six months thereafter.",
+   "heading": "Why does SAP say adoption, not innovation, creates the value?",
+   "text": "In a separate SAP News Center feature published December 9, 2026, Uwe Grigoleit wrote that the Autonomous Enterprise is taking shape across SAP solutions, and that business value depends on customers activating, adopting, and using these capabilities at scale to achieve business outcomes. He wrote that only adoption turns SAP innovation into business outcomes: activating capabilities, changing processes and user behavior, and scaling usage. According to the same feature, customers with an Advanced Success Plan or Max Success Plan can adopt AI at a significantly higher rate than cloud customers without a success plan. The feature gives no figure for that rate.",
    "source_urls": [
-    "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
    ]
   },
   {
-   "heading": "What is in scope, and what is not?",
-   "text": "SAP Preferred Success is offered in two editions. The standard edition provides expert guidance, while the expanded edition adds hands-on support within eligible scope for selected activation services, including AI activation readiness, Joule activation, embedded AI activation, and AI agent activation. All services cover generally available capabilities only; early adopter, beta, and road map features are out of scope. Fully custom agent development is not in scope for the extension assistance service, and AI unit consumption estimates are indicative and depend on actual usage. Customers can confirm which services their plan and edition include with their SAP customer success contact.",
+   "heading": "What do the Foundational, Advanced and Max success plans provide?",
+   "text": "According to the December 9, 2026 feature, SAP Services and Support becomes simpler and more integrated into cloud solutions, with the success plans taking a clear role as the outcome-based adoption layer across SAP solutions. The Foundational Success Plan is included with the product and helps give every customer a strong backbone for value realization. Advanced Success Plan and Max Success Plan add outcome-based services that can guide customers from first use case to measurable business value, with the governance and structure to sustain it at scale. The release 2611 services described above belong to the Advanced Success Plan portfolio.",
    "source_urls": [
-    "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
+    "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/",
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
    ]
   },
   {
-   "heading": "What does this mean for SuccessFactors and HR teams?",
-   "text": "The article does not mention SuccessFactors, so this is an implication, not a stated fact. HR teams that plan to use Joule assistants and agents will meet the same prerequisites the article describes: the Joule deployment model, guardrails that need legal and security agreement, and a readiness check. The article says the new assistants and agents run on SAP-managed Joule, so an HR project that depends on them should confirm early whether its Joule is customer-managed or SAP-managed. Ask your SAP customer success contact whether your plan and edition include the new services before you budget for outside help.",
+   "heading": "What should HR and SAP teams take away from this?",
+   "text": "SAP's own framing gives a practical checklist. First, identify which success plan your organization holds, because the article places the 17 AI services in the Advanced Success Plan portfolio and the Foundational plan comes with the product. Second, decide whether you need help with migrating to SAP-managed Joule, activating the standard assistants and agents, extending them, or planning AI unit consumption. Third, treat adoption as a project in its own right: SAP's December 9, 2026 feature says activating capabilities, changing processes and user behavior, and scaling usage are what turn innovation into outcomes. These steps are an implication of SAP's statements, not a recommendation SAP makes in the text cited here, and the sources do not mention SuccessFactors by name.",
    "source_urls": [
-    "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
-   ]
-  },
-  {
-   "heading": "What should you do first? A practical checklist",
-   "text": "SAP's recommended approach, as listed in the article, is a six-step sequence. Prioritize one or two use cases, agents or assistants, using the AI use case navigator. Confirm the Joule deployment model, and where Joule is customer-managed, plan the migration to SAP Managed Joule first. Define guardrails early by agreeing with legal and security teams which steps require human approval. Validate readiness before go live, because gaps identified early are less costly to resolve. Plan AI usage before scaling, including monitoring and alerts. Schedule the first value review for approximately 90 days after go live.",
-   "source_urls": [
-    "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
+    "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/",
+    "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
    ]
   }
  ]
