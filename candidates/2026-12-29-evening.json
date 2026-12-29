@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-29",
+ "slot": "evening",
+ "kind": "howto",
+ "title": "Claude Opus 5.6 Pretraining Block: What Triggers the Opus 5.5 Switch",
+ "description": "Claude Opus 5.6 reroutes pretraining research to Opus 5.5 and shows a notice. Anthropic estimates under 0.1% of sessions; Sonnet 5.6 lacks it.",
+ "paragraphs": [
+  {
+   "heading": "What does Claude Opus 5.6's pretraining block do?",
+   "text": "According to Anthropic's Opus 5.6 launch page, published Dec 21, 2026, Opus 5.6 ships with a classifier that blocks research on pretraining large language models. It triggers on work involving pretraining data, tokenizers, architectures, optimizers, and scaling. Anthropic estimates this is fewer than 0.1% of sessions. Matching requests are rerouted to Opus 5.5, and users see a notice.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ]
+  },
+  {
+   "heading": "How does the Opus 5.5 reroute work in practice?",
+   "text": "Anthropic states that the classifier will \"reroute the request to Opus 5.5 instead.\" The page adds: \"When Opus 5.5 takes over in the conversation, users will see a notice.\" The request is not simply refused. The conversation continues on the earlier, less capable model, which matters if you compare answer quality between sessions.\n\nThe launch page also says this happens automatically in Anthropic's apps and can be enabled by developers using the API. If you build on the API, test your own prompts before relying on a single model's behaviour across an entire workflow.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ]
+  },
+  {
+   "heading": "Which work does the classifier target, and which does it leave alone?",
+   "text": "Anthropic says the classifier \"is not intended to block general coding work, traditional machine learning research, fine-tuning,\" and the launch page continues with further examples of unaffected work. The trigger list is narrower: pretraining data, tokenizers, architectures, optimizers, and scaling.\n\nFor practitioners, the dividing line is between building or tuning on top of a model and researching how to pretrain a large language model. A fine-tuning job is described as outside the intent of the block, while a question about tokenizer design or scaling for a new pretraining run is the kind of work named in the trigger list.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ]
+  },
+  {
+   "heading": "Does Sonnet 5.6 have the same restriction?",
+   "text": "No. Anthropic writes: \"Note that Sonnet 5.6, which is less capable at AI research, does not have this classifier.\" That means the restriction is specific to Opus 5.6. Teams that want to avoid the reroute can see from the launch page that Sonnet 5.6 carries no such classifier, though it is described as less capable at AI research.\n\nPricing differs too. Anthropic says Opus 5.6 costs $4 per million input tokens and $20 per million output tokens, while Sonnet 5.6 costs $2 per million input tokens and $10 per million output tokens.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ]
+  },
+  {
+   "heading": "How is the cyber classifier different from the pretraining block?",
+   "text": "The launch page describes a separate set of cybersecurity safeguards. Anthropic's safeguards diagram says cybersecurity work is flagged, with \"under 0.5% of sessions affected.\" For that category, defenders have a documented route: Anthropic says cybersecurity professionals who need access to these capabilities for defensive work can apply to its Cyber Verification Program.\n\nAnthropic also states: \"We've also improved the cybersecurity classifiers for the Defense Access tier to reduce false positives by at least 60%.\"",
+   "source_urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ]
+  },
+  {
+   "heading": "What should teams do about the Opus 5.6 classifier?",
+   "text": "Based on Anthropic's published description, these steps follow:\n\nCheck whether your work touches the trigger list: pretraining data, tokenizers, architectures, optimizers, or scaling. If it does, expect a notice that Opus 5.5 has taken over the conversation.\n\nKeep fine-tuning, traditional machine learning research and general coding on Opus 5.6, since Anthropic says the classifier is not intended to block them.\n\nIf you need a model without this classifier, Sonnet 5.6 does not have it, at the cost of lower capability at AI research. Budget accordingly: $2 per million input tokens and $10 per million output tokens for Sonnet 5.6, against $4 and $20 for Opus 5.6.\n\nFor cybersecurity defence work, apply to the Cyber Verification Program rather than working around the safeguards.",
+   "source_urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ]
+  }
+ ]
+}
