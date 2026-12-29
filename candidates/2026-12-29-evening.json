@@ -2,49 +2,49 @@
  "date": "2026-12-29",
  "slot": "evening",
  "kind": "howto",
- "title": "Claude Opus 5.6 Pretraining Block: What Triggers the Opus 5.5 Switch",
- "description": "Claude Opus 5.6 reroutes pretraining research to Opus 5.5 and shows a notice. Anthropic estimates under 0.1% of sessions; Sonnet 5.6 lacks it.",
+ "title": "Claude AI Research Blocks: What Falls Back to an Earlier Model",
+ "description": "Anthropic will block LLM pretraining research starting with its next Opus model. Here is what is blocked, what is not, and how fallback works for users.",
  "paragraphs": [
   {
-   "heading": "What does Claude Opus 5.6's pretraining block do?",
-   "text": "According to Anthropic's Opus 5.6 launch page, published Dec 21, 2026, Opus 5.6 ships with a classifier that blocks research on pretraining large language models. It triggers on work involving pretraining data, tokenizers, architectures, optimizers, and scaling. Anthropic estimates this is fewer than 0.1% of sessions. Matching requests are rerouted to Opus 5.5, and users see a notice.",
+   "heading": "What will Claude block in AI research and when?",
+   "text": "According to Anthropic's December 18, 2026 post, starting with its next Opus model, Anthropic will block research on pretraining, the first stage of building large language models. It is not blocking all AI research: coding and machine-learning work on models other than LLMs, such as financial models or fraud prevention tools, is not targeted. Blocks are visible, and users can continue blocked work on an earlier Claude model.",
    "source_urls": [
-    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    ]
   },
   {
-   "heading": "How does the Opus 5.5 reroute work in practice?",
-   "text": "Anthropic states that the classifier will \"reroute the request to Opus 5.5 instead.\" The page adds: \"When Opus 5.5 takes over in the conversation, users will see a notice.\" The request is not simply refused. The conversation continues on the earlier, less capable model, which matters if you compare answer quality between sessions. A practical habit is to look for the notice in the conversation before judging a response, because the notice is how Anthropic says users learn that Opus 5.5 has taken over.\n\nThe launch page also says this happens automatically in Anthropic's apps and can be enabled by developers using the API. If you build on the API, test your own prompts before relying on a single model's behaviour across an entire workflow.",
+   "heading": "Which topics are blocked on the next Opus model?",
+   "text": "Anthropic states that it will block work on LLM pretraining data, tokenizers, model architectures, optimizers and scaling, at all model sizes. It says it starts there because these are the areas of greatest risk. Most reinforcement learning and kernel work will not be blocked on the next Opus model, but Anthropic expects to add more blocks to future models, possibly including RL work. Anthropic also warns that the blocks will not be perfect and may flag work it did not mean to block, especially work related to LLM training.",
    "source_urls": [
-    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    ]
   },
   {
-   "heading": "Which work does the classifier target, and which does it leave alone?",
-   "text": "Anthropic says the classifier \"is not intended to block general coding work, traditional machine learning research, fine-tuning,\" and the launch page continues with further examples of unaffected work. The trigger list is narrower: pretraining data, tokenizers, architectures, optimizers, and scaling.\n\nFor practitioners, the dividing line is between building or tuning on top of a model and researching how to pretrain a large language model. A fine-tuning job is described as outside the intent of the block, while a question about tokenizer design or scaling for a new pretraining run is the kind of work named in the trigger list. Anthropic's estimate of fewer than 0.1% of sessions suggests most users will never see the reroute, so teams doing everyday application development are unlikely to notice any change.",
+   "heading": "How does fallback to an earlier model work?",
+   "text": "Anthropic says blocked work will fall back to an earlier Claude model automatically in its apps, and that API developers can opt in. The blocks apply to all users by default, partly because Anthropic often cannot tell who is behind a request. Anthropic describes this as a change from a June safeguard that weakened responses without telling users, which it calls the wrong choice and quickly updated to visibly fall back to an earlier model. Anthropic says the fallback is meant to keep the block transparent, so that a blocked request is not silently answered worse.",
    "source_urls": [
-    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    ]
   },
   {
-   "heading": "Does Sonnet 5.6 have the same restriction?",
-   "text": "No. Anthropic writes: \"Note that Sonnet 5.6, which is less capable at AI research, does not have this classifier.\" That means the restriction is specific to Opus 5.6. Teams that want to avoid the reroute can see from the launch page that Sonnet 5.6 carries no such classifier, though it is described as less capable at AI research.\n\nPractically, that makes the model choice a per-task decision. Coding, fine-tuning and traditional machine learning research stay in scope for Opus 5.6, while pretraining-focused research is where the reroute to Opus 5.5 applies. Teams that run pretraining experiments should plan for Opus 5.5 handling those conversations, and should not expect Sonnet 5.6 to match Opus on AI research given Anthropic's own description of it.",
+   "heading": "What are the training changes that slow research capability?",
+   "text": "Separately, since launching Claude Fable 5.2, Anthropic says it has made targeted changes to how it trains publicly released models to slow how quickly each new model improves at LLM research and development. Both measures are designed to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 in this area. Anthropic adds that these changes are part of the model itself and limit what Claude knows, not how it acts. It says its internal research models do not have these limits.",
    "source_urls": [
-    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    ]
   },
   {
-   "heading": "How is the cyber classifier different from the pretraining block?",
-   "text": "The launch page describes a separate set of cybersecurity safeguards, and Anthropic says Opus 5.6 and Sonnet 5.6 use the same cyber classifiers as Opus 5.5 and Sonnet 5.5. Anthropic's safeguards diagram says cybersecurity work is flagged, with \"under 0.5% of sessions affected.\" For that category, defenders have a documented route: Anthropic says cybersecurity professionals who need access to these capabilities for defensive work can apply to its Cyber Verification Program.\n\nAnthropic also states: \"We've also improved the cybersecurity classifiers for the Defense Access tier to reduce false positives by at least 60%.\"",
+   "heading": "Why does Anthropic call compute multipliers a risk?",
+   "text": "Anthropic defines compute multipliers as algorithm improvements that let a model do the same work with fewer chips. It says a medium-size multiplier might halve the number of chips needed to train a model to a given level of capability, and that three multipliers that each halve compute demand would together divide it by eight. Anthropic argues models are getting better at finding them, and that a multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours. It lists three risks: dangerous models could spread, progress could outpace human control, and China could catch up. Anthropic says US labs are rarely more than six to 12 months ahead of the best Chinese models.",
    "source_urls": [
-    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    ]
   },
   {
-   "heading": "What should teams do about the Opus 5.6 classifier?",
-   "text": "Based on Anthropic's published description, these steps follow:\n\nCheck whether your work touches the trigger list: pretraining data, tokenizers, architectures, optimizers, or scaling. If it does, expect a notice that Opus 5.5 has taken over the conversation.\n\nKeep fine-tuning, traditional machine learning research and general coding on Opus 5.6, since Anthropic says the classifier is not intended to block them.\n\nIf you need a model without this classifier, Sonnet 5.6 does not have it, at the cost of lower capability at AI research. \n\nFor cybersecurity defence work, apply to the Cyber Verification Program rather than working around the safeguards.",
+   "heading": "What should developers and researchers do now?",
+   "text": "Check whether your work touches pretraining data, tokenizers, architectures, optimizers or scaling, because those are the areas Anthropic says it will block first. Plan for fallback to an earlier model such as Claude Opus 5.5 for that work, and if you use the API, review the opt-in option Anthropic describes. Keep unrelated machine-learning work, such as fraud or recommendation models, on current models, since Anthropic says it is not targeting it. Expect more blocks on future models, and treat the current list as a starting point, not a final one. Anthropic also says it is working on making the blocks more accurate, so reviewing the post again after the next Opus release is worthwhile. Anthropic's own caution applies: legitimate research may be blocked, and that is not a judgment on anyone's work.",
    "source_urls": [
-    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    ]
   }
  ]
