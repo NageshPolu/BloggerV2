@@ -21,14 +21,14 @@
   },
   {
    "heading": "How does SAP's Autonomous Enterprise model fit these services?",
-   "text": "The article describes the Autonomous Enterprise as SAP's model for running a business with AI. People set the direction, and AI carries out the work within the company's own rules, approvals and audit trails. Users state what they need in natural language through Joule, SAP's AI assistant. Joule Assistants coordinate the appropriate Joule Agents, which execute tasks using the company's business data.",
+   "text": "The article opens by saying that for most organizations the question is no longer whether AI agents can create value, but how to deploy them in core business processes with the right platform, clear governance and visibility of AI usage, and how to measure the return. It describes the Autonomous Enterprise as SAP's model for running a business with AI. People set the direction, and AI carries out the work within the company's own rules, approvals and audit trails. Users state what they need in natural language through Joule, SAP's AI assistant. Joule Assistants coordinate the appropriate Joule Agents, which execute tasks using the company's business data.",
    "source_urls": [
     "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
    ]
   },
   {
    "heading": "Why does SAP say adoption, not innovation, creates the value?",
-   "text": "In a separate SAP News Center feature published December 9, 2026, Uwe Grigoleit wrote that the Autonomous Enterprise is taking shape across SAP solutions, and that business value depends on customers activating, adopting, and using these capabilities at scale to achieve business outcomes. He wrote that only adoption turns SAP innovation into business outcomes: activating capabilities, changing processes and user behavior, and scaling usage. According to the same feature, customers with an Advanced Success Plan or Max Success Plan can adopt AI at a significantly higher rate than cloud customers without a success plan. The feature gives no figure for that rate.",
+   "text": "In a separate SAP News Center feature published December 9, 2026, Uwe Grigoleit wrote that the Autonomous Enterprise is taking shape across SAP solutions, and that business value depends on one thing: customers activating, adopting, and using these capabilities at scale to achieve business outcomes. He framed the feature as building on strong adoption across Advanced Success Plan and Max Success Plan and following a year of significant portfolio evolution. He wrote that only adoption turns SAP innovation into business outcomes: activating capabilities, changing processes and user behavior, and scaling usage. According to the same feature, customers with an Advanced Success Plan or Max Success Plan can adopt AI at a significantly higher rate than cloud customers without a success plan. The feature gives no figure for that rate.",
    "source_urls": [
     "https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/"
    ]
