@@ -1,0 +1,51 @@
+{
+ "date": "YYYY-MM-DD",
+ "slot": "evening",
+ "kind": "howto",
+ "title": "Gemini Helium vs Hydrogen: Token Savings and Cost, per Google",
+ "description": "Google says Gemini Helium uses more than 40% fewer output tokens than Hydrogen and lowers coding costs by 20% to 30% in internal tests. Here is what it adds.",
+ "paragraphs": [
+  {
+   "heading": "Is Gemini Helium more efficient than Gemini Hydrogen?",
+   "text": "According to Google's Dec 22, 2026 Q&A with DeepMind VP Melvin Johnson, yes. Google says: “At its default thinking setting, Helium matches Hydrogen’s top intelligence score while using more than 40% fewer output tokens.” In Google's live internal coding tests, Helium also lowers estimated costs by 20% to 30% at medium thinking compared with Hydrogen. These are Google's own internal results.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+   ]
+  },
+  {
+   "heading": "What role does Google give Gemini Helium next to Neon and Carbon?",
+   "text": "Johnson says real-world work is not one-size-fits-all. According to the post, frontier models like Carbon and Neon are built to plan and reason through the hardest, long-horizon problems, while developers and everyday users also need a fast, dependable model for high-volume workloads, parallel subagents, and complex daily tasks. With Helium, Google says it focused on intelligence per token and agent discipline. Google describes Helium as built to work alongside larger models: Gemini Neon can plan and coordinate open-ended work while Helium runs in parallel as a subagent, handling research, file lookups, and scoped implementation. The post presents this as a division of labour between a planner and fast workers, not as a replacement of the larger models.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+   ]
+  },
+  {
+   "heading": "How often do developers revert Gemini Helium's edits?",
+   "text": "Google states that in its live internal coding tests, developers cancel or revert Helium's edits 40% less often. The comparison, as the post words it, is separate from the cost figures. Google's own phrasing is “Separately, in our live internal coding tests,” which signals that the revert result and the 20% to 30% cost estimate come from different measurements. Neither figure comes from an independent benchmark, and the post does not publish the underlying task sets. Teams should therefore treat the numbers as vendor-reported indicators rather than guarantees for their own codebases.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+   ]
+  },
+  {
+   "heading": "What do the Gemini Helium and Neon safety numbers show?",
+   "text": "Johnson says Google teaches agents to respect boundaries, avoid cutting corners, flag what they could not verify, and admit when they are stuck. As evidence, Google reports that Neon achieved a 0.09% misaligned action rate on its agentic safety suite and a 99.2% pass rate on its agent honesty evaluation, taking shortcuts on 2.45% of coding tasks. For Helium, Google says it takes a misaligned action in fewer than 1 in 1,000 multi-step agent runs and cuts coding shortcuts to 1.2% of tasks in internal evaluations, versus 3.2% for Hydrogen. These are Google's internal evaluations. The post does not describe how the suites are built, so the percentages cannot be reproduced from the article alone.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+   ]
+  },
+  {
+   "heading": "Which safeguards does Google put around its agents?",
+   "text": "Beyond training, Johnson says Google pairs behavior and alignment training with layered defenses against misuse and misalignment. According to the post, that includes running agents in sandboxed environments with permission boundaries, alongside real-time safeguards that catch unsafe requests, such as hidden prompt injections, without getting in the way of legitimate work. Google adds automated misalignment monitoring designed to observe the agent's actions and step-by-step reasoning, which it says helps keep the agent aligned with the user's intent and catches shortcuts in both its internal coding tools and its products.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+   ]
+  },
+  {
+   "heading": "What should teams evaluating Gemini Helium do next?",
+   "text": "These points are implications for practitioners, not claims made by Google. First, the 40% output-token and 20% to 30% cost figures describe Google's internal coding tests at stated thinking settings, so measure token use and cost on a representative sample of your own tasks before switching any default. Second, Google frames Helium as a subagent beside Neon, so test a planner-plus-subagent split rather than assuming one model should do everything. Third, track how often your developers revert or cancel agent edits, since Google's 40% figure is the clearest signal of agent discipline in the post. Fourth, record shortcut rates on your own tasks, because Google's 1.2% versus 3.2% comparison only holds for its internal evaluations. Fifth, keep sandboxing and permission boundaries in place whichever model you choose, as Google does for its own agents. Finally, treat every percentage in this article as Google-reported and revisit your decision when independent benchmarks of Helium become available.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+   ]
+  }
+ ]
+}
