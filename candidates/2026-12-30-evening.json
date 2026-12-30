@@ -2,49 +2,49 @@
  "date": "2026-12-30",
  "slot": "evening",
  "kind": "howto",
- "title": "Gemini Helium vs Hydrogen: Token Savings and Cost, per Google",
- "description": "Google says Gemini Helium uses more than 40% fewer output tokens than Hydrogen and lowers coding costs by 20% to 30% in internal tests. Here is what it adds.",
+ "title": "Claude Opus 5.6 Pretraining Block: What Triggers the Opus 5.5 Switch",
+ "description": "Claude Opus 5.6 reroutes pretraining research to Opus 5.5 and shows a notice. Anthropic estimates under 0.1% of sessions; Sonnet 5.6 lacks it.",
  "paragraphs": [
   {
-   "heading": "Is Gemini Helium more efficient than Gemini Hydrogen?",
-   "text": "According to Google's Dec 22, 2026 Q&A with DeepMind VP Melvin Johnson, yes. Google says: “At its default thinking setting, Helium matches Hydrogen’s top intelligence score while using more than 40% fewer output tokens.” In Google's live internal coding tests, Helium also lowers estimated costs by 20% to 30% at medium thinking compared with Hydrogen. These are Google's own internal results.",
+   "heading": "What does Claude Opus 5.6's pretraining block do?",
+   "text": "According to Anthropic's Opus 5.6 launch page, published Dec 21, 2026, Opus 5.6 ships with a classifier that blocks research on pretraining large language models. It triggers on work involving pretraining data, tokenizers, architectures, optimizers, and scaling. Anthropic estimates this is fewer than 0.1% of sessions. Matching requests are rerouted to Opus 5.5, and users see a notice.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
   },
   {
-   "heading": "What else does Google report about Gemini Helium's coding behavior?",
-   "text": "Google states that in its live internal coding tests, developers cancel or revert Helium's edits 40% less often. On shortcuts, Google says Helium cut coding shortcuts to 1.2% of tasks in internal evaluations, versus 3.2% for Hydrogen. It also says Helium takes a misaligned action in fewer than 1 in 1,000 multi-step agent runs. All of these figures come from Google's internal evaluations, so outside teams cannot reproduce them directly. Practitioners should read them as vendor-reported indicators and test Helium on their own workloads before changing production defaults.",
+   "heading": "How does the Opus 5.5 reroute work in practice?",
+   "text": "Anthropic states that the classifier will \"reroute the request to Opus 5.5 instead.\" The page adds: \"When Opus 5.5 takes over in the conversation, users will see a notice.\" The request is not simply refused. The conversation continues on the earlier, less capable model, which matters if you compare answer quality between sessions. A practical habit is to look for the notice in the conversation before judging a response, because the notice is how Anthropic says users learn that Opus 5.5 has taken over.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
   },
   {
-   "heading": "Where can you use Gemini Helium today?",
-   "text": "Google says Helium combines best-in-class intelligence with speed and efficiency for high-volume workloads, and shipped the week before the interview. According to the post, Helium is now the default model for the new Gemini agent in the Gemini app. It is available in AI Mode in Search for Google AI Pro and Ultra subscribers, and across Google's developer and enterprise tools. Google also describes Helium as a model built to work alongside larger ones: Gemini Neon can plan and coordinate open-ended work while Helium runs in parallel as a subagent for research, file lookups and scoped implementation. Google also says paid Google AI Ultra subscriptions have more than doubled since Gemini Argon, Carbon, Hydrogen and Neon began rolling out, and that Gemini app usage has hit all-time highs. The same week, Google says it shipped Gemini Titanium, its frontier cybersecurity model for approved partners through Fairwind Beacon.",
+   "heading": "Which work does the classifier target, and which does it leave alone?",
+   "text": "Anthropic says the classifier \"is not intended to block general coding work, traditional machine learning research, fine-tuning,\" and the launch page continues with further examples of unaffected work. The trigger list is narrower: pretraining data, tokenizers, architectures, optimizers, and scaling.\n\nFor practitioners, the dividing line is between building or tuning on top of a model and researching how to pretrain a large language model. A fine-tuning job is described as outside the intent of the block, while a question about tokenizer design or scaling for a new pretraining run is the kind of work named in the trigger list. Anthropic's estimate of fewer than 0.1% of sessions suggests most users will never see the reroute, so teams doing everyday application development are unlikely to notice any change.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
   },
   {
-   "heading": "How does Gemini Helium differ from Neon and Carbon?",
-   "text": "Google positions Carbon and Neon as frontier models built to plan and reason through the hardest, long-horizon problems. Helium targets high-volume workloads, parallel subagents and complex daily tasks, with a focus on intelligence per token and agent discipline. For Neon, Google reports from its published safety report that, compared with Gemini Carbon, Neon cut under-service by 43% and overreach by 13%. Google also reports that Neon achieved a 0.09% misaligned action rate on its agentic safety suite and a 99.2% pass rate on its agent honesty evaluation, taking shortcuts on 2.45% of coding tasks. Johnson says that because iteration is much faster on smaller models, the team ran a tight feedback loop across Flash 3.5 through 3.8 while executing its most ambitious pre-training run yet in parallel, then applied those lessons to the new base model.",
+   "heading": "Does Sonnet 5.6 have the same restriction?",
+   "text": "No. Anthropic writes: \"Note that Sonnet 5.6, which is less capable at AI research, does not have this classifier.\" That means the restriction is specific to Opus 5.6. Teams that want to avoid the reroute can see from the launch page that Sonnet 5.6 carries no such classifier, though it is described as less capable at AI research.\n\nPractically, that makes the model choice a per-task decision. Coding, fine-tuning and traditional machine learning research stay in scope for Opus 5.6, while pretraining-focused research is where the reroute to Opus 5.5 applies. Teams that run pretraining experiments should plan for Opus 5.5 handling those conversations, and should not expect Sonnet 5.6 to match Opus on AI research given Anthropic's own description of it.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
   },
   {
-   "heading": "How did Google test and safeguard these models?",
-   "text": "Johnson says more than 100,000 Google engineers moved onto an agent-first workflow, and that Google tests models with 100,000 Google engineers using daily blind tests. Google describes layered defenses: agents run in sandboxed environments with permission boundaries, real-time safeguards catch unsafe requests such as hidden prompt injections, and automated misalignment monitoring observes the agent's actions and step-by-step reasoning. Google also states a training rule: it does not penalize the model for what it writes in its chain of thought or optimize against the monitor. The post says this keeps reasoning transparent and monitorable.",
+   "heading": "How is the cyber classifier different from the pretraining block?",
+   "text": "The launch page describes a separate set of cybersecurity safeguards, and Anthropic says Opus 5.6 and Sonnet 5.6 use the same cyber classifiers as Opus 5.5 and Sonnet 5.5. Anthropic's safeguards diagram says cybersecurity work is flagged, with \"under 0.5% of sessions affected.\" For that category, defenders have a documented route: Anthropic says cybersecurity professionals who need access to these capabilities for defensive work can apply to its Cyber Verification Program.\n\nAnthropic also states: \"We've also improved the cybersecurity classifiers for the Defense Access tier to reduce false positives by at least 60%.\"",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
   },
   {
-   "heading": "What should teams evaluating Gemini Helium do next?",
-   "text": "These points are implications, not claims made by Google. First, the 40% output-token and 20% to 30% cost figures describe Google's internal coding tests at stated thinking settings, so measure token use and cost on a representative sample of your own tasks before switching. Second, Google frames Helium as a subagent beside Neon, so test a planner-plus-subagent split rather than a single model for everything. Third, track revert and cancel rates on your own edits, since Google's 40% figure is the clearest signal of agent discipline in the post. Fourth, keep sandboxing and permission boundaries in place whichever model you choose, as Google does for its own agents. Finally, treat every percentage in this article as Google-reported and revisit your decision when independent benchmarks of Helium become available.",
+   "heading": "What should teams do about the Opus 5.6 classifier?",
+   "text": "Based on Anthropic's published description, these steps follow:\n\nCheck whether your work touches the trigger list: pretraining data, tokenizers, architectures, optimizers, or scaling. If it does, expect a notice that Opus 5.5 has taken over the conversation.\n\nKeep fine-tuning, traditional machine learning research and general coding on Opus 5.6, since Anthropic says the classifier is not intended to block them. Treat the trigger list as the guide: pretraining data, tokenizers, architectures, optimizers and scaling are the topics Anthropic names, and everything else on that list of unaffected work should proceed as normal.\n\nIf you need a model without this classifier, Sonnet 5.6 does not have it, at the cost of lower capability at AI research. \n\nFor cybersecurity defence work, apply to the Cyber Verification Program rather than working around the safeguards.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    ]
   }
  ]
