@@ -1,57 +1,50 @@
 {
  "date": "2026-12-30",
  "slot": "evening",
- "kind": "news",
- "title": "Gemini 4 Hydrogen and Carbon Code Copied: What Google Says",
- "description": "Google says an attacker copied code from Gemini 4 Hydrogen and Gemini 4 Carbon on December 24 and 25. Here is what was and was not affected, per Google.",
+ "kind": "howto",
+ "title": "Gemini Helium vs Hydrogen: Token Savings and Cost, per Google",
+ "description": "Google says Gemini Helium uses more than 40% fewer output tokens than Hydrogen and lowers coding costs by 20% to 30% in internal tests. Here is what it adds.",
  "paragraphs": [
   {
-   "heading": "What did Google say happened to Gemini 4 Hydrogen and Gemini 4 Carbon?",
-   "text": "According to Google's December 29, 2026 post by Heather Adkins and Chris Betz, an attacker copied code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google says: “On December 24 and 25, 2026, Google experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models.” Google also says there are “no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.”",
+   "heading": "Is Gemini Helium more efficient than Gemini Hydrogen?",
+   "text": "According to Google's Dec 22, 2026 Q&A with DeepMind VP Melvin Johnson, yes. Google says: “At its default thinking setting, Helium matches Hydrogen’s top intelligence score while using more than 40% fewer output tokens.” In Google's live internal coding tests, Helium also lowers estimated costs by 20% to 30% at medium thinking compared with Hydrogen. These are Google's own internal results.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
    ]
   },
   {
-   "heading": "How did the attacker get into the Google testing environment?",
-   "text": "Google states: “The attacker exploited a vulnerability involving an employee credential.” The company does not say in the post which credential type or which vulnerability was involved, and it names no attacker. The post describes the target as a standalone cloud testing environment, which means a separate environment hosting Gemini models rather than the systems that serve Google's products. Google adds that its security teams blocked the attacker's access to the testing environment. For practitioners, the useful reading is narrow: the entry point was a credential problem in a testing setup, not a reported flaw in a released product.",
+   "heading": "What else does Google report about Gemini Helium's coding behavior?",
+   "text": "Google states that in its live internal coding tests, developers cancel or revert Helium's edits 40% less often. On shortcuts, Google says Helium cut coding shortcuts to 1.2% of tasks in internal evaluations, versus 3.2% for Hydrogen. It also says Helium takes a misaligned action in fewer than 1 in 1,000 multi-step agent runs. All of these figures come from Google's internal evaluations, so outside teams cannot reproduce them directly. Practitioners should read them as vendor-reported indicators and test Helium on their own workloads before changing production defaults.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
    ]
   },
   {
-   "heading": "What does Google say was not affected?",
-   "text": "Google lists several things it did not find. It says there are no signs of model tampering, no signs of insider involvement, and no signs of unauthorized access to customer, user, or training data. It also says: “We have seen no indication that the perpetrator accessed our other models.” According to the post, that statement includes Google's unreleased, next-generation models. Google says: “Our products and operations continue to operate normally.” These are Google's own findings, published as the investigation continues, and the post does not include independent verification. Treat them as the company's current position rather than a final audit.",
+   "heading": "Where can you use Gemini Helium today?",
+   "text": "Google says Helium combines best-in-class intelligence with speed and efficiency for high-volume workloads, and shipped the week before the interview. According to the post, Helium is now the default model for the new Gemini agent in the Gemini app. It is available in AI Mode in Search for Google AI Pro and Ultra subscribers, and across Google's developer and enterprise tools. Google also describes Helium as a model built to work alongside larger ones: Gemini Neon can plan and coordinate open-ended work while Helium runs in parallel as a subagent for research, file lookups and scoped implementation.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
    ]
   },
   {
-   "heading": "Is Google working with law enforcement on the Gemini 4 intrusion?",
-   "text": "Yes. Google writes: “We are working with law enforcement to investigate the incident and identify the attacker.” The post gives no name, motive or origin for the attacker, and it gives no timeline for results. Any claim about who was behind the intrusion is therefore not supported by Google's statement. Readers who see attribution elsewhere should check whether it traces back to this post or to a separate, named source before repeating it.",
+   "heading": "How does Gemini Helium differ from Neon and Carbon?",
+   "text": "Google positions Carbon and Neon as frontier models built to plan and reason through the hardest, long-horizon problems. Helium targets high-volume workloads, parallel subagents and complex daily tasks, with a focus on intelligence per token and agent discipline. For Neon, Google reports from its published safety report that, compared with Gemini Carbon, Neon cut under-service by 43% and overreach by 13%. Google also reports that Neon achieved a 0.09% misaligned action rate on its agentic safety suite and a 99.2% pass rate on its agent honesty evaluation, taking shortcuts on 2.45% of coding tasks.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
    ]
   },
   {
-   "heading": "Why do attackers go after AI model code, and how does Google defend against it?",
-   "text": "Google places the incident in a wider pattern: “we have seen a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies.” To counter these campaigns, Google says: “we combine automated detection, anti-distillation sampling, and rapid account enforcement.” It adds that these measures sit alongside its security framework for AI, known as SAIF. Distillation here refers to attempts to extract model behaviour or code, which is why the countermeasures include anti-distillation sampling. The post presents this as an industry-wide problem, not one limited to Google, and says other AI companies are also targeted.",
+   "heading": "How did Google test and safeguard these models?",
+   "text": "Johnson says more than 100,000 Google engineers moved onto an agent-first workflow, and that Google tests models with 100,000 Google engineers using daily blind tests. Google describes layered defenses: agents run in sandboxed environments with permission boundaries, real-time safeguards catch unsafe requests such as hidden prompt injections, and automated misalignment monitoring observes the agent's actions and step-by-step reasoning. Google also states a training rule: it does not penalize the model for what it writes in its chain of thought or optimize against the monitor. The post says this keeps reasoning transparent and monitorable.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
    ]
   },
   {
-   "heading": "What does Google want the AI industry to do next?",
-   "text": "Google closes with a call for shared defense: “Countering fast-moving adversaries targeting leading AI companies requires collective defense.” It commits to sharing threat intelligence, coordinating with partners, restricting misuse, strengthening its own defenses and helping raise standards across the industry. The post sets no specific industry standard and announces no new product. The commitments are general, so the practical effect will depend on what other AI companies and Google publish later.",
+   "heading": "What should teams evaluating Gemini Helium do next?",
+   "text": "These points are implications, not claims made by Google. First, the 40% output-token and 20% to 30% cost figures describe Google's internal coding tests at stated thinking settings, so measure token use and cost on a representative sample of your own tasks before switching. Second, Google frames Helium as a subagent beside Neon, so test a planner-plus-subagent split rather than a single model for everything. Third, track revert and cancel rates on your own edits, since Google's 40% figure is the clearest signal of agent discipline in the post. Fourth, keep sandboxing and permission boundaries in place whichever model you choose, as Google does for its own agents. Finally, treat every percentage in this article as Google-reported and revisit your decision when independent benchmarks of Helium become available.",
    "source_urls": [
-    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
-   ]
-  },
-  {
-   "heading": "What should teams that build on AI models take from this?",
-   "text": "These points are implications for practitioners, not claims made by Google. First, Google's account shows that a credential problem in a testing environment was enough for an intrusion, so teams can review which employee credentials reach any environment that hosts models or model code. Second, Google separates testing environments from the products that serve users and says products were unaffected; teams can check that their own testing and production environments are separated in the same way. Third, Google says its detection combines automated detection with rapid account enforcement; teams can check how quickly they can disable a compromised account. Fourth, because Google describes repeated attempts across the industry, treat unusual query patterns against model endpoints as a security signal. Finally, follow Google's blog for updates, since the investigation is ongoing and the details above may change.",
-   "source_urls": [
-    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
    ]
   }
  ]
