@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-30",
+ "slot": "evening",
+ "kind": "news",
+ "title": "Gemini 4 Hydrogen and Carbon Code Copied: What Google Says",
+ "description": "Google says an attacker copied code from Gemini 4 Hydrogen and Gemini 4 Carbon on December 24 and 25. Here is what was and was not affected, per Google.",
+ "paragraphs": [
+  {
+   "heading": "What did Google say happened to Gemini 4 Hydrogen and Gemini 4 Carbon?",
+   "text": "According to Google's December 29, 2026 post by Heather Adkins and Chris Betz, an attacker copied code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google says: “On December 24 and 25, 2026, Google experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models.” Google also says there are “no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.”",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+   ]
+  },
+  {
+   "heading": "How did the attacker get into the Google testing environment?",
+   "text": "Google states: “The attacker exploited a vulnerability involving an employee credential.” The company does not say in the post which credential type or which vulnerability was involved, and it names no attacker. The post describes the target as a standalone cloud testing environment, which means a separate environment hosting Gemini models rather than the systems that serve Google's products. Google adds that its security teams blocked the attacker's access to the testing environment. For practitioners, the useful reading is narrow: the entry point was a credential problem in a testing setup, not a reported flaw in a released product.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+   ]
+  },
+  {
+   "heading": "What does Google say was not affected?",
+   "text": "Google lists several things it did not find. It says there are no signs of model tampering, no signs of insider involvement, and no signs of unauthorized access to customer, user, or training data. It also says: “We have seen no indication that the perpetrator accessed our other models.” According to the post, that statement includes Google's unreleased, next-generation models. Google says: “Our products and operations continue to operate normally.” These are Google's own findings, published as the investigation continues, and the post does not include independent verification. Treat them as the company's current position rather than a final audit.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+   ]
+  },
+  {
+   "heading": "Is Google working with law enforcement on the Gemini 4 intrusion?",
+   "text": "Yes. Google writes: “We are working with law enforcement to investigate the incident and identify the attacker.” The post gives no name, motive or origin for the attacker, and it gives no timeline for results. Any claim about who was behind the intrusion is therefore not supported by Google's statement. Readers who see attribution elsewhere should check whether it traces back to this post or to a separate, named source before repeating it.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+   ]
+  },
+  {
+   "heading": "Why do attackers go after AI model code, and how does Google defend against it?",
+   "text": "Google places the incident in a wider pattern: “we have seen a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies.” To counter these campaigns, Google says: “we combine automated detection, anti-distillation sampling, and rapid account enforcement.” It adds that these measures sit alongside its security framework for AI, known as SAIF. Distillation here refers to attempts to extract model behaviour or code, which is why the countermeasures include anti-distillation sampling. The post presents this as an industry-wide problem, not one limited to Google, and says other AI companies are also targeted.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+   ]
+  },
+  {
+   "heading": "What does Google want the AI industry to do next?",
+   "text": "Google closes with a call for shared defense: “Countering fast-moving adversaries targeting leading AI companies requires collective defense.” It commits to sharing threat intelligence, coordinating with partners, restricting misuse, strengthening its own defenses and helping raise standards across the industry. The post sets no specific industry standard and announces no new product. The commitments are general, so the practical effect will depend on what other AI companies and Google publish later.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+   ]
+  },
+  {
+   "heading": "What should teams that build on AI models take from this?",
+   "text": "These points are implications for practitioners, not claims made by Google. First, Google's account shows that a credential problem in a testing environment was enough for an intrusion, so teams can review which employee credentials reach any environment that hosts models or model code. Second, Google separates testing environments from the products that serve users and says products were unaffected; teams can check that their own testing and production environments are separated in the same way. Third, Google says its detection combines automated detection with rapid account enforcement; teams can check how quickly they can disable a compromised account. Fourth, because Google describes repeated attempts across the industry, treat unusual query patterns against model endpoints as a security signal. Finally, follow Google's blog for updates, since the investigation is ongoing and the details above may change.",
+   "source_urls": [
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+   ]
+  }
+ ]
+}
