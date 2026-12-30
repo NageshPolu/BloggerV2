@@ -2,12 +2,12 @@
  "date": "2026-12-30",
  "slot": "morning",
  "kind": "howto",
- "title": "SuccessFactors People Intelligence: Bestseller Lessons",
+ "title": "SuccessFactors People Intelligence: How Did Bestseller Fix Headcount?",
  "description": "SuccessFactors People Intelligence: SAP says Bestseller ended headcount disputes with one people system and shared definitions (November 18, 2026).",
  "paragraphs": [
   {
-   "heading": "What does Bestseller's case teach about SuccessFactors People Intelligence?",
-   "text": "According to SAP's News Center article of November 18, 2026, Bestseller, a Danish fashion group of about 30,000 colleagues, ended its headcount disputes by making SAP SuccessFactors HCM its people system and adding People Intelligence in SAP Business Data Cloud on top. Meetings now start with \"What actions do we take?\" instead of \"Which number is correct?\"",
+   "heading": "How did Bestseller fix its headcount with SuccessFactors People Intelligence?",
+   "text": "According to SAP's News Center article of November 18, 2026, Bestseller, a Danish fashion group of about 30,000 colleagues, ended its headcount disputes by making SAP SuccessFactors HCM its people system and adding People Intelligence in SAP Business Data Cloud on top.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
@@ -20,15 +20,15 @@
    ]
   },
   {
-   "heading": "How is the Bestseller people-data architecture built?",
-   "text": "The article describes three layers. First, the foundation: SAP SuccessFactors HCM became the people system, holding the complete and clean employee lifecycle across all brands and countries. Second, governance and context: People Intelligence in SAP Business Data Cloud encodes definitions, rules and retail-specific logic, such as store managers, weekly working hours and location hierarchies, so they apply everywhere. Third, a decision layer: role-based views for leaders across countries, brands and functions.\n\nThe order matters. Per SAP's description, the people system comes first, shared definitions second and leader views last. A labelled implication for HR teams: dashboards built before the definitions are agreed would reproduce the same disagreement at a larger scale.",
+   "heading": "What does a single governed foundation mean for people data?",
+   "text": "SAP's article of November 18, 2026 summarises the approach in one sentence: Bestseller uses SAP SuccessFactors HCM and People Intelligence in SAP Business Data Cloud to replace fragmented, inconsistent workforce data with a single governed foundation, so leaders across all brands and countries work from the same numbers and focus on decisions.\n\nThe article adds that HR teams at complex, multi-country organizations frequently find that the same metric, such as headcount, termination rate or open positions, produces a different answer depending on which system or team you ask. Kristoffer Buur, who leads Global HR and People Technology Initiatives at Bestseller, is quoted as saying that if two leaders look at the same question and reach two different answers, the meeting becomes a decision about the numbers, not about what to do. For practitioners, the implication is that one governed definition per metric matters more than one more dashboard.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "What do role-based views change for leaders?",
-   "text": "According to SAP, the decision layer gives leaders views built for their role, whether they work across countries, brands or functions. The practical point is that every leader reads the same governed numbers, so a conversation can start from the figure instead of from its origin. In Bestseller's case, the retail logic, such as weekly working hours and location hierarchies, is encoded once and applied everywhere, rather than rebuilt in each report.",
+   "heading": "Which metrics should HR teams define first?",
+   "text": "The metrics SAP's article names as inconsistent are headcount, termination rate and open positions. A practical starting list for any SuccessFactors team, labelled here as an implication rather than a statement from SAP, is to write down for each of those three metrics which employee records count, which date applies and which system is the source of truth.\n\nThen compare the figure each system reports. Bestseller's experience, as SAP describes it, is that no data had been falsified and no system had failed; the number was simply scattered across multiple systems, each counting differently. A side-by-side comparison of that kind shows quickly whether your own gap is a definition problem or a data-quality problem, and it gives HR and business leaders one agreed number before any analytics or AI agent is added on top.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
@@ -42,7 +42,7 @@
   },
   {
    "heading": "What should SuccessFactors teams do next?",
-   "text": "Based on the Bestseller case as SAP describes it, practitioners can apply a short sequence. First, agree one system of record for the employee lifecycle, as Bestseller did with SuccessFactors HCM. Second, write down metric definitions and business rules once, including industry-specific logic such as weekly working hours and location hierarchies, and apply them centrally. Third, build role-based views so each leader sees the same numbers at the level they decide on. Fourth, treat any plan for workforce agents as dependent on those definitions, because SAP's own TechWolf plans describe a grounding layer for agent queries.\n\nThe takeaway: fix the definitions before adding AI agents on top, because the governance that ended Bestseller's headcount debate is what any agent will rely on.",
+   "text": "Based on the Bestseller case as SAP describes it, practitioners can apply a short sequence. First, agree one system of record for the employee lifecycle, as Bestseller did with SuccessFactors HCM. Second, write down metric definitions and business rules once and apply them centrally, as the single governed foundation in SAP's article implies. Third, give each leader the same numbers at the level they decide on. Fourth, treat any plan for workforce agents as dependent on those definitions, because SAP's own TechWolf plans describe a grounding layer for agent queries.\n\nThe takeaway: fix the definitions before adding AI agents on top, because the governance that ended Bestseller's headcount debate is what any agent will rely on.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/",
     "https://news.sap.com/2026/11/sap-completes-acquisition-of-techwolf/"
