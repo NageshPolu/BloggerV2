@@ -2,49 +2,50 @@
  "date": "2026-12-30",
  "slot": "morning",
  "kind": "howto",
- "title": "SAP Pigment Deal: What HR Planning Teams Should Check Now",
- "description": "SAP entered exclusive talks to buy Pigment on December 22, 2026; the release names HR among planning disciplines. Closing is expected in the first half of 2027.",
+ "title": "SuccessFactors People Intelligence: Bestseller Lessons",
+ "description": "SuccessFactors People Intelligence: SAP says Bestseller ended headcount disputes with one people system and shared definitions (November 18, 2026).",
  "paragraphs": [
   {
-   "heading": "Is SAP buying Pigment, and does the plan include HR?",
-   "text": "According to SAP's press release of December 22, 2026, SAP SE and Pigment entered exclusive discussions for SAP to acquire Pigment, an AI-native enterprise planning platform. The release says the acquisition is designed to connect the core disciplines of enterprise planning: finance, supply chain, HR, spend and sales. Terms were not disclosed, and closing can be expected for the first half of 2027.",
+   "heading": "What does Bestseller's case teach about SuccessFactors People Intelligence?",
+   "text": "According to SAP's News Center article of November 18, 2026, Bestseller, a Danish fashion group of about 30,000 colleagues, ended its headcount disputes by making SAP SuccessFactors HCM its people system and adding People Intelligence in SAP Business Data Cloud on top. Meetings now start with \"What actions do we take?\" instead of \"Which number is correct?\"",
    "source_urls": [
-    "https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/"
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "When could the Pigment deal close, and what conditions apply?",
-   "text": "SAP states that the planned transaction is subject to consultation with Pigment's works council as well as customary closing conditions, including regulatory approvals. Under these conditions, closing can be expected for the first half of 2027. SAP did not disclose the terms of the planned transaction.\n\nFor practitioners, the practical reading is simple: as of December 22, 2026, this is an announced intention to acquire, not a completed deal. Nothing in the release changes how a current SAP SuccessFactors customer plans headcount or budgets today, and the release does not mention SAP SuccessFactors by name.",
+   "heading": "Who is Bestseller and why did its headcount not add up?",
+   "text": "SAP's article describes Bestseller as a Danish global fashion group with more than 50 brands and about 30,000 colleagues in roughly 45 countries. Its products are sold through about 2,800 branded chain stores and about 16,000 multi-brand and department stores. Kristoffer Buur, who leads Global HR and People Technology Initiatives, said the company lacked a reliable headcount. Leaders believed it was about 12,000, but the real figure was higher.\n\nAccording to the article, no data was falsified and no system failed. The data sat in several systems that counted differently. Meetings turned into debates about which number was right, leaders stopped trusting the data, and HR spent its time producing reports instead of supporting decisions. For practitioners, the implication is that a trust problem in people data is often a definition problem, not a technology outage.",
    "source_urls": [
-    "https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/"
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "What problem does SAP say the Pigment deal solves?",
-   "text": "SAP's release says that in organizations worldwide, lines of business still plan in disconnected systems and in rigid periodic cycles, and rely on data that rarely speaks the same language. According to SAP, when disruption strikes, whether a sudden demand shift, a supply shock or a regulatory change, companies have difficulty responding at the speed demanded by the moment. SAP says bringing Pigment into SAP will help customers overcome these shortcomings.\n\nThat description fits HR planning as well. Headcount plans, hiring plans and compensation budgets often live in separate tools and follow annual cycles, so a regulatory change or a hiring freeze can take weeks to reflect in every plan. This paragraph is an implication for HR teams, not a statement from SAP.",
+   "heading": "How is the Bestseller people-data architecture built?",
+   "text": "The article describes three layers. First, the foundation: SAP SuccessFactors HCM became the people system, holding the complete and clean employee lifecycle across all brands and countries. Second, governance and context: People Intelligence in SAP Business Data Cloud encodes definitions, rules and retail-specific logic, such as store managers, weekly working hours and location hierarchies, so they apply everywhere. Third, a decision layer: role-based views for leaders across countries, brands and functions.\n\nThe order matters. Per SAP's description, the people system comes first, shared definitions second and leader views last. A labelled implication for HR teams: dashboards built before the definitions are agreed would reproduce the same disagreement at a larger scale.",
    "source_urls": [
-    "https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/"
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "How does SAP link Pigment to its Autonomous Enterprise vision?",
-   "text": "The release calls the planned acquisition a significant step toward SAP's vision of the Autonomous Enterprise, where AI agents not only help businesses understand what is happening in real time, but also anticipate what comes next, provide intelligent responses and support the execution of decisions across the enterprise.\n\nAccording to the release, Pigment is to sit on a single AI-native platform that is deeply integrated into SAP Autonomous Suite and SAP Business AI Platform. SAP says the aim is to close the gap between planning and execution, so that organizations can sense change, model scenarios in real time and act decisively with full enterprise governance. SAP adds that this will establish AI-driven enterprise planning as a core capability of SAP's Business AI strategy, with Pigment closely connected to SAP Business Data Cloud and Joule.",
+   "heading": "What do role-based views change for leaders?",
+   "text": "According to SAP, the decision layer gives leaders views built for their role, whether they work across countries, brands or functions. The practical point is that every leader reads the same governed numbers, so a conversation can start from the figure instead of from its origin. In Bestseller's case, the retail logic, such as weekly working hours and location hierarchies, is encoded once and applied everywhere, rather than rebuilt in each report.",
    "source_urls": [
-    "https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/"
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "What should HR and workforce planning teams check now?",
-   "text": "The release names HR as one of the planning disciplines but gives no HR example. The points below are suggestions for practitioners, not commitments from SAP.\n\nFirst, ask your SAP account team how HR planning is expected to work in the combined portfolio, because the release does not say. Second, list where your headcount, hiring and compensation planning lives today, and which spreadsheets or tools would have to connect to a shared planning model. Third, agree definitions with finance: since the release describes data that rarely speaks the same language, one shared definition of a position, a vacancy and a cost removes friction before any new tool arrives. Fourth, review who may see people data in planning scenarios, because SAP stresses full enterprise governance. Fifth, wait for closing before committing budget, since the deal depends on works council consultation and regulatory approvals.",
+   "heading": "How does SAP's TechWolf acquisition relate to people-data work?",
+   "text": "SAP announced on November 16, 2026 that it had completed its acquisition of TechWolf, described as a provider of a leading AI work intelligence platform. SAP says TechWolf is expected to become an \"intelligent core\" of the SAP SuccessFactors portfolio, and that TechWolf's proprietary context graph will serve as SAP's grounding layer for agent queries about work and skills planning and talent management.\n\nSAP also says this will make token usage more efficient, which it expects to lower the cost of deploying workforce agents and support Joule intelligence in AI-driven HR scenarios. The Bestseller case shows why the direction matters: agents are only as reliable as the definitions beneath them.",
    "source_urls": [
-    "https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/"
+    "https://news.sap.com/2026/11/sap-completes-acquisition-of-techwolf/"
    ]
   },
   {
-   "heading": "What is the practical takeaway for SuccessFactors customers?",
-   "text": "Treat the Pigment announcement as a signal, not a release. SAP wants planning for finance, supply chain, HR, spend and sales on one platform connected to SAP Business Data Cloud and Joule, with closing expected in the first half of 2027. Use the months before then to clean up position and headcount data, agree definitions with finance, and prepare questions for your SAP contacts. Revisit the topic when SAP publishes a roadmap that names HR planning scenarios explicitly.",
+   "heading": "What should SuccessFactors teams do next?",
+   "text": "Based on the Bestseller case as SAP describes it, practitioners can apply a short sequence. First, agree one system of record for the employee lifecycle, as Bestseller did with SuccessFactors HCM. Second, write down metric definitions and business rules once, including industry-specific logic such as weekly working hours and location hierarchies, and apply them centrally. Third, build role-based views so each leader sees the same numbers at the level they decide on. Fourth, treat any plan for workforce agents as dependent on those definitions, because SAP's own TechWolf plans describe a grounding layer for agent queries.\n\nThe takeaway: fix the definitions before adding AI agents on top, because the governance that ended Bestseller's headcount debate is what any agent will rely on.",
    "source_urls": [
-    "https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/"
+    "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/",
+    "https://news.sap.com/2026/11/sap-completes-acquisition-of-techwolf/"
    ]
   }
  ]
