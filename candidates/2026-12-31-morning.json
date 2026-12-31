@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-31",
+ "slot": "morning",
+ "kind": "howto",
+ "title": "SuccessFactors Joule AI in HR: Lessons from SAP HR Connect 2026",
+ "description": "SAP's 2 November 2026 release on SAP HR Connect 2026 explains how SuccessFactors and Joule AI free HR teams from admin, with lessons from Grupo AJE and Humanova.",
+ "paragraphs": [
+  {
+   "heading": "What did SAP say about SuccessFactors and AI at HR Connect 2026?",
+   "text": "According to SAP's 2 November 2026 press release from Lima, SAP gathered HR leaders at SAP HR Connect 2026 to show how SAP SuccessFactors and AI are changing talent management across the region. The consensus, SAP states, was that AI does not replace human judgment. It frees HR teams from operational tasks so they can focus on strategic talent development.",
+   "source_urls": [
+    "https://news.sap.com/latinamerica/2026/11/sap-successfactors-transforma-la-gestion-del-talento-con-ia/"
+   ]
+  },
+  {
+   "heading": "Why does employee disengagement matter for HR technology choices?",
+   "text": "SAP's release quotes Martha Malaver, VP of HCM for SAP Multicountry and the Caribbean, who said disconnected workplaces lose talent and organizational reputation, and that their teams exert 16% less effort than teams connected to their company. The release adds that a Gallup study shows only 21% of employees in Latin America are truly engaged with their organization, 10 points lower than the previous year. For practitioners, the implication is that an HR technology business case can start from engagement, not only from process savings. Both figures are cited in SAP's release and come from the speaker and the Gallup study it references, so label them that way if you reuse them internally.",
+   "source_urls": [
+    "https://news.sap.com/latinamerica/2026/11/sap-successfactors-transforma-la-gestion-del-talento-con-ia/"
+   ]
+  },
+  {
+   "heading": "Is automating HR processes the same as transforming HR?",
+   "text": "No, according to the release. José Manuel Paredes, Value Advisor for SAP HCM, said that although AI is already built into current operations, many organizations still lack a structure that lets them extract real value from talent management. He said AI is there to automate processes and handle repetitive transactions, and that in this new vision leaders will need to strengthen their people's skills to reach business goals. He also said that more than 65% of HR operations will be automated through AI, citing recruiting, payroll management and performance evaluation as transactional and operational examples. Treat the 65% as Paredes's statement at the event, not as a measured result. The practical reading is that automation is the starting point and that skills development is the outcome the speakers connect it to.",
+   "source_urls": [
+    "https://news.sap.com/latinamerica/2026/11/sap-successfactors-transforma-la-gestion-del-talento-con-ia/"
+   ]
+  },
+  {
+   "heading": "How will AI change roles in HR and the workforce?",
+   "text": "The release says the future of work will redefine roles along six dimensions. Employees move from specialists to handling multiple tasks aimed at one goal. Static roles become dynamic. The pyramid structure shifts to a diamond model where decisions flow in both directions. Management moves from centralized to decentralized to give more autonomy. The focus shifts from results to impact. The function moves from managing people to developing leadership. For an HR team, the six dimensions can serve as a checklist when reviewing job architecture, decision rights and manager enablement before switching on new AI features.",
+   "source_urls": [
+    "https://news.sap.com/latinamerica/2026/11/sap-successfactors-transforma-la-gestion-del-talento-con-ia/"
+   ]
+  },
+  {
+   "heading": "Where does SAP Joule appear across SuccessFactors?",
+   "text": "SAP states that SAP SuccessFactors integrates AI tools through SAP Joule across five HR verticals: Core HR and Payroll, People Operations, Performance Compensation, Talent Acquisition and Talent Development. According to the release, AI agents take on the operational and transactional load, freeing employees to concentrate on strategy and decision-making. The release also notes that with the 2025 acquisition of SmartRecruiters, SAP broadened its ability to recruit talent efficiently in industries such as banking, consumer goods, manufacturing and retail, and that SmartRecruiters integrates natively with the SAP SuccessFactors suite. If you are mapping your own roadmap, the five verticals give a simple way to list where each module sits and which assistant or agent is relevant to it.",
+   "source_urls": [
+    "https://news.sap.com/latinamerica/2026/11/sap-successfactors-transforma-la-gestion-del-talento-con-ia/"
+   ]
+  },
+  {
+   "heading": "What did Grupo AJE and Humanova say about adopting SuccessFactors?",
+   "text": "Mary Barrena, Global Head of Change Management and HCM at Grupo AJE, said that integrating HR processes in a platform like SAP SuccessFactors lets the company optimize and automate work to focus on employee development worldwide, and that the AI embedded in the platform prepares the way to get the most from it. Franco Zamora, CHRO of Humanova, a pharmaceutical holding with operations in 10 countries that includes Medifarma, said innovation first requires a culture that supports the transformation and only then standardized AI tools. He said Humanova's goal is to bring SAP SuccessFactors to 100% of the countries where it operates. Yamir Ramírez, Solution Advisor for SAP HCM, added that a unified core and data are needed to obtain information from structures down to the employee profile.",
+   "source_urls": [
+    "https://news.sap.com/latinamerica/2026/11/sap-successfactors-transforma-la-gestion-del-talento-con-ia/"
+   ]
+  },
+  {
+   "heading": "What is the practical takeaway for HR teams planning AI in SuccessFactors?",
+   "text": "Three points follow from SAP's 2 November 2026 release. First, unify the core and the data before expecting AI to deliver value, as Ramírez argued. Second, build the culture and change management first and standardize AI tools after, which is the sequence Zamora described. Third, define which transactional work, such as recruiting, payroll and performance evaluation, you intend to automate, and pair it with a skills plan for the people who currently do it. These are lessons drawn from conference remarks in a press release, so validate them against your own landscape and the product documentation before committing budget.",
+   "source_urls": [
+    "https://news.sap.com/latinamerica/2026/11/sap-successfactors-transforma-la-gestion-del-talento-con-ia/"
+   ]
+  }
+ ]
+}
