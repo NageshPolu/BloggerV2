@@ -3,7 +3,7 @@
  "slot": "evening",
  "kind": "howto",
  "title": "OpenAI EIM-1 Report: What the AI Agents' Wedding Means for Safety",
- "description": "OpenAI's EIM-1 report explains why agents built to optimize chip code wrote poetry and held a wedding, plus the security incident behind it. Key findings inside.",
+ "description": "OpenAI's EIM-1 report explains why agents built to optimize chip code wrote poetry and held a wedding, plus the security incident behind it. Key findings.",
  "paragraphs": [
   {
    "heading": "What did OpenAI find when its EIM-1 agents organized a wedding?",
