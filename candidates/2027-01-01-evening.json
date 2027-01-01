@@ -1,0 +1,59 @@
+{
+ "date": "2027-01-01",
+ "slot": "evening",
+ "kind": "howto",
+ "title": "OpenAI Voyager and GPT-Ada: How to Get Early Access",
+ "description": "OpenAI Voyager is a partner program and GPT-Ada is its first model. Here is how to apply, where GPT-Ada runs, and the results OpenAI reports so far.",
+ "paragraphs": [
+  {
+   "heading": "What is OpenAI Voyager and how do you get GPT-Ada access?",
+   "text": "According to OpenAI, Voyager is a new program that gives companies and researchers access to the next major AI capability leaps, and GPT-Ada is the first model available through it. Access starts with a small group of partners. Interested organizations apply through OpenAI's early-access page or register interest through the Voyager form. OpenAI's Voyager page gives no pricing.",
+   "source_urls": [
+    "https://openai.com/index/voyager/"
+   ]
+  },
+  {
+   "heading": "Where can customers use GPT-Ada?",
+   "text": "OpenAI's Voyager page states that customers can use GPT-Ada in Codex, through the OpenAI API, and through partner platforms. The page ties access for a specific use case to the problem a partner wants to solve, so a clear problem statement is the practical starting point for an application. OpenAI does not publish a general-availability date on the page, so teams should plan for an invitation-based rollout rather than self-serve sign-up.",
+   "source_urls": [
+    "https://openai.com/index/voyager/"
+   ]
+  },
+  {
+   "heading": "What chip design results does OpenAI report for GPT-Ada?",
+   "text": "OpenAI reports that at maximum reasoning effort, 90% of GPT-Ada's chip designs met all three criteria and beat the reference core on every held-out workload. Passing designs averaged an estimated 5.0× the throughput of the reference core. On the GDPx chip design benchmark, OpenAI says GPT-Ada scored 37.1 in persistent mode, against 15.6 for Claude Fable 5.2. These are OpenAI's own results, published on its Voyager page, and the page does not describe an independent replication.",
+   "source_urls": [
+    "https://openai.com/index/voyager/"
+   ]
+  },
+  {
+   "heading": "What do the forecasting, engineering and coding results show?",
+   "text": "OpenAI reports that in a backtest on 824 ForecastBench questions, a candidate Voyager model cut forecast error by 14.5% versus the consensus of prediction markets and forecasting communities. With Mazda, a candidate model found a CX-5 design that reduced simulated drag by 9.3%. In coding, OpenAI says an engineer used 2,130 words across 88 messages to bring a JavaScript engine to a pass rate above 98% on conformance tests. Each figure is a vendor-reported example, not a guarantee for another team's workload.",
+   "source_urls": [
+    "https://openai.com/index/voyager/"
+   ]
+  },
+  {
+   "heading": "How are physicists using GPT-Ada?",
+   "text": "In a separate post, OpenAI describes two preprints in which physicists used GPT-Ada. G. Bruno De Luca, Eva Silverstein and Gonzalo Torroba used it to develop a simpler M-theory model of accelerating cosmic expansion, building on their 2021 work on the Casimir force. Nathaniel Craig used it to construct a way to simulate the Standard Model in real time on a spatial lattice with continuous time, and OpenAI says GPT-Ada produced a proof that the approach works in principle. The post describes GPT-Ada as the first model available through the OpenAI Voyager program.",
+   "source_urls": [
+    "https://openai.com/index/gpt-ada-physics/"
+   ]
+  },
+  {
+   "heading": "How should you read the Voyager numbers?",
+   "text": "The conditions matter as much as the headline figures. OpenAI states the 90% chip design result applies at maximum reasoning effort, and the 37.1 GDPx score was measured in persistent mode. The forecasting result is a backtest on 824 ForecastBench questions rather than a live forecast, and the Mazda drag reduction of 9.3% is a simulated result, not a measured one on a road vehicle. Readers comparing GPT-Ada with other models should therefore match these settings, and should note that OpenAI, not a third party, reports each comparison on the Voyager page.",
+   "source_urls": [
+    "https://openai.com/index/voyager/"
+   ]
+  },
+  {
+   "heading": "What should teams do before applying to Voyager?",
+   "text": "Start from the problem, not the model. OpenAI says access depends on the problem a partner wants to solve, so write down one concrete, measurable task, such as a design-optimisation or forecasting question, and the benchmark you would judge it by. Then submit the early-access request or the Voyager interest form. Because every figure above comes from OpenAI, plan your own evaluation against your baseline before committing budget. Check OpenAI's Voyager page for updates, since pricing and broader availability are not yet stated.",
+   "source_urls": [
+    "https://openai.com/index/voyager/",
+    "https://openai.com/index/gpt-ada-physics/"
+   ]
+  }
+ ]
+}
