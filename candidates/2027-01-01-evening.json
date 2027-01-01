@@ -14,7 +14,7 @@
   },
   {
    "heading": "How does the Claude Conjectures application process work?",
-   "text": "Anthropic states there is one grant per conjecture and no fixed deadline, and that reviews start the first week of January. The catalog itself is hosted at conjectures.claude.com. Anthropic says additional funding is available if progress is shared publicly within six months. An update to the page clarifies that the $120,000 grant is in addition to the $100,000 in credits. Because reviews begin in January, a prepared proposal should be submitted early.",
+   "text": "Anthropic states there is one grant per conjecture and no fixed deadline, and that reviews start the first week of January. The catalog itself is hosted at conjectures.claude.com. Anthropic says additional funding is available if progress is shared publicly within six months. An update to the page clarifies that the $120,000 grant is in addition to the $100,000 in credits. Because reviews begin in January, a prepared proposal should be submitted early. Anthropic also states that only one grant is awarded for each conjecture, so applicants interested in a popular topic may wish to prepare an alternative.",
    "source_urls": [
     "https://www.anthropic.com/conjectures"
    ]
@@ -28,7 +28,7 @@
   },
   {
    "heading": "How did Claude agents generate the conjectures?",
-   "text": "Anthropic's molecular biology team ran teams of Claude agents for about two months, producing tens of thousands of candidate discoveries. The main method is what Anthropic calls genome gazing: Claude is given up to 64,000 letters of raw DNA and looks for patterns without specialist software. Agents used a team database called mgdb, which Anthropic is releasing as a connector for Claude, and Anthropic also released VIA-align, an open-source protein shape-matching tool. Other agents critiqued the leads, which were checked against literature and graded before Anthropic scientists refined the promising ones into conjectures. The page presents this pipeline as Anthropic's own process, and it says many searches are still running, so the catalog may keep changing.",
+   "text": "Anthropic's molecular biology team ran teams of Claude agents for about two months, producing tens of thousands of candidate discoveries. The main method is what Anthropic calls genome gazing: Claude is given up to 64,000 letters of raw DNA and looks for patterns without specialist software. Agents used a team database called mgdb, which Anthropic is releasing as a connector for Claude, and Anthropic also released VIA-align, an open-source protein shape-matching tool. Other agents critiqued the leads, which were checked against literature and graded before Anthropic scientists refined the promising ones into conjectures. The page presents this pipeline as Anthropic's own process, and it says many searches are still running, so the catalog may keep changing. Anthropic adds that leads were critiqued by other agents before being graded, which is a quality step for researchers to weigh when judging how much confidence to place in any single conjecture.",
    "source_urls": [
     "https://www.anthropic.com/conjectures"
    ]
@@ -42,7 +42,7 @@
   },
   {
    "heading": "What should researchers do before applying?",
-   "text": "Start by browsing the catalog for a conjecture that matches your lab's experimental capability, then search the literature to see whether it is already known. Confirm your institutional approval and that your organization has Claude Enterprise or Team access, since Anthropic lists both as requirements. Plan an experiment whose results, including a null result, you can publish within six months. Anthropic also lists related programs, including the Life Sciences Verification Program and a reopened guest investigators program, for researchers who do not meet the grant criteria.",
+   "text": "Start by browsing the catalog for a conjecture that matches your lab's experimental capability, then search the literature to see whether it is already known. Confirm your institutional approval and that your organization has Claude Enterprise or Team access, since Anthropic lists both as requirements. Plan an experiment whose results, including a null result, you can publish within six months. Anthropic also lists related programs, including the Life Sciences Verification Program and a reopened guest investigators program, for researchers who do not meet the grant criteria. Finally, budget for the time needed to publish results, because the page makes public sharing, including null results, a condition of the grant rather than an optional courtesy.",
    "source_urls": [
     "https://www.anthropic.com/conjectures"
    ]
