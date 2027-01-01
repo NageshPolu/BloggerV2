@@ -2,57 +2,49 @@
  "date": "2027-01-01",
  "slot": "evening",
  "kind": "howto",
- "title": "OpenAI Voyager and GPT-Ada: How to Get Early Access",
- "description": "OpenAI Voyager is a partner program and GPT-Ada is its first model. Here is how to apply, where GPT-Ada runs, and the results OpenAI reports so far.",
+ "title": "Claude Conjectures Grants: $120,000 Plus Credits, How to Apply",
+ "description": "Anthropic offers $120,000 cash plus $100,000 in Claude credits per accepted Claude Conjectures project. Here is who qualifies and how the application works.",
  "paragraphs": [
   {
-   "heading": "What is OpenAI Voyager and how do you get GPT-Ada access?",
-   "text": "According to OpenAI, Voyager is a new program that gives companies and researchers access to the next major AI capability leaps, and GPT-Ada is the first model available through it. Access starts with a small group of partners. Interested organizations apply through OpenAI's early-access page or register interest through the Voyager form. OpenAI's Voyager page gives no pricing.",
+   "heading": "What are Claude Conjectures grants and who can apply?",
+   "text": "According to Anthropic, Claude Conjectures is an open catalog of candidate biology discoveries found by Claude agents analyzing public genomics data, with up to $100 million in grants to pursue them. Each accepted project gets $120,000 in cash, including up to $20,000 in indirect costs, plus $100,000 in Claude credits. Applicants need an academic or nonprofit affiliation with institutional approval, and Claude Enterprise or Team access.",
    "source_urls": [
-    "https://openai.com/index/voyager/"
+    "https://www.anthropic.com/conjectures"
    ]
   },
   {
-   "heading": "Where can customers use GPT-Ada?",
-   "text": "OpenAI's Voyager page states that customers can use GPT-Ada in Codex, through the OpenAI API, and through partner platforms. The page ties access for a specific use case to the problem a partner wants to solve, so a clear problem statement is the practical starting point for an application. OpenAI does not publish a general-availability date on the page, so teams should plan for an invitation-based rollout rather than self-serve sign-up.",
+   "heading": "How does the Claude Conjectures application process work?",
+   "text": "Anthropic states there is one grant per conjecture and no fixed deadline, and that reviews start the first week of January. The catalog itself is hosted at conjectures.claude.com. Anthropic says additional funding is available if progress is shared publicly within six months. An update to the page clarifies that the $120,000 grant is in addition to the $100,000 in credits. Because reviews begin in January, a prepared proposal should be submitted early.",
    "source_urls": [
-    "https://openai.com/index/voyager/"
+    "https://www.anthropic.com/conjectures"
    ]
   },
   {
-   "heading": "What chip design results does OpenAI report for GPT-Ada?",
-   "text": "OpenAI reports that at maximum reasoning effort, 90% of GPT-Ada's chip designs met all three criteria and beat the reference core on every held-out workload. Passing designs averaged an estimated 5.0× the throughput of the reference core. On the GDPx chip design benchmark, OpenAI says GPT-Ada scored 37.1 in persistent mode, against 15.6 for Claude Fable 5.2. These are OpenAI's own results, published on its Voyager page, and the page does not describe an independent replication.",
+   "heading": "What conditions come with a Claude Conjectures grant?",
+   "text": "Anthropic says labs design and run their own experiments, and all results belong to them. Grantees must share results publicly, including null results, within six months. The page therefore expects disclosure of negative findings as well as successes. Teams should confirm that their institution allows public release of results on that timeline before applying, because the disclosure rule is part of the grant terms Anthropic describes. Anthropic also says the grant comes through its AI for Science program, so applicants should read that program's terms alongside the Conjectures page before committing lab time.",
    "source_urls": [
-    "https://openai.com/index/voyager/"
+    "https://www.anthropic.com/conjectures"
    ]
   },
   {
-   "heading": "What do the forecasting, engineering and coding results show?",
-   "text": "OpenAI reports that in a backtest on 824 ForecastBench questions, a candidate Voyager model cut forecast error by 14.5% versus the consensus of prediction markets and forecasting communities. With Mazda, a candidate model found a CX-5 design that reduced simulated drag by 9.3%. In coding, OpenAI says an engineer used 2,130 words across 88 messages to bring a JavaScript engine to a pass rate above 98% on conformance tests. Each figure is a vendor-reported example, not a guarantee for another team's workload.",
+   "heading": "How did Claude agents generate the conjectures?",
+   "text": "Anthropic's molecular biology team ran teams of Claude agents for about two months, producing tens of thousands of candidate discoveries. The main method is what Anthropic calls genome gazing: Claude is given up to 64,000 letters of raw DNA and looks for patterns without specialist software. Agents used a team database called mgdb, which Anthropic is releasing as a connector for Claude, and Anthropic also released VIA-align, an open-source protein shape-matching tool. Other agents critiqued the leads, which were checked against literature and graded before Anthropic scientists refined the promising ones into conjectures. The page presents this pipeline as Anthropic's own process, and it says many searches are still running, so the catalog may keep changing.",
    "source_urls": [
-    "https://openai.com/index/voyager/"
+    "https://www.anthropic.com/conjectures"
    ]
   },
   {
-   "heading": "How are physicists using GPT-Ada?",
-   "text": "In a separate post, OpenAI describes two preprints in which physicists used GPT-Ada. G. Bruno De Luca, Eva Silverstein and Gonzalo Torroba used it to develop a simpler M-theory model of accelerating cosmic expansion, building on their 2021 work on the Casimir force. Nathaniel Craig used it to construct a way to simulate the Standard Model in real time on a spatial lattice with continuous time, and OpenAI says GPT-Ada produced a proof that the approach works in principle. The post describes GPT-Ada as the first model available through the OpenAI Voyager program.",
+   "heading": "How reliable are the conjectures?",
+   "text": "Anthropic defines conjectures as statements that are supported by strong evidence, but that have not been confirmed by experiment. The page says some will undoubtedly prove false and others may already be known to scientists. Anthropic reports preliminary lab evidence for four conjectures, described in a bioRxiv preprint posted the same day. Examples listed on the page include eight-letter genetic codes, an overlooked gene active in the human brain, possible natural gene editors, a shark olfactory receptor family, and hummingbirds possibly lacking killer T cells. These are Anthropic's own characterisations, so any project should begin with independent literature checks. The page also quotes reactions from researchers at Stanford and Johns Hopkins, which readers can review for outside perspective on the approach.",
    "source_urls": [
-    "https://openai.com/index/gpt-ada-physics/"
+    "https://www.anthropic.com/conjectures"
    ]
   },
   {
-   "heading": "How should you read the Voyager numbers?",
-   "text": "The conditions matter as much as the headline figures. OpenAI states the 90% chip design result applies at maximum reasoning effort, and the 37.1 GDPx score was measured in persistent mode. The forecasting result is a backtest on 824 ForecastBench questions rather than a live forecast, and the Mazda drag reduction of 9.3% is a simulated result, not a measured one on a road vehicle. Readers comparing GPT-Ada with other models should therefore match these settings, and should note that OpenAI, not a third party, reports each comparison on the Voyager page.",
+   "heading": "What should researchers do before applying?",
+   "text": "Start by browsing the catalog for a conjecture that matches your lab's experimental capability, then search the literature to see whether it is already known. Confirm your institutional approval and that your organization has Claude Enterprise or Team access, since Anthropic lists both as requirements. Plan an experiment whose results, including a null result, you can publish within six months. Anthropic also lists related programs, including the Life Sciences Verification Program and a reopened guest investigators program, for researchers who do not meet the grant criteria.",
    "source_urls": [
-    "https://openai.com/index/voyager/"
-   ]
-  },
-  {
-   "heading": "What should teams do before applying to Voyager?",
-   "text": "Start from the problem, not the model. OpenAI says access depends on the problem a partner wants to solve, so write down one concrete, measurable task, such as a design-optimisation or forecasting question, and the benchmark you would judge it by. Then submit the early-access request or the Voyager interest form. Because every figure above comes from OpenAI, plan your own evaluation against your baseline before committing budget. Check OpenAI's Voyager page for updates, since pricing and broader availability are not yet stated.",
-   "source_urls": [
-    "https://openai.com/index/voyager/",
-    "https://openai.com/index/gpt-ada-physics/"
+    "https://www.anthropic.com/conjectures"
    ]
   }
  ]
