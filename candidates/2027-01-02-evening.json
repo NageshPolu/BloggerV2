@@ -1,0 +1,58 @@
+{
+ "date": "2027-01-02",
+ "slot": "evening",
+ "kind": "news",
+ "title": "Arcee Neo-Flash-Base: 426B Open-Weight MoE, Specs and Hardware",
+ "description": "Arcee Neo-Flash-Base is a 426B sparse MoE base model with 7.04B active parameters per token, 524,288-token context and OpenMDW-1.1 license. Specs and hardware.",
+ "paragraphs": [
+  {
+   "heading": "What is Arcee Neo-Flash-Base and what does it offer?",
+   "text": "Arcee Neo-Flash-Base is a 426B-parameter sparse Mixture-of-Experts base model. According to its Hugging Face model card, it was trained on 18 trillion tokens, handles a context length of 524,288 tokens and is released under the OpenMDW License, version 1.1. A single pass activates 7.04B parameters per token. It is a base model, not an instruction-tuned assistant.",
+   "source_urls": [
+    "https://huggingface.co/arcee-ai/Neo-Flash-Base"
+   ]
+  },
+  {
+   "heading": "How does layer looping change the architecture?",
+   "text": "Arcee states that it used layer looping to double the effective depth of Neo-Flash-Base from 48 to 96 layers. Each token passes through the first 12 layers once, the middle 24 layers three times and the final 12 layers once. The three passes through the middle layers share the same weights, and a learned gate blends the input and output of each pass separately for each token.\n\nThe model card explains the compute consequence. A single pass through all 48 layers activates 7.04B parameters per token. Counting the two additional passes through the middle layers brings the total to 13.19B weight activations per token. The Hugging Face page lists 48 transformer layers, of which 2 are dense and 46 are MoE.",
+   "source_urls": [
+    "https://huggingface.co/arcee-ai/Neo-Flash-Base"
+   ]
+  },
+  {
+   "heading": "What are the key specifications of Neo-Flash-Base?",
+   "text": "The model card lists 576 routed experts per MoE layer plus 1 shared expert, with 4 routed experts and 1 shared expert active per token. Attention uses grouped-query attention with 48 query heads and 8 key/value heads. The attention pattern alternates 7 layers with a 512-token sliding window and then 1 full-attention layer. The hidden size is 2,304 and the vocabulary has 200,004 tokens.\n\nArcee lists the context length as 524,288 tokens (512K). For anyone planning deployments, the useful reading is that the sliding-window layers keep most of the attention cost local, while the periodic full-attention layers cover the long range. That is an inference from the published pattern, not a claim made by Arcee.",
+   "source_urls": [
+    "https://huggingface.co/arcee-ai/Neo-Flash-Base"
+   ]
+  },
+  {
+   "heading": "How was Neo-Flash-Base trained?",
+   "text": "According to the model card, Arcee pretrained Neo-Flash-Base on 15 trillion tokens at a context length of 64K, followed by 3 trillion tokens of mid-training at 512K. Layer looping was enabled for the final 7.5 trillion tokens, including all of mid-training. Code accounted for about 40% of the pretraining tokens, and Arcee paired repository code with pull requests and synthetic examples such as walkthroughs and question-answer pairs.\n\nTo balance the load across the 576 routed experts in each MoE layer, Arcee states that it used Aleph Alpha's Exact Quantile Balancing (EQB). Arcee says a technical report will share more about how both base models were trained, and that post-trained Neo models are planned soon.",
+   "source_urls": [
+    "https://huggingface.co/arcee-ai/Neo-Flash-Base"
+   ]
+  },
+  {
+   "heading": "What hardware do you need to run Neo-Flash-Base?",
+   "text": "The model card publishes two weight formats. The BF16 weights need an approximate download of 852 GB and suit text completion with Transformers or vLLM, as well as fine-tuning. The prepacked EP4 weights need about 340 GB and are meant for inference with vLLM and four-way expert parallelism, using NVFP4 for the routed experts in the looped block and MXFP8 for the remaining routed experts.\n\nArcee reports that it tested the BF16 loading configuration on four NVIDIA GB300 GPUs with Python 3.12 and CUDA 13.0. The vLLM image was tested in both formats on four NVIDIA GB300 GPUs with the server's context limit set to 32,768 tokens. The page does not document smaller setups, so a single consumer GPU is not a supported target according to the published instructions.",
+   "source_urls": [
+    "https://huggingface.co/arcee-ai/Neo-Flash-Base"
+   ]
+  },
+  {
+   "heading": "How do you start using it, and what are the limits?",
+   "text": "The card states that this checkpoint has not been instruction-tuned, so you should use a plain-text prompt without a chat template and send it to the completions endpoint of vLLM. The download command uses the hf CLI, and the BF16 route excludes the prepacked folder. The card also warns that generated text can contain errors or reflect biases in the training data.\n\nThe license deserves a read before commercial use. Arcee states that it releases the model under OpenMDW-1.1, and the Hugging Face page shows the license tag as openmdw-1.1 rather than a standard Apache or MIT label. The only evaluation on the card is an Uncheatable Eval chart of code loss in bits per byte, where lower is better, so no independent benchmark scores are published there.",
+   "source_urls": [
+    "https://huggingface.co/arcee-ai/Neo-Flash-Base"
+   ]
+  },
+  {
+   "heading": "What should practitioners take away?",
+   "text": "Neo-Flash-Base is a research and fine-tuning starting point, not a drop-in chatbot. Check the OpenMDW-1.1 terms, budget for a multi-GPU node sized to the 340 GB or 852 GB weights, and wait for the post-trained releases Arcee says are coming if you need chat behaviour. Treat any performance claim as unverified until independent evaluations appear, because the model card itself publishes no benchmark scores.",
+   "source_urls": [
+    "https://huggingface.co/arcee-ai/Neo-Flash-Base"
+   ]
+  }
+ ]
+}
