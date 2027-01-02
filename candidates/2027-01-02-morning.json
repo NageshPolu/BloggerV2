@@ -2,53 +2,53 @@
  "date": "2027-01-02",
  "slot": "morning",
  "kind": "howto",
- "title": "SAP SuccessFactors People Intelligence: Bestseller's Lessons",
- "description": "Bestseller's SuccessFactors People Intelligence case shows how governed data ends headcount debates, and why SAP's TechWolf deal raises the stakes for HR.",
+ "title": "What Is SAP SuccessFactors People Intelligence? A Case Study",
+ "description": "People Intelligence gives SAP SuccessFactors leaders governed workforce data. Bestseller's case shows how it ends headcount debates, and why TechWolf matters.",
  "paragraphs": [
   {
-   "heading": "Why did Bestseller's headcount question have two different answers?",
-   "text": "According to SAP's November 18, 2026 News Center feature, Bestseller believed its headcount was around 12,000, but when it brought everything together, the real number was higher. The number was scattered across multiple systems that each counted differently. Bestseller fixed it with SAP SuccessFactors HCM as its people system plus People Intelligence in SAP Business Data Cloud, so one governed set of definitions feeds every leader's view.",
+   "heading": "What is People Intelligence in SAP SuccessFactors?",
+   "text": "People Intelligence is the analytics layer in SAP Business Data Cloud that connects to SAP SuccessFactors HCM for governed, consistent workforce insights, according to SAP's November 18, 2026 News Center feature. Bestseller believed its headcount was around 12,000, but when it brought everything together, the real number was higher. The figure was scattered across systems that counted differently, so Bestseller added People Intelligence on top of SAP SuccessFactors HCM.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "Who is Bestseller and why does its workforce data matter?",
+   "heading": "Why was Bestseller's headcount wrong?",
    "text": "The SAP feature describes Bestseller as a global fashion group with more than 50 fashion brands and about 30,000 colleagues in around 45 countries. Its products are sold in about 2,800 branded chain stores and roughly 16,000 multi-brand and department stores. Kristoffer Buur, who leads Global HR and People Technology Initiatives at the Danish group, joined its people organization more than 10 years ago, when the company lacked a reliable answer to the most basic workforce question: how many people actually work here?",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "What three-layer architecture does Bestseller use with SAP SuccessFactors?",
+   "heading": "What architecture does Bestseller use?",
    "text": "SAP describes a three-layer architecture that moves from raw data to decision support. The first layer is SAP SuccessFactors HCM as the trusted source of workforce data, which Bestseller calls its people system and which holds the full employee lifecycle across every brand and country. The second is People Intelligence, the analytics layer, where governance definitions and Bestseller-specific business context are encoded once and applied everywhere; examples named by SAP are store managers, weekly working hours and location hierarchies. The third is the decision layer: role-based views shaped for the leaders who use them, across countries, brands and functions. Buur's own summary of the order of work is that most organizations want to start with the roof, while Bestseller chose to start with the foundation.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "What do Bestseller leaders see in their People Intelligence views?",
+   "heading": "What do Bestseller leaders see?",
    "text": "Every leader's view brings the same perspectives together on one page: headcount, working hours, hires, terminations and open positions. Each measure is compared to the previous month and the previous year, so leaders can see which direction it is moving. A retail leader sees store staffing, working hours and hiring across the chain, a country leader sees growth, vacancies and turnover in their market, and a brand leader sees the workforce behind the brand across countries. The views differ, but the foundation and the governance are the same. For recruiting, SAP notes that Bestseller's business is seasonal, and Buur says leaders can now see those peaks coming and plan for them instead of explaining them afterwards.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "How does an early leavers view help HR act on turnover?",
+   "heading": "How does an early leavers view cut turnover?",
    "text": "According to the SAP feature, turnover is where the impact has been most significant. The early leavers view tracks terminations among employees with less than three, three to six, and six to nine months of tenure, with voluntary and involuntary terminations shown alongside. A color-coded termination rate for every country means a leader can spot an issue in seconds. The same view answers a follow-up question automatically: after a month with many new hires and only a handful of leavers, leaders can check whether those new hires are staying. Buur contrasts saying turnover is high because the company employs many young people with actually seeing where and why.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
   },
   {
-   "heading": "Why is SAP's TechWolf acquisition relevant to this approach?",
+   "heading": "Why does SAP's TechWolf deal matter?",
    "text": "On November 16, 2026, SAP announced that it had completed the acquisition of TechWolf, provider of an AI work intelligence platform. SAP states that TechWolf is expected to become an intelligent core of the SAP SuccessFactors portfolio, supporting its talent and work intelligence strategy. According to the press release, TechWolf's proprietary context graph will become SAP's grounding layer for agent queries regarding work and skills planning and talent management, which SAP says will make token usage more efficient, lower the cost of deploying workforce agents and support Joule intelligence in AI-driven HR scenarios. The implication for practitioners, and our reading rather than an SAP statement, is that agents can only ground their answers in work and skills data that is consistent, which is the same foundation-first discipline Bestseller describes.",
    "source_urls": [
     "https://news.sap.com/2026/11/sap-completes-acquisition-of-techwolf/"
    ]
   },
   {
-   "heading": "What should HR teams do first after reading the Bestseller example?",
+   "heading": "What should HR teams do first?",
    "text": "Start with the foundation: confirm which system is the source of truth for headcount, then write one definition each for headcount, hires, terminations and open positions. Next, encode those definitions once in the analytics layer and apply them in role-specific views rather than maintaining separate reports per country. Finally, add a retention view such as early leavers before investing in prediction. Buur says the shift is from meetings that start with which number is correct to the question of what actions to take, and that leaders who trust the numbers flag and fix data quality errors quickly. SAP adds that People Intelligence is available as part of SAP Business Data Cloud and connects to SAP SuccessFactors HCM.",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/",
