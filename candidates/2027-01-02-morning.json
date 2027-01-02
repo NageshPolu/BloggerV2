@@ -21,7 +21,7 @@
   },
   {
    "heading": "What architecture does Bestseller use?",
-   "text": "SAP describes a three-layer architecture that moves from raw data to decision support. The first layer is SAP SuccessFactors HCM as the trusted source of workforce data, which Bestseller calls its people system and which holds the full employee lifecycle across every brand and country. The second is People Intelligence, the analytics layer, where governance definitions and Bestseller-specific business context are encoded once and applied everywhere; examples named by SAP are store managers, weekly working hours and location hierarchies. The third is the decision layer: role-based views shaped for the leaders who use them, across countries, brands and functions. Buur's own summary of the order of work is that most organizations want to start with the roof, while Bestseller chose to start with the foundation.",
+   "text": "SAP describes a three-layer architecture that moves from raw data to decision support. The first layer is SAP SuccessFactors HCM as the trusted source of workforce data, which Bestseller calls its people system and which holds the full employee lifecycle across every brand and country. The second is People Intelligence, the analytics layer, where definitions, rules and retail-specific logic, such as store managers, weekly working hours, and location hierarchies, are encoded once and applied everywhere. The third is the decision layer: role-based views shaped for the leaders who use them, across countries, brands and functions. Buur says: \"Most organizations want to start with the roof. We chose to start with the foundation.\"",
    "source_urls": [
     "https://news.sap.com/2026/11/bestseller-turned-fragmented-workforce-data-into-trusted-people-intelligence/"
    ]
@@ -42,7 +42,7 @@
   },
   {
    "heading": "Why does SAP's TechWolf deal matter?",
-   "text": "On November 16, 2026, SAP announced that it had completed the acquisition of TechWolf, provider of an AI work intelligence platform. SAP states that TechWolf is expected to become an intelligent core of the SAP SuccessFactors portfolio, supporting its talent and work intelligence strategy. According to the press release, TechWolf's proprietary context graph will become SAP's grounding layer for agent queries regarding work and skills planning and talent management, which SAP says will make token usage more efficient, lower the cost of deploying workforce agents and support Joule intelligence in AI-driven HR scenarios. The implication for practitioners, and our reading rather than an SAP statement, is that agents can only ground their answers in work and skills data that is consistent, which is the same foundation-first discipline Bestseller describes.",
+   "text": "On November 16, 2026, SAP announced that it had completed the acquisition of TechWolf, provider of an AI work intelligence platform. SAP states that TechWolf is expected to become an intelligent core of the SAP SuccessFactors portfolio, supporting its talent and work intelligence strategy. According to the press release, TechWolf's proprietary context graph will become SAP's grounding layer for agent queries regarding work and skills planning and talent management, which SAP says will make token usage more efficient, lower the cost of deploying workforce agents and support Joule intelligence in AI-driven HR scenarios.",
    "source_urls": [
     "https://news.sap.com/2026/11/sap-completes-acquisition-of-techwolf/"
    ]
